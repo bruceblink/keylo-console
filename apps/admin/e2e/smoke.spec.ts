@@ -192,6 +192,7 @@ test.describe('LikanugConsole 管理后台黄金 Smoke E2E', () => {
     await expect(detail).toBeVisible()
     // 浏览器可以跳过非必要动画；验证在所有情况下都正确导航、选中同一记录和恢复焦点。
     await expect(detail.getByText('trace-audit-001', { exact: true })).toBeVisible()
+    await expect(detail).toBeFocused()
     await page.keyboard.press('Escape')
     await expect(detail).toBeHidden()
     await expect(row.getByRole('cell', { name: 'trace-audit-001', exact: true })).toBeVisible()

@@ -82,9 +82,11 @@ test('未注册预填能力或卸载助手后，编辑框仍由用户提交一�
 function DrawerForm({
   controlRef,
   inputRef,
+  onOpenChangeComplete,
 }: {
   controlRef: Ref<HTMLElement>
   inputRef: Ref<HTMLInputElement>
+  onOpenChangeComplete?: (open: boolean) => void
 }) {
   const [open, setOpen] = useState(false)
   const form = useForm({
@@ -102,6 +104,7 @@ function DrawerForm({
       <DetailDrawerShell
         open={open}
         onOpenChange={setOpen}
+        onOpenChangeComplete={onOpenChangeComplete}
         title="部门设置"
         description="维护部门的显示名称"
         footer={
@@ -151,6 +154,7 @@ test('详情抽屉展示表单，提交空名称时关联字段错误，并可�
   const nameField = drawer.getByRole('textbox', { name: '部门名称' })
   await expect.element(drawer).toBeVisible()
   await expect.element(nameField).toBeVisible()
+  await expect.element(drawer).toHaveFocus()
   await expect.element(nameField).not.toHaveFocus()
   const saveButton = drawer.getByRole('button', { name: '保存' })
   await expect.element(saveButton).toBeVisible()
@@ -191,6 +195,23 @@ test('详情抽屉展示表单，提交空名称时关联字段错误，并可�
   await expect.element(drawer).not.toBeInTheDocument()
   expect(cleanControl).toHaveBeenCalled()
   expect(cleanInput).toHaveBeenCalled()
+})
+
+test('详情抽屉打开完成时保留已选中的内部控件焦点', async () => {
+  const completed = vi.fn<(open: boolean) => void>()
+  render(<DrawerForm controlRef={null} inputRef={null} onOpenChangeComplete={completed} />)
+  const trigger = page.getByRole('button', { name: '编辑部门' })
+  await trigger.click()
+  const drawer = page.getByRole('dialog', { name: '部门设置' })
+  const nameField = drawer.getByRole('textbox', { name: '部门名称' })
+  await expect.element(nameField).toBeVisible()
+  nameField.element().focus()
+  await expect.element(nameField).toHaveFocus()
+  await expect.poll(() => completed.mock.calls.some(([open]) => open)).toBe(true)
+  await expect.element(nameField).toHaveFocus()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(drawer).not.toBeInTheDocument()
+  await expect.element(trigger).toHaveFocus()
 })
 
 const departments = [

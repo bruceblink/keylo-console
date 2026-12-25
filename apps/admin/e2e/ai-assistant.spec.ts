@@ -1809,7 +1809,33 @@ test('AI 面板可从边缘拖拽调宽并切换悬浮或嵌入', async ({ page 
 
   await page.setViewportSize({ width: 1024, height: 960 })
   await expect(panel).toHaveCSS('width', '512px')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024)
+  // 非覆盖式滚动条会保留 gutter；按同一帧的实际布局检查无横向溢出。
+  // 响应式布局的其他区域可能晚于面板宽度收敛，等待这些严格条件同时成立。
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const root = document.documentElement
+        const dockedShell = document
+          .querySelector('[data-slot="admin-shell"]')
+          ?.getBoundingClientRect()
+        const dockedPanel = document
+          .querySelector('[data-ai-mode="docked"]')
+          ?.getBoundingClientRect()
+        return {
+          noHorizontalOverflow: root.scrollWidth <= root.clientWidth,
+          correctPanelWidth: dockedPanel?.width === 512,
+          adjacent: dockedShell !== undefined && dockedShell.right === dockedPanel?.left,
+          withinViewport:
+            dockedPanel !== undefined && dockedPanel.right <= root.getBoundingClientRect().right,
+        }
+      }),
+    )
+    .toEqual({
+      noHorizontalOverflow: true,
+      correctPanelWidth: true,
+      adjacent: true,
+      withinViewport: true,
+    })
 
   await page.setViewportSize({ width: 1600, height: 960 })
   await closeAssistant(page)
