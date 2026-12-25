@@ -208,6 +208,20 @@ function smoke() {
       [resolve(test)],
     )
     assert.match(pnpm('slice', 'agent-check-probe', '--dry-run', '--wire'), /modules\.gen\.ts/)
+    const renameGuide = join(dir, 'AGENTS.md')
+    writeFileSync(
+      renameGuide,
+      'pnpm verluma updates --json\npnpm run verluma updates --json\nProject Verluma and @verluma/api.\n',
+    )
+    execFileSync(process.execPath, [resolve('scripts/codegen/rename.ts'), 'sample-console'], {
+      cwd: dir,
+      stdio: 'pipe',
+    })
+    assert.equal(
+      read(renameGuide),
+      'pnpm verluma updates --json\npnpm run verluma updates --json\nProject SampleConsole and @sample-console/api.\n',
+      'rename must preserve both upstream update command forms',
+    )
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
