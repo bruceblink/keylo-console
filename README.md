@@ -1,19 +1,19 @@
 # Likanug Console
 
-[English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [产品连接、统一账号与同步](docs/product-connectivity.md) · [身份产品化路线](docs/identity-product-roadmap.md) · [AI 开发指南](docs/ai-workflow.md)
+[English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [平台演进路线](docs/platform-evolution.md) · [AI 开发指南](docs/ai-workflow.md)
 
-**Likanug Console** 是面向独立开发者、小型团队和多设备用户的自托管、多产品连接平台。它统一 Web 和原生应用的账号入口、身份验证、授权设备、可选数据同步、管理界面及研发证据。以单一维护源构建可裁剪的组合部署和独立产品 profile。
+**Likanug Console** 是基于 Verluma 独立发展的现代化、功能完整、模块化 Web 管理平台及业务应用工程基础。保留现有后台界面、权限、业务模块、AI 助手和工程验证能力，以完整管理体验为默认产品，支持一份源码构建多产品组合管理与单产品独立部署。
 
-以 Verluma 的开箱即用账号与管理能力作为默认产品体验。目标是提供独立的普通应用 IAM 产品体验，逐步对标 Logto，并在真实迁移验收后替代 Keylo 的普通应用身份职责。高级 IAM、PKI/CA 与机器身份能力按需独立部署，Keylo 不作为启动依赖。业务数据由各产品或明确选定的同步数据面持有，原生应用可继续离线和独立运行。
+项目的目标不是将完整后台重做成身份专用平台，而是持续打磨既有优势、构建可复用业务模块，并探索多产品连接、领域管理和 AI 辅助工程等差异化能力。
 
-**研发目标（尚未实现完整接入）**
+**发展方向（候选增量，按实际需求和验证决定）**
 
-- 统一账号与安全认证：基于实际验证的 OIDC/OAuth 契约，支持 Web 与原生客户端登录、账号链接、会话和设备撤销。
-- 本地优先同步：经用户选择的偏好、收藏、阅读状态等版本化数据集，支持断线恢复、幂等、冲突和账户隔离；优先评估 SyncHub，避免重复实现文件同步服务。
-- 项目与产品生态：应用及实例目录、可裁剪管理 Adapter、研发及运行证据，按实际 API 与授权接入各产品。
-- 独立部署：不要求产品同时联网、不共享全部业务数据库，不强制部署 Keylo、其他产品或 AI 执行引擎。
+- 强化现有完整管理体验：用户、角色、部门、运营、审批、审计、文件与通知、导入导出、运维和业务流程。
+- 可扩展模块与多产品管理：应用及实例目录、管理 Adapter、健康与研发证据、按需裁剪和独立部署。
+- AI 业务辅助与工程验证：继承受权限限制的助手、审批和审计，验证实际业务任务的收益。
+- 可选统一账号与跨端数据同步：优先利用 Better Auth 和已有同步服务；依据真实需要探索 Web/原生连接，不改变产品独立数据权威。对标 Keylo 或 Logto 不是当前产品主线，也不构成替代承诺。
 
-详见[统一账号、设备和跨产品数据同步设计](docs/product-connectivity.md)。
+详见 [完整平台演进路线](docs/platform-evolution.md)；[账号与同步连接设计](docs/product-connectivity.md) 和 [身份能力研究](docs/identity-product-roadmap.md) 为独立候选方向。
 
 本项目使用 [Verluma](https://github.com/zhe-qi/verluma) 的官方模板生成器，固定来源提交 [6637debbac8b41b511524a43cfc7e9abe1b9975b](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b)。保留上游 MIT 许可及[第三方声明](docs/third-party-notices.md)。当前为完整模板初始化基线；下列能力继承自模板，不表示 Keylo API 互操作、跨产品统一登录/同步、真实多租户、独立裁剪 profile 或生产部署已经验收。
 
@@ -21,7 +21,7 @@
 
 ## 应用架构
 
-Likanug Console 提供 React 控制台和 Fastify API；共享账号、同步及产品 Adapter 后续按契约逐步实现。
+Likanug Console 提供 React 管理台和 Fastify API。既有通用业务模块完整保留，新增 Product Adapter 与其他可选能力后续按真实契约和阶段验收实现。
 
 React 19 · Fastify 5 · Effect 4 · PostgreSQL 18 · oRPC · Drizzle · Cedar · Hatchet
 
@@ -87,7 +87,7 @@ LikanugConsole 按**人机协同（AI Coding）时代**的工程成本结构设�
 
 - **强类型与严格约束是对人和 AI 的双向优势**　后端选择 **Effect v4**（显式表达成功值、预期错误与依赖上下文 `Effect<A, E, R>`，内置结构化并发与中断控制），配合 FCIS 分层、自定义 Oxlint 架构规则、[Agent Skills](.agents/skills) 以及 `context` / `slice` / `verify` 工具链，把隐性规范与新版本 API 用法变成确定的静态与测试反馈。规矩清晰、约束前置，反而能显著降低 AI 和团队长期改动、排障、维护工具链以及按需开启多租户的成本。
 - **基于当前主流稳定基线选型**　**Node.js 26** 为当前 Active LTS 稳定版本；前端采用 shadcn 当前默认底层 **Base UI**（`@base-ui/react`）以及 React 生态公认成熟的 **TanStack 全家桶**（Router / Query / Form / Table），配合 React 19 + React Compiler 与 Tailwind CSS v4。
-- **权限通用性与依赖稳定性**　选用 **AWS Cedar** 是为了提供足够通用、可静态校验的策略模型——模板默认仅预置最小基线与资源共享模板策略，为业务按需扩展 ABAC 或细粒度资源共享留出完整链路，避免后期推翻重做；**Drizzle 1.0 RC** 与 **oRPC v2 beta** 均在社区与本项目完整回归基建中验证稳定，所有版本通过 `catalog:` 统一锁定，`0.x` 依赖均隔离在单文件适配层内（详见[版本基线与隔离边界](docs/versions.md)）。
+- **权限通用性与依赖稳定性**　选用 **AWS Cedar** 是为了提供足够通用、可静态校验的策略模型——模板默认仅预置最小基线与资源共享模板策略，为业务按需扩展 ABAC 或细粒度资源共享留出完整链路，避免后期推翻重做；**Drizzle 1.0 RC** 与 **oRPC v2 beta** 是当前锁定的预发布依赖，需保留回归验收并独立评估稳定版本与接口隔离，所有版本通过 `catalog:` 统一锁定，`0.x` 依赖均隔离在单文件适配层内（详见[版本基线与隔离边界](docs/versions.md)）。
 - **轻量体验，按需启用重模块**　核心应用只需纯 TypeScript 环境，运行 `pnpm dev:lite` 即可免 Docker 启动。轻量启动无需 Go、Rust、Typst 或开发终端；默认单租户避免无谓复杂度，需要多租户时可按内置指南与 Skill 在 AI 辅助下按需开启。更多问答见[技术选型 FAQ](https://zheqi.mom/docs/faq)。
 
 ## 快速开始

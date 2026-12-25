@@ -1,19 +1,19 @@
 # Likanug Console
 
-[简体中文](README.md) · [Product scope](docs/product-scope.md) · [Development plan](docs/development-plan.md) · [Product connectivity, identity and sync](docs/product-connectivity.md) · [Identity product roadmap](docs/identity-product-roadmap.md)
+[简体中文](README.md) · [Product scope](docs/product-scope.md) · [Development plan](docs/development-plan.md) · [Platform evolution roadmap](docs/platform-evolution.md)
 
-Likanug Console is a self-hosted, modular product ecosystem platform for independent developers, small teams and multi-device users. It aims to connect Web and native apps with a shared account experience, secure sign-in, authorized devices, optional data synchronization, administrative adapters and engineering evidence. A single source tree supports combined and independent deployment profiles.
+Likanug Console is a modern, full-featured and extensible Web administration platform and application engineering foundation, independently evolving from Verluma. Its default product preserves the complete administration experience, contemporary UI, authorization, business modules, AI assistance and engineering safeguards. One source tree supports independently deployable product profiles and a combined management experience.
 
-Verluma is the default out-of-the-box product foundation. The product aims to compete in the application IAM space exemplified by Logto and progressively replace Keylo’s ordinary app-identity responsibilities after verified migration. Advanced IAM, PKI/CA and machine identity are optional independent services; Keylo is not a startup dependency. Products keep their own business data, authorization and native/local-first workflows.
+The direction is to improve these existing strengths and add differentiated capabilities, not to pivot the complete platform into a standalone identity provider.
 
-**Planned capabilities (not yet integrated end to end):**
+**Candidate areas for incremental evolution:**
 
-- Shared sign-in and device lifecycle: tested OIDC/OAuth contracts for Web and native clients, account linking, session expiry and revocation.
-- Optional local-first sync: versioned preferences, bookmarks and reading state; offline recovery, idempotency, conflicts and account isolation. Evaluate reuse of SyncHub instead of duplicating its file service.
-- Application registry and management adapters: discover product capabilities and trace source-backed engineering evidence.
-- Independent operation and deployment: no mandatory Keylo, AI runtime, shared business database, or always-online central service.
+- Strengthen the existing management modules: users, roles, operations, approvals, audit, files, notifications, import/export, and real business workflows.
+- Extensible vertical slices and multi-product management: application and instance catalog, adapters, health and engineering evidence, optional profile composition.
+- AI-assisted business and engineering workflows with explicit authorization, approvals, audit and useful task-level validation.
+- Optional shared sign-in and cross-device synchronization: evaluate Better Auth and existing data services through concrete Web/native integration requirements. Do not force shared business databases or mandatory identity-service adoption. Logto and Keylo are references for a possible identity extension, not the platform's primary direction or a promise of replacement.
 
-See the [product connectivity, identity and sync design](docs/product-connectivity.md).
+See the [platform evolution roadmap](docs/platform-evolution.md). [Product connectivity](docs/product-connectivity.md) and [identity capability research](docs/identity-product-roadmap.md) are independent candidate workstreams.
 
 This initial full-profile scaffold was generated from the clean [Verluma](https://github.com/zhe-qi/verluma) commit [6637debbac8b41b511524a43cfc7e9abe1b9975b](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b) using its official generator. The upstream MIT license and [third-party notices](docs/third-party-notices.md) are retained. Inherited template capabilities below are not proof of cross-product sign-in or synchronization, actual Keylo integration, multi-tenant isolation, pruned standalone builds, or production deployment.
 
