@@ -71,7 +71,7 @@ const fixedToolNames = [
   /\bverluma-(?:excelize|csv)\b/,
   /\bverluma_csv\.wasm\b/,
   /verluma\.(?:accept\.lock|lock|ts)\b/,
-  /pnpm verluma\b/,
+  /pnpm (?:run )?verluma\b/,
   /"verluma"(?=\s*:\s*"node scripts\/dev\/verluma\.ts")/,
   /VERLUMA_UPSTREAM(?:=\.\.\/verluma)?/,
 ]
