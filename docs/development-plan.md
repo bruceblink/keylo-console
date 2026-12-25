@@ -1,10 +1,10 @@
 # Likanug Console 分阶段开发计划
 
-版本：v0.4（2026-12-25）。正式产品名称 **Likanug Console**，目标仓库名和包命名空间为 `likanug-console`。原 `keylo-console` 是初始化项目名；名称迁移在初始修复 PR #1 验收后进行，保持同一个 GitHub 仓库及历史，不建立平行新项目。
+版本：v0.5（2026-12-25）。正式产品名称 **Likanug Console**，目标仓库名和包命名空间为 `likanug-console`。原 `keylo-console` 是初始化项目名；名称迁移在初始修复 PR #1 验收后进行，保持同一个 GitHub 仓库及历史，不建立平行新项目。
 
-产品定位见[产品定位与长期研发方向](product-positioning.md)。
+产品定位见[产品定位与长期研发方向](product-positioning.md)、[身份产品化与竞争路线](identity-product-roadmap.md)和[产品连接设计](product-connectivity.md)。
 
-目标：基于 Verluma 独立演进，成为面向多项目生态的一套 Web 管理与连接平台。结合项目目录、研发状态、证据与文档、产品管理 API，将独立产品和研发流程串联起来。通过按需裁剪生成集中版与单产品独立版。Keylo 是可选的独立 IAM/PKI 产品，绝不作为其他产品的必需依赖。
+目标：基于 Verluma 独立演进，成为面向多项目的 Web 与原生产品连接平台：统一账号、身份验证、设备、可选同步和可裁剪管理与证据。结合项目目录、研发状态、证据与文档、产品管理 API，将独立产品和研发流程串联起来。通过按需裁剪生成集中版与单产品独立版。Verluma / Better Auth 是默认开箱即用产品体验，形成可单独部署的应用 IAM 产品与组合生态 profile；长期对标 Logto、逐步替代 Keylo 普通应用身份职责。高级 IAM/PKI 按需独立部署，Keylo 不是启动依赖，未验证等价性不得退役。
 
 约束：项目接入不意味着恢复被冻结项目的研发，不意味着所有项目均开展自动写入、部署或执行。项目接入按实际已有能力、授权、接口与明确门禁进行。公网项目不得固化用户的私有项目列表、令牌、生产部署地址或个人研究数据。
 
@@ -32,7 +32,19 @@
 
 退出：两个合成项目、两个独立工作区、角色/ACL 正负例、项目关系可追溯、无权限实例拒绝；两 profile 均可构建和独立启动，依赖/路由/Schema/任务/权限闭包及代码树收据齐全。首次不读取真实账户。
 
-## G2 — GitHub 项目与研发证据连接
+## G2-I — 统一登录与设备身份
+
+对应身份产品化 P1，先验证最小 Identity profile 和[产品连接设计](product-connectivity.md)中的 identity provider 契约。Verluma 的现有管理会话和外部 MCP OAuth 扩展不是通用 OIDC 已验收证据。选择默认开箱即用 provider 方案，并以两个隔离合成客户端（Web BFF、Rust 本机）验证授权码、PKCE、令牌校验、账户链接、设备、刷新并发、过期和撤销。身份权威只来自经过验证的 issuer，Keylo 不成为必须安装项。
+
+退出：真实的隔离协议、正负例、独立部署，禁止真实用户或生产迁移。
+
+## G2-S — 可选数据同步协议及数据面
+
+以两个合成账户、双设备、一个非敏感偏好 dataset 验证版本化 sync、原子收据、幂等、冲突、离线 Outbox、cursor、墓碑、撤销和账户隔离。优先研究复用现有 SyncHub 数据面，缺失的条件写与资源级授权须隔离验证。单一写入权威，不使用共享全局 API key 冒充用户。
+
+退出：两账户数据隔离、设备断连与重启、重复/乱序、故障与恢复、独立 profile 关闭同步均验证。尚未迁移任何真实用户数据。
+
+## G2-E — GitHub 项目与研发证据连接
 
 以授权 GitHub API 为数据源，而非复制 GitHub 的 issue/PR/CI 权威数据，也不以管理平台代替现有自动维护任务。
 
@@ -43,11 +55,11 @@
 
 退出：隔离 GitHub 测试 fixture 覆盖 rename/归档/私有权限/分页/增量/消失/失败/限流/交付状态；经授权的真实只读 API 对证据精确性验证；没有写入、合并、发布或仓库删除。状态投影可重建，来源失败不抹去旧证据。
 
-## G3 — 逐产品读适配
+## G3 — 逐产品接入：登录、同步与读适配
 
-根据现行 API 和实际能力接入 ProductAdapter，保持产品独立运行。每类选择一个真实接口和小垂直切片，不同时开发全部 adapter。首批候选为 Keylo、一个业务 API 产品以及一个研发/原生项目的只读状态。
+根据现行 API 和实际能力接入 ProductAdapter，保持产品独立运行。每类选择一个真实接口和小垂直切片，不同时开发全部 adapter。首批采用一个真实 Web 产品与一个桌面产品的有界垂直切片，先合成账户和只读/影子映射，再经各自验收开放可恢复写入；Keylo 管理适配仅在有高级信任需求时开发。
 
-- Identity/Trust：Keylo 作为可选 IAM/PKI 产品。不搭配时项目本地 Better Auth/Cedar 可以独立完成平台身份/权限。Keylo OIDC 普通登陆令牌与原生管理 token 合同分离；有明确授权的管理 API 才接入，未支持的能力跳转已存在的产品入口。
+- Identity/Trust：Keylo 仅作为可选高级 IAM/PKI 产品。不搭配时项目本地 Better Auth/Cedar 可以独立完成平台身份/权限。Keylo OIDC 普通登陆令牌与原生管理 token 合同分离；有明确授权的管理 API 才接入，未支持的能力跳转已存在的产品入口。
 - 业务服务：SyncHub 文件与同步、LatestNews/Siftivra 信息源与健康等按实际受支持 API；KVideo 等保留用户播放/自助等领域 UI。不可复制业务表。
 - 本地/原生应用：RoamSend、sendmer、Volsift、Flash Shot、Ramag、Rune Components 等首先是项目目录、版本、构建、文档和可验证健康；没有真实网络管理 API 不增加通用远程控制。Rune、GPUI、Rust 原生产品不改为 Web。
 - 实验与执行：ForgeLab 保持 Local-first、Unkernel-only；go-sqldb 和 ForgeLab 的实验/证据关系可登记。PAP 保有独立执行、审批、沙箱、预算和状态权威，Ramag 的可选 Worker 仅在既定门禁达到后接入。

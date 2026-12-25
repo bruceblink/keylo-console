@@ -1,16 +1,27 @@
 # Likanug Console
 
-[English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [AI 开发指南](docs/ai-workflow.md)
+[English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [产品连接、统一账号与同步](docs/product-connectivity.md) · [身份产品化路线](docs/identity-product-roadmap.md) · [AI 开发指南](docs/ai-workflow.md)
 
-**Likanug Console** 是以单一维护源构建的模块化、可裁剪、多产品 Web 管理平台。目标是允许统一管理多个独立产品实例，也允许任何已支持产品从同一代码基线独立构建和部署自己的管理端。Keylo 是首要适配候选，但不是其他产品的强制依赖。
+**Likanug Console** 是面向独立开发者、小型团队和多设备用户的自托管、多产品连接平台。它统一 Web 和原生应用的账号入口、身份验证、授权设备、可选数据同步、管理界面及研发证据。以单一维护源构建可裁剪的组合部署和独立产品 profile。
 
-本项目使用 [Verluma](https://github.com/zhe-qi/verluma) 的官方模板生成器，固定来源提交 [6637debbac8b41b511524a43cfc7e9abe1b9975b](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b)。保留上游 MIT 许可及[第三方声明](docs/third-party-notices.md)。当前为完整模板初始化基线；下列能力继承自模板，不表示 Keylo API 互操作、真实多租户、独立裁剪 profile 或生产部署已经验收。
+以 Verluma 的开箱即用账号与管理能力作为默认产品体验。目标是提供独立的普通应用 IAM 产品体验，逐步对标 Logto，并在真实迁移验收后替代 Keylo 的普通应用身份职责。高级 IAM、PKI/CA 与机器身份能力按需独立部署，Keylo 不作为启动依赖。业务数据由各产品或明确选定的同步数据面持有，原生应用可继续离线和独立运行。
+
+**研发目标（尚未实现完整接入）**
+
+- 统一账号与安全认证：基于实际验证的 OIDC/OAuth 契约，支持 Web 与原生客户端登录、账号链接、会话和设备撤销。
+- 本地优先同步：经用户选择的偏好、收藏、阅读状态等版本化数据集，支持断线恢复、幂等、冲突和账户隔离；优先评估 SyncHub，避免重复实现文件同步服务。
+- 项目与产品生态：应用及实例目录、可裁剪管理 Adapter、研发及运行证据，按实际 API 与授权接入各产品。
+- 独立部署：不要求产品同时联网、不共享全部业务数据库，不强制部署 Keylo、其他产品或 AI 执行引擎。
+
+详见[统一账号、设备和跨产品数据同步设计](docs/product-connectivity.md)。
+
+本项目使用 [Verluma](https://github.com/zhe-qi/verluma) 的官方模板生成器，固定来源提交 [6637debbac8b41b511524a43cfc7e9abe1b9975b](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b)。保留上游 MIT 许可及[第三方声明](docs/third-party-notices.md)。当前为完整模板初始化基线；下列能力继承自模板，不表示 Keylo API 互操作、跨产品统一登录/同步、真实多租户、独立裁剪 profile 或生产部署已经验收。
 
 [上游架构说明](https://zheqi.mom/docs/architecture) · [上游 Verluma 演示（非本项目部署）](https://demo.zheqi.mom) · [快速开始](#快速开始)
 
 ## 应用架构
 
-LikanugConsole 提供 React 管理台和 Fastify 后端，可用于企业业务系统、C 端应用后端和开放 API。
+Likanug Console 提供 React 控制台和 Fastify API；共享账号、同步及产品 Adapter 后续按契约逐步实现。
 
 React 19 · Fastify 5 · Effect 4 · PostgreSQL 18 · oRPC · Drizzle · Cedar · Hatchet
 
