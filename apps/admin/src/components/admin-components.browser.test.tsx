@@ -152,13 +152,40 @@ test('详情抽屉展示表单，提交空名称时关联字段错误，并可�
   await expect.element(drawer).toBeVisible()
   await expect.element(nameField).toBeVisible()
   await expect.element(nameField).not.toHaveFocus()
-  await document.fonts.ready
-  await expect(drawer).toMatchScreenshot('department-drawer')
+  const saveButton = drawer.getByRole('button', { name: '保存' })
+  await expect.element(saveButton).toBeVisible()
+  // 检查实际可操作空间，不将字体栅格化、主题色或 hover 像素作为功能门禁。
+  await expect
+    .poll(() => {
+      const field = nameField.element().getBoundingClientRect()
+      const save = saveButton.element().getBoundingClientRect()
+      const bounds = drawer.element().getBoundingClientRect()
+      return (
+        field.width > 0 &&
+        field.height > 0 &&
+        field.left >= bounds.left &&
+        field.right <= bounds.right &&
+        save.left >= bounds.left &&
+        save.right <= bounds.right &&
+        field.bottom <= save.top &&
+        save.bottom <= bounds.bottom
+      )
+    })
+    .toBe(true)
 
   await drawer.getByRole('button', { name: '保存' }).click()
   await expect.element(nameField).toHaveAttribute('aria-invalid', 'true')
   await expect.element(nameField).toHaveAccessibleDescription('请输入部门名称')
-  await expect(drawer).toMatchScreenshot('department-drawer-invalid')
+  const error = drawer.getByText('请输入部门名称', { exact: true })
+  await expect.element(error).toBeVisible()
+  await expect
+    .poll(() => {
+      const field = nameField.element().getBoundingClientRect()
+      const message = error.element().getBoundingClientRect()
+      const save = saveButton.element().getBoundingClientRect()
+      return message.height > 0 && field.bottom <= message.top && message.bottom <= save.top
+    })
+    .toBe(true)
 
   await userEvent.keyboard('{Escape}')
   await expect.element(drawer).not.toBeInTheDocument()
@@ -209,8 +236,30 @@ test('数据表格按成员数排序并呈现排序后的布局', async () => {
   await expect.element(rows.nth(1).getByRole('cell').first()).toHaveTextContent('技术部')
   await expect.element(rows.nth(2).getByRole('cell').first()).toHaveTextContent('财务部')
   await expect.element(rows.nth(3).getByRole('cell').first()).toHaveTextContent('运营部')
-  await document.fonts.ready
-  await expect(region).toMatchScreenshot('department-table-sorted')
+  expect(
+    [1, 2, 3].map((index) =>
+      rows.nth(index).getByRole('cell').nth(1).element().textContent?.trim(),
+    ),
+  ).toEqual(['4', '7', '12'])
+  expect(rows.elements()).toHaveLength(4)
+  const table = region.getByRole('table')
+  await expect.element(table).toBeVisible()
+  await expect
+    .poll(() => {
+      const bounds = region.element().getBoundingClientRect()
+      const rects = rows.elements().map((row) => row.getBoundingClientRect())
+      return rects.every(
+        (rect, index) =>
+          rect.width > 0 &&
+          rect.height > 0 &&
+          rect.left >= bounds.left &&
+          rect.right <= bounds.right &&
+          rect.top >= bounds.top &&
+          rect.bottom <= bounds.bottom &&
+          (index === 0 || rect.top >= rects[index - 1]!.bottom),
+      )
+    })
+    .toBe(true)
 })
 
 test('日期选择器回填本地日期，再次选择同一天可清空', async () => {

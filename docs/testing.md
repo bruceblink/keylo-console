@@ -23,7 +23,7 @@ pnpm verify --changed
 
 ### 提交前检查
 
-- `pnpm test` 跑根目录 Vitest 配置收集的全部单测。管理台浏览器和端到端测试需要[单独运行](#browser-mode-视觉回归)。
+- `pnpm test` 跑根目录 Vitest 配置收集的全部单测。管理台浏览器和端到端测试需要[单独运行](#browser-mode-行为与布局回归)。
 - `pnpm check` 先检查注册表、类型、lint、格式和未使用代码，再跑根单测。管理台类型检查、类型感知 lint 和 Knip 会等待 Paraglide 的消息文件生成完毕。
 - `pnpm check:ci` 还会运行 `pnpm agent:check`、数据库 DDL 和 Cedar 校验。它不包含浏览器测试、变异测试或真实模型评估。主 CI 另用 PostgreSQL 18 和 Valkey 检查相关集成场景，并在普通 PR 和主分支推送时扫描新增提交。每周、发布、手动触发、扫描配置变更或无法确定提交范围时扫描完整历史。
 
@@ -82,7 +82,7 @@ node scripts/deploy/verify.mjs --state postgres --storage versitygw --browser --
 
 长稳试验请先在目标 Linux 确认空间预算，另开独立测试窗口。在上面任一条命令前添加 `LIKANUG_CONSOLE_DEPLOYMENT_SOAK_MINUTES=1440` 或 `4320`，会在同一隔离部署中每分钟最多运行一轮浏览器业务，逐轮记录整条链路的 P50/P95/P99 和最大耗时，出现首个错误即失败退出。每轮使用两个浏览器上下文，会创建测试账号、附件、审批与任务。将状态测试的 `--seconds` 设为 86400 或 259200，存储测试可用 `--hours 24` 或 `--hours 72`，按需要配合 `--prefill 1000000`。单项并发和回环网络的结果无法代替整机业务混合负载。还需在实际网络按业务比例播放登录、审批、文件与定时任务，观察时延分位数、错误率、资源余量、积压、恢复耗时、越权和重复结算。单独记录预期故障和人工复核。
 
-## Browser Mode 视觉回归
+## Browser Mode 行为与布局回归
 
 首次运行或升级 Playwright 后，先安装匹配的 Chromium。第二条命令在浏览器中测试组件，无需另起开发服务。第三条从登录开始，测试整个页面流程。
 
@@ -96,7 +96,7 @@ PLAYWRIGHT_CHANNEL=chromium pnpm --filter @likanug-console/admin test:e2e
 
 安装脚本用 `--no-shell` 下载完整浏览器，因此端到端命令指定 `PLAYWRIGHT_CHANNEL=chromium`。若需要默认的 headless shell，可运行 `pnpm --filter @likanug-console/admin exec playwright install chromium`。
 
-组件用例与源码放在同一目录，文件名用 `*.browser.test.{ts,tsx}`。按角色和可访问名称定位元素，等界面稳定后再用 `toMatchScreenshot()` 比对。失败时打开 `apps/admin/.vitest/index.html` 查看报告和 Trace。确认差异符合预期后，才用 `pnpm --filter @likanug-console/admin test:browser --update=all` 更新当前平台的基线。把 `__screenshots__/` 中对应系统的截图随用例一起提交。
+组件用例与源码放在同一目录，文件名用 `*.browser.test.{ts,tsx}`。按角色和可访问名称定位元素，以用户可观察行为、语义、可操作性、实际布局和可访问性为断言。失败时打开 `apps/admin/.vitest/index.html` 查看报告和 Trace。不将与功能无关、对浏览器与系统字体敏感的全像素截图作为普通 CI 门禁。真实品牌、视觉设计和响应式场景仍需人工或专门的有意义视觉验收，记录精确版本、环境与证据；新增像素基线前须说明独立验收目标、固定渲染环境及维护成本。
 
 ## 怎样判断回归测试有效
 
