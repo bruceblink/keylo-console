@@ -15,7 +15,7 @@
 - `apps/api/src/server.ts` 是长期 Fastify 进程；`apps/api/src/worker.ts` 有独立生命周期与 Hatchet 工作者；`apps/api/src/infra/env.ts` 对生产密钥、真实验证码及 Hatchet 有门禁；`Dockerfile`、`scripts/deploy/README.md` 已有独立迁移、镜像、状态备份与恢复路径。不能把 Vite 静态托管等同于全量部署，也不能把 stub 暴露为公网生产产品。
 - `libs/typst`、`libs/excelize`、`libs/csv` 涉及原生工具、字体、WASM 或进程；因此 Cloudflare Workers 或 Vercel Functions 的请求模型并不天然等价于 Docker。先验证真实能力和资源限制，而不是为托管平台大规模改写。
 - `apps/admin/vite.config.ts` 开发代理处理 /api；生产需同源代理、TLS 和明确 Origin。设备绑定要求 HTTPS 与同源 Better Auth。不能依赖任意跨域 Cookie、公开内网或绕开验证。
-- 当前 G0 截图差异仍待归因，CI 51800130470 的更晚候选下载固定 Noto 字体连续 HTTP 503 后停止。它既没有证明新界面回归，也没有通过现有视觉门禁。保留原判据，区分基础设施与代码问题。
+- G0 截图差异已由 CI 51802474437 的同 Runner 原主线对照定位为继承的 Linux reference 失配，详见[视觉基线修复记录](acceptance/g0-visual-baseline.md)。前次固定 Noto 字体 HTTP 503 已恢复；新截图修复候选仍需完成适用 CI。
 - AGPL-3.0-only 为本项目组合及自主改动的发布许可证；上游 MIT 权利和第三方声明不变。部署必须能提供对应运行版本的完整对应源码、构建/安装脚本及许可，详见 [产品许可说明](licensing.md)。
 
 审查结果不是已运行实验。以下 P0–P7 是设计建议及实施任务；验收记录必须另行提交。
