@@ -31,11 +31,41 @@ export async function readMatrixChanges(path) {
   }
 }
 
+// 仅浏览器 / E2E 测试源码独立新增或修改：根 Vitest 不收集这些文件。
+// 删除、测试基础设施、配置、产品源码、未知路径或缺失 diff 一律走原全量门禁。
+export function browserTestOnly(changes) {
+  if (!changes?.length) {
+    return false
+  }
+  const browserTest =
+    /^apps\/admin\/(?:src\/.+\.browser\.test\.tsx?|e2e\/(?!.*\.setup\.spec\.ts$)[^/]+\.spec\.ts)$/
+  const docs = /^docs\/.+\.mdx?$/
+  return (
+    changes.some(({ path }) => browserTest.test(path)) &&
+    changes.every(
+      ({ path, status }) =>
+        (status === 'A' || status === 'M') && (browserTest.test(path) || docs.test(path)),
+    )
+  )
+}
+
 // 只把开关交给工作流，文件名始终经参数数组传递。
 export function ciChecks(changes, matrix) {
   const paths = changes?.map(({ path }) => path) ?? []
   const has = (pattern) => paths.some((path) => pattern.test(path))
   const scopes = matrix?.testScopes
+  // 派生工程默认完整验证；只对明确不在根单测收集范围的测试源码触发快路径。
+  if (!matrix && browserTestOnly(changes)) {
+    return {
+      full: false,
+      units: false,
+      tools: false,
+      buildNative: false,
+      native: false,
+      pdf: false,
+      matrixNative: false,
+    }
+  }
   const units = !scopes || scopes.core || scopes.modules.length > 0 || !!scopes.extra?.length
   const full = matrix?.mode === 'full'
   const matrixNative =
@@ -57,7 +87,12 @@ export function ciChecks(changes, matrix) {
 }
 
 export async function uiChecks(changes) {
-  if (!changes) {
+  if (
+    !changes ||
+    changes.some(({ path }) =>
+      /^(?:\.github\/workflows\/ci\.yml|scripts\/dev\/ci(?:\.test)?\.mjs)$/.test(path),
+    )
+  ) {
     return ['test:browser', 'test:e2e'].map((command) => [
       '--filter',
       '@likanug-console/admin',
@@ -88,10 +123,14 @@ if (import.meta.main) {
         'playwright',
         'install',
         '--with-deps',
+        ...(process.env.PLAYWRIGHT_CHANNEL === 'chromium' ? ['--no-shell'] : []),
         'chromium',
       )
       for (const step of steps) {
-        pnpm(...step)
+        // CI 的默认开发服务器使用每个浏览器上下文独立的模拟接口；
+        // 真实 E2E_BASE_URL 始终保留项目原来的单 worker 约束。
+        const mockE2E = step[2] === 'test:e2e' && process.env.CI && !process.env.E2E_BASE_URL
+        pnpm(...step, ...(mockE2E ? ['--workers=2'] : []))
       }
     }
   } else {

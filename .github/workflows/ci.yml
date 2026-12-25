@@ -23,8 +23,13 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  core:
+    name: core (unit shard ${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     services:
       postgres:
         image: postgres:18-alpine
@@ -48,6 +53,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: 扫描新增提交，规则变化、定期和发布验收扫描全部历史
+        if: matrix.shard == 1
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -75,6 +81,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/dev/ci.mjs "$RUNNER_TEMP/changes" >> "$GITHUB_OUTPUT"
       - name: 检查数据库结构变更是否已生成迁移
+        if: matrix.shard == 1
         run: pnpm --filter @likanug-console/db db:check-migrations
       - name: 准备固定版本的打印资源
         if: steps.plan.outputs.pdf != 'false'
@@ -88,11 +95,12 @@ jobs:
         if: steps.plan.outputs.buildNative != 'false'
         env:
           NATIVE_TESTS: ${{ steps.plan.outputs.native }}
+          UNIT_SHARD: ${{ matrix.shard }}
         run: |
           rustup toolchain install 1.92.0 --profile minimal --target wasm32-unknown-unknown
           export RUSTUP_TOOLCHAIN=1.92.0
           echo "RUSTUP_TOOLCHAIN=$RUSTUP_TOOLCHAIN" >> "$GITHUB_ENV"
-          if [[ "$NATIVE_TESTS" == false ]]; then
+          if [[ "$NATIVE_TESTS" == false || "$UNIT_SHARD" == 2 ]]; then
             pnpm build:transfers
           else
             pnpm --filter @likanug-console/excelize test
@@ -100,23 +108,27 @@ jobs:
             pnpm --filter @likanug-console/csv build
           fi
       - name: 离线生成样例，逐页校验中文、金额、书签与条码
-        if: steps.plan.outputs.pdf != 'false'
+        if: matrix.shard == 1 && steps.plan.outputs.pdf != 'false'
         run: |
           python3 -m venv "$RUNNER_TEMP/pdf-tests"
           "$RUNNER_TEMP/pdf-tests/bin/pip" install pymupdf==1.28.2 pillow==13.0.0 zxing-cpp==3.2.2
           pnpm --filter @likanug-console/api printing:examples --all
           "$RUNNER_TEMP/pdf-tests/bin/python" apps/api/src/features/printing/examples/check.py
       - name: 初始化并发测试数据库
+        if: steps.plan.outputs.units != 'false'
         env:
           DATABASE_MIGRATE_URL: postgres://postgres:postgres@127.0.0.1:5432/likanug-console_test
         run: pnpm --filter @likanug-console/db db:migrate
       - run: pnpm check:static
+        if: matrix.shard == 1
+      - run: node --test scripts/dev/ci.test.mjs
+        if: matrix.shard == 1
       - run: pnpm agent:check
-        if: steps.plan.outputs.tools != 'false'
+        if: matrix.shard == 1 && steps.plan.outputs.tools != 'false'
       - run: node scripts/dev/agent-check.ts --guides-only
-        if: steps.plan.outputs.tools == 'false'
+        if: matrix.shard == 1 && steps.plan.outputs.tools == 'false'
       - name: 核对四种生产预设与拆分角色的有效配置
-        if: steps.plan.outputs.full != 'false'
+        if: matrix.shard == 1 && steps.plan.outputs.full != 'false'
         run: |
           for state in redis postgres; do
             for storage in external versitygw; do
@@ -128,6 +140,7 @@ jobs:
         if: steps.plan.outputs.units != 'false'
         env:
           VITEST_MAX_WORKERS: '2'
+          UNIT_SHARD: ${{ matrix.shard }}
           LIKANUG_CONSOLE_TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/likanug-console_test
           LIKANUG_CONSOLE_AUTH_TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/likanug-console_test
           LIKANUG_CONSOLE_TEST_REDIS_URL: redis://127.0.0.1:6379/0
@@ -135,19 +148,19 @@ jobs:
           LIKANUG_CONSOLE_AI_TEST_REDIS_URL: redis://127.0.0.1:6379/0
         run: |
           if [[ "$GITHUB_EVENT_NAME" == pull_request && -f scripts/template/test-scopes.mjs ]]; then
-            pnpm test:scope --name-status0 "$RUNNER_TEMP/changes"
+            # 上游模板的作用域执行器仍只运行一次；派生产品使用跨 Runner 分片。
+            if [[ "$UNIT_SHARD" == 1 ]]; then
+              pnpm test:scope --name-status0 "$RUNNER_TEMP/changes"
+            fi
           else
-            pnpm test
+            pnpm test --shard="$UNIT_SHARD/2"
           fi
       - run: pnpm --filter @likanug-console/db db:check-ddl
+        if: matrix.shard == 1
       - run: pnpm --filter @likanug-console/authz authz:validate
-      - name: 运行本地 verify 选中的管理台浏览器和端到端测试
-        if: github.event_name == 'pull_request'
-        env:
-          PLAYWRIGHT_CHANNEL: chromium
-        run: node scripts/dev/ci.mjs "$RUNNER_TEMP/changes" --ui
+        if: matrix.shard == 1
       - name: 验证生产镜像入口与静态资源
-        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+        if: matrix.shard == 1 && (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag')
         run: |
           docker build -t likanug-console-api:ci .
           docker run --rm --network none likanug-console-api:ci node --input-type=module -e "await import('./apps/api/dist/migrate.js'); await import('./apps/api/dist/server.js'); await import('./apps/api/dist/worker.js')"
@@ -161,7 +174,7 @@ jobs:
           docker build -f apps/admin/Dockerfile -t likanug-console-admin:ci .
           docker run --rm --network none likanug-console-admin:ci sh -ec 'nginx -t && test -s /usr/share/nginx/html/images/login-glass.webp && test -s /usr/share/nginx/html/third-party-notices.txt'
       - name: 从空卷安装并验证状态、对象存储、离线包和冷恢复
-        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+        if: matrix.shard == 1 && (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag')
         run: |
           browser=()
           if [ -d apps/api/src/features/ops ] && [ -d apps/api/src/features/exports ] && [ -d apps/api/src/features/imports ] && [ -d apps/api/src/features/departments ] && [ -d apps/api/src/features/approvals ]; then
@@ -173,3 +186,48 @@ jobs:
           node scripts/deploy/verify.mjs --state postgres --storage external --split --offline --recovery "${browser[@]}"
           node scripts/deploy/verify.mjs --state postgres --storage versitygw --offline --recovery "${browser[@]}"
           node scripts/deploy/verify.mjs --state postgres --storage external --recovery --faults
+
+  ui:
+    name: browser and end-to-end
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm install --global pnpm@12.30.1
+      - run: pnpm install --frozen-lockfile
+      - name: 按 PR 差异规划验证
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/dev/ci.mjs "$RUNNER_TEMP/changes"
+      - name: 运行本地 verify 选中的管理台浏览器和端到端测试
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+        run: node scripts/dev/ci.mjs "$RUNNER_TEMP/changes" --ui
+
+  # 保持既有 check 名称与合并门禁；任何必要分片失败、取消或缺失均不能通过。
+  check:
+    if: always()
+    needs: [core, ui]
+    runs-on: ubuntu-latest
+    steps:
+      - name: 汇总全部适用验收
+        env:
+          CORE_RESULT: ${{ needs.core.result }}
+          UI_RESULT: ${{ needs.ui.result }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          [[ "$CORE_RESULT" == success ]]
+          if [[ "$EVENT" == pull_request ]]; then
+            [[ "$UI_RESULT" == success ]]
+          else
+            [[ "$UI_RESULT" == skipped ]]
+          fi
