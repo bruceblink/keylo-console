@@ -18,3 +18,9 @@
 - Linux Dot 环境：TypeScript typecheck、针对性 lint、纯几何测试 2/2 通过；实际 Chrome 161.0.8219.4 已安装但平台禁止 browser singleton Unix socket，原生 Linux 浏览器未运行，不声称真实 Linux 已通过。
 - macOS ARM64：两 worker 模拟端到端 7/7 通过（包括登录 setup；两项 AI 面板、站内消息及公告、字典恢复、审计详情），13.6 秒；纯几何 2/2、针对性 lint 通过。
 - 未删除有效业务用例、未放宽几何误差、未跳过完整 CI。运行环境对应结果分开，远端新的精确提交再验证真实 Linux 完整 suite。
+
+## 独立 Excelize 协议竞争修复
+
+- [并行候选 51810115865 核心分片二](https://github.com/bruceblink/keylo-console/actions/runs/51810115865/job/160172919410) 的「缺少终帧」用例报告 `PROCESS_CRASHED`，期望 `PROTOCOL_ERROR`。源代码在 stdin 写入回调报错时直接分类为进程崩溃，未等待真实退出码。
+- 写失败时等待 child close，根据退出码区分干净结束但协议不完整与异常退出；已有 deadline、取消和 kill 回收保持生效。新增关闭 stdin 后以 0、3 退出的 1 MiB 大帧负例，不放宽错误码断言。
+- macOS ARM64：在旧 process.ts 上运行新增大帧负例，真实复现失败；修复后同组 20 次重复执行全部成功。Go 1.27.5 构建并通过 Excelize helper 测试，完整 TypeScript 协议套件 34/34 通过。仍需远端 Linux 精确提交复核。
