@@ -15,7 +15,7 @@
 - `apps/api/src/server.ts` 是长期 Fastify 进程；`apps/api/src/worker.ts` 有独立生命周期与 Hatchet 工作者；`apps/api/src/infra/env.ts` 对生产密钥、真实验证码及 Hatchet 有门禁；`Dockerfile`、`scripts/deploy/README.md` 已有独立迁移、镜像、状态备份与恢复路径。不能把 Vite 静态托管等同于全量部署，也不能把 stub 暴露为公网生产产品。
 - `libs/typst`、`libs/excelize`、`libs/csv` 涉及原生工具、字体、WASM 或进程；因此 Cloudflare Workers 或 Vercel Functions 的请求模型并不天然等价于 Docker。先验证真实能力和资源限制，而不是为托管平台大规模改写。
 - `apps/admin/vite.config.ts` 开发代理处理 /api；生产需同源代理、TLS 和明确 Origin。设备绑定要求 HTTPS 与同源 Better Auth。不能依赖任意跨域 Cookie、公开内网或绕开验证。
-- G0 截图差异已由 CI 51802474437 的同 Runner 原主线对照定位为继承的 Linux reference 失配，详见[视觉基线修复记录](acceptance/g0-visual-baseline.md)。前次固定 Noto 字体 HTTP 503 已恢复；新截图修复候选仍需完成适用 CI。
+- G0 截图差异已由 CI 51802474437 的同 Runner 原主线对照定位为继承的 Linux reference 失配，详见[视觉基线修复记录](acceptance/g0-visual-baseline.md)。前次固定 Noto 字体 HTTP 503 已恢复；所有者批准将无独立价值的像素断言替换为真实行为与布局测试；见[测试价值审查](acceptance/g0-test-value-review.md)。新候选仍需完成适用 CI。
 - AGPL-3.0-only 为本项目组合及自主改动的发布许可证；上游 MIT 权利和第三方声明不变。部署必须能提供对应运行版本的完整对应源码、构建/安装脚本及许可，详见 [产品许可说明](licensing.md)。
 
 审查结果不是已运行实验。以下 P0–P7 是设计建议及实施任务；验收记录必须另行提交。
@@ -64,7 +64,7 @@ Cloudflare Containers 能运行 Linux 环境，但当前要求 Workers Paid；�
 
 ### P0 / G0：可信基线、品牌许可与名称
 
-- G0.1：现有 PR #2 修复命名和真实 CI 阻塞。截图只能基于同 runner 基线对照和像素/语义证据更新；不得扩大阈值。503 仅有界重试，保留固定资源 SHA。
+- G0.1：现有 PR #2 修复命名和真实 CI 阻塞。按真实验收价值审查像素测试；保留用户行为、权限、错误和可操作布局，剔除已证实与功能无关的脆弱断言。503 仅有界重试，保留固定资源 SHA。
 - G0.2：产品实施规格、AGPL-3.0-only、完整上游声明、品牌候选。验证文档内部链接、许可文本原样、锁文件无非预期变动及完整项目检查。禁止直接发布未验收部署。
 - G0.3：exact-head CI、审查、Rebase 合并、主线 CI、正式 GitHub 更名、旧链接重定向；保留仓库 ID。退出：准确主线、全部适用门禁、公开可查开发规格。
 
