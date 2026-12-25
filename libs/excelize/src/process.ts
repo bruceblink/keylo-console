@@ -272,9 +272,17 @@ export class Session {
     // 每次仅写一帧，回调确认管道排空后才允许继续拉取。
     await interruptible(
       new Promise<void>((resolve, reject) => {
-        this.#worker.stdin.write(frame, (error) =>
-          error ? reject(new ExcelizeError('PROCESS_CRASHED')) : resolve(),
-        )
+        this.#worker.stdin.write(frame, (error) => {
+          if (!error) {
+            resolve()
+            return
+          }
+          // EPIPE 可能早于 child close；干净退出但协议未完成属于 PROTOCOL_ERROR。
+          // 等待真实退出状态，外层 interruptible 和既有 deadline 仍能取消等待。
+          void this.#closed.then((code) =>
+            reject(new ExcelizeError(code === 0 ? 'PROTOCOL_ERROR' : 'PROCESS_CRASHED')),
+          )
+        })
       }),
       this.signal,
     )

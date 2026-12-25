@@ -390,6 +390,16 @@ describe('独立进程的协议失败', () => {
     ['标准错误超限', 'process.stderr.write(Buffer.alloc(65537))', 'PROCESS_CRASHED'],
     ['截断', 'process.stdout.write(Buffer.of(4,0,0,0,5));process.exit(0)', 'PROTOCOL_ERROR'],
     ['缺少终帧', 'send(2,hello);process.exit(0)', 'PROTOCOL_ERROR'],
+    [
+      '先关闭输入后干净退出',
+      'send(2,hello);process.stdin.destroy();await new Promise(r=>setTimeout(r,50));process.exit(0)',
+      'PROTOCOL_ERROR',
+    ],
+    [
+      '先关闭输入后异常退出',
+      'send(2,hello);process.stdin.destroy();await new Promise(r=>setTimeout(r,50));process.exit(3)',
+      'PROCESS_CRASHED',
+    ],
     ['终帧后仍有数据', 'await respond();send(7)', 'PROTOCOL_ERROR'],
     ['终帧长度不符', 'await respond(10)', 'PROTOCOL_ERROR'],
     [
@@ -398,7 +408,7 @@ describe('独立进程的协议失败', () => {
       'PROCESS_CRASHED',
     ],
     ['忽略终止信号', "process.on('SIGTERM',()=>{});setInterval(()=>{},500)", 'PROCESS_TIMEOUT'],
-  ])('%s', async (_label, behavior, code) => {
+  ])('%s', async (label, behavior, code) => {
     const dir = await mkdtemp(join(tmpdir(), 'test-excelize-worker-'))
     try {
       const file = join(dir, 'worker.mjs')
@@ -443,10 +453,11 @@ process.stdin.resume()`,
       vi.stubEnv('LIKANUG_CONSOLE_TEST_CREDENTIAL', '不允许传给子进程')
       vi.stubEnv('EXCELIZE_BIN_PATH', file)
       await expect(
-        inspectWorkbook(source(Buffer.of(1)), {
-          ...options,
-          limits: { ...limits, timeoutMs: 1000 },
-        }),
+        inspectWorkbook(
+          // 关闭输入的负例使用超过普通管道缓冲区的帧，实际覆盖写回调早于 close 的竞争。
+          source(label.startsWith('先关闭输入后') ? Buffer.alloc(1 << 20) : Buffer.of(1)),
+          { ...options, limits: { ...limits, timeoutMs: 1000 } },
+        ),
       ).rejects.toMatchObject({ code })
     } finally {
       await rm(dir, { recursive: true, force: true })
