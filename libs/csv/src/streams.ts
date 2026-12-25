@@ -41,7 +41,7 @@ function input<T>(
           )
         })
       }
-      // oxlint-disable-next-line keylo-console/no-empty-catch -- 源的清理异常不得覆盖已确认的失败原因
+      // oxlint-disable-next-line likanug-console/no-empty-catch -- 源的清理异常不得覆盖已确认的失败原因
     } catch {
     } finally {
       clearTimeout(timer)

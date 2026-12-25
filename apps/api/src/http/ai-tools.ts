@@ -29,7 +29,7 @@ import {
   type AiActionableToolError,
   type AiToolExecutionOutput,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { hasDepartmentScope } from '../composition/scope-mode.gen.ts'
 

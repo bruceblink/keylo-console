@@ -24,7 +24,7 @@ import {
   type OpsCacheKeyItem,
   type OpsCacheNamespace,
   type PurgeCacheByPrefixInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { formatKeySize, formatPercent, formatTtl } from './ops-format'
 import {

@@ -3,7 +3,7 @@ name: effect-ts
 description: Use this skill when setting up a repository that uses the Effect Typescript library.
 ---
 
-# 使用 KeyloConsole 已安装的 Effect
+# 使用 LikanugConsole 已安装的 Effect
 
 仓库已通过 pnpm catalog 和锁文件统一 Effect 版本。不要重复安装或将开发依赖改为 latest。
 

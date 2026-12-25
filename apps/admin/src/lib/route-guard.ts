@@ -2,7 +2,7 @@ import { evaluateUserPermission } from '@/components/can'
 import { useAuthStore } from '@/stores/auth-store'
 import { redirect } from '@tanstack/react-router'
 
-import { type Permission } from '@keylo-console/contract/permissions'
+import { type Permission } from '@likanug-console/contract/permissions'
 
 /**
  * 路由级权限守卫（ADR 0004）：

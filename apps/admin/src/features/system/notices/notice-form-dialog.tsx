@@ -32,7 +32,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import type { z } from 'zod'
 
-import { CreateNoticeBaseSchema, type Notice } from '@keylo-console/contract'
+import { CreateNoticeBaseSchema, type Notice } from '@likanug-console/contract'
 
 import { DepartmentScopePicker } from '../roles/department-scope-picker'
 import { getNoticeTargetScopeOptions, getNoticeTypeOptions } from './notice-meta'

@@ -31,10 +31,10 @@ export default defineConfig({
         },
       },
     ],
-    // 将内部 workspace 包（@keylo-console/*）及其非 apps/api 直接依赖（如 @orpc/contract）内联进 dist/，
+    // 将内部 workspace 包（@likanug-console/*）及其非 apps/api 直接依赖（如 @orpc/contract）内联进 dist/，
     // 仅排除测试态使用的 PGlite（含动态 eval 与 WASM 模拟库）
     deps: {
-      alwaysBundle: [/^@keylo-console\//],
+      alwaysBundle: [/^@likanug-console\//],
       neverBundle: ['@electric-sql/pglite'],
       onlyBundle: false,
     },

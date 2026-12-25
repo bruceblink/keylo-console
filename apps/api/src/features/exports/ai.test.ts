@@ -32,8 +32,8 @@ import {
   type ProposalCard,
   type ProposalDecision,
   type ProposedChange,
-} from '@keylo-console/contract'
-import { ALL_PERMISSIONS } from '@keylo-console/contract/permissions'
+} from '@likanug-console/contract'
+import { ALL_PERMISSIONS } from '@likanug-console/contract/permissions'
 import {
   auditLogs,
   proposals,
@@ -45,7 +45,7 @@ import {
   outboxEvents,
   exportJobs,
   resources,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { createAiCapabilities } from './ai.ts'
@@ -71,7 +71,7 @@ it('未知工具和无效导出类型均无法解析读权，合法类型保留�
 })
 
 // 需要专用临时库。用真实提交模拟跨请求断连，保留证据供复核。
-const url = process.env['KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
+const url = process.env['LIKANUG_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
 const dbLayer = DbService.layerPostgres(url ?? '')
 const layer = Layer.mergeAll(
   dbLayer,
@@ -375,7 +375,7 @@ describe.skipIf(!url)('P4 独立 PostgreSQL 事务', () => {
       )
       const confirm = { action: 'confirm' } as const
       vi.stubEnv('NODE_ENV', 'development')
-      vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', '')
+      vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', '')
       const error = yield* Effect.flip(decide(card, confirm))
       expect(error).toMatchObject({ _tag: 'CapacityUnavailable', code: 'SERVICE_UNAVAILABLE' })
       expect(yield* db.use((d) => d.$count(exportJobs, eq(exportJobs.ownerId, owner)))).toBe(0)

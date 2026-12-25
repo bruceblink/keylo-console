@@ -1,23 +1,23 @@
-name: keylo-console-dev
+name: likanug-console-dev
 
 services:
   postgres:
     image: postgres:18-alpine
-    container_name: keylo-console-postgres
+    container_name: likanug-console-postgres
     restart: unless-stopped
     ports:
       - '127.0.0.1:5432:5432'
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: keylo-console
+      POSTGRES_DB: likanug-console
       TZ: UTC
     volumes:
       # PostgreSQL 18 官方镜像将默认 PGDATA 迁至 /var/lib/postgresql/18/docker，挂载卷必须指向 /var/lib/postgresql
       - pgdata:/var/lib/postgresql
       - ./scripts/docker/postgres/init-roles.sql:/docker-entrypoint-initdb.d/01-init-roles.sql:ro
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d keylo-console']
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d likanug-console']
       interval: 5s
       timeout: 3s
       retries: 10
@@ -26,7 +26,7 @@ services:
     # 选用开源分支 Valkey 8.1（100% 兼容 Redis 协议与 ioredis），规避商业许可证限制并与阿里云 Tair 托管版 Valkey 8.1 对齐
     # 使用独立卷 valkeydata：Redis 7.4 的 RDB v12 与 Valkey 8.1 的 RDB v11 不兼容，分卷可避免旧开发环境切换时 AOF 加载失败
     image: valkey/valkey:8.1-alpine
-    container_name: keylo-console-redis
+    container_name: likanug-console-redis
     restart: unless-stopped
     ports:
       - '127.0.0.1:6379:6379'
@@ -44,7 +44,7 @@ services:
     image: &gateway ghcr.io/versity/versitygw:v1.12.0@sha256:6c597c8e9f7aa4ea25ebc1c414349949d1b385a08eac84705e1ec2a876bb8158
     network_mode: none
     environment: &volume-id
-      VGW_VOLUME_ID: keylo-console-development
+      VGW_VOLUME_ID: likanug-console-development
     volumes: &storage-volumes
       - versitydata:/store
       - versityiam:/iam
@@ -52,7 +52,7 @@ services:
     entrypoint: [sh, -ec]
     command:
       - |
-        if [ ! -e /store/.keylo-console-volume ]; then sh /volume.sh provision; fi
+        if [ ! -e /store/.likanug-console-volume ]; then sh /volume.sh provision; fi
 
   storage-prepare:
     image: *gateway
@@ -78,7 +78,7 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     environment:
-      ROOT_ACCESS_KEY_ID: keylo-console-root
+      ROOT_ACCESS_KEY_ID: likanug-console-root
       ROOT_SECRET_ACCESS_KEY: dev-only-root-storage-admin
       VGW_QUIET: 'true'
       VGW_HEALTH: /healthz
@@ -104,18 +104,18 @@ services:
     volumes:
       - ./scripts/deploy/storage/user.sh:/user.sh:ro
     environment:
-      ADMIN_ACCESS_KEY_ID: keylo-console-root
+      ADMIN_ACCESS_KEY_ID: likanug-console-root
       ADMIN_SECRET_ACCESS_KEY: dev-only-root-storage-admin
       ADMIN_ENDPOINT_URL: http://127.0.0.1:7080
       ADMIN_REGION: ${S3_REGION:-us-east-1}
-      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-keylo-console-dev}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-likanug-console-dev}
       S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-dev-only-application-storage}
 
   minio:
     profiles: [legacy]
     # 上游 MinIO 已下架 Docker Hub 公开仓库，改用兼容 S3 协议与 MINIO_* 环境变量的活跃开源分支 pgsty/silo
     image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
-    container_name: keylo-console-minio
+    container_name: likanug-console-minio
     restart: unless-stopped
     ports:
       - '127.0.0.1:9000:9000'
@@ -134,7 +134,7 @@ services:
 
   aspire-dashboard:
     image: mcr.microsoft.com/dotnet/aspire-dashboard:9.2
-    container_name: keylo-console-aspire
+    container_name: likanug-console-aspire
     restart: unless-stopped
     ports:
       - '127.0.0.1:18888:18888' # Web UI
@@ -146,7 +146,7 @@ services:
   # 本地工作流引擎使用独立的 hatchet 数据库，通过 workflows profile 启用。
   hatchet-lite:
     image: ghcr.io/hatchet-dev/hatchet/hatchet-lite:v0.120.24
-    container_name: keylo-console-hatchet
+    container_name: likanug-console-hatchet
     profiles: ['workflows']
     restart: unless-stopped
     # Goose 会逐条输出成功的迁移；保留汇总和错误，并让镜像入口继续接收容器信号。

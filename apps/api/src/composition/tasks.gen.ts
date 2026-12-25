@@ -1,4 +1,4 @@
-// 此文件由 @keylo-console/registry-plugin 自动生成，请勿手动修改。
+// 此文件由 @likanug-console/registry-plugin 自动生成，请勿手动修改。
 
 import { createTasks as create_ai_tasks } from '#features/ai/tasks'
 import { createTasks as create_approvals_tasks } from '#features/approvals/tasks'

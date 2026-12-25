@@ -2,8 +2,8 @@
 name: dict-handoff
 description: 外部助手核对字典类型、生成管理台交接链接时使用。
 metadata:
-  keylo-console-status: enabled
-  keylo-console-requires: findDictTypeByCode queryDictTypes
+  likanug-console-status: enabled
+  likanug-console-requires: findDictTypeByCode queryDictTypes
 ---
 
 # 核对并交接字典类型

@@ -8,7 +8,7 @@ test('英文界面翻译接口返回的预置名称，编辑表单保留原值',
   await page.goto('/system/params')
   await page.getByRole('button', { name: '切换语言' }).click()
   await page.getByRole('menuitem', { name: 'English' }).click()
-  await expect(page).toHaveTitle('KeyloConsole Admin Platform')
+  await expect(page).toHaveTitle('LikanugConsole Admin Platform')
   const row = page.getByRole('row', { name: /sys\.site_name/ })
   await expect(row.getByRole('cell', { name: 'Platform name', exact: true })).toBeVisible()
   await row.getByRole('button', { name: 'Edit' }).click()
@@ -23,7 +23,7 @@ test('英文界面翻译接口返回的预置名称，编辑表单保留原值',
   await page.goto('/system/departments')
   await expect(page.getByText('Headquarters', { exact: true })).toBeVisible()
   await page.goto('/system/users')
-  const adminRow = page.getByRole('row').filter({ hasText: 'admin@keylo-console.dev' })
+  const adminRow = page.getByRole('row').filter({ hasText: 'admin@likanug-console.dev' })
   await expect(adminRow.getByText('System super admin', { exact: true })).toBeVisible()
   await expect(adminRow.getByRole('cell', { name: 'Headquarters', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /System super admin.*@admin/ })).toBeVisible()
@@ -42,7 +42,7 @@ test.describe('无登录会话', () => {
     const chineseSwitch = page.getByRole('button', { name: '切换语言' })
 
     await expect(html).toHaveAttribute('lang', 'zh-CN')
-    await expect(metaTitle).toHaveAttribute('content', 'KeyloConsole 管理控制台')
+    await expect(metaTitle).toHaveAttribute('content', 'LikanugConsole 管理控制台')
     await expect(page.getByRole('heading', { name: '登录控制台' })).toBeVisible()
     const signInUrl = page.url()
 
@@ -55,7 +55,7 @@ test.describe('无登录会话', () => {
     await page.getByRole('menuitem', { name: 'English' }).click()
 
     await expect(html).toHaveAttribute('lang', 'en')
-    await expect(metaTitle).toHaveAttribute('content', 'KeyloConsole Admin Console')
+    await expect(metaTitle).toHaveAttribute('content', 'LikanugConsole Admin Console')
     await expect(page).toHaveURL(signInUrl)
     await expect(page.getByRole('heading', { name: 'Sign in to the console' })).toBeVisible()
 

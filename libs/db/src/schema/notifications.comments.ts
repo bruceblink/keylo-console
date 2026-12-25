@@ -1,5 +1,5 @@
-import { UserNotificationSchema } from '@keylo-console/contract'
-import { describeTable, extractSchemaComments } from '@keylo-console/db-comments'
+import { UserNotificationSchema } from '@likanug-console/contract'
+import { describeTable, extractSchemaComments } from '@likanug-console/db-comments'
 
 import { userNotifications } from './notifications.ts'
 

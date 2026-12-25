@@ -30,7 +30,7 @@ export function createPublicMcpHandler(
   })
 
   return createMcpHandler(async () => {
-    const server = new McpServer({ name: 'keylo-console-mcp', version: '0.1.0' })
+    const server = new McpServer({ name: 'likanug-console-mcp', version: '0.1.0' })
     const { tools } = await registrar.register(server, { context: createContext as never })
     for (const enhance of mcpEnhancers) {
       enhance(server, tools)

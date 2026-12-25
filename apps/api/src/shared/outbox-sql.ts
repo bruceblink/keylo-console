@@ -1,6 +1,6 @@
 import { inArray, sql, type SQLWrapper } from 'drizzle-orm'
 
-import { outboxEvents } from '@keylo-console/db/schema'
+import { outboxEvents } from '@likanug-console/db/schema'
 
 export function noPendingWorkflowIntent(dedupeKey: SQLWrapper, taskNames: readonly string[]) {
   return sql`NOT EXISTS (

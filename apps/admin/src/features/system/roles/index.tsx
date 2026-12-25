@@ -60,8 +60,8 @@ import {
   RoleScopeOverrideSchema,
   pickProvidedPatch,
   type Role,
-} from '@keylo-console/contract'
-import { ACTIONS, type Permission } from '@keylo-console/contract/permissions'
+} from '@likanug-console/contract'
+import { ACTIONS, type Permission } from '@likanug-console/contract/permissions'
 
 import { DepartmentScopePicker } from './department-scope-picker'
 import { RoleMembersDrawer } from './role-members-drawer'

@@ -1,7 +1,7 @@
 import { sql, type SQL } from 'drizzle-orm'
 import { Effect } from 'effect'
 
-import { users } from '@keylo-console/db/schema'
+import { users } from '@likanug-console/db/schema'
 
 import { scopeStrategy } from '../composition/scope-strategy.gen.ts'
 import { appError } from './errors.ts'

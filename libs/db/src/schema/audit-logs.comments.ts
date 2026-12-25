@@ -1,5 +1,5 @@
-import { AuditLogSchema, LoginLogSchema } from '@keylo-console/contract'
-import { describeTable, extractSchemaComments } from '@keylo-console/db-comments'
+import { AuditLogSchema, LoginLogSchema } from '@likanug-console/contract'
+import { describeTable, extractSchemaComments } from '@likanug-console/db-comments'
 
 import { auditLogs, loginLogs } from './audit-logs.ts'
 

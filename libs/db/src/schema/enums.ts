@@ -23,9 +23,9 @@ import {
   RESOURCE_UPLOAD_STATUSES,
   RESOURCE_VISIBILITIES,
   WEBHOOK_EVENT_STATUSES,
-} from '@keylo-console/contract/enums'
+} from '@likanug-console/contract/enums'
 
-/** 与 `@keylo-console/contract` 枚举唯一真理源严格对齐的 PostgreSQL 枚举定义 */
+/** 与 `@likanug-console/contract` 枚举唯一真理源严格对齐的 PostgreSQL 枚举定义 */
 export const recordStatusEnum = pgEnum('record_status', RECORD_STATUSES)
 export const paramValueTypeEnum = pgEnum('param_value_type', PARAM_VALUE_TYPES)
 export const dataScopeTypeEnum = pgEnum('data_scope_type', DATA_SCOPE_TYPES)
@@ -62,7 +62,7 @@ export const idempotencyStatusEnum = pgEnum('idempotency_status', [
   'failed',
 ])
 
-export { WEBHOOK_EVENT_STATUSES, type WebhookEventStatus } from '@keylo-console/contract/enums'
+export { WEBHOOK_EVENT_STATUSES, type WebhookEventStatus } from '@likanug-console/contract/enums'
 
 /** 幂等键状态常量元组（从 PG 枚举派生，供 `apps/api` 直接复用） */
 export const IDEMPOTENCY_STATUSES = idempotencyStatusEnum.enumValues

@@ -22,7 +22,7 @@ import {
   PreviewDisableSelectionInputSchema,
   SubmitDisableSelectionInputSchema,
   SyncDisableSelectionInputSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { lockDisableViewRepo, saveDisableViewRepo, staleSelection } from './repo.ts'
 

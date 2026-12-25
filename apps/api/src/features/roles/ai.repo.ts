@@ -3,7 +3,7 @@ import { Effect } from 'effect'
 
 import { DbService } from '#infra/db.layer'
 import { keywordFilter } from '#shared/sql-filters'
-import { roles } from '@keylo-console/db/schema'
+import { roles } from '@likanug-console/db/schema'
 
 export const semanticRolesRepo = Effect.fnUntraced(function* (input: {
   roleCode?: string

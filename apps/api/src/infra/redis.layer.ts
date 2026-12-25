@@ -11,13 +11,13 @@ import {
 import { type z } from 'zod'
 
 import { type AppError, appError } from '#shared/errors'
-import { HealthRegistry } from '@keylo-console/runtime'
+import { HealthRegistry } from '@likanug-console/runtime'
 
 import { assertOutsideTransaction } from './db.layer.ts'
 import type { PostgresState } from './postgres-state.ts'
 
 /** 缓存空值占位符：防止高频查询不存在的 ID 穿透击穿 PostgreSQL */
-export const NULL_CACHE_VALUE = '__KEYLO_CONSOLE_NULL__'
+export const NULL_CACHE_VALUE = '__LIKANUG_CONSOLE_NULL__'
 export const DEFAULT_NULL_CACHE_TTL_SECONDS = 60
 
 export interface CacheJsonOptions {
@@ -331,7 +331,7 @@ return { principalKey, cached }
 `
 
 interface RedisWithPrincipalLua extends Redis {
-  keyloConsoleGetPrincipalCache: (
+  likanugConsoleGetPrincipalCache: (
     globalVerKey: string,
     userVerKey: string,
     keyPrefix: string,
@@ -661,7 +661,7 @@ export const registerRedisHealthIfAvailable = (ping: Effect.Effect<string, AppEr
  * 统一 Redis 缓存与分布式锁服务（`ioredis` + `redlock-universal` 单文件严格隔离边界）。
  */
 export class RedisService extends Context.Service<RedisService, RedisServiceShape>()(
-  '@keylo-console/api/RedisService',
+  '@likanug-console/api/RedisService',
 ) {
   static layerLive(redisUrl: string, options?: RedisLiveOptions) {
     const attemptTimeoutMs = Math.max(
@@ -692,7 +692,7 @@ export class RedisService extends Context.Service<RedisService, RedisServiceShap
               // 具体业务操作会由 tryPromise 捕获并上报宽事件，此处兜底防止进程闪退
             })
             // 预注册单 RTT 权限主体缓存读取 Lua 脚本（底层自动使用 EVALSHA）
-            redis.defineCommand('keyloConsoleGetPrincipalCache', {
+            redis.defineCommand('likanugConsoleGetPrincipalCache', {
               numberOfKeys: 2,
               lua: GET_PRINCIPAL_CACHE_LUA,
             })
@@ -777,7 +777,7 @@ export class RedisService extends Context.Service<RedisService, RedisServiceShap
             Effect.tryPromise({
               try: async () => {
                 const luaClient = client as RedisWithPrincipalLua
-                const [key, raw] = await luaClient.keyloConsoleGetPrincipalCache(
+                const [key, raw] = await luaClient.likanugConsoleGetPrincipalCache(
                   authzVersionKey(scope),
                   userAuthzVersionKey(userId, scope),
                   principalCacheKeyPrefix(scope),

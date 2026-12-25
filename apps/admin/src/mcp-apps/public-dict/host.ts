@@ -18,7 +18,7 @@ function applyTheme(context?: { theme?: string }) {
 
 export function connectDictHost(handlers: DictHostHandlers) {
   const app = new App(
-    { name: 'KeyloConsole 公开字典', version: '1.0.0' },
+    { name: 'LikanugConsole 公开字典', version: '1.0.0' },
     {},
     { autoResize: false },
   )

@@ -13,7 +13,7 @@ import { makeExternalOAuth } from '#infra/external-oauth'
 import { registerExternalClients } from '#infra/external-register'
 import { createPgliteTestHarness } from '#testing/pglite-harness'
 import { redisLayerStub } from '#testing/stubs/index'
-import { accounts, users } from '@keylo-console/db/schema'
+import { accounts, users } from '@likanug-console/db/schema'
 
 import { registerErrorHandlers } from '../errors.ts'
 import { authPlugin } from './auth.plugin.ts'

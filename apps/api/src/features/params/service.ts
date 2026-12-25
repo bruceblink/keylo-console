@@ -19,7 +19,7 @@ import {
   type ListParamsInput,
   type PublicParamsInput,
   type UpdateParamInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   isValidParamValue,

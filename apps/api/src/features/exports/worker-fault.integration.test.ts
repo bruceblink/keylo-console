@@ -27,8 +27,8 @@ import {
 } from '#shared/request-context'
 import { SseHubService } from '#shared/sse-hub'
 import { resolveWorkspacePath } from '#shared/workspace-path'
-import { exportJobs, resources, users } from '@keylo-console/db/schema'
-import { HealthRegistry, WideEventSink } from '@keylo-console/runtime'
+import { exportJobs, resources, users } from '@likanug-console/db/schema'
+import { HealthRegistry, WideEventSink } from '@likanug-console/runtime'
 
 import { collectStaleStorageObjects } from '../resources/tasks.ts'
 import { cleanupExportSnapshotsRepo } from './repo.ts'
@@ -42,9 +42,9 @@ import { createTasks } from './tasks.ts'
 
 // 巡检会扫描整个库，必须与普通联调、日常开发及其他命名空间隔离。
 async function faultRuntime(owner: string, prefix: string) {
-  const url = process.env['KEYLO_CONSOLE_TEST_FAULT_DATABASE_URL']
-  const token = process.env['KEYLO_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN']
-  const endpoint = process.env['KEYLO_CONSOLE_TEST_TRANSFER_S3']
+  const url = process.env['LIKANUG_CONSOLE_TEST_FAULT_DATABASE_URL']
+  const token = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN']
+  const endpoint = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_S3']
   if (
     process.env['NODE_ENV'] !== 'test' ||
     !url ||
@@ -167,9 +167,9 @@ if (import.meta.main && process.send) {
   const { expect, it, vi } = await import('vitest')
   const enabled =
     process.platform !== 'win32' &&
-    process.env['KEYLO_CONSOLE_TEST_FAULT_DATABASE_URL'] &&
-    process.env['KEYLO_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN'] &&
-    process.env['KEYLO_CONSOLE_TEST_TRANSFER_S3']
+    process.env['LIKANUG_CONSOLE_TEST_FAULT_DATABASE_URL'] &&
+    process.env['LIKANUG_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN'] &&
+    process.env['LIKANUG_CONSOLE_TEST_TRANSFER_S3']
 
   // 每个进程独占一个本机 TCP 转发口，只能切断本测试进程与本机 Hatchet 的 gRPC 连接。
   async function grpcLink(port: number) {
@@ -216,7 +216,7 @@ if (import.meta.main && process.send) {
         env: {
           ...Object.fromEntries(
             Object.entries(process.env).filter(([key]) =>
-              /^(NODE_ENV|PATH|TMPDIR|NO_PROXY|HATCHET_CLIENT_(NAMESPACE|TLS_STRATEGY|HOST_PORT|API_URL|LOG_LEVEL)|HATCHET_WORKER_SLOTS|KEYLO_CONSOLE_(TEST_(FAULT_DATABASE_URL|TRANSFER_(HATCHET_TOKEN|S3))|TRANSFER_BUDGET|CSV_ASSET_DIR)|EXCELIZE_BIN_PATH)$/.test(
+              /^(NODE_ENV|PATH|TMPDIR|NO_PROXY|HATCHET_CLIENT_(NAMESPACE|TLS_STRATEGY|HOST_PORT|API_URL|LOG_LEVEL)|HATCHET_WORKER_SLOTS|LIKANUG_CONSOLE_(TEST_(FAULT_DATABASE_URL|TRANSFER_(HATCHET_TOKEN|S3))|TRANSFER_BUDGET|CSV_ASSET_DIR)|EXCELIZE_BIN_PATH)$/.test(
                 key,
               ),
             ),
@@ -243,7 +243,7 @@ if (import.meta.main && process.send) {
     return { child, messages, wait, exited, link }
   }
 
-  // 先迁移独立的 xferfault 空库，再设置 KEYLO_CONSOLE_TEST_FAULT_DATABASE_URL 和真实联调的 Hatchet、S3 变量。
+  // 先迁移独立的 xferfault 空库，再设置 LIKANUG_CONSOLE_TEST_FAULT_DATABASE_URL 和真实联调的 Hatchet、S3 变量。
   it.skipIf(!enabled).for([
     {
       mode: 'signals',
@@ -271,7 +271,7 @@ if (import.meta.main && process.send) {
     vi.stubEnv('HATCHET_CLIENT_NAMESPACE', prefix)
     vi.stubEnv('HATCHET_WORKER_SLOTS', '4')
     vi.stubEnv(
-      'KEYLO_CONSOLE_TRANSFER_BUDGET',
+      'LIKANUG_CONSOLE_TRANSFER_BUDGET',
       JSON.stringify({
         ...deploymentBudget(),
         maxProcesses: 1,

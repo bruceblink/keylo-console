@@ -21,7 +21,7 @@ import {
   getOpenAPIMeta,
   createOffsetPageSchema,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 type Endpoint<Input = unknown> = ProcedureContract<
   Schema<unknown, Input>,

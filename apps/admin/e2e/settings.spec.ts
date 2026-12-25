@@ -529,8 +529,8 @@ test('无障碍设置实时跟随系统动效、透明度和对比度偏好', as
   await page.emulateMedia({ colorScheme: 'light' })
   await page.addInitScript(() => {
     localStorage.setItem('vite-ui-theme', 'system')
-    localStorage.setItem('keylo-console-light-background', 'custom')
-    localStorage.setItem('keylo-console-custom-light-background', '#162139')
+    localStorage.setItem('likanug-console-light-background', 'custom')
+    localStorage.setItem('likanug-console-custom-light-background', '#162139')
     localStorage.setItem('layout_settings_modal_style', 'frosted')
   })
   await page.goto('/system/users')
@@ -585,8 +585,8 @@ test('浅色与深色的主题色独立保存、应用和恢复', async ({ page 
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
   await page.evaluate(() => {
-    localStorage.setItem('keylo-console-theme-color-light', '#336699')
-    localStorage.setItem('keylo-console-theme-color-dark', '#336699')
+    localStorage.setItem('likanug-console-theme-color-light', '#336699')
+    localStorage.setItem('likanug-console-theme-color-dark', '#336699')
   })
   await page.reload()
   await openSettingsByShortcut(page)

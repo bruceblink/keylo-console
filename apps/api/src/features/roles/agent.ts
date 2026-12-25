@@ -7,8 +7,8 @@ import { defineAgentList } from '#shared/agent-query'
 import { toAuthzPrincipalSlice } from '#shared/data-scope'
 import { appError } from '#shared/errors'
 import { CurrentActor } from '#shared/request-context'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
-import { type Permission, RoleMemberSchema, UuidSchema } from '@keylo-console/contract'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
+import { type Permission, RoleMemberSchema, UuidSchema } from '@likanug-console/contract'
 
 import { listRoleMembers } from './service.ts'
 

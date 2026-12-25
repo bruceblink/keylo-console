@@ -14,7 +14,7 @@ import {
   oauthRefreshTokens,
   oauthResources,
   oauthClientResources,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { authRequestContext, type AuthRequestState } from './auth-hooks.ts'
 import type { AuthContribution } from './auth.layer.ts'
@@ -294,7 +294,7 @@ export function makeExternalOAuth(
     plugins: [
       jwt({ disableSettingJwtHeader: true, jwt: { issuer } }),
       {
-        id: 'keylo-console-authorization',
+        id: 'likanug-console-authorization',
         hooks: {
           before: [
             {

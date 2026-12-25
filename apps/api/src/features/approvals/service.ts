@@ -19,7 +19,7 @@ import { loadActiveActionPrincipals } from '#shared/principal-loader'
 import { CurrentActor } from '#shared/request-context'
 import { createRowMapper } from '#shared/row-types'
 import { tupleKey } from '#shared/tuple-key'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   ApprovalDefinitionSchema,
   ApprovalVersionSchema,
@@ -37,7 +37,7 @@ import {
   type SimulateApprovalSchema,
   type StartApprovalSchema,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { graphIssue, tallyVotes, traverse } from './logic.ts'
 import {

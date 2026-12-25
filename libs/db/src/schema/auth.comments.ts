@@ -1,5 +1,5 @@
-import { AdminUserSchema } from '@keylo-console/contract'
-import { describeTable, extractSchemaComments } from '@keylo-console/db-comments'
+import { AdminUserSchema } from '@likanug-console/contract'
+import { describeTable, extractSchemaComments } from '@likanug-console/db-comments'
 
 import { baseColumnComments, softDeleteColumnComments } from '../columns.ts'
 import {

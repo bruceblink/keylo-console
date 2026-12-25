@@ -21,8 +21,8 @@ import { SseHubService } from '#shared/sse-hub'
 import { moduleAvailable } from '#testing/module-availability'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { hatchetLayerStub } from '#testing/stubs/index'
-import { ALL_PERMISSIONS } from '@keylo-console/contract/permissions'
-import { aiRuns, auditLogs, proposals, roles, userRoles, users } from '@keylo-console/db/schema'
+import { ALL_PERMISSIONS } from '@likanug-console/contract/permissions'
+import { aiRuns, auditLogs, proposals, roles, userRoles, users } from '@likanug-console/db/schema'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import {
@@ -116,7 +116,7 @@ const fixture = Effect.fnUntraced(function* (size = 2) {
   return { db, owner, reviewerId, limited, otherSession, ids, as, run, view, prepare, rows, audits }
 })
 
-const url = process.env['KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
+const url = process.env['LIKANUG_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
 describe.skipIf(!moduleAvailable('approvals'))('完整选择提交', () => {
   let harness: PgliteTestHarness
   beforeAll(async () => {

@@ -7,7 +7,7 @@ import {
   type AiExecutionSnapshot,
   type AiScopeSnapshot,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const JsonRecordSchema = z.record(z.string(), z.json())
 

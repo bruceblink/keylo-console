@@ -3,7 +3,7 @@ import { Effect } from 'effect'
 
 import { DbService } from '#infra/db.layer'
 import type { ApprovalOrganizationRegistration } from '#shared/approval-bindings'
-import { departments, userDepartments } from '@keylo-console/db/schema'
+import { departments, userDepartments } from '@likanug-console/db/schema'
 
 const eligibleDepartment = and(eq(departments.status, 'active'), isNull(departments.deletedAt))
 

@@ -1,4 +1,4 @@
-# KeyloConsole
+# LikanugConsole
 
 > AI Harness for TypeScript development with source context, project Skills, local TypeScript MCP and change-based verification. The optional business assistant uses explicitly registered tools.
 
@@ -20,7 +20,7 @@ TypeScript monorepo for Node 26 (Active LTS), PostgreSQL 18, Effect v4, oRPC, Ce
 
 ## Code map
 
-- `libs/contract/src/domains/<domain>` defines Zod schemas, RPC contracts and permissions. The registry aggregates permissions into `ACTIONS`. `libs/authz` evaluates Cedar policies. Run `pnpm gen` and, after permission changes, `pnpm --filter @keylo-console/authz authz:sync`.
+- `libs/contract/src/domains/<domain>` defines Zod schemas, RPC contracts and permissions. The registry aggregates permissions into `ACTIONS`. `libs/authz` evaluates Cedar policies. Run `pnpm gen` and, after permission changes, `pnpm --filter @likanug-console/authz authz:sync`.
 - `apps/api/src/features/<domain>/module.ts` defines dependencies and contributions. `libs/registry-plugin` generates `apps/api/src/composition/modules.gen.ts`, routes, tasks, database schema exports and admin integration points. Check drift with `pnpm gen:check`.
 - `apps/api` uses Fastify, Better Auth and Hatchet. Keep pure logic in `logic.ts`, orchestration in `service.ts`, database access in `repo.ts` and entry adapters in `router.ts` or `tasks.ts`.
 - `libs/db` uses Drizzle's migrator with a single-connection advisory lock. `libs/db-comments` synchronizes PostgreSQL comments. See [security and migrations](./docs/security.md) for role separation, row visibility and transaction boundaries.

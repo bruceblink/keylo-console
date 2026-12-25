@@ -14,7 +14,7 @@ import {
   type AiCapabilityContribution,
 } from '#shared/ai-capability-types'
 import { appError } from '#shared/errors'
-import { ListRolesInputSchema, type Role } from '@keylo-console/contract'
+import { ListRolesInputSchema, type Role } from '@likanug-console/contract'
 
 import { missingMemberPermission } from './agent.ts'
 import { semanticRolesRepo } from './ai.repo.ts'

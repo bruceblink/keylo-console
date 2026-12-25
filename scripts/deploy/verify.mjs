@@ -28,8 +28,8 @@ const { values } = parseArgs({
   options: {
     state: { type: 'string' },
     storage: { type: 'string' },
-    'api-image': { type: 'string', default: 'keylo-console-api:ci' },
-    'admin-image': { type: 'string', default: 'keylo-console-admin:ci' },
+    'api-image': { type: 'string', default: 'likanug-console-api:ci' },
+    'admin-image': { type: 'string', default: 'likanug-console-admin:ci' },
     offline: { type: 'boolean' },
     split: { type: 'boolean' },
     plan: { type: 'boolean' },
@@ -47,7 +47,7 @@ if (values.browser && !existsSync(browserCheck)) {
 const timings = {}
 const clock = performance.now()
 const local = selected.storage === 'versitygw'
-const temp = mkdtempSync(join(tmpdir(), 'keylo-console-production-'))
+const temp = mkdtempSync(join(tmpdir(), 'likanug-console-production-'))
 const site = join(temp, 'site')
 const bundle = join(temp, 'bundle')
 const backup = join(temp, 'backup')
@@ -235,12 +235,12 @@ function probe(project, initial) {
     import { join } from 'node:path'
     const env=process.env
     assert.equal(env.HATCHET_WORKER_SLOTS,'12')
-    assert.equal(JSON.parse(env.KEYLO_CONSOLE_TRANSFER_BUDGET).slotCost,4)
+    assert.equal(JSON.parse(env.LIKANUG_CONSOLE_TRANSFER_BUDGET).slotCost,4)
     assert.notEqual(process.getuid(),0)
     accessSync(env.EXCELIZE_BIN_PATH,constants.X_OK)
     accessSync('/tmp',constants.W_OK)
     for (const file of ['csv-worker.mjs','csv.wasm']) {
-      accessSync(join(env.KEYLO_CONSOLE_CSV_ASSET_DIR,file),constants.R_OK)
+      accessSync(join(env.LIKANUG_CONSOLE_CSV_ASSET_DIR,file),constants.R_OK)
     }
   `
   for (const container of selected.split ? [api, service('worker')] : [api]) {
@@ -268,7 +268,7 @@ function probe(project, initial) {
     const db=postgres(env.DATABASE_URL,{max:1})
     try {
       const [roles]=await db.unsafe("select current_user, rolsuper,rolbypassrls,has_schema_privilege(current_user,'public','create') as ddl,has_database_privilege(current_user,'hatchet','connect') as engine from pg_roles where rolname=current_user")
-      assert.equal(roles.current_user,'keylo_console_app')
+      assert.equal(roles.current_user,'likanug_console_app')
       assert.equal(roles.rolsuper || roles.rolbypassrls || roles.ddl || roles.engine,false)
       assert.ok((await db.unsafe('select name, hash from drizzle.__drizzle_migrations')).length > 0)
       await assert.rejects(db.unsafe('update drizzle.__drizzle_migrations set hash=hash where false'), {code:'42501'})
@@ -294,7 +294,7 @@ function probe(project, initial) {
       } catch(error) {if(error.$metadata?.httpStatusCode!==501) throw error}
     }
     const key={Bucket,Key:'objects/deployment-test'}
-    const body=Buffer.from('keylo-console-ci')
+    const body=Buffer.from('likanug-console-ci')
     if(${initial}) {
       const put=await getSignedUrl(s3,new PutObjectCommand({...key,IfNoneMatch:'*',ContentLength:body.length}),{expiresIn:120})
       const upload=()=>fetch(put,{method:'PUT',headers:{'if-none-match':'*'},body})
@@ -457,7 +457,7 @@ function failMigration() {
     '-U',
     'postgres',
     '-d',
-    'keylo-console',
+    'likanug-console',
     '-v',
     'ON_ERROR_STOP=1',
     '-c',
@@ -577,7 +577,7 @@ try {
   }
   appendFileSync(
     join(site, 'runtime.env'),
-    'HATCHET_WORKER_SLOTS=12\nKEYLO_CONSOLE_TRANSFER_BUDGET=' + JSON.stringify(budget) + '\n',
+    'HATCHET_WORKER_SLOTS=12\nLIKANUG_CONSOLE_TRANSFER_BUDGET=' + JSON.stringify(budget) + '\n',
   )
   run('plan', site)
   if (!values.plan) {

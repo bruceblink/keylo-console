@@ -2,7 +2,7 @@ import { orpc } from '@/lib/orpc'
 import { QueryClient } from '@tanstack/react-query'
 import { expect, test } from 'vitest'
 
-import { buildOffsetPage, type ApprovalDefinition } from '@keylo-console/contract'
+import { buildOffsetPage, type ApprovalDefinition } from '@likanug-console/contract'
 
 import { cacheApprovalActivation } from './queries'
 

@@ -8,11 +8,11 @@ import { type AuditLogInput } from '#infra/audit.layer'
 import { DbService } from '#infra/db.layer'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { auditLayerStub } from '#testing/stubs/index'
-import { dictItems, dictTypes } from '@keylo-console/db/schema'
+import { dictItems, dictTypes } from '@likanug-console/db/schema'
 
 import { listDictItems, moveDictItem, removeDictType, updateDictType } from './service.ts'
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 describe.skipIf(!pgUrl)('PostgreSQL 多连接字典项排序', () => {
   it.effect('并发移动等待同一父记录，提交后用最新顺序计算第二次位移', () => {

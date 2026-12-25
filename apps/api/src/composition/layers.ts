@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import type { Resource } from '@effect/opentelemetry/Resource'
 import { type Context, Effect, Layer } from 'effect'
 
-import { HealthRegistry, WideEventSink, type HealthRegistryShape } from '@keylo-console/runtime'
+import { HealthRegistry, WideEventSink, type HealthRegistryShape } from '@likanug-console/runtime'
 
 import { AuditService } from '../infra/audit.layer.ts'
 import { AuthService } from '../infra/auth.layer.ts'

@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { defineEffectTask, defineTaskDescriptor } from '#infra/hatchet.layer'
 import { StorageService } from '#infra/storage.layer'
 import { currentInstant } from '#shared/current-instant'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import {
   claimDueStorageDeletesRepo,

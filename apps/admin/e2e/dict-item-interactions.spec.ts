@@ -24,7 +24,7 @@ async function openItems(
     createdAt: timestamp,
     updatedAt: timestamp,
   }))
-  await page.context().clearCookies({ name: 'keylo_console_mock_role' })
+  await page.context().clearCookies({ name: 'likanug_console_mock_role' })
   await installMockApi(page, role)
   await page.route('**/api/rpc/admin/dicts/listItems', (route) => {
     const { json: input } = route.request().postDataJSON() as {

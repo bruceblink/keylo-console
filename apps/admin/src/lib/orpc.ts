@@ -7,10 +7,10 @@ import { RPCLink } from '@orpc/client/fetch'
 import { type ContractRouterClient } from '@orpc/contract'
 import { createTanstackQueryUtils } from '@orpc/tanstack-query'
 
-import { type adminContract, type publicContract } from '@keylo-console/contract'
+import { type adminContract, type publicContract } from '@likanug-console/contract'
 
 const rpcLink = new RPCLink<{ proof?: string }>({
-  headers: ({ context }) => (context.proof ? { 'x-keylo-console-step-up': context.proof } : {}),
+  headers: ({ context }) => (context.proof ? { 'x-likanug-console-step-up': context.proof } : {}),
   interceptors: [
     async (options) => {
       const path = options.path.join('.')

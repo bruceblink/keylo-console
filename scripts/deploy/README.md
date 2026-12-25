@@ -7,10 +7,10 @@
 在联网构建机执行以下命令，或直接使用下节离线包。为具体版本使用独立镜像标签，构建与运行均从项目根目录执行。
 
 ```bash
-docker build -t keylo-console-api:local .
-docker build -f apps/admin/Dockerfile -t keylo-console-admin:local .
-node scripts/deploy/manage.mjs init /srv/keylo-console/site --interactive
-node scripts/deploy/manage.mjs plan /srv/keylo-console/site
+docker build -t likanug-console-api:local .
+docker build -f apps/admin/Dockerfile -t likanug-console-admin:local .
+node scripts/deploy/manage.mjs init /srv/likanug-console/site --interactive
+node scripts/deploy/manage.mjs plan /srv/likanug-console/site
 ```
 
 父目录须已存在，配置、备份和交付目录必须位于工程外，不能复用已有目录。`init` 在现场生成随机项目名、独立数据库密码、认证与存储密钥。向导可使用下列参数直接选定，`pnpm template create --out <新目录>` 也接受同一组预设并将非敏感选项保存到 `scripts/deploy/preset.json`。
@@ -27,7 +27,7 @@ node scripts/deploy/manage.mjs plan /srv/keylo-console/site
 1. 将 `deploy.env` 的 `ADMIN_ORIGIN`、`S3_ENDPOINT` 改为实际 HTTPS 来源，不带尾斜杠。外部 S3 还要填私有桶、区域、路径样式和应用密钥，预先验证版本、CORS、校验和与条件写。使用 VersityGW 时保持独立卷标识与随机账号，服务只映射 `127.0.0.1:19000`。禁止复用 Silo 数据卷。
 2. 在 `runtime.env` 填内网 OTLP 采集器、可信反代地址和已安装模块配置，值按原文传递，不加引号。若保留 AI，提供实际模型、容量和凭据。身份源、外部助手、日志转发和 Webhook 必须连接内网服务或关闭。不要将所有者或其他管理凭据写入此文件。内部 CA 证书放在 `certificates/ca.pem` 并在 `runtime.env` 启用 `NODE_EXTRA_CA_CERTS=/certificates/ca.pem`，客户端另行安装信任链。
 3. 反向代理将管理台来源的 `/api/`、`/webhooks/` 和 `/.well-known/` 路由到 `127.0.0.1:13000`，其他页面路由到 `127.0.0.1:18080`。SSE 关闭缓冲，透传身份验证头。对象域名需由浏览器、API、Worker 同时解析，代理保留 Host、原始路径、查询和签名头，禁止记录签名参数。拒绝在公网暴露数据库、Valkey、Hatchet 或网关管理端口。
-4. 执行 `node scripts/deploy/manage.mjs install /srv/keylo-console/site`。只在独立新卷创建业务库、迁移、初始化并启动。生产最小种子只使用 `SEED_SUPER_ADMIN_PASSWORD` 创建 `admin`，首次登录立即修改密码并移除该初始值。Lite 令牌由工具签发并保存，过期前用 `rotate-token` 轮换后执行 `start` 并核对两角色，随后撤销旧令牌。
+4. 执行 `node scripts/deploy/manage.mjs install /srv/likanug-console/site`。只在独立新卷创建业务库、迁移、初始化并启动。生产最小种子只使用 `SEED_SUPER_ADMIN_PASSWORD` 创建 `admin`，首次登录立即修改密码并移除该初始值。Lite 令牌由工具签发并保存，过期前用 `rotate-token` 轮换后执行 `start` 并核对两角色，随后撤销旧令牌。
 5. 用 `status` 查看服务、卷可用空间和 inode。用 `stop` 停机、`start` 启动，均传同一配置目录。用 `/readyz` 验证 API 就绪，`/healthz` 验证进程存活。独立 Worker 无 HTTP 健康端点，工具从本次启动日志核对注册成功。运行期另监控引擎心跳、真实任务的排队时间、失败率、最近一次 outbox 成功和业务终态。首次安装中断后核实失败步骤和卷状态，禁止通过删除卷重试。
 
 详细操作见[工作流引擎](workflow/README.md)、[对象存储与双向迁移](storage/README.md)和[状态切换与回退](storage/state-transfer.md)。状态工具在 API 镜像内，运维容器从 `/app` 执行 `node apps/api/dev/state-transfer.mjs`，只使用专用连接。
@@ -49,13 +49,13 @@ EXTERNAL_CLIENTS=[{"clientId":"notice-cli","name":"公告查询","redirectUris":
 
 ## 打印
 
-API 镜像已包含 Typst、中文字体、模板和许可。离线构建前，在联网机运行 `pnpm build:printing --target linux-arm64`，将 `libs/typst/bin/linux-arm64` 目录复制到构建上下文的 `libs/typst/offline/linux-arm64`。x64 架构将两处路径和目标参数中的 `linux-arm64` 换成 `linux-x64`。用 `--build-arg TYPST_OFFLINE=1` 禁止打印资源下载。对只读根文件系统提供私有可写的 `/tmp`。发布前用 `docker run --rm --read-only --network none --tmpfs /tmp:rw,noexec,nosuid,size=64m keylo-console-api:ci node /app/apps/api/dist/printing-check.js` 校验模板并生成中文 PDF。
+API 镜像已包含 Typst、中文字体、模板和许可。离线构建前，在联网机运行 `pnpm build:printing --target linux-arm64`，将 `libs/typst/bin/linux-arm64` 目录复制到构建上下文的 `libs/typst/offline/linux-arm64`。x64 架构将两处路径和目标参数中的 `linux-arm64` 换成 `linux-x64`。用 `--build-arg TYPST_OFFLINE=1` 禁止打印资源下载。对只读根文件系统提供私有可写的 `/tmp`。发布前用 `docker run --rm --read-only --network none --tmpfs /tmp:rw,noexec,nosuid,size=64m likanug-console-api:ci node /app/apps/api/dist/printing-check.js` 校验模板并生成中文 PDF。
 
 ## 文件任务
 
-API 与 Worker 共用镜像。构建阶段从锁定源码生成 Go 1.27.5 的 Excelize 程序、Rust 1.92.0 的 CSV WASM 和配套 Worker。运行镜像内的文件分别位于 `/app/bin/verluma-excelize` 和 `/app/apps/api/dist/csv/`，均随镜像离线交付。使用只读根文件系统时另挂可写、私有且有容量限制的临时卷。非容器部署将 `EXCELIZE_BIN_PATH` 和 `KEYLO_CONSOLE_CSV_ASSET_DIR` 设置为对应的绝对路径。
+API 与 Worker 共用镜像。构建阶段从锁定源码生成 Go 1.27.5 的 Excelize 程序、Rust 1.92.0 的 CSV WASM 和配套 Worker。运行镜像内的文件分别位于 `/app/bin/verluma-excelize` 和 `/app/apps/api/dist/csv/`，均随镜像离线交付。使用只读根文件系统时另挂可写、私有且有容量限制的临时卷。非容器部署将 `EXCELIZE_BIN_PATH` 和 `LIKANUG_CONSOLE_CSV_ASSET_DIR` 设置为对应的绝对路径。
 
-先停旧投递并核对所有在途任务和对象引用，禁止清空业务表或清理仍被引用的源。发布前在隔离库完成迁移验证。文件处理需要在 `runtime.env` 显式配置 `KEYLO_CONSOLE_TRANSFER_BUDGET`，未配置时保持关闭。用目标机完成最坏组合压测后，再设置单个 Worker 的 `HATCHET_WORKER_SLOTS`、单任务成本、进程与线程数、超时及内存和临时卷预算。独立部署 API 与 Worker 时使用同一版文件和任务策略，清单中的程序或 WASM 缺失时停止发布。
+先停旧投递并核对所有在途任务和对象引用，禁止清空业务表或清理仍被引用的源。发布前在隔离库完成迁移验证。文件处理需要在 `runtime.env` 显式配置 `LIKANUG_CONSOLE_TRANSFER_BUDGET`，未配置时保持关闭。用目标机完成最坏组合压测后，再设置单个 Worker 的 `HATCHET_WORKER_SLOTS`、单任务成本、进程与线程数、超时及内存和临时卷预算。独立部署 API 与 Worker 时使用同一版文件和任务策略，清单中的程序或 WASM 缺失时停止发布。
 
 ## 离线包
 
@@ -63,16 +63,16 @@ API 与 Worker 共用镜像。构建阶段从锁定源码生成 Go 1.27.5 的 Ex
 
 ```bash
 # 联网构建机
-node scripts/deploy/manage.mjs pack /srv/keylo-console/release --state postgres --storage versitygw --split
+node scripts/deploy/manage.mjs pack /srv/likanug-console/release --state postgres --storage versitygw --split
 # 目标机
-cd /srv/keylo-console/release
+cd /srv/likanug-console/release
 # 已独立核对清单和 bin/node 摘要，目标机无 Node.js 时
 export PATH="$PWD/bin:$PATH"
 node --version
 node scripts/deploy/manage.mjs load .
-node scripts/deploy/manage.mjs init /srv/keylo-console/site
+node scripts/deploy/manage.mjs init /srv/likanug-console/site
 # 填写站点配置并核对域名与证书后执行
-node scripts/deploy/manage.mjs install /srv/keylo-console/site
+node scripts/deploy/manage.mjs install /srv/likanug-console/site
 ```
 
 离线包保留选定组合，运行时核对本地镜像，不访问镜像仓库。`bin/node` 及许可来自同架构 API 镜像，需兼容的 glibc、libstdc++ 和 libatomic，目标发行版不兼容时请预置匹配的 Node.js 26。Docker、Compose、系统信任链和时钟同步由现场基础环境提供。另行用防火墙限制出站流量，核对浏览器和服务日志，测试无公网 DNS、外部身份源及模型不可达时的处理。
@@ -81,13 +81,13 @@ node scripts/deploy/manage.mjs install /srv/keylo-console/site
 
 ## 迁移与启动检查
 
-`install` 和 `upgrade` 用新 API 镜像单独执行 `node apps/api/dist/migrate.js`，成功后才启动应用。Compose 已把 `DATABASE_MIGRATE_URL` 和 `DATABASE_APP_ROLE=keylo_console_app` 传给迁移任务。仅当 `NODE_ENV=production` 时，API 和 Worker 才会用 `DATABASE_URL` 在监听端口或接收任务前各检查一次迁移记录。不要给运行账号 DDL 权限，也不要用 `start` 发布新版本。
+`install` 和 `upgrade` 用新 API 镜像单独执行 `node apps/api/dist/migrate.js`，成功后才启动应用。Compose 已把 `DATABASE_MIGRATE_URL` 和 `DATABASE_APP_ROLE=likanug_console_app` 传给迁移任务。仅当 `NODE_ENV=production` 时，API 和 Worker 才会用 `DATABASE_URL` 在监听端口或接收任务前各检查一次迁移记录。不要给运行账号 DDL 权限，也不要用 `start` 发布新版本。
 
 自行部署时让流水线等待迁移进程退出，只有退出码为 0 才继续。迁移任务的 `DATABASE_APP_ROLE` 填实际应用角色名，无需应用密码。若由 DBA 分配权限，可省略该变量，在迁移后、应用启动前执行以下授权。把示例中的角色换成实际角色。
 
 ```sql
-GRANT USAGE ON SCHEMA drizzle TO keylo_console_app;
-GRANT SELECT (name, hash) ON drizzle.__drizzle_migrations TO keylo_console_app;
+GRANT USAGE ON SCHEMA drizzle TO likanug_console_app;
+GRANT SELECT (name, hash) ON drizzle.__drizzle_migrations TO likanug_console_app;
 ```
 
 | 启动或发布失败的原因 | 处理方法                                                                           |
@@ -112,12 +112,12 @@ GRANT SELECT (name, hash) ON drizzle.__drizzle_migrations TO keylo_console_app;
 先停止入口写入，等在途请求、预签名上传、任务和清理完成。保留上一版镜像、部署目录及对应配置。外部 S3 或外部 Hatchet 需先独立备份，在 `backup`、`upgrade` 后附 `--external-snapshot <快照编号>`。所有备份均含敏感配置，须加密保存在独立故障域。
 
 ```bash
-node scripts/deploy/manage.mjs backup /srv/keylo-console/site /backup/v1
-node scripts/deploy/manage.mjs start /srv/keylo-console/site
+node scripts/deploy/manage.mjs backup /srv/likanug-console/site /backup/v1
+node scripts/deploy/manage.mjs start /srv/likanug-console/site
 # 使用新版本工具，确认已在副本演练和验证 PITR 之后再升级
-node scripts/deploy/manage.mjs upgrade /srv/keylo-console/site /backup/pre-v2 --pitr-ready
+node scripts/deploy/manage.mjs upgrade /srv/likanug-console/site /backup/pre-v2 --pitr-ready
 # 回退时使用匹配旧版的工具和镜像，恢复到独立目录与全新卷
-node scripts/deploy/manage.mjs restore /srv/keylo-console/restored /backup/pre-v2
+node scripts/deploy/manage.mjs restore /srv/likanug-console/restored /backup/pre-v2
 ```
 
 `backup` 停止全部服务，冷复制 PostgreSQL 完整数据目录、工作流配置及所选附加卷，保留属主与扩展属性，校验后保持停机。`upgrade` 先冷备，成功才用一次性所有者任务向前迁移，随后启动。`installation.json` 记录已安装的镜像名和 ID，直接 `start` 会拒绝更换镜像。联网升级需事先保留旧配置，再设置新镜像标签。离线升级用新发布包的 `load` 和 `upgrade`，回退时用旧发布包及旧配置。冷备无法代替 PITR，需另行配置并演练 WAL 归档和快照。禁止直接跨 PostgreSQL 大版本、平台架构或文件系统恢复。

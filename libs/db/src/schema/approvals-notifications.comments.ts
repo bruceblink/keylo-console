@@ -1,4 +1,4 @@
-import { describeTable } from '@keylo-console/db-comments'
+import { describeTable } from '@likanug-console/db-comments'
 
 import { approvalBusinessExecutions, approvalNotifications } from './approvals-notifications.ts'
 

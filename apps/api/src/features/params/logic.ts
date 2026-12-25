@@ -15,7 +15,7 @@ import {
   SITE_NAME_PARAM_KEY,
   SiteNameSchema,
   type ParamValueType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 纯函数核心：系统参数行 → 契约 DTO（时间统一转 ISO 8601 字符串） */
 export const toParam = createRowMapper(ParamSchema, ['createdAt', 'updatedAt'])

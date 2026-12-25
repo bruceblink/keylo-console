@@ -3,7 +3,7 @@ import { type orpcClient } from '@/lib/orpc'
 import { m } from '@/paraglide/messages.js'
 import { getLocale } from '@/paraglide/runtime.js'
 
-import type { ApprovalNotification } from '@keylo-console/contract'
+import type { ApprovalNotification } from '@likanug-console/contract'
 
 export type ApprovalDetails = Awaited<ReturnType<typeof orpcClient.approvals.detail>>
 export type ApprovalSummary = Awaited<ReturnType<typeof orpcClient.approvals.list>>['items'][number]

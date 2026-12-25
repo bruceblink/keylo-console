@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-import type { Role } from '@keylo-console/contract'
-import { isPermission } from '@keylo-console/contract/permissions'
+import type { Role } from '@likanug-console/contract'
+import { isPermission } from '@likanug-console/contract/permissions'
 
 import { ADMIN_PROFILE, installMockApi } from './fixtures/mock-api'
 

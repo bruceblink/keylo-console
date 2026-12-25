@@ -6,7 +6,7 @@ import {
   NOTICE_TARGET_SCOPES,
   NOTICE_TYPES,
   NoticeSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { normalizeNoticeTargetIds, toNotice, type NoticeRow } from './logic.ts'
 

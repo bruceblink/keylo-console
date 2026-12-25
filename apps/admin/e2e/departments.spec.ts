@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import type { DepartmentTreeItem } from '@keylo-console/contract'
+import type { DepartmentTreeItem } from '@likanug-console/contract'
 
 import { installMockApi, MEMBER_PROFILE } from './fixtures/mock-api'
 

@@ -10,7 +10,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react'
 import { toast } from 'sonner'
 import type { z } from 'zod'
 
-import { AiUserSelectionSchema } from '@keylo-console/contract'
+import { AiUserSelectionSchema } from '@likanug-console/contract'
 
 type Selection = z.infer<typeof AiUserSelectionSchema>
 let mounted: { actorId: string; receive: (action: Selection) => void } | undefined

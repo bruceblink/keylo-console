@@ -16,8 +16,8 @@ import {
 import { Clock, Context, Effect, Layer } from 'effect'
 
 import { appError } from '#shared/errors'
-import { dateToInstant, instantToDate } from '@keylo-console/db/columns'
-import { sessions, users, verifications } from '@keylo-console/db/schema'
+import { dateToInstant, instantToDate } from '@likanug-console/db/columns'
+import { sessions, users, verifications } from '@likanug-console/db/schema'
 
 import { DbService, type DbServiceShape, type DrizzleDb } from './db.layer.ts'
 
@@ -313,7 +313,7 @@ export function makeSessionStore(db: DbServiceShape, clock: Clock.Clock) {
 export type SessionStoreShape = ReturnType<typeof makeSessionStore>
 
 export class SessionStoreService extends Context.Service<SessionStoreService, SessionStoreShape>()(
-  '@keylo-console/api/SessionStoreService',
+  '@likanug-console/api/SessionStoreService',
 ) {
   static readonly layer = Layer.effect(
     SessionStoreService,

@@ -22,10 +22,14 @@ import {
 import { SseHubService } from '#shared/sse-hub'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, redisLayerStub } from '#testing/stubs/index'
-import { ALL_PERMISSIONS, createAuthzEvaluator, loadDefaultAuthzBundle } from '@keylo-console/authz'
-import { instantToDate } from '@keylo-console/db/columns'
-import { accounts, users, verifications } from '@keylo-console/db/schema'
-import { seedDatabase } from '@keylo-console/db/seed'
+import {
+  ALL_PERMISSIONS,
+  createAuthzEvaluator,
+  loadDefaultAuthzBundle,
+} from '@likanug-console/authz'
+import { instantToDate } from '@likanug-console/db/columns'
+import { accounts, users, verifications } from '@likanug-console/db/schema'
+import { seedDatabase } from '@likanug-console/db/seed'
 
 import {
   changePassword,
@@ -43,7 +47,7 @@ const MISSING_USER_ID = '0195b4e2-0000-7000-8000-000000009999'
 function makeActor(userId: string): AuthenticatedUser {
   return {
     id: userId,
-    email: 'member@keylo-console.dev',
+    email: 'member@likanug-console.dev',
     name: '研发成员',
     departmentId: null,
     isSuperAdmin: false,
@@ -108,7 +112,7 @@ describe('auth.me 档案读取与缺失主体拦截', () => {
     )
 
     expect(result.user.id).toBe(MEMBER_USER_ID)
-    expect(result.user.email).toBe('member@keylo-console.dev')
+    expect(result.user.email).toBe('member@likanug-console.dev')
     expect(result.user.name).toBe('研发成员')
     expect(result.user.status).toBe('active')
     expect(result.permissions).toEqual(['dict:read', 'resource:read'])
@@ -136,7 +140,7 @@ describe('auth.me 档案读取与缺失主体拦截', () => {
       staticPolicies: {
         ...defaultBundle.staticPolicies,
         forbid_param_write:
-          'forbid (principal, action == KeyloConsole::Action::"param:write", resource);',
+          'forbid (principal, action == LikanugConsole::Action::"param:write", resource);',
       },
     })
     const restrictedAuthzLayer = Layer.succeed(
@@ -252,7 +256,7 @@ describe('auth 密码重置与改密安全边界', () => {
           const store = yield* SessionStoreService
           const epoch = yield* store.getUserEpoch(MEMBER_USER_ID)
           yield* changePassword({
-            currentPassword: 'KeyloConsoleMember!2026',
+            currentPassword: 'LikanugConsoleMember!2026',
             newPassword: 'NewPassword!2026',
             revokeOtherSessions: false,
           })
@@ -376,7 +380,7 @@ describe('auth 密码重置与改密安全边界', () => {
           const db = yield* DbService
           const where = eq(users.id, MEMBER_USER_ID)
           yield* db.use((d) => d.update(users).set({ emailVerified: true }).where(where))
-          yield* updateProfile({ name: '新名字', email: 'member@keylo-console.dev' })
+          yield* updateProfile({ name: '新名字', email: 'member@likanug-console.dev' })
           const readVerified = db.use((d) =>
             d.select({ verified: users.emailVerified }).from(users).where(where),
           )
@@ -493,7 +497,7 @@ describe('auth 密码重置与改密安全边界', () => {
             })
           }
           yield* changePassword({
-            currentPassword: 'KeyloConsoleMember!2026',
+            currentPassword: 'LikanugConsoleMember!2026',
             newPassword: 'UpdatedPass#2026',
             revokeOtherSessions: false,
           })

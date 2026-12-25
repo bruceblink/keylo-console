@@ -6,7 +6,7 @@ import type { AiToolServices } from '#shared/ai-capability-types'
 import { defineCrudAi, defineCrudList } from '#shared/ai-crud'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { hasDepartmentScope } from '#testing/module-availability'
-import { adminContract, buildOffsetPage } from '@keylo-console/contract'
+import { adminContract, buildOffsetPage } from '@likanug-console/contract'
 
 const actor = {
   id: '0195b4e2-0000-7000-8000-000000000601',

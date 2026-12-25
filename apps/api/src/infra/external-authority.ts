@@ -3,14 +3,14 @@ import { Clock, Context, Effect, Layer, Option } from 'effect'
 import { z } from 'zod'
 
 import { appError } from '#shared/errors'
-import { UuidSchema } from '@keylo-console/contract'
+import { UuidSchema } from '@likanug-console/contract'
 import {
   oauthClientResources,
   oauthClients,
   oauthConsents,
   oauthResources,
   sessions,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { AuthService } from './auth.layer.ts'
 import { DbService } from './db.layer.ts'
@@ -19,7 +19,7 @@ import { parseExternalConfig, scopes, type ExternalConfig } from './external-con
 import { SessionStoreService } from './session-store.ts'
 
 export class ExternalAuthority extends Context.Service<ExternalAuthority, ExternalConfig | null>()(
-  '@keylo-console/api/ExternalAuthority',
+  '@likanug-console/api/ExternalAuthority',
 ) {
   static layer(env: AppEnv) {
     return Layer.effect(

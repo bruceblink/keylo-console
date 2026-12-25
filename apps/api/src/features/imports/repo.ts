@@ -33,8 +33,8 @@ import {
   type ListImportIssuesInput,
   type ListImportJobsInput,
   type RecordStatus,
-} from '@keylo-console/contract'
-import { instantToDate } from '@keylo-console/db/columns'
+} from '@likanug-console/contract'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   accounts,
   importJobs,
@@ -45,7 +45,7 @@ import {
   storageDeleteQueue,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { scopeStrategy } from '../../composition/scope-strategy.gen.ts'
 import { type prepareUserProvisioning } from '../users/provisioning.ts'

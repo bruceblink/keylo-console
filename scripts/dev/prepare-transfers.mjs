@@ -44,7 +44,7 @@ function download(name) {
   if (existsSync(local)) {
     return readFileSync(local)
   }
-  if (process.env.KEYLO_CONSOLE_TRANSFERS_OFFLINE === '1') {
+  if (process.env.LIKANUG_CONSOLE_TRANSFERS_OFFLINE === '1') {
     throw new Error('离线目录缺少 ' + local)
   }
   return execFileSync(
@@ -140,7 +140,7 @@ if (process.argv.includes('--pack')) {
       [platform + '-' + excel]: 'libs/excelize/bin/' + platform + '/' + excel,
     })
   }
-  if (!process.env.KEYLO_CONSOLE_CSV_ASSET_DIR) {
+  if (!process.env.LIKANUG_CONSOLE_CSV_ASSET_DIR) {
     prepare('csv', {
       'csv.wasm': 'libs/csv/dist/csv.wasm',
       'csv-worker.mjs': 'libs/csv/dist/csv-worker.mjs',

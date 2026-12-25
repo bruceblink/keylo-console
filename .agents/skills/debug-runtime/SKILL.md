@@ -1,6 +1,6 @@
 ---
 name: debug-runtime
-description: 定位 KeyloConsole 请求错误、超时、断连、异步任务失败和前后端结果不一致。
+description: 定位 LikanugConsole 请求错误、超时、断连、异步任务失败和前后端结果不一致。
 ---
 
 # 运行时排障

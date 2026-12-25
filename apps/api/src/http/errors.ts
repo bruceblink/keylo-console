@@ -1,7 +1,7 @@
 import { type FastifyInstance, type FastifyRequest } from 'fastify'
 
-import { ERROR_CATALOG, formatErrorMessage, type ErrorCode } from '@keylo-console/contract/errors'
-import { type WideEventCollector } from '@keylo-console/runtime'
+import { ERROR_CATALOG, formatErrorMessage, type ErrorCode } from '@likanug-console/contract/errors'
+import { type WideEventCollector } from '@likanug-console/runtime'
 
 import { sendHttpError } from './utils.ts'
 

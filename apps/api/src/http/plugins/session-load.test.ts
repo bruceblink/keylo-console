@@ -20,7 +20,7 @@ import { SseHubService } from '#shared/sse-hub'
 import { ssePlugin } from './sse.plugin.ts'
 
 // 本机手动运行。只接受已迁移、启用 pg_stat_statements 的独立空库，禁止使用日常开发库。
-const provider = process.env.KEYLO_CONSOLE_SESSION_BENCH
+const provider = process.env.LIKANUG_CONSOLE_SESSION_BENCH
 const origin = 'http://localhost:3000'
 
 function percentiles(samples: number[]) {
@@ -102,8 +102,8 @@ it.skipIf(!provider)(
   '本机真实会话负载及 SSE 首轮复核',
   { timeout: 240_000 },
   async ({ skip, signal }) => {
-    const target = URL.parse(process.env.KEYLO_CONSOLE_TEST_POSTGRES_URL ?? '')
-    const redis = URL.parse(process.env.KEYLO_CONSOLE_AUTH_TEST_REDIS_URL ?? '')
+    const target = URL.parse(process.env.LIKANUG_CONSOLE_TEST_POSTGRES_URL ?? '')
+    const redis = URL.parse(process.env.LIKANUG_CONSOLE_AUTH_TEST_REDIS_URL ?? '')
     if (provider !== 'redis' && provider !== 'postgres') {
       return skip('请选择 redis 或 postgres')
     }
@@ -133,7 +133,7 @@ it.skipIf(!provider)(
     const sql = postgres(target.href, { max: 1 })
     cleanup.defer(() => sql.end())
     const [guard] = await sql`SELECT current_database() = 'vl_session_bench'
-    AND pg_try_advisory_lock(hashtext('keylo-console:session-bench')) AS ready`
+    AND pg_try_advisory_lock(hashtext('likanug-console:session-bench')) AS ready`
     if (!guard?.ready) {
       return skip('压测库不匹配或已被占用')
     }

@@ -1,5 +1,5 @@
 import { tupleKey } from '#shared/tuple-key'
-import { UuidSchema, type ApprovalGraph } from '@keylo-console/contract'
+import { UuidSchema, type ApprovalGraph } from '@likanug-console/contract'
 
 type Step = ApprovalGraph['steps'][number]
 type Outcome = ApprovalGraph['transitions'][number]['outcome']

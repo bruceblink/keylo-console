@@ -17,7 +17,7 @@ import {
   type WorkbenchCapabilities,
   type WorkbenchCard,
   type WorkbenchProjection,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const scopes = {
   personal: m.dashboard_workbench_personal,

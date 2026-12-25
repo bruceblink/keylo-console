@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { resolveActiveModules } from '@keylo-console/registry-plugin'
+import { resolveActiveModules } from '@likanug-console/registry-plugin'
 
 import { moduleManifest } from './a2a.module.ts'
 

@@ -18,7 +18,7 @@ describe('dev:lite 无 Docker 轻量开发基础设施', () => {
   const tempDirs: string[] = []
 
   const makeTempDir = async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'keylo-console-dev-lite-'))
+    const dir = await mkdtemp(join(tmpdir(), 'likanug-console-dev-lite-'))
     tempDirs.push(dir)
     return dir
   }
@@ -31,7 +31,7 @@ describe('dev:lite 无 Docker 轻量开发基础设施', () => {
     const empty: Record<string, string | undefined> = {
       APP_PORT: '3100',
       APP_ROLE: 'all',
-      KEYLO_CONSOLE_TRANSFER_BUDGET: 'invalid',
+      LIKANUG_CONSOLE_TRANSFER_BUDGET: 'invalid',
       STATE_PROVIDER: 'postgres',
       HATCHET_PROVIDER: 'real',
       HATCHET_DASHBOARD_URL: 'http://localhost:8888',
@@ -41,7 +41,7 @@ describe('dev:lite 无 Docker 轻量开发基础设施', () => {
     const parsed = parseEnv(empty)
     expect(parsed.NODE_ENV).toBe('development')
     expect(parsed.APP_ROLE).toBe('api')
-    expect(empty.KEYLO_CONSOLE_TRANSFER_BUDGET).toBeUndefined()
+    expect(empty.LIKANUG_CONSOLE_TRANSFER_BUDGET).toBeUndefined()
     expect(parsed.STATE_PROVIDER).toBe('redis')
     expect(parsed.APP_PORT).toBe(3100)
     expect(parsed.CAPTCHA_PROVIDER).toBe('stub')
@@ -58,12 +58,12 @@ describe('dev:lite 无 Docker 轻量开发基础设施', () => {
       NODE_ENV: 'production',
       APP_PUBLIC_URL: 'https://api.example.com',
       ADMIN_ORIGIN: 'https://admin.example.com',
-      DATABASE_URL: 'postgres://app:pass@db.example.com:5432/keylo-console',
+      DATABASE_URL: 'postgres://app:pass@db.example.com:5432/likanug-console',
       REDIS_URL: 'redis://redis.example.com:6379/0',
       BETTER_AUTH_SECRET: 'prod-only-super-secret-value-at-least-32-chars',
       BETTER_AUTH_URL: 'https://api.example.com',
       S3_ENDPOINT: 'https://s3.example.com',
-      S3_BUCKET: 'keylo-console-prod',
+      S3_BUCKET: 'likanug-console-prod',
       S3_ACCESS_KEY_ID: 'ak',
       S3_SECRET_ACCESS_KEY: 'sk',
       CAPTCHA_PROVIDER: 'cap',

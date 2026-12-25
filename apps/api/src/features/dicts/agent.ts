@@ -1,5 +1,5 @@
 import { defineAgentQuery } from '#shared/agent-query'
-import { DictTypeSchema } from '@keylo-console/contract'
+import { DictTypeSchema } from '@likanug-console/contract'
 
 import { exactDictQuery } from './queries.ts'
 

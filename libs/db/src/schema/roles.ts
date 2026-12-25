@@ -1,8 +1,8 @@
 import { isNull, sql } from 'drizzle-orm'
 import { boolean, index, jsonb, pgTable, text, uniqueIndex } from 'drizzle-orm/pg-core'
 
-import type { RoleScopeOverride } from '@keylo-console/contract'
-import { type Permission } from '@keylo-console/contract/permissions'
+import type { RoleScopeOverride } from '@likanug-console/contract'
+import { type Permission } from '@likanug-console/contract/permissions'
 
 import { baseColumns, softDeleteColumns } from '../columns.ts'
 import { dataScopeTypeEnum, recordStatusEnum } from './enums.ts'

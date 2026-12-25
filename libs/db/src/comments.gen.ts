@@ -1,4 +1,4 @@
-// 此文件由 @keylo-console/registry-plugin 自动生成，请勿手动修改。
+// 此文件由 @likanug-console/registry-plugin 自动生成，请勿手动修改。
 
 import { aiComments } from './schema/ai.comments.ts'
 import { approvalNotificationsComments } from './schema/approvals-notifications.comments.ts'

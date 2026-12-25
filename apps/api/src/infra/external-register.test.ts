@@ -4,7 +4,7 @@ import { Effect } from 'effect'
 import { afterAll, beforeAll } from 'vitest'
 
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { instantToDate } from '@keylo-console/db/columns'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   jwks,
   oauthClientResources,
@@ -13,7 +13,7 @@ import {
   oauthResources,
   sessions,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { DbService } from './db.layer.ts'
 import {

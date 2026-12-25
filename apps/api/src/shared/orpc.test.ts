@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 import { mapPgError } from '#infra/db.layer'
 import { requireAuthMiddleware, type AppRouterContext } from '#shared/router-context'
-import { createWideEventCollector, type WideEventCollector } from '@keylo-console/runtime'
+import { createWideEventCollector, type WideEventCollector } from '@likanug-console/runtime'
 
 import { appError, type AppError } from './errors.ts'
 import { createOrpcEffectContextFromBase, handlerGen } from './orpc.ts'
@@ -13,7 +13,7 @@ import { CurrentActor, type AuthenticatedUser } from './request-context.ts'
 
 const USER: AuthenticatedUser = {
   id: '0195b4e2-0000-7000-8000-000000000301',
-  email: 'orpc-wrap-probe@keylo-console.dev',
+  email: 'orpc-wrap-probe@likanug-console.dev',
   name: '宽事件探针',
   departmentId: null,
   isSuperAdmin: false,

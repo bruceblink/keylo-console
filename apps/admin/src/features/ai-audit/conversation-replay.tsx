@@ -10,7 +10,7 @@ import { m } from '@/paraglide/messages.js'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 
-import { AiMessageTextPartSchema, AiStoredToolPartSchema } from '@keylo-console/contract'
+import { AiMessageTextPartSchema, AiStoredToolPartSchema } from '@likanug-console/contract'
 
 import { AuditExecutionCard, AuditLogLinks } from './audit-execution'
 

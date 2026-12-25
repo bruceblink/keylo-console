@@ -7,7 +7,7 @@ import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useEffectEvent, useLayoutEffect, useRef } from 'react'
 import { toast } from 'sonner'
 
-import { DictHandoffSchema, OpenHandoffSchema } from '@keylo-console/contract'
+import { DictHandoffSchema, OpenHandoffSchema } from '@likanug-console/contract'
 
 export function useExternalHandoff(page: DictRunPage) {
   const href = useLocation({ select: (l) => l.href })

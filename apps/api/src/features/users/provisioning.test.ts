@@ -10,13 +10,13 @@ it.effect('开户准备规范化账号并生成可由登录校验的凭据哈希
     const password = '  InitialPass#123  '
     const { user, credential } = yield* prepareUserProvisioning({
       username: '  New.User  ',
-      email: '  NEW.User@keylo-console.dev  ',
+      email: '  NEW.User@likanug-console.dev  ',
       password,
     })
     assert.deepEqual(user, {
       username: 'new.user',
       displayUsername: 'new.user',
-      email: 'new.user@keylo-console.dev',
+      email: 'new.user@likanug-console.dev',
       isSuperAdmin: false,
       mustChangePassword: true,
       emailVerified: false,

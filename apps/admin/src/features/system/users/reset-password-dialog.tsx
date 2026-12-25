@@ -17,7 +17,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 
-import type { AdminUser } from '@keylo-console/contract'
+import type { AdminUser } from '@likanug-console/contract'
 
 import { PasswordActions } from './password-field'
 

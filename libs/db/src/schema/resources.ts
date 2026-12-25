@@ -11,7 +11,7 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core'
 
-import type { ResourcePurpose } from '@keylo-console/contract/enums'
+import type { ResourcePurpose } from '@likanug-console/contract/enums'
 
 import { baseColumns, pgInstantNow, softDeleteColumns, uuidV7PrimaryKey } from '../columns.ts'
 import { users } from './auth.ts'

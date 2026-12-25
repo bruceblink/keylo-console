@@ -10,7 +10,7 @@ import { expect, it } from 'vitest'
 import { loadAuthenticatedContractNames } from './oxlint-verluma-plugin.mjs'
 
 async function lintDiagnostics(filename, examples) {
-  const dir = await mkdtemp(join(tmpdir(), 'keylo-console-lint-'))
+  const dir = await mkdtemp(join(tmpdir(), 'likanug-console-lint-'))
   const file = join(dir, filename)
   try {
     await mkdir(dirname(file), { recursive: true })
@@ -46,7 +46,7 @@ function expectedDiagnostics(examples) {
 }
 
 it('项目 lint 拦截静默吞错和原样重抛，允许恢复、诊断和有理由的单行例外', async () => {
-  const emptyCatch = 'keylo-console(no-empty-catch)'
+  const emptyCatch = 'likanug-console(no-empty-catch)'
   const examples = [
     ['export function probe(run, report, promise, fallback, method) {'],
     ['try { run() } catch {}', emptyCatch],
@@ -63,7 +63,7 @@ it('项目 lint 拦截静默吞错和原样重抛，允许恢复、诊断和有�
     ['promise.catch(() => fallback)'],
     ['promise.catch((error) => void report(error))'],
     ['promise[method](() => undefined)'],
-    ['// oxlint-disable-next-line keylo-console/no-empty-catch -- 上层另行观察同一个 Promise。'],
+    ['// oxlint-disable-next-line likanug-console/no-empty-catch -- 上层另行观察同一个 Promise。'],
     ['promise.catch(() => undefined)'],
     ['}'],
   ]
@@ -71,10 +71,10 @@ it('项目 lint 拦截静默吞错和原样重抛，允许恢复、诊断和有�
 })
 
 it('项目 lint 拦截缺少有效 where 写法的 Drizzle 更新和删除', async () => {
-  const missingWhere = 'keylo-console(require-drizzle-write-where)'
+  const missingWhere = 'likanug-console(require-drizzle-write-where)'
   const examples = [
     ['import { drizzle as connect } from "drizzle-orm/postgres-js"'],
-    ['import { users } from "@keylo-console/db/schema"'],
+    ['import { users } from "@likanug-console/db/schema"'],
     ['import { DbService, type DbServiceShape } from "#infra/db.layer"'],
     ['import type { PgAsyncDatabase as SeedDb } from "drizzle-orm/pg-core"'],
     ['export function* probe(client, predicate, patch, subquery) {'],
@@ -97,7 +97,9 @@ it('项目 lint 拦截缺少有效 where 写法的 Drizzle 更新和删除', asy
     ['const items = new Set([users])'],
     ['items.delete(users)'],
     ['yield caches.delete("preview")'],
-    ['// oxlint-disable-next-line keylo-console/require-drizzle-write-where -- 清空一次性测试表。'],
+    [
+      '// oxlint-disable-next-line likanug-console/require-drizzle-write-where -- 清空一次性测试表。',
+    ],
     ['yield db.delete(users)'],
     ['}'],
     [
@@ -113,9 +115,9 @@ it('项目 lint 拦截缺少有效 where 写法的 Drizzle 更新和删除', asy
 })
 
 it('项目 lint 拦截宽泛 HTTP 错误状态码断言、缺失 S3 校验和策略与原始 CORS origin', async () => {
-  const broadStatus = 'keylo-console(no-broad-error-status-assert)'
-  const s3Checksum = 'keylo-console(require-s3-checksum-policy)'
-  const rawCors = 'keylo-console(no-raw-cors-origin)'
+  const broadStatus = 'likanug-console(no-broad-error-status-assert)'
+  const s3Checksum = 'likanug-console(require-s3-checksum-policy)'
+  const rawCors = 'likanug-console(no-raw-cors-origin)'
   const examples = [
     ['export function probe(expect, res, S3Client, app, fastifyCors, options, normalizeOrigin) {'],
     ['expect(res.statusCode).toBeGreaterThanOrEqual(400)', broadStatus],
@@ -134,17 +136,17 @@ it('项目 lint 拦截宽泛 HTTP 错误状态码断言、缺失 S3 校验和策
 it.each(['apps/api/src/feature/worker.ts', 'apps/admin/src/api/worker.ts'])(
   '%s 禁止导入表格包和跨包相对路径、子路径与间接导出',
   async (filename) => {
-    const boundary = 'keylo-console(spreadsheet-boundaries)'
+    const boundary = 'likanug-console(spreadsheet-boundaries)'
     const examples = [
-      ['export { readRows } from "@keylo-console/excelize"', boundary],
-      ['export * from "@keylo-console/csv"', boundary],
-      ['export type { ExcelizeLimits } from "@keylo-console/excelize/src/index.ts"', boundary],
-      ['export const worker = () => import(`@keylo-console/csv/src/index.ts`)', boundary],
-      ['export const csv = require("@keylo-console/csv")', boundary],
-      ['export import engine = require("@keylo-console/excelize")', boundary],
-      ['import "../../../../node_modules/@keylo-console/csv/src/index.ts"', boundary],
+      ['export { readRows } from "@likanug-console/excelize"', boundary],
+      ['export * from "@likanug-console/csv"', boundary],
+      ['export type { ExcelizeLimits } from "@likanug-console/excelize/src/index.ts"', boundary],
+      ['export const worker = () => import(`@likanug-console/csv/src/index.ts`)', boundary],
+      ['export const csv = require("@likanug-console/csv")', boundary],
+      ['export import engine = require("@likanug-console/excelize")', boundary],
+      ['import "../../../../node_modules/@likanug-console/csv/src/index.ts"', boundary],
       [
-        'export type Csv = import("@keylo-console/csv").CsvPool',
+        'export type Csv = import("@likanug-console/csv").CsvPool',
         ['typescript(consistent-type-imports)', boundary],
       ],
       ['import "../../../../libs/excelize/src/index.ts"', boundary],
@@ -155,11 +157,11 @@ it.each(['apps/api/src/feature/worker.ts', 'apps/admin/src/api/worker.ts'])(
 )
 
 it('表格包内部仅允许依赖自身与 Node 内置模块', async () => {
-  const boundary = 'keylo-console(spreadsheet-boundaries)'
+  const boundary = 'likanug-console(spreadsheet-boundaries)'
   const examples = [
     ['import "node:stream"'],
     ['import "./protocol.ts"'],
-    ['import "@keylo-console/csv"', boundary],
+    ['import "@likanug-console/csv"', boundary],
     ['import "../../contract/src/index.ts"', boundary],
     ['import "effect"', boundary],
   ]
@@ -173,25 +175,25 @@ it.each([
   ['libs/csv/scripts/build.mjs', 'excelize'],
   ['libs/csv/experiment/stream.mjs', 'excelize'],
 ])('%s 允许构建工具和同包入口，拒绝跨包引用', async (filename, other) => {
-  const boundary = 'keylo-console(spreadsheet-boundaries)'
+  const boundary = 'likanug-console(spreadsheet-boundaries)'
   const examples = [
     ['import "node:stream"'],
     ['import "vite-plus/pack"'],
     ['import "../src/index.ts"'],
     ['import "../../contract/src/index.ts"', boundary],
-    [`import "@keylo-console/${other}"`, boundary],
+    [`import "@likanug-console/${other}"`, boundary],
     [`import "../../${other}/src/index.ts"`, boundary],
   ]
   expect(await lintDiagnostics(filename, examples)).toEqual(expectedDiagnostics(examples))
 })
 
 it('XLSX 三入口和导入别名均检查显式预算，禁止只传业务行数', async () => {
-  const limitsRule = 'keylo-console(require-spreadsheet-limits)'
-  const boundary = 'keylo-console(spreadsheet-boundaries)'
+  const limitsRule = 'likanug-console(require-spreadsheet-limits)'
+  const boundary = 'likanug-console(spreadsheet-boundaries)'
   const examples = [
-    ['import { readRows as scan, writeRows, inspectWorkbook } from "@keylo-console/excelize"'],
-    ['import "@keylo-console/csv"', boundary],
-    ['import "@keylo-console/excelize/internal"', boundary],
+    ['import { readRows as scan, writeRows, inspectWorkbook } from "@likanug-console/excelize"'],
+    ['import "@likanug-console/csv"', boundary],
+    ['import "@likanug-console/excelize/internal"', boundary],
     ['import "../../../../libs/excelize/src/index.ts"', boundary],
     ['export function probe(source,limits,signal,config) {'],
     ['scan(source)', limitsRule],
@@ -214,12 +216,12 @@ it('XLSX 三入口和导入别名均检查显式预算，禁止只传业务行�
 })
 
 it('CSV 读写必须携带安全预算，允许无业务行数限制', async () => {
-  const limitsRule = 'keylo-console(require-spreadsheet-limits)'
-  const boundary = 'keylo-console(spreadsheet-boundaries)'
+  const limitsRule = 'likanug-console(require-spreadsheet-limits)'
+  const boundary = 'likanug-console(spreadsheet-boundaries)'
   const examples = [
-    ['import { createCsvPool } from "@keylo-console/csv"'],
-    ['import "@keylo-console/excelize"', boundary],
-    ['import "@keylo-console/csv/unsafe"', boundary],
+    ['import { createCsvPool } from "@likanug-console/csv"'],
+    ['import "@likanug-console/excelize"', boundary],
+    ['import "@likanug-console/csv/unsafe"', boundary],
     ['export function probe(headers,source,signal,timeoutMs,limits,policy,csvOptions) {'],
     ['const pool = createCsvPool()'],
     ['pool.readCsv(source)', limitsRule],
@@ -242,7 +244,7 @@ it('CSV 读写必须携带安全预算，允许无业务行数限制', async () 
 })
 
 it('契约作用域缺失、语法损坏或无法识别认证类别时中止门禁', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'keylo-console-scopes-'))
+  const dir = await mkdtemp(join(tmpdir(), 'likanug-console-scopes-'))
   const file = join(dir, 'scopes.ts')
   try {
     expect(() => loadAuthenticatedContractNames(file)).toThrow(/ENOENT/)
@@ -274,7 +276,7 @@ it('契约作用域缺失、语法损坏或无法识别认证类别时中止门�
 })
 
 it('受保护契约的实现器必须挂认证中间件', async () => {
-  const missingAuth = 'keylo-console(require-auth-middleware-on-router)'
+  const missingAuth = 'likanug-console(require-auth-middleware-on-router)'
   const examples = [
     [
       'export function probe(implement, adminContract, clientContract, publicContract, requireAuthMiddleware, middleware) {',
@@ -293,10 +295,10 @@ it('受保护契约的实现器必须挂认证中间件', async () => {
 })
 
 it('Effect lint 拦截吞 Defect、生成器 try、Cause 序列化与嵌套运行时', async () => {
-  const promiseIgnore = 'keylo-console(no-promise-ignore)'
-  const tryInGen = 'keylo-console(no-try-in-effect-gen)'
-  const stringCause = 'keylo-console(no-string-cause)'
-  const nestedRun = 'keylo-console(no-nested-run-promise)'
+  const promiseIgnore = 'likanug-console(no-promise-ignore)'
+  const tryInGen = 'likanug-console(no-try-in-effect-gen)'
+  const stringCause = 'likanug-console(no-string-cause)'
+  const nestedRun = 'likanug-console(no-nested-run-promise)'
   const examples = [
     ["import { Cause, Effect } from 'effect'"],
     ['export function probe(run, effect, exit, error, runtime) {'],
@@ -324,11 +326,14 @@ it('Effect lint 拦截吞 Defect、生成器 try、Cause 序列化与嵌套运�
 })
 
 it('业务代码拒绝虚构记录、无理由忽略失败和事务内直接外发', async () => {
-  const fake = 'keylo-console(no-fabricated-record)'
-  const io = 'keylo-console(no-transaction-io)'
-  const reason = 'keylo-console(require-ignore-reason)'
+  const fake = 'likanug-console(no-fabricated-record)'
+  const io = 'likanug-console(no-transaction-io)'
+  const reason = 'likanug-console(require-ignore-reason)'
   const examples = [
-    ['export const example = "2025-01-01T00:00:00.000Z"', 'keylo-console(no-hardcoded-timestamp)'],
+    [
+      'export const example = "2025-01-01T00:00:00.000Z"',
+      'likanug-console(no-hardcoded-timestamp)',
+    ],
     [
       "export function guard(row) { if (row.kind === 'a') { return 1 } if (row.kind === 'b') { return 2 } return 0 }",
     ],
@@ -354,7 +359,7 @@ it('业务代码拒绝虚构记录、无理由忽略失败和事务内直接外�
 })
 
 it('任务状态写入同时检查旧状态、返回行及结果消费', async () => {
-  const rule = 'keylo-console(require-job-transition)'
+  const rule = 'likanug-console(require-job-transition)'
   const update = "db.update(syncJobs).set({status:'done'})"
   const guard = "eq(syncJobs.status,'running')"
   const examples = [
@@ -373,7 +378,7 @@ it('任务状态写入同时检查旧状态、返回行及结果消费', async (
 })
 
 it('纯逻辑禁止经相对路径、动态导入或全局函数直接执行副作用', async () => {
-  const rule = 'keylo-console(no-io-in-logic)'
+  const rule = 'likanug-console(no-io-in-logic)'
   const examples = [
     ["import { client } from '../../infra/redis.layer.ts'", rule],
     ["export const load = () => import('./repo.ts')", rule],
@@ -387,7 +392,7 @@ it('纯逻辑禁止经相对路径、动态导入或全局函数直接执行副�
 })
 
 it('仅拦截弹窗和抽屉内的默认聚焦，允许普通页面聚焦和展示固定时间', async () => {
-  const rule = 'keylo-console(no-default-focus)'
+  const rule = 'likanug-console(no-default-focus)'
   const examples = [
     ['export const form = <input autoFocus />'],
     ['export const text = "2025-01-01T00:00:00.000Z"'],

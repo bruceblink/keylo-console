@@ -27,7 +27,7 @@ import {
   type ImportJob,
   type ImportJobStatus,
   type ImportJobType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   IMPORT_JOB_TYPE_LABELS,

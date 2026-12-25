@@ -31,10 +31,10 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: keylo-console_test
+          POSTGRES_DB: likanug-console_test
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U postgres -d keylo-console_test"
+          --health-cmd "pg_isready -U postgres -d likanug-console_test"
           --health-interval 5s --health-timeout 3s --health-retries 10
       redis:
         image: valkey/valkey:8.1-alpine
@@ -75,7 +75,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/dev/ci.mjs "$RUNNER_TEMP/changes" >> "$GITHUB_OUTPUT"
       - name: 检查数据库结构变更是否已生成迁移
-        run: pnpm --filter @keylo-console/db db:check-migrations
+        run: pnpm --filter @likanug-console/db db:check-migrations
       - name: 准备固定版本的打印资源
         if: steps.plan.outputs.pdf != 'false'
         run: pnpm build:printing
@@ -95,21 +95,21 @@ jobs:
           if [[ "$NATIVE_TESTS" == false ]]; then
             pnpm build:transfers
           else
-            pnpm --filter @keylo-console/excelize test
+            pnpm --filter @likanug-console/excelize test
             cargo test --locked --manifest-path libs/csv/rust/Cargo.toml
-            pnpm --filter @keylo-console/csv build
+            pnpm --filter @likanug-console/csv build
           fi
       - name: 离线生成样例，逐页校验中文、金额、书签与条码
         if: steps.plan.outputs.pdf != 'false'
         run: |
           python3 -m venv "$RUNNER_TEMP/pdf-tests"
           "$RUNNER_TEMP/pdf-tests/bin/pip" install pymupdf==1.28.2 pillow==13.0.0 zxing-cpp==3.2.2
-          pnpm --filter @keylo-console/api printing:examples --all
+          pnpm --filter @likanug-console/api printing:examples --all
           "$RUNNER_TEMP/pdf-tests/bin/python" apps/api/src/features/printing/examples/check.py
       - name: 初始化并发测试数据库
         env:
-          DATABASE_MIGRATE_URL: postgres://postgres:postgres@127.0.0.1:5432/keylo-console_test
-        run: pnpm --filter @keylo-console/db db:migrate
+          DATABASE_MIGRATE_URL: postgres://postgres:postgres@127.0.0.1:5432/likanug-console_test
+        run: pnpm --filter @likanug-console/db db:migrate
       - run: pnpm check:static
       - run: pnpm agent:check
         if: steps.plan.outputs.tools != 'false'
@@ -128,19 +128,19 @@ jobs:
         if: steps.plan.outputs.units != 'false'
         env:
           VITEST_MAX_WORKERS: '2'
-          KEYLO_CONSOLE_TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/keylo-console_test
-          KEYLO_CONSOLE_AUTH_TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/keylo-console_test
-          KEYLO_CONSOLE_TEST_REDIS_URL: redis://127.0.0.1:6379/0
-          KEYLO_CONSOLE_AUTH_TEST_REDIS_URL: redis://127.0.0.1:6379/0
-          KEYLO_CONSOLE_AI_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+          LIKANUG_CONSOLE_TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/likanug-console_test
+          LIKANUG_CONSOLE_AUTH_TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/likanug-console_test
+          LIKANUG_CONSOLE_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+          LIKANUG_CONSOLE_AUTH_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+          LIKANUG_CONSOLE_AI_TEST_REDIS_URL: redis://127.0.0.1:6379/0
         run: |
           if [[ "$GITHUB_EVENT_NAME" == pull_request && -f scripts/template/test-scopes.mjs ]]; then
             pnpm test:scope --name-status0 "$RUNNER_TEMP/changes"
           else
             pnpm test
           fi
-      - run: pnpm --filter @keylo-console/db db:check-ddl
-      - run: pnpm --filter @keylo-console/authz authz:validate
+      - run: pnpm --filter @likanug-console/db db:check-ddl
+      - run: pnpm --filter @likanug-console/authz authz:validate
       - name: 运行本地 verify 选中的管理台浏览器和端到端测试
         if: github.event_name == 'pull_request'
         env:
@@ -149,23 +149,23 @@ jobs:
       - name: 验证生产镜像入口与静态资源
         if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         run: |
-          docker build -t keylo-console-api:ci .
-          docker run --rm --network none keylo-console-api:ci node --input-type=module -e "await import('./apps/api/dist/migrate.js'); await import('./apps/api/dist/server.js'); await import('./apps/api/dist/worker.js')"
-          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --workdir /tmp keylo-console-api:ci sh -ec '
+          docker build -t likanug-console-api:ci .
+          docker run --rm --network none likanug-console-api:ci node --input-type=module -e "await import('./apps/api/dist/migrate.js'); await import('./apps/api/dist/server.js'); await import('./apps/api/dist/worker.js')"
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --workdir /tmp likanug-console-api:ci sh -ec '
             test "$(id -u)" != 0 && test -w /tmp && test -x "$EXCELIZE_BIN_PATH"
-            test -s "$KEYLO_CONSOLE_CSV_ASSET_DIR/csv-worker.mjs" && test -s "$KEYLO_CONSOLE_CSV_ASSET_DIR/csv.wasm"
+            test -s "$LIKANUG_CONSOLE_CSV_ASSET_DIR/csv-worker.mjs" && test -s "$LIKANUG_CONSOLE_CSV_ASSET_DIR/csv.wasm"
             node --input-type=module -e "await import(\"/app/apps/api/dist/server.js\"); await import(\"/app/apps/api/dist/worker.js\")"
           '
-          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --workdir /tmp keylo-console-api:ci node /app/apps/api/dist/printing-check.js
-          node scripts/docker/smoke-api.ts keylo-console-api:ci
-          docker build -f apps/admin/Dockerfile -t keylo-console-admin:ci .
-          docker run --rm --network none keylo-console-admin:ci sh -ec 'nginx -t && test -s /usr/share/nginx/html/images/login-glass.webp && test -s /usr/share/nginx/html/third-party-notices.txt'
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --workdir /tmp likanug-console-api:ci node /app/apps/api/dist/printing-check.js
+          node scripts/docker/smoke-api.ts likanug-console-api:ci
+          docker build -f apps/admin/Dockerfile -t likanug-console-admin:ci .
+          docker run --rm --network none likanug-console-admin:ci sh -ec 'nginx -t && test -s /usr/share/nginx/html/images/login-glass.webp && test -s /usr/share/nginx/html/third-party-notices.txt'
       - name: 从空卷安装并验证状态、对象存储、离线包和冷恢复
         if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         run: |
           browser=()
           if [ -d apps/api/src/features/ops ] && [ -d apps/api/src/features/exports ] && [ -d apps/api/src/features/imports ] && [ -d apps/api/src/features/departments ] && [ -d apps/api/src/features/approvals ]; then
-            pnpm --filter @keylo-console/admin exec playwright install --with-deps --no-shell chromium
+            pnpm --filter @likanug-console/admin exec playwright install --with-deps --no-shell chromium
             browser=(--browser)
           fi
           node scripts/deploy/verify.mjs --state redis --storage external --offline --recovery "${browser[@]}"

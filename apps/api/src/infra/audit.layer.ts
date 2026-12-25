@@ -4,8 +4,8 @@ import type { IsUnion } from 'type-fest'
 import { type AppError } from '#shared/errors'
 import { CurrentRequestContext, type AuthenticatedUser } from '#shared/request-context'
 import { requireReturningRow } from '#shared/sql-filters'
-import type { AuditEvent, AuditResource } from '@keylo-console/db'
-import { auditLogs } from '@keylo-console/db/schema'
+import type { AuditEvent, AuditResource } from '@likanug-console/db'
+import { auditLogs } from '@likanug-console/db/schema'
 
 import { DbService } from './db.layer.ts'
 import { LogDrainService } from './log-drain.layer.ts'
@@ -30,7 +30,7 @@ export function withAuditActor(actor: AuthenticatedUser) {
 
 /** 每个工具执行作用域持有独立收集器，调用方在同一事务内持久化关联。 */
 export const CurrentAuditLogCollector = Context.Reference<string[] | undefined>(
-  '@keylo-console/api/CurrentAuditLogCollector',
+  '@likanug-console/api/CurrentAuditLogCollector',
   { defaultValue: () => undefined },
 )
 
@@ -43,7 +43,7 @@ export interface AuditServiceShape {
 }
 
 export class AuditService extends Context.Service<AuditService, AuditServiceShape>()(
-  '@keylo-console/api/AuditService',
+  '@likanug-console/api/AuditService',
 ) {
   static readonly layerLive = Layer.effect(
     AuditService,

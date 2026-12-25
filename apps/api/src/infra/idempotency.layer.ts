@@ -6,8 +6,8 @@ import { configure } from 'safe-stable-stringify'
 
 import { appError, type AppError } from '#shared/errors'
 import { CurrentRequestContext } from '#shared/request-context'
-import { idempotencyKeys, type IdempotencyStatus } from '@keylo-console/db/schema'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+import { idempotencyKeys, type IdempotencyStatus } from '@likanug-console/db/schema'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import { DbService } from './db.layer.ts'
 
@@ -84,7 +84,7 @@ function computeRequestHashEffect(payload: unknown): Effect.Effect<string, AppEr
 export class IdempotencyService extends Context.Service<
   IdempotencyService,
   IdempotencyServiceShape
->()('@keylo-console/api/IdempotencyService') {
+>()('@likanug-console/api/IdempotencyService') {
   static readonly layer = Layer.effect(
     IdempotencyService,
     Effect.gen(function* () {

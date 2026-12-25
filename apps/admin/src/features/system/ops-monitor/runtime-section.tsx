@@ -10,7 +10,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Activity, Cpu, MemoryStick, RadioTower, Server } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 
-import { type OpsHealthProbe } from '@keylo-console/contract'
+import { type OpsHealthProbe } from '@likanug-console/contract'
 
 import { clampPercent, formatBytesMb, formatDuration, formatMs, formatPercent } from './ops-format'
 import { PROBE_STATUS_META } from './ops-meta'

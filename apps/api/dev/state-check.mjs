@@ -13,7 +13,7 @@ import { parseArgs, promisify } from 'node:util'
 import { Clock, Context, Effect, Exit, Layer, Scope } from 'effect'
 import postgres from 'postgres'
 
-import { migratePostgres } from '@keylo-console/db/migrate'
+import { migratePostgres } from '@likanug-console/db/migrate'
 
 import { DbService } from '../src/infra/db.layer.ts'
 import { postgresStateLayer, stateOperation } from '../src/infra/postgres-state.ts'
@@ -280,7 +280,7 @@ async function load(a, b) {
   report('load')
   const [stats] =
     await a.sql`select pg_wal_lsn_diff(pg_current_wal_lsn(),${startLsn}::pg_lsn)::bigint as wal_bytes,
-    (select count(*) from pg_stat_activity where application_name='keylo-console-state') as state_connections,
+    (select count(*) from pg_stat_activity where application_name='likanug-console-state') as state_connections,
     (select sum(n_dead_tup) from pg_stat_user_tables where relname like 'state_%') as estimated_dead_tuples`
   output({ phase: 'postgres', ...stats })
   if (errors > 0) {

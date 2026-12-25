@@ -19,7 +19,7 @@ import {
   adminContract,
   ListDictTypesInputSchema,
   UpdateDictItemInputSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { canCreateDictItemForAiProposal, getDictItemForAiProposal } from './ai.service.ts'
 import {

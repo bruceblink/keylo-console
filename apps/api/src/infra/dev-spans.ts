@@ -1,7 +1,7 @@
 import { SpanKind } from '@opentelemetry/api'
 import type { ReadableSpan } from '@opentelemetry/sdk-trace'
 
-import { CONTRACT_SCOPE_ENTRIES } from '@keylo-console/contract'
+import { CONTRACT_SCOPE_ENTRIES } from '@likanug-console/contract'
 
 import { projectSpan } from './otel-redaction.ts'
 
@@ -77,7 +77,7 @@ function sqlName(query: string) {
 }
 
 function devSpanName(span: ReadableSpan) {
-  if (span.kind === SpanKind.SERVER && span.attributes['keylo-console.request_id']) {
+  if (span.kind === SpanKind.SERVER && span.attributes['likanug-console.request_id']) {
     // HTTP 入口已按方法和路由模板命名，绝不取 url.path。
     return span.name
   }

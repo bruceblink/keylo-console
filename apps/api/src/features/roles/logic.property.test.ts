@@ -1,7 +1,7 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 
-import { ALL_PERMISSIONS, DataScopeTypeSchema } from '@keylo-console/contract'
+import { ALL_PERMISSIONS, DataScopeTypeSchema } from '@likanug-console/contract'
 
 import {
   evaluateSystemRoleUpdate,

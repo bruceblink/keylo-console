@@ -16,9 +16,9 @@ import { CurrentActor } from '#shared/request-context'
 import { resolveWorkspacePath } from '#shared/workspace-path'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub } from '#testing/stubs/index'
-import { AdminUserSchema } from '@keylo-console/contract'
-import { roles, userRoles, users } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { AdminUserSchema } from '@likanug-console/contract'
+import { roles, userRoles, users } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { diagnoseAccess, getUserById, updateUser } from './service.ts'
 

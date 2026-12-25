@@ -185,7 +185,7 @@ function clampInt(value: number, min: number, max: number): number {
  * - `createChallenge` -> `redeemChallenge` -> `verifyToken` 三步一次性消费，`keepToken: false` 阻断重放。
  */
 export class CaptchaService extends Context.Service<CaptchaService, CaptchaServiceShape>()(
-  '@keylo-console/api/CaptchaService',
+  '@likanug-console/api/CaptchaService',
 ) {
   static layerCap(options: CaptchaLayerOptions = {}) {
     const challengeCount = clampInt(

@@ -54,7 +54,7 @@ const testBudget = {
   maxRuns: 4,
 }
 export function deploymentBudget() {
-  const raw = process.env['KEYLO_CONSOLE_TRANSFER_BUDGET']
+  const raw = process.env['LIKANUG_CONSOLE_TRANSFER_BUDGET']
   if (!raw) {
     return process.env['NODE_ENV'] === 'test' ? budget.parse(testBudget) : undefined
   }
@@ -63,7 +63,7 @@ export function deploymentBudget() {
   try {
     value = JSON.parse(raw)
   } catch {
-    throw new Error('KEYLO_CONSOLE_TRANSFER_BUDGET 需要有效的 JSON')
+    throw new Error('LIKANUG_CONSOLE_TRANSFER_BUDGET 需要有效的 JSON')
   }
   const parsed = budget.safeParse(value)
   if (
@@ -72,7 +72,7 @@ export function deploymentBudget() {
     parsed.data.slotCost > slots ||
     parsed.data.maxProcesses < Math.floor(slots / parsed.data.slotCost)
   ) {
-    throw new Error('KEYLO_CONSOLE_TRANSFER_BUDGET 表格处理预算无效')
+    throw new Error('LIKANUG_CONSOLE_TRANSFER_BUDGET 表格处理预算无效')
   }
   return parsed.data
 }
@@ -87,7 +87,7 @@ export const transferPolicy = (kind: Scope) =>
     const config = deploymentBudget()
     if (!config) {
       return appError('INTERNAL_SERVER_ERROR', undefined, {
-        message: '文件任务未启用，请配置 KEYLO_CONSOLE_TRANSFER_BUDGET',
+        message: '文件任务未启用，请配置 LIKANUG_CONSOLE_TRANSFER_BUDGET',
         why: '缺少文件任务安全预算',
         retryable: false,
       })

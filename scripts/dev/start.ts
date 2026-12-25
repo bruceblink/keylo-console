@@ -28,7 +28,7 @@ export async function resetLiteDataDir(source: NodeJS.ProcessEnv) {
     throw new Error('禁止在 NODE_ENV=production 或 APP_ROLE=worker 下重置 dev:lite 数据')
   }
   // API 由 vp 在 apps/api 下启动，重置与启动要使用同一个相对路径基准。
-  const configured = source.KEYLO_CONSOLE_DEV_LITE_DIR?.trim()
+  const configured = source.LIKANUG_CONSOLE_DEV_LITE_DIR?.trim()
   const dir = configured
     ? resolve(workspace, 'apps/api', configured)
     : join(workspace, '.cache/dev-lite')
@@ -53,10 +53,10 @@ export async function resetLiteDataDir(source: NodeJS.ProcessEnv) {
   if (readdirSync(root).length === 0) {
     return root
   }
-  const marker = join(root, '.keylo-console-dev-lite')
+  const marker = join(root, '.likanug-console-dev-lite')
   if (!lstatSync(marker, { throwIfNoEntry: false })?.isFile()) {
     throw new Error(
-      `拒绝重置非空目录：${root}。请确认仅用于 dev:lite 后手动创建 .keylo-console-dev-lite 标记文件`,
+      `拒绝重置非空目录：${root}。请确认仅用于 dev:lite 后手动创建 .likanug-console-dev-lite 标记文件`,
     )
   }
   // 先检查所有子目录，再清理，保留标记与无关文件。
@@ -79,7 +79,7 @@ export async function resetLiteDataDir(source: NodeJS.ProcessEnv) {
 /** `dev:lite [api|all] [--reset] [-- 其他参数]`：子目标与重置标记不进 vp 的转发参数。 */
 function parseLiteArgs(rawArgs: string[]) {
   const args = []
-  let reset = process.env.KEYLO_CONSOLE_DEV_LITE_RESET === '1'
+  let reset = process.env.LIKANUG_CONSOLE_DEV_LITE_RESET === '1'
   let target: 'all' | 'api' = 'all'
   for (const arg of rawArgs) {
     if (arg === '--reset') {
@@ -107,7 +107,7 @@ const start = Effect.gen(function* () {
   trace 追踪ID             查看本次会话摘要与调用链
   errors [--since 5m]      查询历史异常，更多选项见 pnpm logs --help
   ? 帮助  ←→ 服务  r 重启  i 输入  d 留在后台  q 关闭全部
-  KEYLO_CONSOLE_DEV_PLAIN=1 使用普通日志`)
+  LIKANUG_CONSOLE_DEV_PLAIN=1 使用普通日志`)
     return
   }
   if (rawTarget === 'install') {
@@ -175,7 +175,7 @@ const start = Effect.gen(function* () {
     together &&
     interactive &&
     process.env.TERM !== 'dumb' &&
-    process.env.KEYLO_CONSOLE_DEV_PLAIN !== '1'
+    process.env.LIKANUG_CONSOLE_DEV_PLAIN !== '1'
   if (dashboard && !background) {
     yield* tryAsync(() =>
       ensureConsole().catch((error: unknown) => {
@@ -183,7 +183,7 @@ const start = Effect.gen(function* () {
       }),
     )
   }
-  const baseEnv = liteMode ? { ...process.env, KEYLO_CONSOLE_DEV_LITE: '1' } : process.env
+  const baseEnv = liteMode ? { ...process.env, LIKANUG_CONSOLE_DEV_LITE: '1' } : process.env
   // 用 Node 执行本地入口，避免在 Windows 上经过 .cmd 转发终端输入。
   const taskArgs = args[0] === '--' ? args.slice(1) : args
   if (dashboard || background) {
@@ -295,7 +295,7 @@ async function startTogether(
   process.on('SIGINT', stop)
   process.on('SIGTERM', stop)
   try {
-    const sessionEnv = { ...baseEnv, KEYLO_CONSOLE_DEV_SESSION: session }
+    const sessionEnv = { ...baseEnv, LIKANUG_CONSOLE_DEV_SESSION: session }
     void launch(api, sessionEnv)
     for (const app of clients) {
       void launch(app, sessionEnv)

@@ -1,7 +1,7 @@
 import { match } from 'ts-pattern'
 
-import type { WebhookEventStatus } from '@keylo-console/contract/enums'
-import { ERROR_CATALOG } from '@keylo-console/contract/errors'
+import type { WebhookEventStatus } from '@likanug-console/contract/enums'
+import { ERROR_CATALOG } from '@likanug-console/contract/errors'
 
 /** Webhook 手工重放允许的源状态（仅失败或滞留未处理可重放） */
 export const WEBHOOK_REPLAY_ALLOWED_STATUSES = ['failed', 'received'] as const

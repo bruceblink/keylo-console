@@ -50,7 +50,7 @@ export function authLayerStub(config?: {
         JSON.stringify({
           openapi: '3.1.0',
           info: {
-            title: 'KeyloConsole 认证服务（Better Auth）',
+            title: 'LikanugConsole 认证服务（Better Auth）',
             description: 'Better Auth 认证服务 OpenAPI 3.1 快照（测试 Stub）',
             version: '1.0.0',
           },
@@ -70,7 +70,7 @@ export function authLayerStub(config?: {
         'set-cookie',
         'better-auth.session_token=stub-session-1; Path=/; HttpOnly; SameSite=Lax',
       )
-      headers.append('set-cookie', 'keylo-console.csrf=stub-csrf-1; Path=/; SameSite=Lax')
+      headers.append('set-cookie', 'likanug-console.csrf=stub-csrf-1; Path=/; SameSite=Lax')
       return new Response(JSON.stringify({ ok: true }), { status: 200, headers })
     }
     return new Response(JSON.stringify({ error: 'Not Found' }), {

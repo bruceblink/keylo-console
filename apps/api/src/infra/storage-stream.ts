@@ -14,7 +14,7 @@ import { eq, sql } from 'drizzle-orm'
 import { Effect } from 'effect'
 
 import { appError, isAppErrorLike, type AppError } from '#shared/errors'
-import { storageMultipartUploads } from '@keylo-console/db/schema'
+import { storageMultipartUploads } from '@likanug-console/db/schema'
 
 import { DbService, assertOutsideTransaction } from './db.layer.ts'
 import { assertSafeObjectKey, normalizeObjectEtag, objectVersionConflict } from './storage.layer.ts'

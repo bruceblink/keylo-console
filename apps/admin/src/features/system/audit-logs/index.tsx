@@ -30,7 +30,7 @@ import {
   type LoginLog,
   type LoginLogEvent,
   type LoginLogStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { AuditLogDetailDrawer } from './audit-log-detail-drawer'
 

@@ -1,7 +1,7 @@
 import type { UserTransferDialogsProps } from '@/features/system/users/transfer-types'
 import type { QueryClient } from '@tanstack/react-query'
 
-import type { Permission } from '@keylo-console/contract/permissions'
+import type { Permission } from '@likanug-console/contract/permissions'
 
 export const taskCenterPermissions: readonly Permission[] = []
 

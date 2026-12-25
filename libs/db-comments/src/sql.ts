@@ -68,7 +68,7 @@ export async function applyCommentChanges(
     await executor.query('COMMIT')
     return changes.length
   } catch (error) {
-    // oxlint-disable-next-line keylo-console/no-empty-catch -- 回滚失败时仍需向调用方报告原始注释同步错误。
+    // oxlint-disable-next-line likanug-console/no-empty-catch -- 回滚失败时仍需向调用方报告原始注释同步错误。
     await executor.query('ROLLBACK').catch(() => undefined)
     throw error
   }

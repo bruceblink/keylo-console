@@ -8,7 +8,7 @@ import { createRoot } from 'react-dom/client'
 import { expect, onTestFinished, test } from 'vitest'
 import { page } from 'vitest/browser'
 
-import type { AiActionableToolError, AiToolCard, AiWriteProposal } from '@keylo-console/contract'
+import type { AiActionableToolError, AiToolCard, AiWriteProposal } from '@likanug-console/contract'
 
 import type { ApprovalCard } from './approval'
 import { HistoryChatMessage, LiveChatMessage, type ApprovalControls } from './chat-messages'

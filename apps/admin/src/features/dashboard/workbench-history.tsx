@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Check, History, Pin } from 'lucide-react'
 import { useState } from 'react'
 
-import type { WorkbenchView } from '@keylo-console/contract'
+import type { WorkbenchView } from '@likanug-console/contract'
 
 const pageSize = 20
 

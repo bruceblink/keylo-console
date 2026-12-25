@@ -3,7 +3,7 @@ import { match } from 'ts-pattern'
 import { z } from 'zod'
 
 import { redactAiFields, redactAiRecord } from '#shared/ai-snapshot-projection'
-import { AiWriteProposalSchema, type AiWriteProposal } from '@keylo-console/contract'
+import { AiWriteProposalSchema, type AiWriteProposal } from '@likanug-console/contract'
 
 const JsonSchema = z.json()
 type Json = z.output<typeof JsonSchema>

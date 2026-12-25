@@ -9,7 +9,7 @@ import {
   readDomainIndex,
   registryOutputPaths,
   templateOutputPaths,
-} from '@keylo-console/registry-plugin'
+} from '@likanug-console/registry-plugin'
 
 import { errorMessage, runScript, tryAsync } from '../effect-script.ts'
 import { impactedTests } from './test-impact.ts'
@@ -116,7 +116,7 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
   }
   // 再跑协议与 API 时必须命中本次变更的引擎。
   if (has(/^libs\/excelize\/(?:go\/|scripts\/build\.mjs$)/)) {
-    steps.push(['--filter', '@keylo-console/excelize', 'test'])
+    steps.push(['--filter', '@likanug-console/excelize', 'test'])
   }
   if (
     has(
@@ -125,7 +125,7 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
   ) {
     steps.push(
       ['exec', 'cargo', 'test', '--locked', '--manifest-path', 'libs/csv/rust/Cargo.toml'],
-      ['--filter', '@keylo-console/csv', 'build'],
+      ['--filter', '@likanug-console/csv', 'build'],
     )
   }
   const db = touches(/^libs\/db\//)
@@ -151,10 +151,10 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
     }
   }
   if (db) {
-    steps.push(['--filter', '@keylo-console/db', 'db:check-ddl'])
+    steps.push(['--filter', '@likanug-console/db', 'db:check-ddl'])
   }
   if (contracts || assembly || has(/\/(?:router|permissions|module)\.ts$/)) {
-    steps.push(['--filter', '@keylo-console/authz', 'authz:validate'])
+    steps.push(['--filter', '@likanug-console/authz', 'authz:validate'])
   }
   const units = new Set<string>()
   const browser = new Set<string>()
@@ -335,7 +335,7 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
   // 每条路径独立判断。已有其他测试不能证明未知文件也得到了覆盖。
   for (const path of paths) {
     if (
-      /^(?:apps\/(?:api|admin)|libs)\/.*\.[cm]?[jt]sx?$|^scripts\/(?:ai-eval|oxlint-keylo-console-plugin)/.test(
+      /^(?:apps\/(?:api|admin)|libs)\/.*\.[cm]?[jt]sx?$|^scripts\/(?:ai-eval|oxlint-likanug-console-plugin)/.test(
         path,
       ) &&
       !covered.has(path) &&
@@ -365,11 +365,11 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
   if (local && quick && (browser.size || e2e.size || allBrowser)) {
     notes.push('快速验证未运行浏览器和端到端测试，去掉 --quick 可按原计划运行')
   } else if (allBrowser) {
-    steps.push(['--filter', '@keylo-console/admin', 'test:browser'])
+    steps.push(['--filter', '@likanug-console/admin', 'test:browser'])
   } else if (browser.size) {
     steps.push([
       '--filter',
-      '@keylo-console/admin',
+      '@likanug-console/admin',
       'test:browser',
       ...[...browser].map((p) => p.slice('apps/admin/'.length)),
     ])
@@ -377,7 +377,7 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
   if (e2e.size && !(local && quick)) {
     steps.push([
       '--filter',
-      '@keylo-console/admin',
+      '@likanug-console/admin',
       'test:e2e',
       ...[...e2e].map((p) => p.slice('apps/admin/'.length)),
     ])
@@ -396,11 +396,11 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
     ) {
       tests.push('scripts/template/agent-workflow.test.mjs')
     }
-    if (has(/^scripts\/dev\/(?:upgrade(?:-catalog|-patch)?|keylo-console)\.ts$/)) {
+    if (has(/^scripts\/dev\/(?:upgrade(?:-catalog|-patch)?|likanug-console)\.ts$/)) {
       tests.push('scripts/template/upgrade.test.mjs')
     }
-    if (has(/^scripts\/(?:codegen\/rename|dev\/keylo-console)\.ts$/)) {
-      tests.push('scripts/template/keylo-console.test.mjs')
+    if (has(/^scripts\/(?:codegen\/rename|dev\/likanug-console)\.ts$/)) {
+      tests.push('scripts/template/likanug-console.test.mjs')
     }
     if (has(/^scripts\/dev\/test-impact\.ts$/)) {
       tests.push('scripts/template/test-scopes.test.mjs')
@@ -415,7 +415,10 @@ export function plan(changes: Change[], index: DomainIndex, { local = true, quic
       steps.push(['template:check', ...tests])
     }
   }
-  if (!template && has(/^scripts\/(?:codegen\/rename|dev\/(?:upgrade[^/]*|keylo-console))\.ts$/)) {
+  if (
+    !template &&
+    has(/^scripts\/(?:codegen\/rename|dev\/(?:upgrade[^/]*|likanug-console))\.ts$/)
+  ) {
     notes.push('派生工程未携带模板专测，请在模板仓复核升级和改名')
   }
   if (!steps.length) {
@@ -600,7 +603,7 @@ const cli = {
     }
     if (!planned) {
       phase = 'execution'
-      const dir = mkdtempSync(join(tmpdir(), 'keylo-console-verify-'))
+      const dir = mkdtempSync(join(tmpdir(), 'likanug-console-verify-'))
       try {
         const scripts = join(dir, 'tsconfig.json')
         if (values.scripts) {

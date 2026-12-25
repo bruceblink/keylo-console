@@ -2,7 +2,7 @@ import type { AiReasoningEffort } from '@/config/ai.gen'
 import { replaceEqualDeep } from '@tanstack/react-query'
 import { create } from 'zustand'
 
-import type { WorkbenchProjection } from '@keylo-console/contract'
+import type { WorkbenchProjection } from '@likanug-console/contract'
 
 interface PageSnapshot {
   readonly activeFilters?: Readonly<Record<string, string>>

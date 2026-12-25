@@ -4,7 +4,7 @@ import { afterAll, beforeAll } from 'vitest'
 
 import { DbService } from '#infra/db.layer'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { dictItems, dictTypes } from '@keylo-console/db/schema'
+import { dictItems, dictTypes } from '@likanug-console/db/schema'
 
 import { PUBLIC_DICT_MAX_BYTES, PUBLIC_DICT_MAX_ITEMS } from './repo.ts'
 import { getPublicDictByCode } from './service.ts'

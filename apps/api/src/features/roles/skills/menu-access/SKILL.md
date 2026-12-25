@@ -2,8 +2,8 @@
 name: menu-access
 description: 排查成员看不到菜单、能进页面但看不到其他成员等权限和数据范围问题。
 metadata:
-  keylo-console-status: enabled
-  keylo-console-requires: diagnoseMenuAccess
+  likanug-console-status: enabled
+  likanug-console-requires: diagnoseMenuAccess
 ---
 
 # 排查访问问题

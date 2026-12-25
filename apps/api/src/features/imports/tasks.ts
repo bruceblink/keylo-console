@@ -17,8 +17,8 @@ import { currentInstant } from '#shared/current-instant'
 import { AppError, appError, isAppErrorLike } from '#shared/errors'
 import { withJobClaim, type RunAttempt } from '#shared/job-attempt'
 import { SseHubService } from '#shared/sse-hub'
-import { ERROR_CATALOG } from '@keylo-console/contract/errors'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+import { ERROR_CATALOG } from '@likanug-console/contract/errors'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import { deleteQueuedObjectImmediately } from '../resources/tasks.ts'
 import {

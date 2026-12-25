@@ -12,7 +12,7 @@ import {
   type EffectRuntimeLike,
   type ShutdownControllerShape,
   type WideEventCollector,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { toWebHeaders } from '../context.ts'
 import { getReplyTraceId, sendHttpError } from '../utils.ts'

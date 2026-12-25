@@ -9,7 +9,7 @@ import {
   type ExportJobType,
   type ImportJobStatus,
   type ImportJobType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /**
  * 异步导出任务类型标签：导出中心列表与概览看板共用，避免两处手抄。

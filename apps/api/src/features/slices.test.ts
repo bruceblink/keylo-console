@@ -33,9 +33,9 @@ import {
   roles,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
-import { seedDatabase } from '@keylo-console/db/seed'
-import { HealthRegistry, WideEventSink } from '@keylo-console/runtime'
+} from '@likanug-console/db/schema'
+import { seedDatabase } from '@likanug-console/db/seed'
+import { HealthRegistry, WideEventSink } from '@likanug-console/runtime'
 
 import { EXPORT_FILE_TASK, EXPORT_RECONCILE_TASK } from './exports/service.ts'
 import { createTasks as createExportHatchetTasks } from './exports/tasks.ts'
@@ -63,14 +63,14 @@ describe('管理台跨模块接口集成', () => {
     APP_TRUST_PROXY: 'loopback',
     APP_PUBLIC_URL: 'http://localhost:3000',
     ADMIN_ORIGIN: 'http://localhost:5173',
-    DATABASE_URL: 'postgres://keylo_console_app:dev@localhost:5432/keylo-console',
-    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/keylo-console',
+    DATABASE_URL: 'postgres://likanug_console_app:dev@localhost:5432/likanug-console',
+    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/likanug-console',
     REDIS_URL: 'redis://localhost:6379/0',
     BETTER_AUTH_SECRET: 'test-only-secret-at-least-32-characters-long',
     BETTER_AUTH_URL: 'http://localhost:3000',
     S3_ENDPOINT: 'http://localhost:9000',
     S3_REGION: 'us-east-1',
-    S3_BUCKET: 'keylo-console-private',
+    S3_BUCKET: 'likanug-console-private',
     S3_ACCESS_KEY_ID: 'minioadmin',
     S3_SECRET_ACCESS_KEY: 'minioadmin',
     S3_FORCE_PATH_STYLE: 'true',
@@ -78,7 +78,7 @@ describe('管理台跨模块接口集成', () => {
     HATCHET_PROVIDER: 'stub',
     HATCHET_CLIENT_TOKEN: '',
     OTEL_EXPORTER_OTLP_ENDPOINT: 'http://localhost:4318',
-    OTEL_SERVICE_NAME: 'keylo-console-api',
+    OTEL_SERVICE_NAME: 'likanug-console-api',
     LOG_LEVEL: 'info',
   })
 
@@ -129,14 +129,14 @@ describe('管理台跨模块接口集成', () => {
             'admin-cookie': {
               sessionId: adminSessionId,
               userId: ADMIN_USER_ID,
-              email: 'admin@keylo-console.dev',
+              email: 'admin@likanug-console.dev',
               name: '系统超管',
               expiresAt: sessionExpiry.toString(),
             },
             'member-cookie': {
               sessionId: '0195b4e2-0000-7000-8000-000000009002',
               userId: MEMBER_USER_ID,
-              email: 'member@keylo-console.dev',
+              email: 'member@likanug-console.dev',
               name: '研发成员',
               expiresAt: sessionExpiry.toString(),
             },
@@ -177,7 +177,7 @@ describe('管理台跨模块接口集成', () => {
           headers: {
             origin: 'http://localhost:5173',
             cookie,
-            ...(proof && { 'x-keylo-console-step-up': proof }),
+            ...(proof && { 'x-likanug-console-step-up': proof }),
             'content-type': 'application/json',
           },
           payload: JSON.stringify({ json: body }),
@@ -191,7 +191,7 @@ describe('管理台跨模块接口集成', () => {
         const verified = await send('admin/auth/verifyStepUp', {
           challenge: res.json().json.data.stepUp.challenge,
           method: 'password',
-          password: 'KeyloConsoleAdmin!2026',
+          password: 'LikanugConsoleAdmin!2026',
         })
         if (verified.statusCode !== 200) {
           throw new Error(`测试管理员身份复验失败，HTTP ${verified.statusCode}`)
@@ -303,7 +303,7 @@ describe('管理台跨模块接口集成', () => {
     const db = drizzle({ client: harness.pg })
     try {
       vi.stubEnv('NODE_ENV', 'development')
-      vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', '')
+      vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', '')
       const response = await ctx.rpcCall<{ code: string }>('admin/exports/create', {
         jobType: 'dicts',
         format: 'csv',
@@ -554,7 +554,7 @@ describe('管理台跨模块接口集成', () => {
 
         const financeUser = await ctx.rpcCall<{ id: string }>('admin/users/create', {
           name: '财务专员',
-          email: 'finance@keylo-console.dev',
+          email: 'finance@likanug-console.dev',
           username: 'finance_user',
           password: 'Password123!',
           departmentId: otherDept.data!.id,
@@ -563,7 +563,7 @@ describe('管理台跨模块接口集成', () => {
 
         const subDeptUser = await ctx.rpcCall<{ id: string }>('admin/users/create', {
           name: '架构工程师',
-          email: 'arch@keylo-console.dev',
+          email: 'arch@likanug-console.dev',
           username: 'arch_user',
           password: 'Password123!',
           departmentId: subDept.data!.id,
@@ -613,9 +613,9 @@ describe('管理台跨模块接口集成', () => {
         )
         expect(deptOnlyUsers.statusCode).toBe(200)
         const deptOnlyEmails = deptOnlyUsers.data!.items.map((u) => u.email)
-        expect(deptOnlyEmails).toContain('member@keylo-console.dev')
-        expect(deptOnlyEmails).not.toContain('arch@keylo-console.dev')
-        expect(deptOnlyEmails).not.toContain('finance@keylo-console.dev')
+        expect(deptOnlyEmails).toContain('member@likanug-console.dev')
+        expect(deptOnlyEmails).not.toContain('arch@likanug-console.dev')
+        expect(deptOnlyEmails).not.toContain('finance@likanug-console.dev')
 
         // 将自定义角色数据范围提升至 DEPT_AND_CHILDREN 后，可穿透看到子部门（基础架构组）成员，仍绝不可见财务部成员
         const promotedReader = await ctx.rpcCall('admin/roles/update', {
@@ -631,9 +631,9 @@ describe('管理台跨模块接口集成', () => {
         )
         expect(deptAndChildrenUsers.statusCode).toBe(200)
         const emails = deptAndChildrenUsers.data!.items.map((u) => u.email)
-        expect(emails).toContain('member@keylo-console.dev')
-        expect(emails).toContain('arch@keylo-console.dev')
-        expect(emails).not.toContain('finance@keylo-console.dev')
+        expect(emails).toContain('member@likanug-console.dev')
+        expect(emails).toContain('arch@likanug-console.dev')
+        expect(emails).not.toContain('finance@likanug-console.dev')
       } finally {
         await ctx.close()
       }

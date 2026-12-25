@@ -1,4 +1,4 @@
-import { type ParamValueType } from '@keylo-console/contract'
+import { type ParamValueType } from '@likanug-console/contract'
 
 export const LOG_RETENTION_KEYS = {
   audit: 'sys.audit_log_retention_days',

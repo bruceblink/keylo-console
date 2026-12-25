@@ -4,7 +4,7 @@ import { Effect } from 'effect'
 
 import { DbService } from '#infra/db.layer'
 import { setUserDepartment } from '#shared/scope-strategy'
-import { users } from '@keylo-console/db/schema'
+import { users } from '@likanug-console/db/schema'
 
 type Fixture = typeof users.$inferInsert & { departmentId?: string | null }
 function fixtureRows(input: Fixture | Fixture[]) {

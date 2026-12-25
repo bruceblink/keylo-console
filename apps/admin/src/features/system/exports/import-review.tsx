@@ -13,7 +13,7 @@ import {
   type ImportJob,
   type UserImportIssue,
   type ConfirmImportInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { CancelTask } from './cancel-task'
 import { importStatus, taskPollInterval } from './constants'

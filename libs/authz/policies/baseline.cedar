@@ -1,4 +1,4 @@
-// KeyloConsole 静态 Cedar 底线策略（受保护文件，变更必须经过人工审查与 cedar validate）
+// LikanugConsole 静态 Cedar 底线策略（受保护文件，变更必须经过人工审查与 cedar validate）
 //
 // 边界约定：Cedar 只负责**功能权限点**（谁能执行哪个业务动作）与账号状态底线。
 // 数据不变量（系统内置参数/内置角色不可改删等）属于数据库约束，由 repo 层条件原子 SQL
@@ -34,7 +34,7 @@ permit (
 permit (
   principal,
   action,
-  resource == KeyloConsole::Resource::"global"
+  resource == LikanugConsole::Resource::"global"
 ) when {
   resource.resourceType == "system" &&
   principal.permissions.contains(context.actionKey)

@@ -9,7 +9,7 @@ import {
   type ErrorCode,
   type ErrorData,
   type ErrorIssue,
-} from '@keylo-console/contract/errors'
+} from '@likanug-console/contract/errors'
 
 type ServerErrorPayload = Partial<ErrorData> & {
   readonly status?: number

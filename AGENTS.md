@@ -1,4 +1,4 @@
-# KeyloConsole 开发约定
+# LikanugConsole 开发约定
 
 仓库使用 TypeScript、pnpm、PostgreSQL 18。预发布 API 见[版本基线](docs/versions.md)。
 
@@ -9,7 +9,7 @@
 - 涉及疑似手机号、身份证或真实姓名的字段，先与用户确认加密或脱敏需求。
 - 标识符、路径、环境变量和提交前缀用英文。注释、文档、错误提示、Scalar 说明、PG 注释和默认文案用简体中文。
 - 编写 Effect 前先安装依赖并完整阅读 `apps/api/node_modules/effect/AGENTS.md`。事务、补偿和并发见[后端写入与中断](docs/ai-workflow.md#后端写入与中断)。
-- 遵循 `.oxlintrc.json` 中的 `keylo-console/*` 架构规则：后端禁止裸 `new Date()` / `Temporal.Now`、`Effect.gen` 内 `try/catch`。保持 `logic.ts` / `service.ts` / `repo.ts` 分层边界。完整映射联合类型时用穷举 `switch` 或 `match(...).exhaustive()`。
+- 遵循 `.oxlintrc.json` 中的 `likanug-console/*` 架构规则：后端禁止裸 `new Date()` / `Temporal.Now`、`Effect.gen` 内 `try/catch`。保持 `logic.ts` / `service.ts` / `repo.ts` 分层边界。完整映射联合类型时用穷举 `switch` 或 `match(...).exhaustive()`。
 - 高精度计算统一直接使用 `effect/BigDecimal`，不做二次封装。优先从十进制字符串或 `bigint` 构造，避免用 `number` 做中间运算。除法和舍入须明确业务精度与舍入规则。
 - 符号引用和重命名用本地 TypeScript MCP，批量语法迁移用 `pnpm run codemod`。
 
@@ -21,7 +21,7 @@
 - 默认单租户。改动认证、数据范围、AI 工具、上传或迁移前查阅[安全不变量](docs/security.md)。
   列表用 `resolveDataScope(actor, action)` 和 `toScopeSql`，单行用 `assertDataScopeAccess(actor, action, target)`。多项必要权限取交集，转授权逐项检查，管理态包含未软删的停用角色。
 - 核心通过生成的注册表使用可选模块。增删模块须同步管理台入口，检查未安装场景。
-  运行 `pnpm run gen` 更新注册表，`pnpm run gen:check` 校验。权限在各域 `libs/contract/src/domains/<domain>/permissions.ts` 维护，变更后运行 `pnpm run gen` 与 `pnpm --filter @keylo-console/authz authz:sync`；管理台路由和文案变更分别用 `pnpm --filter @keylo-console/admin routes:generate` 和 `pnpm --filter @keylo-console/admin i18n:compile`。
+  运行 `pnpm run gen` 更新注册表，`pnpm run gen:check` 校验。权限在各域 `libs/contract/src/domains/<domain>/permissions.ts` 维护，变更后运行 `pnpm run gen` 与 `pnpm --filter @likanug-console/authz authz:sync`；管理台路由和文案变更分别用 `pnpm --filter @likanug-console/admin routes:generate` 和 `pnpm --filter @likanug-console/admin i18n:compile`。
 - 派生工程（根目录含 `verluma.lock`）用 `pnpm run verluma updates --json` 查看[上游修复和采纳步骤](README.md#选择性采纳上游修复)。
 
 ## 验证
@@ -33,7 +33,7 @@
 - 指引变更由 verify 检查引用，开发工具变更运行 `pnpm run agent:check`。脚本类型可合并传入 `--scripts`。
 - 真实服务、模块组合与定向测试见[测试指南](docs/testing.md)。仅在明确要求、复现 CI 或完整交付验收时运行 `pnpm run check:ci`。
 
-## Keylo Console 项目约束
+## Likanug Console 项目约束
 
 - 唯一目标：一套维护源，多产品管理端与独立产品 profile；禁止为每一个产品长期维护派生模板分叉。
 - 现有模板功能为初始候选；产品集成和裁剪必须绑定实际接口、版本、权限、迁移、依赖闭包和运行证据。

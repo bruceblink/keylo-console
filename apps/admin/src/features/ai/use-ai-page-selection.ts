@@ -4,7 +4,7 @@ import { useAiAssistantStore } from '@/stores/ai-assistant-store'
 import { useLocation } from '@tanstack/react-router'
 import { useLayoutEffect, useMemo } from 'react'
 
-import { AI_PAGE_SELECTION_LIMIT, UuidSchema } from '@keylo-console/contract'
+import { AI_PAGE_SELECTION_LIMIT, UuidSchema } from '@likanug-console/contract'
 
 import { useUserSelection } from './user-selection'
 

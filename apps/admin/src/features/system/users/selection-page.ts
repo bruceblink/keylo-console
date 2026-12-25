@@ -1,4 +1,4 @@
-import type { AdminUser, ListUsersInput } from '@keylo-console/contract'
+import type { AdminUser, ListUsersInput } from '@likanug-console/contract'
 
 export interface SelectionPage extends Pick<
   ListUsersInput,

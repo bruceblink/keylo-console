@@ -17,8 +17,8 @@ import {
   type OpsRuntimeStatusOutput,
   type PurgeCacheByPrefixInput,
   type ReconcileWebhooksInput,
-} from '@keylo-console/contract'
-import { HealthRegistry } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import { HealthRegistry } from '@likanug-console/runtime'
 
 import {
   OPS_CACHE_NAMESPACE_CATALOG,

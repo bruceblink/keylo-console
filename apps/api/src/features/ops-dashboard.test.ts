@@ -27,7 +27,7 @@ import {
   OpsCacheOverviewOutputSchema,
   OpsRuntimeStatusOutputSchema,
   WebhookEventDetailSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   auditLogs,
   exportJobs,
@@ -38,9 +38,9 @@ import {
   userNotifications,
   users,
   webhookEvents,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
-import { HealthRegistry } from '@keylo-console/runtime'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
+import { HealthRegistry } from '@likanug-console/runtime'
 
 import { moduleRegistry } from '../composition/modules.gen.ts'
 import {
@@ -62,7 +62,7 @@ import {
 
 const adminActor: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '系统超管',
   departmentId: SEED_IDS.deptHq,
   isSuperAdmin: true,
@@ -72,7 +72,7 @@ const adminActor: AuthenticatedUser = {
 
 const selfOnlyMemberActor: AuthenticatedUser = {
   id: SEED_IDS.userMember,
-  email: 'member@keylo-console.dev',
+  email: 'member@likanug-console.dev',
   name: '普通成员',
   departmentId: SEED_IDS.deptRd,
   isSuperAdmin: false,
@@ -95,7 +95,7 @@ function makeRequestContextLayer(actor: AuthenticatedUser) {
     Layer.succeed(CurrentRequestContext, {
       traceId: `trace-${randomUUID().slice(0, 8)}`,
       ipAddress: '127.0.0.1',
-      userAgent: 'KeyloConsoleTest/1.0',
+      userAgent: 'LikanugConsoleTest/1.0',
       authMode: 'cookie',
       sessionId: `sess-${randomUUID().slice(0, 8)}`,
       user: actor,

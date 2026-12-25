@@ -9,7 +9,7 @@ import { RECORD_STATUS_DICT_CODE } from '@/lib/record-status'
 import { useAuthStore } from '@/stores/auth-store'
 import { type QueryClient, noop } from '@tanstack/react-query'
 
-import { WorkbenchProjectionSchema } from '@keylo-console/contract'
+import { WorkbenchProjectionSchema } from '@likanug-console/contract'
 
 /** 页面代码与当前定义并行加载，统计只预取已授权的范围和周期。 */
 export async function prefetchDashboardPage(queryClient: QueryClient) {

@@ -14,7 +14,7 @@ import {
   DictDraftSchema,
   DictTypeSchema,
   ListDictTypesInputSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { makeLink } from './service.ts'
 

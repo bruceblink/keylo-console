@@ -36,9 +36,9 @@ import {
   hasMandatoryEnrollment,
   type TwoFactorPolicy,
 } from '#shared/two-factor-policy'
-import { UsernameSchema } from '@keylo-console/contract'
-import { type LoginLogEvent } from '@keylo-console/contract/enums'
-import type { AuditEvent } from '@keylo-console/db'
+import { UsernameSchema } from '@likanug-console/contract'
+import { type LoginLogEvent } from '@likanug-console/contract/enums'
+import type { AuditEvent } from '@likanug-console/db'
 import {
   accounts,
   auditLogs,
@@ -47,7 +47,7 @@ import {
   passkeys,
   users,
   verifications,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import type { AuthContribution } from './auth.layer.ts'
 import { AuthzService } from './authz.layer.ts'
@@ -79,7 +79,7 @@ export interface AuthRequestState {
   }
 }
 export const authRequestContext = new AsyncLocalStorage<AuthRequestState>()
-export const BETTER_AUTH_CLIENT_IP_HEADER = 'x-keylo-console-client-ip'
+export const BETTER_AUTH_CLIENT_IP_HEADER = 'x-likanug-console-client-ip'
 
 function runHook<A, E>(request: Request | undefined, effect: Effect.Effect<A, E>) {
   return Effect.runPromiseWith(authRequestContext.getStore()?.context ?? Context.empty())(effect, {
@@ -494,7 +494,7 @@ export const makeAuthHooks = Effect.fnUntraced(function* (
     }
   }
   const revocationPlugin = {
-    id: 'keylo-console-session-revocation',
+    id: 'likanug-console-session-revocation',
     endpoints: {
       signOut: createAuthEndpoint(signOut.path, signOut.options, async (ctx) => {
         await revoke(ctx, 'current')
@@ -974,7 +974,7 @@ export const makeAuthHooks = Effect.fnUntraced(function* (
     },
   } satisfies NonNullable<BetterAuthOptions['databaseHooks']>
   const auditPlugin = {
-    id: 'keylo-console-auth-audit',
+    id: 'likanug-console-auth-audit',
     hooks: { after: [{ matcher: () => true, handler: after }] },
   } satisfies BetterAuthPlugin
   return { before, databaseHooks, auditPlugin, revocationPlugin }

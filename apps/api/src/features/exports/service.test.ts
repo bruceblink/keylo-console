@@ -39,8 +39,8 @@ import {
   roles,
   storageDeleteQueue,
   users,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { moduleManifest } from './module.ts'
 import {
@@ -93,7 +93,7 @@ function makeSseHarness(options?: { readonly failEvents?: readonly string[] }): 
 
 const adminActor: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '系统超管',
   departmentId: SEED_IDS.deptHq,
   isSuperAdmin: true,
@@ -1214,7 +1214,7 @@ describe('exports 服务失败路径回归', () => {
   )
 })
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 describe.skipIf(!pgUrl)('PostgreSQL 多连接导出巡检', () => {
   effectIt.effect('巡检跳过加锁的旧尝试，批次名额留给下一个超时任务', () =>

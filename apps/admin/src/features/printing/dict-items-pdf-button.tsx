@@ -2,7 +2,7 @@ import { buildApiUrl } from '@/lib/api-base'
 import { fetchRpc } from '@/lib/api-fetch'
 import { m } from '@/paraglide/messages.js'
 
-import { DICT_ITEMS_PDF_LIMIT, DictItemsPdfInputSchema } from '@keylo-console/contract'
+import { DICT_ITEMS_PDF_LIMIT, DictItemsPdfInputSchema } from '@likanug-console/contract'
 
 import { PdfPreviewButton } from './pdf-preview-button'
 

@@ -344,7 +344,7 @@ export function createWideEventCollector(seed: WideEventSeed): WideEventCollecto
 
 /** 基于 Effect v4 `Context.Reference` 的当前 Fiber 宽事件收集器上下文。 */
 export const CurrentWideEvent = Context.Reference<WideEventCollector | undefined>(
-  '@keylo-console/runtime/CurrentWideEvent',
+  '@likanug-console/runtime/CurrentWideEvent',
   { defaultValue: () => undefined },
 )
 
@@ -612,23 +612,23 @@ function safeJsonStringify(value: unknown): string {
 }
 
 const OTLP_ATTRIBUTE_MAP = [
-  ['requestId', 'keylo-console.request_id'],
-  ['otelTraceId', 'keylo-console.otel_trace_id'],
-  ['otelSpanId', 'keylo-console.otel_span_id'],
-  ['sampled', 'keylo-console.sampled'],
+  ['requestId', 'likanug-console.request_id'],
+  ['otelTraceId', 'likanug-console.otel_trace_id'],
+  ['otelSpanId', 'likanug-console.otel_span_id'],
+  ['sampled', 'likanug-console.sampled'],
   ['method', 'http.method'],
   ['path', 'url.path'],
   ['route', 'http.route'],
   ['statusCode', 'http.status_code'],
   ['userId', 'enduser.id'],
-  ['departmentId', 'keylo-console.department_id'],
-  ['cedarPolicy', 'keylo-console.cedar_policy'],
-  ['jobName', 'keylo-console.job_name'],
-  ['stepName', 'keylo-console.step_name'],
+  ['departmentId', 'likanug-console.department_id'],
+  ['cedarPolicy', 'likanug-console.cedar_policy'],
+  ['jobName', 'likanug-console.job_name'],
+  ['stepName', 'likanug-console.step_name'],
   ['errorTag', 'error.type'],
-  ['errorCode', 'keylo-console.error_code'],
-  ['why', 'keylo-console.why'],
-  ['fix', 'keylo-console.fix'],
+  ['errorCode', 'likanug-console.error_code'],
+  ['why', 'likanug-console.why'],
+  ['fix', 'likanug-console.fix'],
 ] as const satisfies ReadonlyArray<readonly [keyof WideEventPayload, string]>
 
 /**
@@ -650,11 +650,11 @@ export function formatProdWideEventJson(event: WideEventPayload): string {
     }
   }
   attributes.kind = event.kind
-  attributes['keylo-console.duration_ms'] = event.durationMs
-  attributes['keylo-console.db_queries'] = event.dbQueries
-  attributes['keylo-console.tx_duration_ms'] = event.txDurationMs
+  attributes['likanug-console.duration_ms'] = event.durationMs
+  attributes['likanug-console.db_queries'] = event.dbQueries
+  attributes['likanug-console.tx_duration_ms'] = event.txDurationMs
   if (event.warnings.length > 0) {
-    attributes['keylo-console.warnings'] = event.warnings
+    attributes['likanug-console.warnings'] = event.warnings
   }
   for (const [prop, attrKey] of OTLP_ATTRIBUTE_MAP) {
     const val = event[prop]
@@ -769,7 +769,7 @@ export interface WideEventSinkShape {
  * 宽事件单一输出出口：开发态渲染彩色终端摘要并批量异步落盘 `.logs/dev.ndjson`，生产态输出纯净 OTLP JSON。
  */
 export class WideEventSink extends Context.Service<WideEventSink, WideEventSinkShape>()(
-  '@keylo-console/runtime/WideEventSink',
+  '@likanug-console/runtime/WideEventSink',
 ) {
   static layer(options?: WideEventSinkOptions) {
     return Layer.effect(

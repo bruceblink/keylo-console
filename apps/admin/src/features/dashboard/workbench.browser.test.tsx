@@ -10,7 +10,7 @@ import { expect, onTestFinished, test } from 'vitest'
 import { page } from 'vitest/browser'
 import { z } from 'zod'
 
-import { DashboardRangeSchema, type DashboardRange } from '@keylo-console/contract'
+import { DashboardRangeSchema, type DashboardRange } from '@likanug-console/contract'
 
 import { TrendCard } from './dashboard-charts'
 import { KpiCard } from './dashboard-panels'

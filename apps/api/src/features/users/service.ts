@@ -31,7 +31,7 @@ import {
 } from '#shared/scope-plan'
 import { SseHubService } from '#shared/sse-hub'
 import { requiresTwoFactor } from '#shared/two-factor-policy'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   buildOffsetPage,
   MAX_ROLES_PER_USER,
@@ -46,7 +46,7 @@ import {
   type ResetUserPasswordInput,
   type UpdateUserInput,
   type UserSessionIdInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { toOnlineSession } from '../auth/logic.ts'
 import {

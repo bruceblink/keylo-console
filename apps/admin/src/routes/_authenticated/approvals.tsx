@@ -2,7 +2,7 @@ import { requireRoutePermission } from '@/lib/route-guard'
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { ApprovalStatusSchema } from '@keylo-console/contract'
+import { ApprovalStatusSchema } from '@likanug-console/contract'
 
 export const Route = createFileRoute('/_authenticated/approvals')({
   validateSearch: z.object({

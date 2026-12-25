@@ -28,7 +28,7 @@ const vitest = await createVitest(
   {
     plugins: [
       lazy && {
-        name: 'keylo-console-trial-messages',
+        name: 'likanug-console-trial-messages',
         enforce: 'pre',
         async resolveId(id) {
           if (id.includes('/paraglide/')) {
@@ -54,7 +54,7 @@ try {
   }
   await using dir =
     !values.baseline && count > 1
-      ? await mkdtempDisposable(join(tmpdir(), 'keylo-console-pglite-'))
+      ? await mkdtempDisposable(join(tmpdir(), 'likanug-console-pglite-'))
       : undefined
   if (dir) {
     const { createPgliteTemplate } =

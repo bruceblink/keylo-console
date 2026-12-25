@@ -6,7 +6,7 @@ import { Effect, Fiber, Exit } from 'effect'
 import stringWidth from 'string-width'
 
 import { CapacityUnavailable, appError, isAppErrorLike, type AppError } from '#shared/errors'
-import { readRows, writeRows, type ExcelizeLimits } from '@keylo-console/excelize'
+import { readRows, writeRows, type ExcelizeLimits } from '@likanug-console/excelize'
 
 import { CsvService, readCsvSource, encodeCsvSource } from './csv.ts'
 import type { StorageStreams } from './storage-stream.ts'
@@ -168,7 +168,7 @@ export const readSpreadsheet = Effect.fnUntraced(function* <R>(
   }
   return yield* Effect.acquireUseRelease(
     Effect.tryPromise({
-      try: () => mkdtemp(join(tmpdir(), 'keylo-console-source-')),
+      try: () => mkdtemp(join(tmpdir(), 'likanug-console-source-')),
       catch: failure,
     }),
     (dir) =>

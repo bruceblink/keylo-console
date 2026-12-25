@@ -13,7 +13,7 @@ import {
   type RegisteredEffectTask,
 } from '#infra/hatchet.layer'
 import { appError } from '#shared/errors'
-import type { EffectRuntimeLike, WideEventSinkShape } from '@keylo-console/runtime'
+import type { EffectRuntimeLike, WideEventSinkShape } from '@likanug-console/runtime'
 
 /**
  * 对称测试 / 本地无引擎开发 Stub Layer：

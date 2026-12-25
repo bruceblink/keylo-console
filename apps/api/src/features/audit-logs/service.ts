@@ -19,7 +19,7 @@ import {
   buildOffsetPage,
   type ListAuditLogsInput,
   type ListLoginLogsInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { parseRetentionDays, toAuditLog, toAuditLogSummary, toLoginLog } from './logic.ts'
 import {
@@ -134,7 +134,7 @@ export const cleanupExpiredLogs = Effect.fn('auditLogs.cleanupRetention')(functi
   const maybeDrain = yield* Effect.serviceOption(LogDrainService)
   const source = Option.isSome(maybeDrain)
     ? maybeDrain.value.source
-    : { service: 'keylo-console-api', environment: 'unknown' }
+    : { service: 'likanug-console-api', environment: 'unknown' }
   const archivedLocations: string[] = []
 
   const cleanupTable = Effect.fnUntraced(function* <Row extends { id: string }, R>(options: {

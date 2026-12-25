@@ -9,7 +9,7 @@ import {
   SCOPE_DEFINITIONS,
   type ContractScope,
   type OpenApiContractScope,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /**
  * 按 `OPENAPI_CONTRACT_SCOPES` 动态把每个开放作用域挂到 `/<scope>` 前缀：
@@ -57,7 +57,7 @@ export function generateOpenApiSpec(
     errorStatuses: ORPC_ERROR_STATUS_MAP,
     base: {
       info: {
-        title: overrides?.title ?? 'KeyloConsole 开放 API（v1）',
+        title: overrides?.title ?? 'LikanugConsole 开放 API（v1）',
         version: '1.0.0',
         description:
           overrides?.description ??

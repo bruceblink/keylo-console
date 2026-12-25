@@ -60,17 +60,17 @@ export async function uiChecks(changes) {
   if (!changes) {
     return ['test:browser', 'test:e2e'].map((command) => [
       '--filter',
-      '@keylo-console/admin',
+      '@likanug-console/admin',
       command,
     ])
   }
-  const { readDomainIndex } = await import('@keylo-console/registry-plugin')
+  const { readDomainIndex } = await import('@likanug-console/registry-plugin')
   const { plan } = await import('./verify.ts')
   const { steps } = plan(changes, await readDomainIndex(process.cwd()), { local: false })
   return steps.filter(
     ([flag, pkg, task]) =>
       flag === '--filter' &&
-      pkg === '@keylo-console/admin' &&
+      pkg === '@likanug-console/admin' &&
       (task === 'test:browser' || task === 'test:e2e'),
   )
 }
@@ -83,7 +83,7 @@ if (import.meta.main) {
       const pnpm = (...args) => execFileSync('pnpm', args, { stdio: 'inherit' })
       pnpm(
         '--filter',
-        '@keylo-console/admin',
+        '@likanug-console/admin',
         'exec',
         'playwright',
         'install',

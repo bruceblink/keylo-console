@@ -16,7 +16,7 @@ import {
   type AdminUser,
   type DiagnoseAccessInput,
   type DiagnoseAccessOutput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const operations: Record<DiagnoseAccessInput['operation'], () => string> = {
   read: m.users_diagnose_read,

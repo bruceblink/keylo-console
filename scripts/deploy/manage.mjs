@@ -36,7 +36,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
 APP_TRUST_PROXY=false
 # HATCHET_WORKER_SLOTS=16
 # 未配置文件任务预算时禁用导入导出。只使用通过本机容量验收的参数。
-# KEYLO_CONSOLE_TRANSFER_BUDGET=
+# LIKANUG_CONSOLE_TRANSFER_BUDGET=
 # NODE_EXTRA_CA_CERTS=/certificates/ca.pem
 # 安装 AI 模块时填入实际模型配置；裁剪后无需填写。
 # AI_PROVIDER=openai-compatible
@@ -350,7 +350,7 @@ function token(ctx, settings) {
     '--config',
     '/config',
     '--name',
-    'keylo-console',
+    'likanug-console',
   )
   if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(jwt)) {
     throw new Error('签发 Hatchet 令牌失败')
@@ -405,7 +405,7 @@ async function launch(ctx, settings, command) {
         'pipe',
         'ignore',
       ])
-      if (logs.includes('KeyloConsole Worker 已启动')) {
+      if (logs.includes('LikanugConsole Worker 已启动')) {
         return
       }
       // oxlint-disable-next-line no-await-in-loop -- 按顺序轮询本次 Worker 注册结果。

@@ -1,6 +1,6 @@
 import { Context, Effect, Layer } from 'effect'
 
-import { createCsvPool, type CsvPool, type CsvOptions } from '@keylo-console/csv'
+import { createCsvPool, type CsvPool, type CsvOptions } from '@likanug-console/csv'
 
 import { deploymentBudget, type TransferPolicy } from './transfer-policy.ts'
 
@@ -24,7 +24,7 @@ function csvOptions(policy: TransferPolicy, signal: AbortSignal, maxBytes: numbe
 export class CsvService extends Context.Service<
   CsvService,
   { pool: CsvPool | undefined; templates: Map<string, Uint8Array> }
->()('@keylo-console/api/CsvService') {
+>()('@likanug-console/api/CsvService') {
   static readonly layer = Layer.effect(
     CsvService,
     Effect.acquireRelease(
@@ -41,7 +41,8 @@ export class CsvService extends Context.Service<
             : undefined
           return CsvService.of({ pool, templates: new Map() })
         },
-        catch: () => new Error('文件处理配置或 CSV 产物无效，请核对部署并构建 @keylo-console/csv'),
+        catch: () =>
+          new Error('文件处理配置或 CSV 产物无效，请核对部署并构建 @likanug-console/csv'),
       }),
       (service) =>
         Effect.promise(async () => {

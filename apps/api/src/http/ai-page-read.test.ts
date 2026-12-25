@@ -11,7 +11,7 @@ import { RedisService } from '#infra/redis.layer'
 import { AiCapabilityRegistry } from '#shared/ai-capabilities'
 import { CurrentRequestContext } from '#shared/request-context'
 import { redisLayerStub } from '#testing/stubs/index'
-import { AI_NAVIGATION_TIMEOUT_MS } from '@keylo-console/contract'
+import { AI_NAVIGATION_TIMEOUT_MS } from '@likanug-console/contract'
 
 import { planPageNavigation, readAiBrowserPage } from './ai-page-read.ts'
 

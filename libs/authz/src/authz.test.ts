@@ -17,7 +17,7 @@ import {
 } from './evaluator.ts'
 import { runAuthzValidationSensor } from './validate.ts'
 
-describe('@keylo-console/authz（AWS Cedar WASM 鉴权闭环测试）', () => {
+describe('@likanug-console/authz（AWS Cedar WASM 鉴权闭环测试）', () => {
   let evaluator: AuthzEvaluator
 
   beforeAll(async () => {
@@ -51,7 +51,7 @@ describe('@keylo-console/authz（AWS Cedar WASM 鉴权闭环测试）', () => {
   })
 
   it('零字节 schema 文件使传感器报告失败', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'keylo-console-cedar-'))
+    const dir = await mkdtemp(join(tmpdir(), 'likanug-console-cedar-'))
     try {
       const path = join(dir, 'cedar.schema.json')
       await writeFile(path, '')
@@ -263,7 +263,7 @@ describe('@keylo-console/authz（AWS Cedar WASM 鉴权闭环测试）', () => {
 
     // 坏策略拦截：引用未声明动作或语法错误必须被 cedar-wasm 拒绝
     const badActionPolicy = validatePolicySetWithSchema(buildCedarSchemaJson(), {
-      staticPolicies: `permit(principal, action == KeyloConsole::Action::"typo:action", resource);`,
+      staticPolicies: `permit(principal, action == LikanugConsole::Action::"typo:action", resource);`,
     })
     expect(badActionPolicy.valid).toBe(false)
     expect(badActionPolicy.errors.length).toBeGreaterThan(0)
@@ -280,9 +280,9 @@ describe('@keylo-console/authz（AWS Cedar WASM 鉴权闭环测试）', () => {
       schema: buildCedarSchemaJson(),
       staticPolicies: {
         permit_by_role_parent: `permit (
-          principal in KeyloConsole::Role::"${roleId}",
-          action == KeyloConsole::Action::"dict:read",
-          resource == KeyloConsole::Resource::"global"
+          principal in LikanugConsole::Role::"${roleId}",
+          action == LikanugConsole::Action::"dict:read",
+          resource == LikanugConsole::Resource::"global"
         );`,
       },
       templates: {},

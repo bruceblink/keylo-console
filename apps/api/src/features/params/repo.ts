@@ -19,8 +19,8 @@ import {
   type ListParamsInput,
   type PublicParamsInput,
   type UpdateParamInput,
-} from '@keylo-console/contract'
-import { params } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { params } from '@likanug-console/db/schema'
 
 import { type DecodedParamCursor } from './logic.ts'
 

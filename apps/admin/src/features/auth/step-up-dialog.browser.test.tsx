@@ -26,7 +26,7 @@ function renderChallenge(reusable: boolean) {
       submitted.push(typeof init?.body === 'string' ? JSON.parse(init.body).json : undefined)
       return Response.json({ json: { proof } })
     }
-    if (new Headers(init?.headers).get('x-keylo-console-step-up') === proof) {
+    if (new Headers(init?.headers).get('x-likanug-console-step-up') === proof) {
       return Response.json({ json: { deleted: true } })
     }
     return Response.json(

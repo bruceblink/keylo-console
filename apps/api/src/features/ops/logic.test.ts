@@ -4,7 +4,7 @@ import {
   WebhookEventDetailSchema,
   WebhookEventSummarySchema,
   type PurgeCacheByPrefixInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   OPS_CACHE_NAMESPACE_CATALOG,

@@ -8,8 +8,8 @@ import { z } from 'zod'
 
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { createHatchetStub } from '#testing/stubs/hatchet.stub'
-import { outboxEvents, webhookEventDedups, webhookEvents } from '@keylo-console/db/schema'
-import { createWideEventCollector, withWideEvent } from '@keylo-console/runtime'
+import { outboxEvents, webhookEventDedups, webhookEvents } from '@likanug-console/db/schema'
+import { createWideEventCollector, withWideEvent } from '@likanug-console/runtime'
 
 import { DbService } from './db.layer.ts'
 import { defineTaskDescriptor, HatchetService } from './hatchet.layer.ts'
@@ -237,7 +237,7 @@ describe('事务性工作流投递', () => {
   )
 })
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 describe.skipIf(!pgUrl)('PostgreSQL 独立连接领取', () => {
   it.effect('扫描跳过另一事务持锁的行，旧租约不能确认已被接管的行', () =>
     Effect.gen(function* () {

@@ -4,7 +4,7 @@
 
 ```bash
 pnpm run build:printing
-pnpm --filter @keylo-console/api printing:examples
+pnpm --filter @likanug-console/api printing:examples
 ```
 
 打开 `output/pdf/` 下的五份 PDF。每份都通过 [main.ts](main.ts) 调用与字典相同的编译器。样例使用虚构数据，不提供对应的业务接口。
@@ -21,7 +21,7 @@ pnpm --filter @keylo-console/api printing:examples
 
 ```bash
 pnpm test apps/api/src/features/printing/examples/data.test.ts
-pnpm --filter @keylo-console/api printing:examples --all
+pnpm --filter @likanug-console/api printing:examples --all
 uv run --no-project --python 3.12 --with pymupdf==1.28.2 --with pillow==13.0.0 --with zxing-cpp==3.2.2 python apps/api/src/features/printing/examples/check.py
 ```
 

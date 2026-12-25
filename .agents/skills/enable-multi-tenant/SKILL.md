@@ -1,9 +1,9 @@
 ---
 name: enable-multi-tenant
-description: 在 KeyloConsole 把单租户系统改造为 PostgreSQL RLS 多租户，或新增多租户业务切片时使用：入口/认证配方选择、tenantColumns + withTenant + CurrentTenant 接线、Redis/SSE/S3/Hatchet 租户维度、隔离单测与上线自检。
+description: 在 LikanugConsole 把单租户系统改造为 PostgreSQL RLS 多租户，或新增多租户业务切片时使用：入口/认证配方选择、tenantColumns + withTenant + CurrentTenant 接线、Redis/SSE/S3/Hatchet 租户维度、隔离单测与上线自检。
 ---
 
-# 启用 KeyloConsole 多租户
+# 启用 LikanugConsole 多租户
 
 ## 先读
 
@@ -15,7 +15,7 @@ description: 在 KeyloConsole 把单租户系统改造为 PostgreSQL RLS 多租�
 
 ## 内置原语导入
 
-- `@keylo-console/db/columns`：`TENANT_SETTING_KEY`、`tenantColumns`、`tenantRlsPolicy`、`tenantColumnComments`
+- `@likanug-console/db/columns`：`TENANT_SETTING_KEY`、`tenantColumns`、`tenantRlsPolicy`、`tenantColumnComments`
 - `#infra/db.layer`：`DbService.withTenant(tenantId, effect)`
 - `#shared/tenant`：`TenantContext`、`CurrentTenant`、`withCurrentTenant`、`createTenantMiddleware`、`tenantScopedKey`、`tenantObjectKey`、`defineTenantEffectTask`
 - `#shared/sse-hub`：`subscribe(..., { scope })`、`publishScope`、`disconnectScope`、`publishNotice(..., { scope })`
@@ -75,9 +75,9 @@ pnpm typecheck                                   # CurrentTenant 缺注入在此
 pnpm test <新增/改动的租户隔离测试路径>
 pnpm lint
 pnpm knip
-pnpm --filter @keylo-console/db db:check-ddl
-pnpm --filter @keylo-console/db db:comments:check
-pnpm --filter @keylo-console/authz authz:validate      # 有权限点变更时
+pnpm --filter @likanug-console/db db:check-ddl
+pnpm --filter @likanug-console/db db:comments:check
+pnpm --filter @likanug-console/authz authz:validate      # 有权限点变更时
 ```
 
 上线前 SQL 核验：

@@ -2,8 +2,8 @@
 name: dict-maintenance
 description: 手动添加字典项的页面步骤、字段规则，以及区分类型、选项与预填草稿。只问操作方法时直接查阅本指南。
 metadata:
-  keylo-console-status: enabled
-  keylo-console-requires: findDictTypeByCode queryDictTypes queryDictItems
+  likanug-console-status: enabled
+  likanug-console-requires: findDictTypeByCode queryDictTypes queryDictItems
 ---
 
 # 维护字典

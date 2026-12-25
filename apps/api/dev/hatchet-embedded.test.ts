@@ -33,7 +33,7 @@ it('普通开发把旧的 stub 升级为 Embedded，并保留明确指定的真�
 })
 
 it('离线启动缺失和损坏的文件均明确失败，保留用户文件，禁止不受支持的平台或相对路径', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'keylo-console-hatchet-'))
+  const root = await mkdtemp(join(tmpdir(), 'likanug-console-hatchet-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const assets = embeddedAssets(root, 'darwin', 'arm64')
   await expect(assets.prepare(true)).rejects.toThrow('缺少 Hatchet 离线文件')
@@ -43,7 +43,7 @@ it('离线启动缺失和损坏的文件均明确失败，保留用户文件，�
   await expect(assets.prepare(true)).rejects.toThrow('校验失败')
   expect(await readFile(assets.binaryPath, 'utf8')).toBe('已有文件')
   expect(() => embeddedAssets(root, 'win32', 'x64')).toThrow('不支持')
-  vi.stubEnv('KEYLO_CONSOLE_HATCHET_CACHE', 'relative')
+  vi.stubEnv('LIKANUG_CONSOLE_HATCHET_CACHE', 'relative')
   onTestFinished(() => {
     vi.unstubAllEnvs()
   })

@@ -26,7 +26,7 @@ import {
   ResourcePurposeSchema,
   type NoticeType,
   type ResourcePurpose,
-} from '@keylo-console/contract/enums'
+} from '@likanug-console/contract/enums'
 
 import type { buildModuleLayers } from '../composition/modules.gen.ts'
 import type { ModuleHttpPlugin } from '../http/app.ts'
@@ -279,4 +279,4 @@ export function createModuleRegistry(
 export class ModuleRegistry extends Context.Service<
   ModuleRegistry,
   ReturnType<typeof createModuleRegistry>
->()('@keylo-console/api/ModuleRegistry') {}
+>()('@likanug-console/api/ModuleRegistry') {}

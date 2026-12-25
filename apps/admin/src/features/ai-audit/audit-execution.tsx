@@ -16,7 +16,7 @@ import { m } from '@/paraglide/messages.js'
 import { FileDiff } from 'lucide-react'
 import type { z } from 'zod'
 
-import type { ListAiAuditToolExecutionsOutputSchema } from '@keylo-console/contract'
+import type { ListAiAuditToolExecutionsOutputSchema } from '@likanug-console/contract'
 
 export type AuditExecution = z.infer<typeof ListAiAuditToolExecutionsOutputSchema>['items'][number]
 export type VisibleAuditExecution = Extract<AuditExecution, { visibility: 'visible' }>

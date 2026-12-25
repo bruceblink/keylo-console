@@ -7,7 +7,7 @@ import { isSigningOut, useAuthStore } from '@/stores/auth-store'
 import { ListTree, Pencil, Plus } from 'lucide-react'
 import { useEffectEvent, useId, useLayoutEffect, useState } from 'react'
 
-import { type DictType } from '@keylo-console/contract'
+import { type DictType } from '@likanug-console/contract'
 
 interface DictTypeKeyboardOptions {
   readonly dicts: readonly DictType[]

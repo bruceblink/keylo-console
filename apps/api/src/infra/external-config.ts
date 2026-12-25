@@ -106,7 +106,7 @@ export function parseExternalRegistrationConfig(
     admin: new URL(env.ADMIN_ORIGIN).origin,
     // 仅用于已有交接链接的签名，和 OAuth 的客户端凭证及令牌签名密钥分离。
     secret: createHmac('sha256', env.BETTER_AUTH_SECRET)
-      .update('keylo-console:external:handoff:v1')
+      .update('likanug-console:external:handoff:v1')
       .digest('base64url'),
     clients,
   }

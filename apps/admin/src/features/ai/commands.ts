@@ -1,7 +1,7 @@
 import { evaluateUserPermission, type AuthzSubject } from '@/components/can'
 import { m } from '@/paraglide/messages.js'
 
-import { isPermission } from '@keylo-console/contract/permissions'
+import { isPermission } from '@likanug-console/contract/permissions'
 
 type Command = {
   readonly id: string

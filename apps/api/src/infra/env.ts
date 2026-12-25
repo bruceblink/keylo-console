@@ -4,7 +4,7 @@ import process from 'node:process'
 import { Context, Effect, Layer } from 'effect'
 import { z } from 'zod'
 
-import { CodeKeySchema } from '@keylo-console/contract'
+import { CodeKeySchema } from '@likanug-console/contract'
 
 const BooleanStringSchema = z.enum(['true', 'false']).transform((value) => value === 'true')
 const ConcreteUrlSchema = z.url().pipe(
@@ -143,7 +143,7 @@ const EnvObjectSchema = z.object({
   // 可观测性
   DEV_OTLP_ENABLED: BooleanStringSchema.optional(),
   OTEL_EXPORTER_OTLP_ENDPOINT: z.url(),
-  OTEL_SERVICE_NAME: z.string().trim().min(1).default('keylo-console-api'),
+  OTEL_SERVICE_NAME: z.string().trim().min(1).default('likanug-console-api'),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
 
   // 审计与登录日志外部流式外发（Log Drain）与冷归档，默认全关闭
@@ -293,7 +293,7 @@ export function parseEnvSchema<S extends z.ZodType>(
  * 应用环境配置 Effect Service。
  */
 export class EnvService extends Context.Service<EnvService, AppEnv>()(
-  '@keylo-console/api/EnvService',
+  '@likanug-console/api/EnvService',
 ) {
   static layer(source: Record<string, string | undefined> = process.env) {
     return Layer.effect(

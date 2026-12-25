@@ -22,7 +22,7 @@ import {
   auditLogs,
   params,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { createFeatureAiCapabilities } from '../../composition/ai-capabilities.gen.ts'
 import { moduleRegistry } from '../../composition/modules.gen.ts'

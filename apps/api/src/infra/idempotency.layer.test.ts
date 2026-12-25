@@ -7,7 +7,7 @@ import { TestClock } from 'effect/testing'
 import { afterAll, beforeAll } from 'vitest'
 
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { idempotencyKeys } from '@keylo-console/db/schema'
+import { idempotencyKeys } from '@likanug-console/db/schema'
 
 import { DbService } from './db.layer.ts'
 import { IdempotencyService } from './idempotency.layer.ts'
@@ -286,7 +286,7 @@ describe('infra/idempotency.layer（in_flight 租约续占与 lease_token 严格
 })
 
 // PGlite 的单连接会串行化整笔事务；此交错需要旧请求从第二条连接提交。
-const postgresUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const postgresUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 describe.skipIf(!postgresUrl)('PostgreSQL 多连接租约续占', () => {
   it.effect('读到过期租约后旧请求先提交成功，续占者重读并重放', () =>
     Effect.gen(function* () {

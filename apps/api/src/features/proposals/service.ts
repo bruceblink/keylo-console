@@ -21,7 +21,7 @@ import {
   CurrentRequestContext,
   type AuthenticatedUser,
 } from '#shared/request-context'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   isPermission,
   ProposedChangeSchema,
@@ -32,7 +32,7 @@ import {
   type ProposalDiff,
   type ProposalResult,
   type ProposedChange,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { requiredActions } from './logic.ts'
 import { DelegationCheck, newProposalsEnabled, reviewEnabled } from './ports.ts'

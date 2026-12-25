@@ -9,7 +9,7 @@ import {
   type ErrorIssue,
   type ErrorParamValue,
   type ErrorParamsFor,
-} from '@keylo-console/contract/errors'
+} from '@likanug-console/contract/errors'
 
 export interface AppErrorFields {
   readonly code: ErrorCode

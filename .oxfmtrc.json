@@ -12,7 +12,7 @@
   "sortPackageJson": true,
   "sortTailwindcss": true,
   "sortImports": {
-    "internalPattern": ["@keylo-console/", "#"],
+    "internalPattern": ["@likanug-console/", "#"],
     "groups": [
       "side_effect",
       "builtin",

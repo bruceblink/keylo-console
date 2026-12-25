@@ -15,9 +15,9 @@ import {
   createAccessMetaInterceptor,
   type OrpcHandlerContext,
 } from '#shared/orpc'
-import { SCOPE_DEFINITIONS, isContractScope, type ContractScope } from '@keylo-console/contract'
-import { formatErrorMessage } from '@keylo-console/contract/errors'
-import { type EffectRuntimeLike, type WideEventCollector } from '@keylo-console/runtime'
+import { SCOPE_DEFINITIONS, isContractScope, type ContractScope } from '@likanug-console/contract'
+import { formatErrorMessage } from '@likanug-console/contract/errors'
+import { type EffectRuntimeLike, type WideEventCollector } from '@likanug-console/runtime'
 
 import {
   createOrpcRequestContextFromBase,

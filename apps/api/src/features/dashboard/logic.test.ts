@@ -5,7 +5,7 @@ import {
   DashboardOpsStatsOutputSchema,
   DashboardOverviewOutputSchema,
   type DashboardRange,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   buildClientDistribution,

@@ -1,5 +1,9 @@
 import { defineAgentList, defineAgentQuery } from '#shared/agent-query'
-import { ListNoticesInputSchema, NoticeIdInputSchema, NoticeSchema } from '@keylo-console/contract'
+import {
+  ListNoticesInputSchema,
+  NoticeIdInputSchema,
+  NoticeSchema,
+} from '@likanug-console/contract'
 
 import { getNoticeById, listNotices } from './service.ts'
 

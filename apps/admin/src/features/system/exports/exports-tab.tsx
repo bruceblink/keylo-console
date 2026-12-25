@@ -45,7 +45,7 @@ import {
   type ExportJob,
   type ExportJobStatus,
   type ExportJobType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { CancelTask } from './cancel-task'
 import {

@@ -1,4 +1,4 @@
-import type { DictType } from '@keylo-console/contract'
+import type { DictType } from '@likanug-console/contract'
 
 export interface DictRunPage {
   readonly blocked: boolean

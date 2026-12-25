@@ -15,8 +15,8 @@ import {
   redisLayerStub,
   storageLayerStub,
 } from '#testing/stubs/index'
-import { webhookEvents } from '@keylo-console/db/schema'
-import type { ShutdownSignal } from '@keylo-console/runtime'
+import { webhookEvents } from '@likanug-console/db/schema'
+import type { ShutdownSignal } from '@likanug-console/runtime'
 
 import {
   DEFAULT_WEBHOOK_MAX_CLOCK_SKEW_SECONDS,

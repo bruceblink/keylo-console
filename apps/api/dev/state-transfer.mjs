@@ -314,7 +314,7 @@ async function main() {
     connect_timeout: 5,
     onnotice: () => {},
     connection: {
-      application_name: 'keylo-console-state-transfer',
+      application_name: 'likanug-console-state-transfer',
       statement_timeout: 15000,
       idle_in_transaction_session_timeout: 60000,
     },

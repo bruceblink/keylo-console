@@ -23,10 +23,10 @@ import { resolveActionAuthority } from '#shared/scope-plan'
 import { setUserDepartment } from '#shared/scope-strategy'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, redisLayerStub } from '#testing/stubs/index'
-import { LoginLogSchema } from '@keylo-console/contract'
-import { instantToDate } from '@keylo-console/db/columns'
-import { accounts, auditLogs, loginLogs, roles, userRoles, users } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { LoginLogSchema } from '@likanug-console/contract'
+import { instantToDate } from '@likanug-console/db/columns'
+import { accounts, auditLogs, loginLogs, roles, userRoles, users } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import {
   batchRemoveUsers,

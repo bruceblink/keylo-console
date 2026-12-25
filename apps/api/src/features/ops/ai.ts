@@ -6,7 +6,7 @@ import {
   defineReadTool,
   type AiCapabilityContribution,
 } from '#shared/ai-capability-types'
-import { ListWebhookEventsInputSchema } from '@keylo-console/contract'
+import { ListWebhookEventsInputSchema } from '@likanug-console/contract'
 
 import { getCacheOverview, getRuntimeStatus, listWebhookEvents } from './service.ts'
 

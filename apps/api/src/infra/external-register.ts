@@ -9,7 +9,7 @@ import {
   oauthConsents,
   oauthRefreshTokens,
   oauthResources,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import type { DbServiceShape } from './db.layer.ts'
 import type { ExternalConfig } from './external-config.ts'
@@ -17,7 +17,7 @@ import type { ExternalConfig } from './external-config.ts'
 // 只维护同一签发方、同一资源下由本命令预登记的公开客户端，不能接管其他注册途径的同名客户端。
 export function registerExternalClients(db: DbServiceShape, config: ExternalConfig) {
   const { issuer, resource, clients } = config
-  const metadata = { managedBy: 'keylo-console:external', issuer, resource }
+  const metadata = { managedBy: 'likanug-console:external', issuer, resource }
   const managed = sql<boolean>`${oauthClients.metadata} @> ${JSON.stringify(metadata)}::jsonb`
   const requested = new Set(clients.map((client) => client.clientId))
   return db.withTransaction(

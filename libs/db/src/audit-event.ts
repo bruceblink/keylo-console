@@ -1,6 +1,6 @@
 import type { Table } from 'drizzle-orm'
 
-import type { AllAuditEvents, AuditActionsByResource } from '@keylo-console/contract'
+import type { AllAuditEvents, AuditActionsByResource } from '@likanug-console/contract'
 
 import type * as schema from './schema/index.ts'
 

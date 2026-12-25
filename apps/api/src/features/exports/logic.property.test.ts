@@ -11,8 +11,8 @@ import {
   EXPORT_JOB_TYPES,
   PARAM_VALUE_TYPES,
   type ExportJobType,
-} from '@keylo-console/contract'
-import { auditLogs, dictTypes, users, params, loginLogs } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { auditLogs, dictTypes, users, params, loginLogs } from '@likanug-console/db/schema'
 
 import {
   evaluateExportJobDownload,
@@ -258,7 +258,7 @@ describe('导出 SQL 投影与表头', () => {
         {
           key: 'site.name',
           name: '站点名',
-          value: 'KeyloConsole',
+          value: 'LikanugConsole',
           valueType: 'string',
           isPublic: true,
         },
@@ -273,7 +273,7 @@ describe('导出 SQL 投影与表头', () => {
     })
 
     expect(formatted.headers).toEqual(['参数键', '参数名', '值', '值类型', '公开'])
-    expect(formatted.rows[1]).toEqual(['site.name', '站点名', 'KeyloConsole', 'string', '是'])
+    expect(formatted.rows[1]).toEqual(['site.name', '站点名', 'LikanugConsole', 'string', '是'])
     expect(formatted.rows[0]).toEqual(['secret.key', '密钥', '[PRIVATE]', 'string', '否'])
   })
 
@@ -305,7 +305,7 @@ describe('导出 SQL 投影与表头', () => {
         rows: [
           {
             name: '研发成员',
-            email: 'member@keylo-console.dev',
+            email: 'member@likanug-console.dev',
             username: null,
             status: 'active',
             createdAt: at,
@@ -314,7 +314,7 @@ describe('导出 SQL 投影与表头', () => {
       }),
     ).toEqual({
       headers: ['姓名', '邮箱', '用户名', '状态', '创建时间'],
-      rows: [['研发成员', 'member@keylo-console.dev', '', 'active', at.toString()]],
+      rows: [['研发成员', 'member@likanug-console.dev', '', 'active', at.toString()]],
     })
   })
   it('冻结投影 产出的每行单元格数与表头列数严格一致', async () => {

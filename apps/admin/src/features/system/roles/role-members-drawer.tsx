@@ -31,7 +31,7 @@ import { ChevronLeft, ChevronRight, UserMinus, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { type Role, type RoleMember } from '@keylo-console/contract'
+import { type Role, type RoleMember } from '@likanug-console/contract'
 
 interface RoleMembersDrawerProps {
   readonly role: Role | null

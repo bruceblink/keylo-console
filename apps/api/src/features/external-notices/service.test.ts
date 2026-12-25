@@ -27,11 +27,11 @@ import {
   oauthConsents,
   proposals,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 
-const url = process.env['KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
+const url = process.env['LIKANUG_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
 afterEach(() => vi.unstubAllEnvs())
 
 // 仅在隔离提案库运行。用两条连接等待实际行锁，分别覆盖两种提交顺序。

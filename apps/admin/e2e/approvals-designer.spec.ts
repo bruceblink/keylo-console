@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import type { ApprovalDefinition, ApprovalGraph, ApprovalVersion } from '@keylo-console/contract'
+import type { ApprovalDefinition, ApprovalGraph, ApprovalVersion } from '@likanug-console/contract'
 
 import { ADMIN_PROFILE, installMockApi } from './fixtures/mock-api'
 

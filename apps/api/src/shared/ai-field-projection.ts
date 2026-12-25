@@ -1,7 +1,7 @@
 import type { z } from 'zod'
 
 import { redactAiRecord } from '#shared/ai-snapshot-projection'
-import type { AiExecutionSnapshot, AiWriteProposal } from '@keylo-console/contract'
+import type { AiExecutionSnapshot, AiWriteProposal } from '@likanug-console/contract'
 
 type Json = AiExecutionSnapshot['cardArgs']
 type Fields = Record<string, Json>

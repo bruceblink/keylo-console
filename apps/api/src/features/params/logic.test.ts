@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { encodeCursor } from '@keylo-console/contract'
+import { encodeCursor } from '@likanug-console/contract'
 
 import {
   isValidParamValueForType,

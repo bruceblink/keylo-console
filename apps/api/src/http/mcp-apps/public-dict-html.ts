@@ -40,7 +40,7 @@ async function buildPublicDictHtml() {
       define: { 'process.env.NODE_ENV': JSON.stringify('production') },
       oxc: { jsx: { runtime: 'automatic', development: false } },
       build: {
-        lib: { entry, name: 'KeyloConsolePublicDict', formats: ['iife'] },
+        lib: { entry, name: 'LikanugConsolePublicDict', formats: ['iife'] },
         write: false,
       },
     }),

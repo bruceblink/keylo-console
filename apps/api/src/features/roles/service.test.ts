@@ -22,9 +22,9 @@ import {
   AdminUserSchema,
   type RoleScopeOverride,
   type UpdateRoleInput,
-} from '@keylo-console/contract'
-import { roles, userRoles, users } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/contract'
+import { roles, userRoles, users } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { hasNewRoleMembersRepo, lockRoleMembersRepo, updateRoleRepo } from './repo.ts'
 import {
@@ -39,7 +39,7 @@ import {
 const superAdmin: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,
   name: '超级管理员',
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   isSuperAdmin: true,
   isDisabled: false,
   departmentId: SEED_IDS.deptHq,
@@ -544,7 +544,7 @@ describe('内置角色的授权配置保护（PGlite）', () => {
   )
 })
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 describe.skipIf(!pgUrl)('PostgreSQL 大角色授权', () => {
   it.effect(

@@ -10,7 +10,7 @@ describe('auth toAuthMe 纯函数核心', () => {
       {
         user: {
           id: 'user-1',
-          email: 'member@keylo-console.dev',
+          email: 'member@likanug-console.dev',
           username: 'member',
           name: '研发成员',
           status: 'active',
@@ -43,7 +43,7 @@ describe('auth toAuthMe 纯函数核心', () => {
       {
         user: {
           id: 'user-2',
-          email: 'ops@keylo-console.dev',
+          email: 'ops@likanug-console.dev',
           username: 'ops',
           name: '运维',
           status: 'active',
@@ -68,7 +68,7 @@ describe('auth toAuthMe 纯函数核心', () => {
       {
         user: {
           id: 'user-3',
-          email: 'admin@keylo-console.dev',
+          email: 'admin@likanug-console.dev',
           username: 'admin',
           name: '超管',
           status: 'active',

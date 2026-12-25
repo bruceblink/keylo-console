@@ -6,9 +6,9 @@ import {
   isPermission,
   type ActionMetadata,
   type Permission,
-} from '@keylo-console/contract/permissions'
+} from '@likanug-console/contract/permissions'
 
-export const CEDAR_NAMESPACE = 'KeyloConsole' as const
+export const CEDAR_NAMESPACE = 'LikanugConsole' as const
 
 export { ACTIONS, ALL_PERMISSIONS, isPermission, type ActionMetadata, type Permission }
 

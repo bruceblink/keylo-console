@@ -2,7 +2,7 @@ import { SeverityNumber, type Attributes } from '@opentelemetry/api'
 import type { ReadableLogRecord } from '@opentelemetry/sdk-logs'
 import type { ReadableSpan, TimedEvent } from '@opentelemetry/sdk-trace'
 
-import { ERROR_CATALOG } from '@keylo-console/contract/errors'
+import { ERROR_CATALOG } from '@likanug-console/contract/errors'
 
 const errorTypes = new Set([
   ...Object.keys(ERROR_CATALOG),

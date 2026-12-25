@@ -15,7 +15,7 @@ import { appError } from '#shared/errors'
 import { reauthorizeLockedActor } from '#shared/principal-loader'
 import { CurrentActor } from '#shared/request-context'
 import { resolveDataScope } from '#shared/scope-plan'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   buildOffsetPage,
   MAX_ROLES_PER_USER,
@@ -28,7 +28,7 @@ import {
   type RoleMemberIdsInput,
   type RoleScopeOverride,
   type UpdateRoleInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { hasDepartmentScope } from '../../composition/scope-mode.gen.ts'
 import {

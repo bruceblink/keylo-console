@@ -53,7 +53,7 @@ import {
   type ReactNode,
 } from 'react'
 
-import { type OffsetPaginationMeta } from '@keylo-console/contract/pagination'
+import { type OffsetPaginationMeta } from '@likanug-console/contract/pagination'
 
 const DEFAULT_PAGE_SIZE = 20
 

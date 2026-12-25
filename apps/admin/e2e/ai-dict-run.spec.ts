@@ -6,7 +6,7 @@ import {
   StartAiRunInputSchema,
   type AiRun,
   type ContinueAiRunInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { ADMIN_PROFILE, installMockApi } from './fixtures/mock-api'
 

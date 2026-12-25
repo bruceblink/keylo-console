@@ -3,7 +3,7 @@ import { type AnyPgColumn } from 'drizzle-orm/pg-core'
 import { Effect } from 'effect'
 
 import { appError, type AppError } from '#shared/errors'
-import { escapeLike, normalizeSearchKeyword } from '@keylo-console/contract'
+import { escapeLike, normalizeSearchKeyword } from '@likanug-console/contract'
 
 /**
  * 关键词模糊匹配：对多列拼 `ILIKE '%关键词%'`（LIKE 通配符已转义），任一列命中即通过。

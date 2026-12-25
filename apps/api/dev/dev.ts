@@ -144,15 +144,15 @@ const serve = Effect.scoped(
   Effect.gen(function* () {
     process.env.NODE_ENV ??= 'development'
     process.env.HATCHET_CLIENT_LOG_LEVEL ??= 'WARN'
-    const session = process.env.KEYLO_CONSOLE_DEV_SESSION
+    const session = process.env.LIKANUG_CONSOLE_DEV_SESSION
 
     const [
       { createServer: createViteServer, isRunnableDevEnvironment },
-      { keyloConsoleRegistryPlugin },
+      { likanugConsoleRegistryPlugin },
     ] = yield* Effect.all(
       [
         Effect.promise(() => import('vite')),
-        Effect.promise(() => import('@keylo-console/registry-plugin/vite')),
+        Effect.promise(() => import('@likanug-console/registry-plugin/vite')),
       ],
       { concurrency: 2 },
     )
@@ -165,14 +165,14 @@ const serve = Effect.scoped(
           envDir: false,
           appType: 'custom',
           plugins: [
-            keyloConsoleRegistryPlugin({ rootDir: resolve(import.meta.dirname, '../../..') }),
+            likanugConsoleRegistryPlugin({ rootDir: resolve(import.meta.dirname, '../../..') }),
           ],
           // 数据库注释包与 PGlite WASM 均依赖原生文件路径加载，交给 Node 解析。
           ssr: {
             external: [
-              '@keylo-console/db-comments',
+              '@likanug-console/db-comments',
               '@electric-sql/pglite',
-              '@keylo-console/runtime',
+              '@likanug-console/runtime',
             ],
           },
           server: { middlewareMode: true, ws: false },
@@ -216,7 +216,11 @@ const serve = Effect.scoped(
     }
 
     const { runner } = environment
-    if (session && process.env.KEYLO_CONSOLE_DEV_SOCKET && process.env.NODE_ENV === 'development') {
+    if (
+      session &&
+      process.env.LIKANUG_CONSOLE_DEV_SOCKET &&
+      process.env.NODE_ENV === 'development'
+    ) {
       const events = yield* Effect.promise(() =>
         runner.import<typeof eventsModule>('/src/infra/dev-events.ts'),
       )
@@ -235,7 +239,7 @@ const serve = Effect.scoped(
       shutdown()
     }
     // 运行时库由 Node 加载，改动后重启子进程以刷新模块缓存。
-    const runtimeDir = dirname(fileURLToPath(import.meta.resolve('@keylo-console/runtime')))
+    const runtimeDir = dirname(fileURLToPath(import.meta.resolve('@likanug-console/runtime')))
     vite.watcher.add([envFile, runtimeDir])
     vite.watcher.on('all', (_, file) => {
       const path = resolve(file)
@@ -250,8 +254,8 @@ const serve = Effect.scoped(
           Effect.promise(() => runner.import<typeof serverModule>('/src/composition/server.ts')),
           Effect.promise(() => runner.import<typeof envModule>('/src/infra/env.ts')),
           Effect.promise(() => runner.import<typeof devAppModule>('/dev/dev-app.ts')),
-          process.env.KEYLO_CONSOLE_DEV_LITE === '1' ||
-          process.env.KEYLO_CONSOLE_DEV_LITE === 'true'
+          process.env.LIKANUG_CONSOLE_DEV_LITE === '1' ||
+          process.env.LIKANUG_CONSOLE_DEV_LITE === 'true'
             ? Effect.promise(() => runner.import<typeof liteInfraModule>('/dev/lite-infra.ts'))
             : Effect.succeed(undefined),
         ],

@@ -18,7 +18,7 @@ const AUDITOR_ROLE_ID = '0195b4e2-0000-7000-8000-000000000302'
 const BASE_USER: AdminUserSource['user'] = {
   id: '0195b4e2-0000-7000-8000-000000000202',
   name: '研发成员',
-  email: 'member@keylo-console.dev',
+  email: 'member@likanug-console.dev',
   username: 'member',
   departmentId: '0195b4e2-0000-7000-8000-000000000002',
   status: 'active',
@@ -47,7 +47,7 @@ describe('users 纯函数核心', () => {
     expect(toAdminUser(source())).toEqual({
       id: BASE_USER.id,
       name: '研发成员',
-      email: 'member@keylo-console.dev',
+      email: 'member@likanug-console.dev',
       username: 'member',
       departmentId: BASE_USER.departmentId,
       departmentCode: 'RD',
@@ -165,10 +165,10 @@ describe('users 纯函数核心', () => {
     const first = `${sharedPrefix}000000000001`
     const second = `${sharedPrefix}000000000002`
 
-    const firstIdentity = buildSoftDeletedIdentity('member@keylo-console.dev', 'member', first)
-    const secondIdentity = buildSoftDeletedIdentity('member@keylo-console.dev', 'member', second)
+    const firstIdentity = buildSoftDeletedIdentity('member@likanug-console.dev', 'member', first)
+    const secondIdentity = buildSoftDeletedIdentity('member@likanug-console.dev', 'member', second)
 
-    expect(firstIdentity.email).toBe('member@keylo-console.dev.deleted.000000000001')
+    expect(firstIdentity.email).toBe('member@likanug-console.dev.deleted.000000000001')
     expect(firstIdentity.username).toBe('member__del_000000000001')
     expect(firstIdentity.email).not.toBe(secondIdentity.email)
     expect(firstIdentity.username).not.toBe(secondIdentity.username)
@@ -197,7 +197,7 @@ describe('users 纯函数核心', () => {
     expect(shouldInvalidateAuthzCacheOnUserUpdate({ status: 'disabled' })).toBe(true)
     expect(shouldInvalidateAuthzCacheOnUserUpdate({ departmentId: null })).toBe(true)
     expect(shouldInvalidateAuthzCacheOnUserUpdate({ name: '新昵称' })).toBe(true)
-    expect(shouldInvalidateAuthzCacheOnUserUpdate({ email: 'new@keylo-console.dev' })).toBe(true)
+    expect(shouldInvalidateAuthzCacheOnUserUpdate({ email: 'new@likanug-console.dev' })).toBe(true)
   })
 
   it('evaluateSuperAdminDisableGuard 仅在扣减后启用超管归零时拒绝', () => {

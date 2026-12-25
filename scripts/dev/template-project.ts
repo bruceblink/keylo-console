@@ -48,10 +48,10 @@ export function projectTemplateFile(path: string, content: Buffer, selected: Rea
   const api = [
     ...(selected.has('ai') ? [] : ['ai', '@ai-sdk/openai-compatible']),
     ...(selected.has('external') ? [] : ['@better-auth/mcp', '@better-auth/oauth-provider']),
-    ...(selected.has('printing') ? [] : ['@keylo-console/typst']),
+    ...(selected.has('printing') ? [] : ['@likanug-console/typst']),
     ...(selected.has('exports')
       ? []
-      : ['@keylo-console/excelize', '@keylo-console/csv', 'fflate', 'string-width', 'saxes']),
+      : ['@likanug-console/excelize', '@likanug-console/csv', 'fflate', 'string-width', 'saxes']),
   ]
   switch (path) {
     case 'apps/admin/messages/en.json':

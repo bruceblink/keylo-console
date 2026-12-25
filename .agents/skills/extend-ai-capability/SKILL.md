@@ -1,9 +1,9 @@
 ---
 name: extend-ai-capability
-description: 在 KeyloConsole 为内置或外部助手新增共享查询、运行时业务技能，或修改内置助手的待审批写工具、页面导航与上下文读取时使用。
+description: 在 LikanugConsole 为内置或外部助手新增共享查询、运行时业务技能，或修改内置助手的待审批写工具、页面导航与上下文读取时使用。
 ---
 
-# 扩展 KeyloConsole AI 助手能力
+# 扩展 LikanugConsole AI 助手能力
 
 ## 选择入口
 
@@ -50,9 +50,9 @@ description: 在 KeyloConsole 为内置或外部助手新增共享查询、运�
 
 ## 随领域提供业务技能
 
-在切片的 `skills/<name>/SKILL.md` 写审查过的业务说明，参考[字典维护](../../../apps/api/src/features/dicts/skills/dict-maintenance/SKILL.md)。目录名与 `name` 相同，`description` 说明何时使用。元数据 `keylo-console-status` 取 `enabled` 或 `disabled`，`keylo-console-requires` 用空格分隔必需的固定读权限工具名。正文给出核对依据、歧义处理和停止条件。不要放密钥、个人信息或可执行脚本。
+在切片的 `skills/<name>/SKILL.md` 写审查过的业务说明，参考[字典维护](../../../apps/api/src/features/dicts/skills/dict-maintenance/SKILL.md)。目录名与 `name` 相同，`description` 说明何时使用。元数据 `likanug-console-status` 取 `enabled` 或 `disabled`，`likanug-console-requires` 用空格分隔必需的固定读权限工具名。正文给出核对依据、歧义处理和停止条件。不要放密钥、个人信息或可执行脚本。
 
-业务切片的技能默认只供内置助手使用。确需共享时，在 `metadata` 的 `keylo-console-requires` 之后显式写 `keylo-console-external: true`，只依赖已发布的共享查询，参考[公告状态核对](../../../apps/api/src/features/notices/skills/notice-status/SKILL.md)。管理台页面操作说明保留在内置技能。运行 `pnpm gen`，核对版本和工具名。模型先看到获授权的目录，再通过 `readBusinessSkill` 读取正文。缺任一工具、委托或当前权限时，核对目录和正文都不可获取。禁用后重新生成并构建，检查同权限下的查询结论保持一致。技能不能授权工具。
+业务切片的技能默认只供内置助手使用。确需共享时，在 `metadata` 的 `likanug-console-requires` 之后显式写 `likanug-console-external: true`，只依赖已发布的共享查询，参考[公告状态核对](../../../apps/api/src/features/notices/skills/notice-status/SKILL.md)。管理台页面操作说明保留在内置技能。运行 `pnpm gen`，核对版本和工具名。模型先看到获授权的目录，再通过 `readBusinessSkill` 读取正文。缺任一工具、委托或当前权限时，核对目录和正文都不可获取。禁用后重新生成并构建，检查同权限下的查询结论保持一致。技能不能授权工具。
 
 ## 待审批写工具
 
@@ -75,4 +75,4 @@ description: 在 KeyloConsole 为内置或外部助手新增共享查询、运�
 
 - 收尾按根指引统一运行 verify，确认覆盖生成一致性与相关类型检查。用 `pnpm context ai --json` 查看当前测试。安装部门与导入导出模块时可复用 `eval.test.ts` 的确定性评估，页面交互参考 [AI 助手 E2E](../../../apps/admin/e2e/ai-assistant.spec.ts)。
 - 查询核对无权调用、行级范围和模型出站字段。写操作核对审批前无业务写入、批准后记录业务审计、目标或权限变化时拒绝执行、重复批准只写一次。页面能力核对无权路由及切换标签后的上下文归属。
-- 离线原型用 `pnpm test apps/api/src/features/ai/eval-pilot.test.ts`。字典页用 `pnpm --filter @keylo-console/admin test:e2e e2e/ai-dict-run.spec.ts`。真模型评估会产生出站请求和费用，按已获授权的模型、样本及预算执行，见 [AI 评估与 OTel 链路](../../../docs/ai-workflow.md#ai-评估与-otel-链路)。
+- 离线原型用 `pnpm test apps/api/src/features/ai/eval-pilot.test.ts`。字典页用 `pnpm --filter @likanug-console/admin test:e2e e2e/ai-dict-run.spec.ts`。真模型评估会产生出站请求和费用，按已获授权的模型、样本及预算执行，见 [AI 评估与 OTel 链路](../../../docs/ai-workflow.md#ai-评估与-otel-链路)。

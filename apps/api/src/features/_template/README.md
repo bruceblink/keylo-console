@@ -26,7 +26,7 @@ pnpm slice order-note --group sales --label "订单备注" --wire
 | `libs/contract/src/domains/sales/order-note/` | `schema.ts` 定义输入和输出，`admin.ts` 声明管理端接口。`--wire` 会按需添加 `permissions.ts`。 |
 | `apps/api/src/features/sales/order-note/`     | `logic.ts`、`service.ts`、`router.ts`、`logic.property.test.ts` 和本切片的 `README.md`。      |
 
-`--wire` 会登记或复用 `order-note:transition` 权限点，刷新注册表并同步 Cedar Schema。省略这个选项时，按生成的 README 补齐权限并运行 `pnpm gen` 和 `pnpm --filter @keylo-console/authz authz:sync`。不要用 `--force` 补注册，它会覆盖已有的生成文件。
+`--wire` 会登记或复用 `order-note:transition` 权限点，刷新注册表并同步 Cedar Schema。省略这个选项时，按生成的 README 补齐权限并运行 `pnpm gen` 和 `pnpm --filter @likanug-console/authz authz:sync`。不要用 `--force` 补注册，它会覆盖已有的生成文件。
 
 ```bash
 pnpm context sales/order-note --json
@@ -45,14 +45,14 @@ pnpm test apps/api/src/features/sales/order-note/logic.property.test.ts
 
 ## 按业务修改接口
 
-1. **先改契约。** 在 `schema.ts` 用 Zod v4 定义可传输的 JSON，时间用 ISO 字符串。`admin.ts` 导出 `contract`，路径只写资源部分，`.errors()` 只列这个接口会产生的业务错误。管理台表单复用 `@keylo-console/contract` 的 `CodeKeySchema`、枚举等校验规则。
+1. **先改契约。** 在 `schema.ts` 用 Zod v4 定义可传输的 JSON，时间用 ISO 字符串。`admin.ts` 导出 `contract`，路径只写资源部分，`.errors()` 只列这个接口会产生的业务错误。管理台表单复用 `@likanug-console/contract` 的 `CodeKeySchema`、枚举等校验规则。
 2. **再改规则和测试。** 如果允许归档后重新启用，在 `logic.ts` 的 `*_TRANSITIONS` 中加入这条规则，并调整 `logic.property.test.ts` 的预期。需要新增状态时，一起修改契约和测试中的状态列表。没有独立计算的简单接口可省略 `logic.ts`。
 3. **在服务里处理结果。** 用 `Effect.fn("domain.action")` 命名操作，先处理记录缺失等失败情况。预期错误用 `appError` 和 `ERROR_CATALOG` 中的错误码。SQL 和表列留给 `repo.ts`。
 4. **核对访问权限。** [路由示例](../params/router.ts) 用 `handlerGen` 调用服务。`adminRouter` 和 `clientRouter` 挂 `requireAuthMiddleware`，服务用 `yield* CurrentActor` 取得操作者。`publicRouter` 不挂该中间件。常规接口的动作权限由 `createAccessMetaInterceptor()` 按契约检查，只有分支另需权限时才额外调用 `authorizeAction()`。
 
 ## 需要保存数据时
 
-在 `libs/db/src/schema/` 定义并导出表，补上中文注释和外键删除规则。先运行 `pnpm gen` 刷新表定义，再用 `pnpm --filter @keylo-console/db db:generate` 生成迁移。检查迁移 SQL，运行 `pnpm --filter @keylo-console/db db:check-ddl`，再按[测试指南](../../../../../docs/testing.md#修改数据库)验证迁移结果。
+在 `libs/db/src/schema/` 定义并导出表，补上中文注释和外键删除规则。先运行 `pnpm gen` 刷新表定义，再用 `pnpm --filter @likanug-console/db db:generate` 生成迁移。检查迁移 SQL，运行 `pnpm --filter @likanug-console/db db:check-ddl`，再按[测试指南](../../../../../docs/testing.md#修改数据库)验证迁移结果。
 
 在切片中新增 `repo.ts`，只依赖 `DbService`，不要跨切片导入仓储。下面三处实现可以按需参考。
 
@@ -88,7 +88,7 @@ Hatchet 任务若需要可靠投递，在业务事务中调用 [`recordWorkflowI
 
 ## 提交前验证
 
-- 增加或移动契约、路由、任务和模块后，运行 `pnpm gen` 和 `pnpm gen:check`。权限有变化时同步 Cedar Schema，再运行 `pnpm --filter @keylo-console/authz authz:validate`。
+- 增加或移动契约、路由、任务和模块后，运行 `pnpm gen` 和 `pnpm gen:check`。权限有变化时同步 Cedar Schema，再运行 `pnpm --filter @likanug-console/authz authz:validate`。
 - 用 `@effect/vitest` 补服务测试，替身从 `#testing/stubs/index` 导入。用 PGlite 检查写入和回滚，用 `fastify.inject` 检查有权限和受限账号的响应与数据库结果。
 - 用[真实 PostgreSQL](../../../../../docs/testing.md#可选的真实服务) 验证两个请求同时启用同一条草稿，检查只有一个请求成功、只写入一条审计记录。
-- 运行 `pnpm verify --changed --plan` 查看检查范围，再运行 `pnpm verify --changed`。分层约束由 `keylo-console/no-io-in-logic`、`keylo-console/no-sql-in-service` 和 `keylo-console/no-side-effects-in-repo` 检查，详见[工程约定](../../../../../AGENTS.md#核心工程约定)。
+- 运行 `pnpm verify --changed --plan` 查看检查范围，再运行 `pnpm verify --changed`。分层约束由 `likanug-console/no-io-in-logic`、`likanug-console/no-sql-in-service` 和 `likanug-console/no-side-effects-in-repo` 检查，详见[工程约定](../../../../../AGENTS.md#核心工程约定)。

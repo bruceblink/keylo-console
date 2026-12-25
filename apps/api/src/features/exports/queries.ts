@@ -8,7 +8,7 @@ import type { TransferPolicy } from '#infra/transfer-policy'
 import { currentInstant } from '#shared/current-instant'
 import { appError } from '#shared/errors'
 import type { DataScopePlan } from '#shared/scope-plan'
-import type { UserExportColumn } from '@keylo-console/contract'
+import type { UserExportColumn } from '@likanug-console/contract'
 
 import { exportHeaders, recordExportScope, type ParsedExportFilter } from './logic.ts'
 import {

@@ -17,7 +17,7 @@ import {
   CurrentRequestContext,
   type AuthenticatedUser,
 } from '#shared/request-context'
-import type { ApprovalGraph } from '@keylo-console/contract'
+import type { ApprovalGraph } from '@likanug-console/contract'
 import {
   approvalInstances,
   approvalNodes,
@@ -26,15 +26,15 @@ import {
   roles,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { ApprovalBusinessAdapters, ApprovalOrganization, executeTask, runTask } from './ports.ts'
 import { publish, saveDraft, setActive, start, vote, retry, withdraw, remind } from './service.ts'
 import { createTasks } from './tasks.ts'
 
-const url = process.env['KEYLO_CONSOLE_TEST_APPROVAL_DATABASE_URL']
-const token = process.env['KEYLO_CONSOLE_TEST_APPROVAL_HATCHET_TOKEN']
+const url = process.env['LIKANUG_CONSOLE_TEST_APPROVAL_DATABASE_URL']
+const token = process.env['LIKANUG_CONSOLE_TEST_APPROVAL_HATCHET_TOKEN']
 const pos = { x: 0, y: 0 }
 function graph(role: string, quorum: number): ApprovalGraph {
   return {

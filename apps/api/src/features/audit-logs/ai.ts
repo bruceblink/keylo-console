@@ -8,7 +8,7 @@ import {
   type AiCapabilityContribution,
 } from '#shared/ai-capability-types'
 import { authorizeAction } from '#shared/data-scope'
-import { ListAuditLogsInputSchema, ListLoginLogsInputSchema } from '@keylo-console/contract'
+import { ListAuditLogsInputSchema, ListLoginLogsInputSchema } from '@likanug-console/contract'
 
 import { getAuditLogById, listAuditLogs, listLoginLogs } from './service.ts'
 

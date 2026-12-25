@@ -98,7 +98,7 @@ function makeLogArchiveService(adapter: LogArchiveAdapter | null): LogArchiveSer
 }
 
 export class LogArchiveService extends Context.Service<LogArchiveService, LogArchiveServiceShape>()(
-  '@keylo-console/api/LogArchiveService',
+  '@likanug-console/api/LogArchiveService',
 ) {
   static readonly layerDisabled = Layer.succeed(LogArchiveService, makeLogArchiveService(null))
 

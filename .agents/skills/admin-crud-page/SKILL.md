@@ -1,6 +1,6 @@
 ---
 name: admin-crud-page
-description: 在 KeyloConsole 管理台新增 CRUD 页面、列表、详情抽屉或表单时使用，覆盖路由、权限、页面骨架、oRPC 和双语文案。
+description: 在 LikanugConsole 管理台新增 CRUD 页面、列表、详情抽屉或表单时使用，覆盖路由、权限、页面骨架、oRPC 和双语文案。
 ---
 
 # 管理台 CRUD 页面
@@ -22,10 +22,10 @@ description: 在 KeyloConsole 管理台新增 CRUD 页面、列表、详情抽�
    - 搜索复用 `TableSearchInput`，关键词改动需要重置分页时接 `useKeywordPagination`。带搜索和次要操作的响应式工具栏使用 `responsiveToolbar`。跨页勾选复用 `updateSelectedIds`，批量操作使用 `selectionActions`。
    - 时间用 `date-fns` v4 + `@date-fns/tz` 与 `formatDateTime`；ID/金额/时间统一 `tabular-nums`。
    - 状态/枚举展示映射必须标注 `Record<EnumType, ...>`，确保编译期完备。
-   - 权限按钮/菜单一律包 `<Can permission="...">`，权限来自 `@keylo-console/contract/permissions`。
+   - 权限按钮/菜单一律包 `<Can permission="...">`，权限来自 `@likanug-console/contract/permissions`。
 4. 表单
-   - 表单 Zod Schema 必须优先从 `@keylo-console/contract` 的 `Create*InputSchema.pick()/omit()/extend()` 派生，仅覆写受控 UI 确有差异的字段（如空串 `""`、`__none__`/`__root__` 哨兵值）；严禁另起炉灶重抄整份 `z.object` 或手写 `z.enum(['active','disabled'])` / `z.array(z.string())`。参考 `_example/index.tsx` 与 `users/index.tsx`。
-   - TanStack Form + Zod v4 Standard Schema，直接复用 `@keylo-console/contract` 的原子 Schema（`CodeKeySchema`、枚举 Schema）。
+   - 表单 Zod Schema 必须优先从 `@likanug-console/contract` 的 `Create*InputSchema.pick()/omit()/extend()` 派生，仅覆写受控 UI 确有差异的字段（如空串 `""`、`__none__`/`__root__` 哨兵值）；严禁另起炉灶重抄整份 `z.object` 或手写 `z.enum(['active','disabled'])` / `z.array(z.string())`。参考 `_example/index.tsx` 与 `users/index.tsx`。
+   - TanStack Form + Zod v4 Standard Schema，直接复用 `@likanug-console/contract` 的原子 Schema（`CodeKeySchema`、枚举 Schema）。
    - 用户/错误/权限视图模型优先从 `AuthMeOutput`、`ErrorData`、`Permission` 派生，不重复声明同构 `interface`。
    - PATCH 表单优先只提交用户实际改动的字段（或使用契约 `pickProvidedPatch` 语义），遵守 `undefined`（不动）与 `null`（清空）语义；当前已有系统页表单多为完整提交已校验字段，新增页保持清晰一致即可。
    - 提交失败统一 `applyServerError(err, form)`；Toast 带 `traceId`，方便 `pnpm logs --trace <id>`。
@@ -48,7 +48,7 @@ ai.saved(values, await orpcClient.orders.create(values))
 
 ## 验收
 
-按根指引根据实际改动选择验证范围。单独排查类型问题可用 `pnpm --filter @keylo-console/admin typecheck`。涉及登录或关键路径时补跑计划未覆盖的专项 E2E，构建问题再运行管理台 build。
+按根指引根据实际改动选择验证范围。单独排查类型问题可用 `pnpm --filter @likanug-console/admin typecheck`。涉及登录或关键路径时补跑计划未覆盖的专项 E2E，构建问题再运行管理台 build。
 
 - 不要引入 Effect / Axios / Radix UI；不要手写 fetch（S3 预签名直传除外）。
 - 不要因为 React Compiler 而机械加 `useMemo` / `useCallback`。

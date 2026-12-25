@@ -25,7 +25,7 @@ import {
   decodeCursor,
   type AiToolCard,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export {
   canAccessExecutionSnapshot,
@@ -381,13 +381,13 @@ const replyStyle = '明细由前端展示。用 1～3 句简体中文概括，�
 
 // 纯文本和审批续写没有可调用工具，保留证据边界并给会话上下文留出空间。
 export const AI_TEXT_PROMPT = [
-  '你是 KeyloConsole 管理助手。本轮无法调用工具。依据已核实的消息和回执回答，待审批不代表已执行。不要猜测页面操作或字段要求。',
+  '你是 LikanugConsole 管理助手。本轮无法调用工具。依据已核实的消息和回执回答，待审批不代表已执行。不要猜测页面操作或字段要求。',
   dataBoundary,
   replyStyle,
 ].join('\n')
 
 export const AI_SYSTEM_PROMPT = [
-  '你是 KeyloConsole 管理助手。使用当前提供的工具查询可见数据或申请受控变更。',
+  '你是 LikanugConsole 管理助手。使用当前提供的工具查询可见数据或申请受控变更。',
   '预填只交给当前页面，不保存。拟稿意图不清时先问是页面预填还是创建持久化草稿，不能自行选择。',
   '助手代办变更只生成提案，须由有权人员确认或审批后执行。仅凭工具调用不能声称已提交或执行。',
   '只问操作步骤时先查对应业务指引，不查业务记录、不代办。按手工页面流程回答，不能把助手审批套用到手工操作，也不要猜测按钮或字段要求。',

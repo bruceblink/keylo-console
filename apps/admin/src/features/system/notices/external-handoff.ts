@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useEffectEvent, useLayoutEffect, useRef } from 'react'
 import { toast } from 'sonner'
 
-import { NoticeHandoffSchema, OpenNoticeHandoffSchema } from '@keylo-console/contract'
+import { NoticeHandoffSchema, OpenNoticeHandoffSchema } from '@likanug-console/contract'
 
 import type { NoticeDraftEdit } from './notice-form-dialog'
 

@@ -7,7 +7,7 @@ import { isSigningOut, useAuthStore } from '@/stores/auth-store'
 import { GitBranchPlus, Pencil } from 'lucide-react'
 import { useEffectEvent, useId, useLayoutEffect, useState, type ComponentProps } from 'react'
 
-import { type Department } from '@keylo-console/contract'
+import { type Department } from '@likanug-console/contract'
 
 interface DepartmentTreeKeyboardOptions<T extends Department> {
   readonly table: AdminTable<T>

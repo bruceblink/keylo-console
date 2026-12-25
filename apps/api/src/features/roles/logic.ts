@@ -1,5 +1,5 @@
 import { createRowMapper, type WithInstant } from '#shared/row-types'
-import { isPermission } from '@keylo-console/authz/actions'
+import { isPermission } from '@likanug-console/authz/actions'
 import {
   ROLE_SYSTEM_LOCKED_FIELDS,
   type UpdateRoleInput,
@@ -7,7 +7,7 @@ import {
   RoleSchema,
   type DataScopeType,
   type Role,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export function evaluateSystemRoleUpdate(
   isSystem: boolean,

@@ -8,11 +8,11 @@ import { AuthzService } from '#infra/authz.layer'
 import { DbService } from '#infra/db.layer'
 import { CurrentActor } from '#shared/request-context'
 import { postgresAuditLayer, whileWriterHoldsLock } from '#testing/postgres-lock'
-import { auditLogs, notices, users } from '@keylo-console/db/schema'
+import { auditLogs, notices, users } from '@likanug-console/db/schema'
 
 import { publishNotice, removeNotice, updateNotice } from './service.ts'
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 describe.skipIf(!pgUrl)('PostgreSQL 并发删除公告', () => {
   it.effect('等待编辑提交后记录实际删除的版本，已发布和重复删除均不新增删除审计', () =>

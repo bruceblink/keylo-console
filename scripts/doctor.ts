@@ -40,7 +40,7 @@ async function importFromApi(specifier: string) {
 
 const main = Effect.gen(function* () {
   log(
-    `KeyloConsole 运行环境体检（pnpm run doctor${inspectDb ? ' --db' : ''}${strictMode ? ' --strict' : ''}）\n`,
+    `LikanugConsole 运行环境体检（pnpm run doctor${inspectDb ? ' --db' : ''}${strictMode ? ' --strict' : ''}）\n`,
   )
 
   // 1. Node & pnpm 版本
@@ -230,7 +230,7 @@ const main = Effect.gen(function* () {
   if (envVars.HATCHET_PROVIDER === 'real' && envVars.HATCHET_DASHBOARD_URL) {
     yield* probe('Hatchet 就绪检查', new URL('/api/ready', envVars.HATCHET_DASHBOARD_URL))
   }
-  if (envVars.S3_ACCESS_KEY_ID === 'keylo-console-dev') {
+  if (envVars.S3_ACCESS_KEY_ID === 'likanug-console-dev') {
     yield* probe('VersityGW 就绪检查', new URL('/healthz', envVars.S3_ENDPOINT))
   }
   // 5. 安全扫描工具检查

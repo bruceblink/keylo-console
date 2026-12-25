@@ -14,7 +14,7 @@ import { diffComments } from './diff.ts'
 import { introspectPgComments } from './introspect.ts'
 import { quoteLiteral, renderCommentSql } from './sql.ts'
 
-describe('@keylo-console/db-comments（PGlite 闭环幂等测试）', () => {
+describe('@likanug-console/db-comments（PGlite 闭环幂等测试）', () => {
   const demoStatusEnum = pgEnum('demo_status', ['active', 'disabled'])
   const demoItems = pgTable('demo_items', {
     id: uuid('id').primaryKey(),

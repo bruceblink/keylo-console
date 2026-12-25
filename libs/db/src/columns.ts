@@ -5,8 +5,8 @@ import {
   EntityCreatedAtSchema,
   EntityIdSchema,
   EntityUpdatedAtSchema,
-} from '@keylo-console/contract'
-import { extractSchemaComment } from '@keylo-console/db-comments'
+} from '@likanug-console/contract'
+import { extractSchemaComment } from '@likanug-console/db-comments'
 
 /**
  * 统一封装 PostgreSQL `timestamptz` 列：
@@ -51,7 +51,7 @@ export function pgDateTimestampNow(name: string) {
 }
 
 export function instantToDate(instant: Temporal.Instant): Date {
-  // oxlint-disable-next-line keylo-console/no-bare-date -- Better Auth 需要原生 Date，此处仅转换已知毫秒值。
+  // oxlint-disable-next-line likanug-console/no-bare-date -- Better Auth 需要原生 Date，此处仅转换已知毫秒值。
   return new Date(instant.epochMilliseconds)
 }
 
@@ -107,7 +107,7 @@ export function tenantRlsPolicy(name: string) {
   })
 }
 
-/** 公共基础列中文注释模板，主键与时间戳复用 `@keylo-console/contract` 公共字段描述 */
+/** 公共基础列中文注释模板，主键与时间戳复用 `@likanug-console/contract` 公共字段描述 */
 export const baseColumnComments = {
   id: extractSchemaComment(EntityIdSchema),
   createdAt: extractSchemaComment(EntityCreatedAtSchema),

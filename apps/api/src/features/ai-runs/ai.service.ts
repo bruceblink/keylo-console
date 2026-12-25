@@ -16,7 +16,7 @@ import { currentInstant } from '#shared/current-instant'
 import { authorizeAction } from '#shared/data-scope'
 import { appError } from '#shared/errors'
 import { CurrentRequestContext } from '#shared/request-context'
-import type { VerifyUserSelectionInputSchema } from '@keylo-console/contract'
+import type { VerifyUserSelectionInputSchema } from '@likanug-console/contract'
 
 import { hasDepartmentScope } from '../../composition/scope-mode.gen.ts'
 import {

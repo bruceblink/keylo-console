@@ -18,12 +18,12 @@ import { consoleProtocol } from '../../libs/runtime/src/dev-channel.ts'
 
 export const consoleVersion = '0.1.0'
 const executable =
-  process.platform === 'win32' ? 'keylo-console-dev-console.exe' : 'keylo-console-dev-console'
+  process.platform === 'win32' ? 'likanug-console-dev-console.exe' : 'likanug-console-dev-console'
 const platform = `${process.platform}-${process.arch}`
 const workspace = resolve(import.meta.dirname, '../..')
 const folder = join('dev-console', consoleVersion, platform)
 const local = join(workspace, '.cache', folder)
-const shared = join(homedir(), '.keylo-console', folder)
+const shared = join(homedir(), '.likanug-console', folder)
 
 function compatible(path: string) {
   const run = spawnSync(path, ['--protocol-version'], {
@@ -38,7 +38,7 @@ function compatible(path: string) {
 }
 
 export function consoleExecutable() {
-  const override = process.env.KEYLO_CONSOLE_DEV_CONSOLE_BIN
+  const override = process.env.LIKANUG_CONSOLE_DEV_CONSOLE_BIN
   if (override) {
     return compatible(resolve(override)) ? resolve(override) : undefined
   }
@@ -74,7 +74,7 @@ function collectNotices() {
   }
   const notices: string[] = []
   for (const pkg of packages) {
-    if (pkg.name === 'keylo-console-dev-console') {
+    if (pkg.name === 'likanug-console-dev-console') {
       continue
     }
     const dir = dirname(pkg.manifest_path)
@@ -98,14 +98,14 @@ export async function ensureConsole(): Promise<string> {
   if (installed) {
     return installed
   }
-  if (process.env.KEYLO_CONSOLE_DEV_CONSOLE_BIN) {
-    throw new Error('KEYLO_CONSOLE_DEV_CONSOLE_BIN 指定的文件不可用或协议不兼容')
+  if (process.env.LIKANUG_CONSOLE_DEV_CONSOLE_BIN) {
+    throw new Error('LIKANUG_CONSOLE_DEV_CONSOLE_BIN 指定的文件不可用或协议不兼容')
   }
   const packed = join(workspace, 'dist', folder, executable)
   if (existsSync(packed)) {
     return installConsole(packed, readFileSync(packed + '.sha256', 'utf8').trim(), local)
   }
-  if (process.env.KEYLO_CONSOLE_DEV_CONSOLE_OFFLINE === '1') {
+  if (process.env.LIKANUG_CONSOLE_DEV_CONSOLE_OFFLINE === '1') {
     throw new Error(`离线模式下未找到开发终端，请提供 ${packed} 及其 .sha256 文件`)
   }
   if (!/^(linux|darwin|win32)-(arm64|x64)$/.test(platform)) {

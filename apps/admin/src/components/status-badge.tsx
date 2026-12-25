@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 import { Check, CircleAlert, CircleX, Info, Minus } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import { type RecordStatus } from '@keylo-console/contract'
+import { type RecordStatus } from '@likanug-console/contract'
 
 export type StatusTone = 'success' | 'warning' | 'danger' | 'info' | 'neutral'
 

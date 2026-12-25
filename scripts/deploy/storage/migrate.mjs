@@ -1,4 +1,4 @@
-// 仅面向 KeyloConsole 专用桶。首次目标必须为空，保留旧桶用于冻结期间的回切。
+// 仅面向 LikanugConsole 专用桶。首次目标必须为空，保留旧桶用于冻结期间的回切。
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdir, open, readFile, rmdir } from 'node:fs/promises'
@@ -102,7 +102,7 @@ export async function inventory(store) {
         assert.match(
           key,
           /^(?:(?:uploads|avatars|exports|imports|objects)\/[\w-]+(?:\/[\w-]+)*|archives\/[\w-]+(?:[/.][\w-]+)*)$/,
-          '发现非 KeyloConsole 对象，请使用独立专用桶',
+          '发现非 LikanugConsole 对象，请使用独立专用桶',
         )
         const record = {
           key,

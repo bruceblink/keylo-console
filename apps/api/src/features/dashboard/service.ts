@@ -18,7 +18,7 @@ import { loadPrincipalFromDb } from '#shared/principal-loader'
 import { CurrentActor } from '#shared/request-context'
 import { resolveDataScope, type DataScopePlan } from '#shared/scope-plan'
 import { requiresTwoFactor } from '#shared/two-factor-policy'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   WORKBENCH_PRESET_REVISION,
   SaveWorkbenchInputSchema,
@@ -37,7 +37,7 @@ import {
   DashboardAuditStatsOutputSchema,
   DashboardOpsStatsOutputSchema,
   type DashboardOverviewInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   buildDashboardAuditStats,

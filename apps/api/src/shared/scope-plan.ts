@@ -1,5 +1,5 @@
-import type { Permission } from '@keylo-console/authz/actions'
-import type { DataScopeType } from '@keylo-console/contract/enums'
+import type { Permission } from '@likanug-console/authz/actions'
+import type { DataScopeType } from '@likanug-console/contract/enums'
 
 import { hasDepartmentScope } from '../composition/scope-mode.gen.ts'
 import type { AuthenticatedUser } from './request-context.ts'

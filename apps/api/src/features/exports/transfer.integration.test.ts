@@ -24,7 +24,7 @@ import {
 } from '#shared/request-context'
 import { SseHubService } from '#shared/sse-hub'
 import { resolveWorkspacePath } from '#shared/workspace-path'
-import { exportAttempts, exportJobs, resources, users } from '@keylo-console/db/schema'
+import { exportAttempts, exportJobs, resources, users } from '@likanug-console/db/schema'
 
 import { claimExportJobAtomicRepo, finishFailedExportAttemptRepo } from './repo.ts'
 import {
@@ -35,10 +35,10 @@ import {
 } from './service.ts'
 import { createTasks } from './tasks.ts'
 
-const url = process.env['KEYLO_CONSOLE_TEST_TRANSFER_DATABASE_URL']
-const token = process.env['KEYLO_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN']
-const endpoint = process.env['KEYLO_CONSOLE_TEST_TRANSFER_S3']
-const mixed = process.env['KEYLO_CONSOLE_TEST_TRANSFER_MIXED'] === '1'
+const url = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_DATABASE_URL']
+const token = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN']
+const endpoint = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_S3']
+const mixed = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_MIXED'] === '1'
 
 function percentiles(samples: number[]) {
   const sorted = samples.toSorted((a, b) => a - b)
@@ -113,7 +113,7 @@ it.skipIf(!url || !token || !endpoint)(
       const db = Context.get(context, DbService)
       const engine = Context.get(context, HatchetService)
       const storage = Context.get(context, StorageService)
-      const rows = Number(process.env['KEYLO_CONSOLE_TEST_TRANSFER_ROWS'] ?? 513)
+      const rows = Number(process.env['LIKANUG_CONSOLE_TEST_TRANSFER_ROWS'] ?? 513)
       expect([513, 100000, 1000000]).toContain(rows)
       await primary.runPromise(
         db.use((d) =>

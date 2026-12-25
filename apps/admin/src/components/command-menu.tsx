@@ -27,7 +27,7 @@ import { flattenNavLeaves, normalizeNavPath } from './layout/navigation'
 import { useNavigation } from './layout/use-navigation'
 
 const ASK_AI = 'ai:ask'
-const EMPTY_SELECTION = '__keylo-console_empty_selection__'
+const EMPTY_SELECTION = '__likanug-console_empty_selection__'
 const NAVIGATION_KEYS = new Set(['ArrowUp', 'ArrowDown', 'Home', 'End'])
 const VIM_NAVIGATION_KEYS = new Set(['j', 'k', 'n', 'p'])
 

@@ -7,7 +7,7 @@ describe('useAuthStore', () => {
     useAuthStore.getState().auth.setProfile({
       user: {
         id: '0195b4e2-0000-7000-8000-000000000201',
-        email: 'admin@keylo-console.dev',
+        email: 'admin@likanug-console.dev',
         username: 'admin',
         name: '系统超管',
         avatarUrl: null,

@@ -1,6 +1,6 @@
 import { m } from '@/paraglide/messages.js'
 
-import type { DataScopeType } from '@keylo-console/contract'
+import type { DataScopeType } from '@likanug-console/contract'
 
 /**
  * 数据权限范围枚举标签的唯一真理源：按 `DataScopeType` 一一映射，

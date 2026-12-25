@@ -7,7 +7,7 @@ import {
   AiConversationStatusSchema,
   AiPageReadResponseSchema,
   UuidSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { AdminAiRouteContextSchema } from './navigation'
 

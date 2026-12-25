@@ -1,5 +1,5 @@
 {
-  "name": "@keylo-console/admin",
+  "name": "@likanug-console/admin",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -25,7 +25,7 @@
     "@date-fns/tz": "catalog:",
     "@json-render/core": "catalog:",
     "@json-render/react": "catalog:",
-    "@keylo-console/contract": "workspace:*",
+    "@likanug-console/contract": "workspace:*",
     "@modelcontextprotocol/ext-apps": "catalog:",
     "@orpc/client": "catalog:",
     "@orpc/contract": "catalog:",

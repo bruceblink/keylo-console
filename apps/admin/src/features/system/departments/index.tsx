@@ -49,7 +49,7 @@ import {
   type Department,
   type DepartmentTreeItem,
   type ListDepartmentLevelOutput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { departmentSearchOptions } from './search-query'
 import { useDepartmentTreeKeyboard } from './use-department-tree-keyboard'

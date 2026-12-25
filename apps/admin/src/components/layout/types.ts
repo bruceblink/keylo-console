@@ -1,7 +1,7 @@
 import { type AdminAuthProfile } from '@/stores/auth-store'
 import { type LinkProps } from '@tanstack/react-router'
 
-import { type Permission } from '@keylo-console/contract/permissions'
+import { type Permission } from '@likanug-console/contract/permissions'
 
 /**
  * 侧边栏 / 用户菜单展示模型：从登录态 `AdminAuthProfile` 派生，

@@ -10,7 +10,7 @@ import {
   type AiCapabilityContribution,
 } from '#shared/ai-capability-types'
 import { defineAiRelation } from '#shared/ai-relation'
-import { ListDepartmentLevelInputSchema } from '@keylo-console/contract'
+import { ListDepartmentLevelInputSchema } from '@likanug-console/contract'
 
 import { listDepartmentMembers, listDepartmentsWithDisabledMembers } from './ai.service.ts'
 import { listDepartments, listDepartmentLevel } from './service.ts'

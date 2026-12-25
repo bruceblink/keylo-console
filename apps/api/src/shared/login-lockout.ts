@@ -1,4 +1,4 @@
-import type { ParamValueType } from '@keylo-console/contract'
+import type { ParamValueType } from '@likanug-console/contract'
 
 export const LOGIN_MAX_FAILURES_KEY = 'sys.login_max_failures'
 export const LOGIN_LOCK_MINUTES_KEY = 'sys.login_lock_minutes'

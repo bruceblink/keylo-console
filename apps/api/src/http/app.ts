@@ -7,13 +7,13 @@ import { type Redis } from 'ioredis'
 
 import { type AuthServiceShape } from '#infra/auth.layer'
 import { isProduction, type AppEnv } from '#infra/env'
-import { type ContractScope } from '@keylo-console/contract'
+import { type ContractScope } from '@likanug-console/contract'
 import {
   type EffectRuntimeLike,
   type HealthRegistryShape,
   type ShutdownControllerShape,
   type WideEventSinkShape,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { moduleRegistry } from '../composition/modules.gen.ts'
 import type { PostgresState } from '../infra/postgres-state.ts'

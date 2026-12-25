@@ -5,7 +5,7 @@ import { z } from 'zod'
 
 import { EnvService } from '#infra/env'
 import { RedisService } from '#infra/redis.layer'
-import { type StepUp } from '@keylo-console/contract'
+import { type StepUp } from '@likanug-console/contract'
 
 import { appError } from './errors.ts'
 import type { RequestContext } from './request-context.ts'

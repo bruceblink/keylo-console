@@ -18,7 +18,7 @@ import {
   type ApprovalDefinition,
   type ApprovalGraph,
   type ApprovalVersion,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { nextApprovalCursor } from './queries'
 

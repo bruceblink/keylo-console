@@ -20,7 +20,7 @@ import type {
   ApprovalGraph,
   ApprovalInstanceStatus,
   ApprovalNodeStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { baseColumns, pgInstant, pgInstantNow, uuidV7PrimaryKey } from '../columns.ts'
 import { users } from './auth.ts'

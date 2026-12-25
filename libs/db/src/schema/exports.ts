@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm'
 import { check, index, primaryKey, integer, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 
-import { type ExportStage, type ExportJobType } from '@keylo-console/contract'
+import { type ExportStage, type ExportJobType } from '@likanug-console/contract'
 
 import { baseColumns, pgInstant } from '../columns.ts'
 import { users } from './auth.ts'

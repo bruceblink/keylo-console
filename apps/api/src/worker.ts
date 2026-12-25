@@ -21,7 +21,7 @@ import {
   type RuntimeServices,
   type ShutdownSignal,
   type WideEventSinkShape,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { type CoreAppLayerOptions, type CoreAppServices } from './composition/layers.ts'
 import { parseEnv, type AppEnv } from './infra/env.ts'
@@ -119,7 +119,7 @@ export function buildWorkerLayer<R = CoreAppServices>(
 
       yield* Effect.sync(() => {
         writeStdout(
-          `\n✓ KeyloConsole Worker 已启动 | env=${env.NODE_ENV} | role=worker | hatchet=${env.HATCHET_PROVIDER}\n\n`,
+          `\n✓ LikanugConsole Worker 已启动 | env=${env.NODE_ENV} | role=worker | hatchet=${env.HATCHET_PROVIDER}\n\n`,
         )
       })
     }),
@@ -203,7 +203,7 @@ export function bootstrapWorkerEffect<R = CoreAppServices>(
       )
 
       if (Exit.isFailure(exit)) {
-        writeError(`✗ KeyloConsole Worker 启动或运行失败：\n${Cause.pretty(exit.cause)}`)
+        writeError(`✗ LikanugConsole Worker 启动或运行失败：\n${Cause.pretty(exit.cause)}`)
         setExitCode(1)
         return 1
       }

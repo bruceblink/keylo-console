@@ -10,7 +10,7 @@ import { m } from '@/paraglide/messages.js'
 import { Pencil, Pin, Send, Undo2 } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 
-import { type Notice } from '@keylo-console/contract'
+import { type Notice } from '@likanug-console/contract'
 
 import { NOTICE_STATUS_META, NOTICE_TARGET_SCOPE_META, NOTICE_TYPE_META } from './notice-meta'
 

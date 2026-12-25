@@ -2,7 +2,7 @@ import { Effect } from 'effect'
 
 import { requiresApproval } from '#shared/approval-bindings'
 import { appError } from '#shared/errors'
-import type { ProposalDiff, ProposedChange } from '@keylo-console/contract'
+import type { ProposalDiff, ProposedChange } from '@likanug-console/contract'
 
 import { noticeVersion } from './queries.ts'
 import { findNoticeByIdRepo } from './repo.ts'

@@ -1,7 +1,7 @@
 import { match } from 'ts-pattern'
 
 import { createRowMapper, type WithInstant } from '#shared/row-types'
-import { DepartmentSchema, type DataScopeType, type Department } from '@keylo-console/contract'
+import { DepartmentSchema, type DataScopeType, type Department } from '@likanug-console/contract'
 
 /**
  * 计算新部门的物化路径（`ancestors`）：

@@ -1,7 +1,7 @@
 import { Effect } from 'effect'
 import { describe, expect, it } from 'vitest'
 
-import { resolveActiveModules } from '@keylo-console/registry-plugin'
+import { resolveActiveModules } from '@likanug-console/registry-plugin'
 
 import { createModuleRegistry, type ModuleManifest } from './module-manifest.ts'
 

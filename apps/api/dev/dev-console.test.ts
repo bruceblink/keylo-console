@@ -4,8 +4,8 @@ import { Writable } from 'node:stream'
 
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { createWideEventCollector } from '@keylo-console/runtime'
-import { encodeEvent, eventWriter, lineReader } from '@keylo-console/runtime/dev-channel'
+import { createWideEventCollector } from '@likanug-console/runtime'
+import { encodeEvent, eventWriter, lineReader } from '@likanug-console/runtime/dev-channel'
 
 import { cleanLine, listenForApi } from '../../../scripts/dev/dev-console.ts'
 import { devApps } from '../../../scripts/dev/workspace.ts'
@@ -77,7 +77,7 @@ it('写端停读时有界，优先保留摘要并在恢复后补报丢弃计数'
 it('开发管道校验会话与协议，隔离原始路径、凭据、异常内容和其他进程', async () => {
   const frames: string[] = []
   const server = await listenForApi('session', (_, line) => frames.push(line))
-  const { KEYLO_CONSOLE_DEV_SOCKET: path, KEYLO_CONSOLE_DEV_TICKET: ticket } = server.env
+  const { LIKANUG_CONSOLE_DEV_SOCKET: path, LIKANUG_CONSOLE_DEV_TICKET: ticket } = server.env
   const bad = createConnection(path)
   bad.write('1 wrong\n')
   await once(bad, 'close')
@@ -86,9 +86,9 @@ it('开发管道校验会话与协议，隔离原始路径、凭据、异常内�
   await once(old, 'data')
   old.write('{"v":0,"session":"session"}\n')
   await once(old, 'close')
-  vi.stubEnv('KEYLO_CONSOLE_DEV_SESSION', 'session')
-  vi.stubEnv('KEYLO_CONSOLE_DEV_SOCKET', path)
-  vi.stubEnv('KEYLO_CONSOLE_DEV_TICKET', ticket)
+  vi.stubEnv('LIKANUG_CONSOLE_DEV_SESSION', 'session')
+  vi.stubEnv('LIKANUG_CONSOLE_DEV_SOCKET', path)
+  vi.stubEnv('LIKANUG_CONSOLE_DEV_TICKET', ticket)
   vi.stubEnv('NODE_ENV', 'production')
   expect(connectDevEvents()).toBeUndefined()
   vi.stubEnv('NODE_ENV', 'development')

@@ -21,7 +21,7 @@ import {
   type AiPageReadRequestSchema,
   type AiPageReadTargetSchema,
   type AiPageReadResult,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 type AiPageReadResultPath = Extract<AiPageReadResult, { status: 'available' }>['pathname']
 

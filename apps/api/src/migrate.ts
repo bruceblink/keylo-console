@@ -2,7 +2,7 @@ import process from 'node:process'
 
 import { Effect } from 'effect'
 
-import { migratePostgres } from '@keylo-console/db/migrate'
+import { migratePostgres } from '@likanug-console/db/migrate'
 
 import { resolveMigrationsDir } from './migration-directory.ts'
 

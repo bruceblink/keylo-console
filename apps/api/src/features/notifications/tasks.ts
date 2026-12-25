@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { defineEffectTask } from '#infra/hatchet.layer'
 import { deleteExpiredBatch, drainCleanupBatches } from '#shared/batch-cleanup'
 import { currentInstant } from '#shared/current-instant'
-import { userNotifications } from '@keylo-console/db/schema'
+import { userNotifications } from '@likanug-console/db/schema'
 
 const NOTIFICATION_RETENTION_HOURS = 90 * 24
 

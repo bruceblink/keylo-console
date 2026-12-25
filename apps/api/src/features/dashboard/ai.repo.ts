@@ -5,7 +5,7 @@ import { match } from 'ts-pattern'
 import { DbService } from '#infra/db.layer'
 import { toScopeSql, type DataScopePlan } from '#shared/scope-sql'
 import { usersInDepartments } from '#shared/scope-strategy'
-import { auditLogs, roles, userRoles, users } from '@keylo-console/db/schema'
+import { auditLogs, roles, userRoles, users } from '@likanug-console/db/schema'
 
 import { scopeStrategy } from '../../composition/scope-strategy.gen.ts'
 import type { AiOrgMetric } from './ai.logic.ts'

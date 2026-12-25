@@ -128,7 +128,7 @@ describe('WideEventCollector & WideEventSink', () => {
       fields: {
         kind: 'spoofed',
         'enduser.id': 'spoofed-user',
-        'keylo-console.otel_trace_id': 'spoofed-trace',
+        'likanug-console.otel_trace_id': 'spoofed-trace',
         amountFen: 9007199254740993n,
       },
     })
@@ -140,13 +140,13 @@ describe('WideEventCollector & WideEventSink', () => {
     }
     assert.strictEqual(parsed.severityText, 'INFO')
     assert.strictEqual(parsed.traceId, 'trace-bigint')
-    assert.strictEqual(parsed.attributes['keylo-console.request_id'], 'request')
+    assert.strictEqual(parsed.attributes['likanug-console.request_id'], 'request')
     assert.strictEqual(
-      parsed.attributes['keylo-console.otel_trace_id'],
+      parsed.attributes['likanug-console.otel_trace_id'],
       '1234567890abcdef1234567890abcdef',
     )
-    assert.strictEqual(parsed.attributes['keylo-console.otel_span_id'], '1234567890abcdef')
-    assert.strictEqual(parsed.attributes['keylo-console.sampled'], false)
+    assert.strictEqual(parsed.attributes['likanug-console.otel_span_id'], '1234567890abcdef')
+    assert.strictEqual(parsed.attributes['likanug-console.sampled'], false)
     assert.strictEqual(parsed.attributes.kind, 'http')
     assert.strictEqual(parsed.attributes['enduser.id'], 'u-trusted')
     assert.strictEqual(parsed.attributes.amountFen, '9007199254740993')
@@ -241,16 +241,16 @@ describe('WideEventCollector & WideEventSink', () => {
       assert.deepStrictEqual(parsed.attributes, {
         ...expectedFields,
         kind: 'http',
-        'keylo-console.duration_ms': 1_842,
-        'keylo-console.db_queries': 0,
-        'keylo-console.tx_duration_ms': 0,
+        'likanug-console.duration_ms': 1_842,
+        'likanug-console.db_queries': 0,
+        'likanug-console.tx_duration_ms': 0,
         'http.method': 'POST',
         'url.path': '/api/ai/chat',
         'http.status_code': 200,
       })
 
       const tempDir = yield* Effect.acquireRelease(
-        Effect.promise(() => mkdtemp(join(tmpdir(), 'keylo-console-runtime-ai-'))),
+        Effect.promise(() => mkdtemp(join(tmpdir(), 'likanug-console-runtime-ai-'))),
         (dir) => Effect.promise(() => rm(dir, { recursive: true, force: true })),
       )
       const ndjsonPath = join(tempDir, 'dev.ndjson')
@@ -431,7 +431,7 @@ describe('WideEventCollector & WideEventSink', () => {
 
   it.effect('仅开发终端省略首次成功且无告警的空跑任务，文件和生产输出保留全部事件', () =>
     Effect.gen(function* () {
-      const dir = yield* Effect.promise(() => mkdtemp(join(tmpdir(), 'keylo-console-idle-')))
+      const dir = yield* Effect.promise(() => mkdtemp(join(tmpdir(), 'likanug-console-idle-')))
       const ndjsonPath = join(dir, 'dev.ndjson')
       const idle = createWideEventCollector({
         kind: 'job',
@@ -477,7 +477,9 @@ describe('WideEventCollector & WideEventSink', () => {
 
   it.effect('WideEventSink 开发态输出终端摘要并异步写入 dev.ndjson，生产态输出单行 OTLP JSON', () =>
     Effect.gen(function* () {
-      const tempDir = yield* Effect.promise(() => mkdtemp(join(tmpdir(), 'keylo-console-runtime-')))
+      const tempDir = yield* Effect.promise(() =>
+        mkdtemp(join(tmpdir(), 'likanug-console-runtime-')),
+      )
       const ndjsonPath = join(tempDir, 'dev.ndjson')
       const devLines: string[] = []
       const prodLines: string[] = []
@@ -552,7 +554,7 @@ describe('WideEventCollector & WideEventSink', () => {
         const devSyncLines: string[] = []
         const devFileLines: string[] = []
         const tempDir = yield* Effect.promise(() =>
-          mkdtemp(join(tmpdir(), 'keylo-console-runtime-batch-')),
+          mkdtemp(join(tmpdir(), 'likanug-console-runtime-batch-')),
         )
         const ndjsonPath = join(tempDir, 'dev.ndjson')
         const event = createWideEventCollector({
@@ -646,7 +648,7 @@ describe('WideEventCollector & WideEventSink', () => {
   it.effect('WideEventSink 突发写入超过批刷阈值时按序无损落盘', () =>
     Effect.gen(function* () {
       const tempDir = yield* Effect.promise(() =>
-        mkdtemp(join(tmpdir(), 'keylo-console-runtime-burst-')),
+        mkdtemp(join(tmpdir(), 'likanug-console-runtime-burst-')),
       )
       const ndjsonPath = join(tempDir, 'dev.ndjson')
       const total = 600
@@ -725,7 +727,7 @@ describe('WideEventCollector & WideEventSink', () => {
   it.effect('WideEventSink 自动创建嵌套目录，且 emit 在 Scope 退出前即刷盘可读', () =>
     Effect.gen(function* () {
       const tempDir = yield* Effect.promise(() =>
-        mkdtemp(join(tmpdir(), 'keylo-console-runtime-nested-')),
+        mkdtemp(join(tmpdir(), 'likanug-console-runtime-nested-')),
       )
       const ndjsonPath = join(tempDir, 'nested', 'dir', 'dev.ndjson')
       let contentBeforeExit = ''

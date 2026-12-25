@@ -4,8 +4,8 @@ import { Effect } from 'effect'
 import { DbService } from '#infra/db.layer'
 import { currentInstant } from '#shared/current-instant'
 import { appError } from '#shared/errors'
-import type { ContinueAiRunInput } from '@keylo-console/contract'
-import { aiRuns } from '@keylo-console/db/schema'
+import type { ContinueAiRunInput } from '@likanug-console/contract'
+import { aiRuns } from '@likanug-console/db/schema'
 
 import type { FormState, RunState, SelectionState } from './logic.ts'
 

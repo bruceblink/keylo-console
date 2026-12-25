@@ -752,18 +752,18 @@ describe('输入边界与时间区间校验', () => {
     expect(
       CreateUserInputSchema.safeParse({
         name: '测试用户',
-        email: 'tester@keylo-console.dev',
+        email: 'tester@likanug-console.dev',
         username: 'tester',
-        password: 'KeyloConsoleTest!2026',
+        password: 'LikanugConsoleTest!2026',
         roleIds,
       }).success,
     ).toBe(false)
     expect(
       CreateUserInputSchema.safeParse({
         name: '测试用户',
-        email: 'tester@keylo-console.dev',
+        email: 'tester@likanug-console.dev',
         username: 'tester',
-        password: 'KeyloConsoleTest!2026',
+        password: 'LikanugConsoleTest!2026',
         roleIds: roleIds.slice(0, 100),
       }).success,
     ).toBe(true)

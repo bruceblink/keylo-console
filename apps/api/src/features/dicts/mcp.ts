@@ -11,10 +11,10 @@ import {
 import { z } from 'zod'
 
 import { loadPublicDictHtml } from '#http/mcp-apps/public-dict-html'
-import { DictCodeInputSchema } from '@keylo-console/contract'
+import { DictCodeInputSchema } from '@likanug-console/contract'
 
 const DICT_TOOL = 'dicts_getByCode'
-const DICT_APP_URI = 'ui://keylo-console/public-dict.html'
+const DICT_APP_URI = 'ui://likanug-console/public-dict.html'
 const MCP_APP_MIME_TYPE = 'text/html;profile=mcp-app'
 
 const dictCode = DictCodeInputSchema.shape.code

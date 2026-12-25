@@ -3,8 +3,8 @@ import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 
 import { checkGrant, checkTarget, readActor, type ReadFixture } from '#testing/scope-fixtures'
-import { ALL_PERMISSIONS } from '@keylo-console/authz/actions'
-import { type DataScopeType } from '@keylo-console/contract/enums'
+import { ALL_PERMISSIONS } from '@likanug-console/authz/actions'
+import { type DataScopeType } from '@likanug-console/contract/enums'
 
 import {
   DATA_SCOPE_RANK,

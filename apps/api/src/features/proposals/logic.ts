@@ -1,5 +1,5 @@
 import { noticeProposal } from '#features/notices/proposal'
-import type { ProposedChange } from '@keylo-console/contract'
+import type { ProposedChange } from '@likanug-console/contract'
 
 export function requiredActions(kind: ProposedChange['kind'], reviewer: boolean) {
   switch (kind) {

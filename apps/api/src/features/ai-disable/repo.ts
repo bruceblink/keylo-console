@@ -8,8 +8,8 @@ import { DbService } from '#infra/db.layer'
 import { currentInstant } from '#shared/current-instant'
 import { appError } from '#shared/errors'
 import { digest } from '#shared/proposal-digest'
-import { type DisableViewSchema, UuidSchema } from '@keylo-console/contract'
-import { aiRuns } from '@keylo-console/db/schema'
+import { type DisableViewSchema, UuidSchema } from '@likanug-console/contract'
+import { aiRuns } from '@likanug-console/db/schema'
 
 const viewState = z.strictObject({
   scope: z.string(),

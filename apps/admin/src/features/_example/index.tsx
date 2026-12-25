@@ -39,7 +39,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
-import { CreateDictTypeInputSchema, isPresetDict, type DictType } from '@keylo-console/contract'
+import { CreateDictTypeInputSchema, isPresetDict, type DictType } from '@likanug-console/contract'
 
 import { ExampleWatermark } from './watermark'
 

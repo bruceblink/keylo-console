@@ -9,18 +9,18 @@
 在与目标计算机系统及架构相同的联网机上运行以下命令，使用仅当前用户可写的绝对路径。默认缓存目录为仓库的 `.cache/hatchet-assets`。
 
 ```sh
-export KEYLO_CONSOLE_HATCHET_CACHE="$HOME/keylo-console-engine-cache"
+export LIKANUG_CONSOLE_HATCHET_CACHE="$HOME/likanug-console-engine-cache"
 pnpm hatchet:assets
-tar -C "$KEYLO_CONSOLE_HATCHET_CACHE" -cf hatchet-assets.tar .
+tar -C "$LIKANUG_CONSOLE_HATCHET_CACHE" -cf hatchet-assets.tar .
 ```
 
 在内网开发机上准备好相同的项目版本和依赖，将归档解入新目录，保留权限和隐藏文件。下列命令禁止下载，缺文件或校验失败时会停止启动。生产离线包使用 Lite 镜像，无需这份缓存。
 
 ```sh
-export KEYLO_CONSOLE_HATCHET_CACHE="$HOME/keylo-console-engine-cache"
-mkdir -m 700 "$KEYLO_CONSOLE_HATCHET_CACHE"
-tar -C "$KEYLO_CONSOLE_HATCHET_CACHE" -xpf hatchet-assets.tar
-export KEYLO_CONSOLE_HATCHET_OFFLINE=1
+export LIKANUG_CONSOLE_HATCHET_CACHE="$HOME/likanug-console-engine-cache"
+mkdir -m 700 "$LIKANUG_CONSOLE_HATCHET_CACHE"
+tar -C "$LIKANUG_CONSOLE_HATCHET_CACHE" -xpf hatchet-assets.tar
+export LIKANUG_CONSOLE_HATCHET_OFFLINE=1
 pnpm hatchet:assets
 pnpm dev
 ```
@@ -33,7 +33,7 @@ pnpm dev
 预置后的自动验收使用全新的临时目录，启动两次真实引擎，分别断言瞬时失败后的第二次执行、停 Worker 后入队的任务在引擎重启后继续执行、分钟级定时任务触发和退出时释放进程锁。验收中首次尝试的任务错误是预期结果。
 
 ```sh
-KEYLO_CONSOLE_TEST_HATCHET_EMBEDDED=1 pnpm test apps/api/dev/hatchet-engine.integration.test.ts
+LIKANUG_CONSOLE_TEST_HATCHET_EMBEDDED=1 pnpm test apps/api/dev/hatchet-engine.integration.test.ts
 ```
 
 ## 单机生产
@@ -45,9 +45,9 @@ KEYLO_CONSOLE_TEST_HATCHET_EMBEDDED=1 pnpm test apps/api/dev/hatchet-engine.inte
 在令牌到期前安排轮换，按实际令牌的到期时间告警。先保留当前配置的加密备份，再更新令牌并让所有进程重新载入。确认 Worker 注册、真实业务任务和积压队列恢复后，在引擎中撤销旧令牌。避免在终端、CI 日志或工单中输出令牌。
 
 ```sh
-node scripts/deploy/manage.mjs rotate-token /srv/keylo-console
-node scripts/deploy/manage.mjs start /srv/keylo-console
-node scripts/deploy/manage.mjs status /srv/keylo-console
+node scripts/deploy/manage.mjs rotate-token /srv/likanug-console
+node scripts/deploy/manage.mjs start /srv/likanug-console
+node scripts/deploy/manage.mjs status /srv/likanug-console
 ```
 
 升级前停止写入和调度，等待在途任务结束。同一恢复点备份业务库、Hatchet 库、`hatchetconfig` 卷、部署配置及其他状态和文件存储。Lite 启动会执行自身迁移，回滚时在新环境恢复整组旧版本快照和对应镜像，避免直接用旧程序读取已升级的引擎数据库。核对审批等待、定时任务、outbox 积压、导入导出和通知，确认无重复副作用再切换入口。

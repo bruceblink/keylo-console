@@ -1,6 +1,6 @@
 ---
 name: cedar-policy
-description: 在 KeyloConsole 新增权限点、调整 AWS Cedar 静态策略/模板或排查 403 时使用。权限点在各业务域的 `libs/contract/src/domains/<domain>/permissions.ts` 声明，经 `pnpm gen` 聚合到 `libs/contract/src/permissions.ts` 的 `ACTIONS`。
+description: 在 LikanugConsole 新增权限点、调整 AWS Cedar 静态策略/模板或排查 403 时使用。权限点在各业务域的 `libs/contract/src/domains/<domain>/permissions.ts` 声明，经 `pnpm gen` 聚合到 `libs/contract/src/permissions.ts` 的 `ACTIONS`。
 ---
 
 # Cedar 权限策略
@@ -18,13 +18,13 @@ description: 在 KeyloConsole 新增权限点、调整 AWS Cedar 静态策略/�
 2. 再同步并校验 Cedar Schema（`authz:sync` 按 `ACTIONS` 写入 `cedar.schema.json`，`authz:validate` 只做零漂移校验）：
 
 ```bash
-pnpm --filter @keylo-console/authz authz:sync
-pnpm --filter @keylo-console/authz authz:validate
+pnpm --filter @likanug-console/authz authz:sync
+pnpm --filter @likanug-console/authz authz:validate
 ```
 
 3. 只有确实需要改变底线规则时才改 `baseline.cedar`；先说明「放宽了哪条 deny / 扩大了哪个 principal」。默认优先用角色权限集合与 Policy Templates，不要削弱 `forbid` 基线。
 4. 新路由用 `adminProcedure('<permission>')` / `clientProcedure('<permission>')`，编译期由 `Permission` 强校验。
-5. 前端只消费 `@keylo-console/contract/permissions` 的强类型权限，不写裸字符串。
+5. 前端只消费 `@likanug-console/contract/permissions` 的强类型权限，不写裸字符串。
 6. 补测试：`pnpm test libs/authz/src/authz.test.ts`，覆盖 allow / deny / 数据范围边界。
 
 ## 排查 403

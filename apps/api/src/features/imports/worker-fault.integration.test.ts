@@ -27,8 +27,8 @@ import {
 import { SseHubService } from '#shared/sse-hub'
 import { resolveWorkspacePath } from '#shared/workspace-path'
 import { hasDepartmentScope } from '#testing/module-availability'
-import { importJobs, importRecords, users } from '@keylo-console/db/schema'
-import { HealthRegistry, WideEventSink } from '@keylo-console/runtime'
+import { importJobs, importRecords, users } from '@likanug-console/db/schema'
+import { HealthRegistry, WideEventSink } from '@likanug-console/runtime'
 
 import { USER_IMPORT_HEADERS } from './logic.ts'
 import { importTasks } from './ports.ts'
@@ -37,9 +37,9 @@ import { preflightImport, confirmImport } from './service.ts'
 import { createTasks, reconcileImportAttempt } from './tasks.ts'
 
 async function faultRuntime(owner: string, prefix: string) {
-  const url = process.env['KEYLO_CONSOLE_TEST_FAULT_DATABASE_URL']
-  const token = process.env['KEYLO_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN']
-  const endpoint = process.env['KEYLO_CONSOLE_TEST_TRANSFER_S3']
+  const url = process.env['LIKANUG_CONSOLE_TEST_FAULT_DATABASE_URL']
+  const token = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN']
+  const endpoint = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_S3']
   if (
     process.env['NODE_ENV'] !== 'test' ||
     !url ||
@@ -185,9 +185,9 @@ if (import.meta.main && process.send) {
   const { expect, it, vi } = await import('vitest')
   const enabled =
     process.platform !== 'win32' &&
-    process.env['KEYLO_CONSOLE_TEST_FAULT_DATABASE_URL'] &&
-    process.env['KEYLO_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN'] &&
-    process.env['KEYLO_CONSOLE_TEST_TRANSFER_S3']
+    process.env['LIKANUG_CONSOLE_TEST_FAULT_DATABASE_URL'] &&
+    process.env['LIKANUG_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN'] &&
+    process.env['LIKANUG_CONSOLE_TEST_TRANSFER_S3']
 
   function startProcess(owner: string) {
     const child = fork(
@@ -198,7 +198,7 @@ if (import.meta.main && process.send) {
         stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
         env: Object.fromEntries(
           Object.entries(process.env).filter(([key]) =>
-            /^(NODE_ENV|PATH|TMPDIR|NO_PROXY|HATCHET_CLIENT_(NAMESPACE|TLS_STRATEGY|HOST_PORT|API_URL|LOG_LEVEL)|HATCHET_WORKER_SLOTS|KEYLO_CONSOLE_(TEST_(FAULT_DATABASE_URL|TRANSFER_(HATCHET_TOKEN|S3))|TRANSFER_BUDGET|CSV_ASSET_DIR)|EXCELIZE_BIN_PATH)$/.test(
+            /^(NODE_ENV|PATH|TMPDIR|NO_PROXY|HATCHET_CLIENT_(NAMESPACE|TLS_STRATEGY|HOST_PORT|API_URL|LOG_LEVEL)|HATCHET_WORKER_SLOTS|LIKANUG_CONSOLE_(TEST_(FAULT_DATABASE_URL|TRANSFER_(HATCHET_TOKEN|S3))|TRANSFER_BUDGET|CSV_ASSET_DIR)|EXCELIZE_BIN_PATH)$/.test(
               key,
             ),
           ),
@@ -232,7 +232,7 @@ if (import.meta.main && process.send) {
       vi.stubEnv('HATCHET_CLIENT_NAMESPACE', prefix)
       vi.stubEnv('HATCHET_WORKER_SLOTS', '4')
       vi.stubEnv(
-        'KEYLO_CONSOLE_TRANSFER_BUDGET',
+        'LIKANUG_CONSOLE_TRANSFER_BUDGET',
         JSON.stringify({
           ...deploymentBudget(),
           maxProcesses: 1,

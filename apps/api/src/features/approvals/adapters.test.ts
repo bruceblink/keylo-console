@@ -38,7 +38,7 @@ import { CurrentActor, CurrentRequestContext } from '#shared/request-context'
 import { SseHubService, type SseEventMessage } from '#shared/sse-hub'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { hatchetLayerStub, redisLayerStub, storageLayerStub } from '#testing/stubs/index'
-import { CreateNoticeInputSchema, type ApprovalGraph } from '@keylo-console/contract'
+import { CreateNoticeInputSchema, type ApprovalGraph } from '@likanug-console/contract'
 import {
   approvalNotifications,
   auditLogs,
@@ -50,7 +50,7 @@ import {
   roles,
   userDepartments,
   userRoles,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { moduleManifest } from './module.ts'

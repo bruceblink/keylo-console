@@ -4,8 +4,8 @@ import { z } from 'zod'
 import { defineTaskDescriptor } from '#infra/hatchet.layer'
 import type { ApprovalBusinessRegistration } from '#shared/approval-bindings'
 import type { AppError } from '#shared/errors'
-import type { ApprovalEventKind } from '@keylo-console/contract'
-import { UuidSchema } from '@keylo-console/contract'
+import type { ApprovalEventKind } from '@likanug-console/contract'
+import { UuidSchema } from '@likanug-console/contract'
 
 const instanceInput = z.strictObject({
   instanceId: UuidSchema,
@@ -23,13 +23,13 @@ export const APPROVAL_CHANGED = 'approvals.changed'
 export type ApprovalBusinessAdapter = Effect.Success<ApprovalBusinessRegistration['make']>
 export const ApprovalBusinessAdapters = Context.Reference<
   Readonly<Record<string, ApprovalBusinessAdapter>>
->('@keylo-console/api/ApprovalBusinessAdapters', { defaultValue: () => ({}) })
+>('@likanug-console/api/ApprovalBusinessAdapters', { defaultValue: () => ({}) })
 export interface ApprovalOrganizationPort {
   readonly leaders: (applicantId: string) => Effect.Effect<readonly string[], AppError>
   readonly available?: boolean
 }
 export const ApprovalOrganization = Context.Reference<ApprovalOrganizationPort>(
-  '@keylo-console/api/ApprovalOrganization',
+  '@likanug-console/api/ApprovalOrganization',
   { defaultValue: () => ({ available: false, leaders: () => Effect.succeed([]) }) },
 )
 export interface ApprovalNotificationEvent {
@@ -42,6 +42,6 @@ export interface ApprovalNotificationEvent {
 }
 export const ApprovalNotifications = Context.Reference<{
   record: (event: ApprovalNotificationEvent) => Effect.Effect<void, AppError>
-}>('@keylo-console/api/ApprovalNotifications', {
+}>('@likanug-console/api/ApprovalNotifications', {
   defaultValue: () => ({ record: () => Effect.void }),
 })

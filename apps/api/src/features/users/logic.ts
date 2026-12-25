@@ -7,7 +7,7 @@ import {
   type DataScopeType,
   type RecordStatus,
   type UpdateUserInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /**
  * 管理端用户本体字段白名单投影：`departmentName` / 角色绑定由壳层拼装，故从 Schema 中 `Omit` 掉；

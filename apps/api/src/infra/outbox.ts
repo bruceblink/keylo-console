@@ -4,8 +4,8 @@ import { Effect, Option } from 'effect'
 import { z } from 'zod'
 
 import { CurrentRequestContext } from '#shared/request-context'
-import { outboxEvents } from '@keylo-console/db/schema'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+import { outboxEvents } from '@likanug-console/db/schema'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import { DbService, type DbServiceShape } from './db.layer.ts'
 import { linkDevTasks } from './dev-events.ts'

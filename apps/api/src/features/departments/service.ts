@@ -18,13 +18,13 @@ import {
   resolveActionAuthority,
   resolveDataScope,
 } from '#shared/scope-plan'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   type CreateDepartmentInput,
   type ListDepartmentLevelInput,
   type ListDepartmentsInput,
   type UpdateDepartmentInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   buildChildAncestors,

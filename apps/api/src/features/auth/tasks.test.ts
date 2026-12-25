@@ -5,7 +5,7 @@ import { afterAll, beforeAll } from 'vitest'
 import { DbService } from '#infra/db.layer'
 import { currentInstant } from '#shared/current-instant'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { instantToDate } from '@keylo-console/db/columns'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   idempotencyKeys,
   sessions,
@@ -13,7 +13,7 @@ import {
   verifications,
   webhookEventDedups,
   webhookEvents,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { createTasks } from './tasks.ts'
 

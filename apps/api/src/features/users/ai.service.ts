@@ -15,7 +15,7 @@ import { loadPrincipalFromDb } from '#shared/principal-loader'
 import { CurrentActor } from '#shared/request-context'
 import { resolveDataScope, type DataScopePlan } from '#shared/scope-plan'
 import { requiresTwoFactor } from '#shared/two-factor-policy'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 
 import { hasDepartmentScope } from '../../composition/scope-mode.gen.ts'
 import { disabledUserIdsRepo, proposalUserRepo, visibleProposalUsersRepo } from './ai.repo.ts'

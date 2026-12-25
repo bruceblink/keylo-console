@@ -3,7 +3,7 @@ import { displaySiteName } from '@/lib/preset-labels'
 import { m } from '@/paraglide/messages.js'
 import { useQuery, type QueryClient } from '@tanstack/react-query'
 
-import { SITE_NAME_PARAM_KEY } from '@keylo-console/contract'
+import { SITE_NAME_PARAM_KEY } from '@likanug-console/contract'
 
 export const startupConfigQuery = orpcPublic.params.startup.queryOptions({
   staleTime: 60_000,

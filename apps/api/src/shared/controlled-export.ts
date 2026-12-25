@@ -5,7 +5,7 @@ import type { DbService } from '#infra/db.layer'
 import type { HatchetService } from '#infra/hatchet.layer'
 import type { AppError, CapacityUnavailable } from '#shared/errors'
 import type { CurrentActor } from '#shared/request-context'
-import type { RecordStatus, ExportJobStatus } from '@keylo-console/contract'
+import type { RecordStatus, ExportJobStatus } from '@likanug-console/contract'
 
 type ExportEffect<A, E = never> = Effect.Effect<
   A,
@@ -22,4 +22,4 @@ export class ProposalExports extends Context.Service<
     }) => ExportEffect<string, CapacityUnavailable>
     status: (id: string) => ExportEffect<ExportJobStatus | null>
   }
->()('@keylo-console/api/ProposalExports') {}
+>()('@likanug-console/api/ProposalExports') {}

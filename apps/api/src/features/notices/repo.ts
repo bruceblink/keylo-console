@@ -28,8 +28,8 @@ import {
   type ListNoticesInput,
   type NoticeTargetScope,
   type UpdateNoticeInput,
-} from '@keylo-console/contract'
-import { noticeReads, notices, roles, userRoles, users } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { noticeReads, notices, roles, userRoles, users } from '@likanug-console/db/schema'
 
 import { NOTICE_TRANSITIONS, type NoticeRow } from './logic.ts'
 

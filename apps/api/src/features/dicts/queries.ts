@@ -1,4 +1,4 @@
-import { DictCodeInputSchema } from '@keylo-console/contract'
+import { DictCodeInputSchema } from '@likanug-console/contract'
 
 import { findDictTypeByCodeRepo } from './repo.ts'
 

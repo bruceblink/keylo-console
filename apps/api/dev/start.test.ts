@@ -24,7 +24,7 @@ const execFileAsync = promisify(execFile)
 vi.mock('node:fs/promises', { spy: true })
 
 async function temporaryRoot() {
-  const root = await mkdtemp(join(await realpath(tmpdir()), 'keylo-console-reset-'))
+  const root = await mkdtemp(join(await realpath(tmpdir()), 'likanug-console-reset-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   return root
 }
@@ -37,7 +37,9 @@ it.each([parse(workspace).root, homedir(), workspace, dirname(workspace)])(
     // 即使防护回归，也不允许测试删除真实目录。
     const remove = vi.mocked(rm).mockResolvedValue(undefined)
     try {
-      await expect(resetLiteDataDir({ KEYLO_CONSOLE_DEV_LITE_DIR: path })).rejects.toThrow('受保护')
+      await expect(resetLiteDataDir({ LIKANUG_CONSOLE_DEV_LITE_DIR: path })).rejects.toThrow(
+        '受保护',
+      )
       expect(remove).not.toHaveBeenCalled()
     } finally {
       remove.mockRestore()
@@ -49,8 +51,8 @@ it('非空目录缺少标记时保留全部数据，包括同名的 storage', as
   const dir = await temporaryRoot()
   await mkdir(join(dir, 'storage'))
   await writeFile(join(dir, 'storage', 'data'), '保留')
-  await expect(resetLiteDataDir({ KEYLO_CONSOLE_DEV_LITE_DIR: dir })).rejects.toThrow(
-    '.keylo-console-dev-lite',
+  await expect(resetLiteDataDir({ LIKANUG_CONSOLE_DEV_LITE_DIR: dir })).rejects.toThrow(
+    '.likanug-console-dev-lite',
   )
   expect(await readFile(join(dir, 'storage', 'data'), 'utf8')).toBe('保留')
 })
@@ -59,30 +61,30 @@ it('拒绝数据目录、祖先、标记和受控子目录中的符号链接，�
   const root = await temporaryRoot()
   const dir = join(root, 'lite')
   const link = join(root, 'link')
-  const marker = join(dir, '.keylo-console-dev-lite')
+  const marker = join(dir, '.likanug-console-dev-lite')
   await mkdir(join(dir, 'pglite'), { recursive: true })
   await writeFile(join(root, 'file'), '')
   await symlink(dir, link, 'junction')
-  await expect(resetLiteDataDir({ KEYLO_CONSOLE_DEV_LITE_DIR: link })).rejects.toThrow('符号链接')
+  await expect(resetLiteDataDir({ LIKANUG_CONSOLE_DEV_LITE_DIR: link })).rejects.toThrow('符号链接')
   await expect(
-    resetLiteDataDir({ KEYLO_CONSOLE_DEV_LITE_DIR: join(link, 'pglite') }),
+    resetLiteDataDir({ LIKANUG_CONSOLE_DEV_LITE_DIR: join(link, 'pglite') }),
   ).rejects.toThrow('符号链接')
   await symlink(join(root, 'file'), marker)
-  await expect(resetLiteDataDir({ KEYLO_CONSOLE_DEV_LITE_DIR: dir })).rejects.toThrow(
-    '.keylo-console-dev-lite',
+  await expect(resetLiteDataDir({ LIKANUG_CONSOLE_DEV_LITE_DIR: dir })).rejects.toThrow(
+    '.likanug-console-dev-lite',
   )
   await rm(marker)
   await writeFile(marker, '')
   await symlink(root, join(dir, 'storage'), 'junction')
-  await expect(resetLiteDataDir({ KEYLO_CONSOLE_DEV_LITE_DIR: dir })).rejects.toThrow('符号链接')
+  await expect(resetLiteDataDir({ LIKANUG_CONSOLE_DEV_LITE_DIR: dir })).rejects.toThrow('符号链接')
   expect(await readdir(dir)).toContain('pglite')
 })
 
 it('仅重置带标记目录中的 pglite、storage 和 hatchet，保留其他文件并允许再次重置', async () => {
   const dir = await temporaryRoot()
-  const source = { KEYLO_CONSOLE_DEV_LITE_DIR: `${dir}/lite/..` }
+  const source = { LIKANUG_CONSOLE_DEV_LITE_DIR: `${dir}/lite/..` }
   await resetLiteDataDir(source)
-  await writeFile(join(dir, '.keylo-console-dev-lite'), '')
+  await writeFile(join(dir, '.likanug-console-dev-lite'), '')
   await writeFile(join(dir, 'keep'), '保留')
   await Promise.all(
     ['pglite', 'storage', 'hatchet'].map(async (name) => {
@@ -93,19 +95,19 @@ it('仅重置带标记目录中的 pglite、storage 和 hatchet，保留其他�
   await expect(resetLiteDataDir(source)).rejects.toThrow('非目录')
   expect(await readFile(join(dir, 'pglite', 'data'), 'utf8')).toBe('测试')
   await rm(join(dir, 'hatchet', 'data'))
-  await writeFile(join(dir, 'hatchet', '.keylo-console-hatchet'), '')
+  await writeFile(join(dir, 'hatchet', '.likanug-console-hatchet'), '')
   await resetLiteDataDir(source)
   await resetLiteDataDir(source)
-  expect((await readdir(dir)).sort()).toEqual(['.keylo-console-dev-lite', 'keep'])
+  expect((await readdir(dir)).sort()).toEqual(['.likanug-console-dev-lite', 'keep'])
 })
 
-it.each(['--reset', 'KEYLO_CONSOLE_DEV_LITE_RESET'])(
+it.each(['--reset', 'LIKANUG_CONSOLE_DEV_LITE_RESET'])(
   '生产环境阻止 %s，保留已有数据',
   async (flag) => {
     const cwd = await temporaryRoot()
     const dir = join(cwd, 'lite')
     await mkdir(join(dir, 'pglite'), { recursive: true })
-    await writeFile(join(dir, '.keylo-console-dev-lite'), '')
+    await writeFile(join(dir, '.likanug-console-dev-lite'), '')
     const data = join(dir, 'pglite', 'data')
     await writeFile(data, '保留')
     const args = [resolve(workspace, 'scripts/dev/start.ts'), 'lite', 'api']
@@ -119,8 +121,8 @@ it.each(['--reset', 'KEYLO_CONSOLE_DEV_LITE_RESET'])(
       env: {
         ...process.env,
         NODE_ENV: 'production',
-        KEYLO_CONSOLE_DEV_LITE_DIR: dir,
-        KEYLO_CONSOLE_DEV_LITE_RESET: flag === '--reset' ? '0' : '1',
+        LIKANUG_CONSOLE_DEV_LITE_DIR: dir,
+        LIKANUG_CONSOLE_DEV_LITE_RESET: flag === '--reset' ? '0' : '1',
       },
     }).then(
       (out) => ({ code: 0, stderr: out.stderr }),
@@ -141,8 +143,8 @@ it.each(['--reset', 'KEYLO_CONSOLE_DEV_LITE_RESET'])(
 it('拒绝启动或重置未认领、已上锁、正在运行的工作流目录，损坏的版本文件阻止启动', async () => {
   const root = await temporaryRoot()
   const directory = join(root, 'hatchet')
-  const source = { KEYLO_CONSOLE_DEV_LITE_DIR: root }
-  await writeFile(join(root, '.keylo-console-dev-lite'), '')
+  const source = { LIKANUG_CONSOLE_DEV_LITE_DIR: root }
+  await writeFile(join(root, '.likanug-console-dev-lite'), '')
   await mkdir(directory)
   const keep = join(directory, 'keep')
   await writeFile(keep, '保留')

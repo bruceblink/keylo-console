@@ -6,11 +6,11 @@ import { AuthzService } from '#infra/authz.layer'
 import { CurrentTx, DbService, type DbServiceShape } from '#infra/db.layer'
 import { EnvService } from '#infra/env'
 import { RedisService } from '#infra/redis.layer'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
-import { isPermission, type Permission } from '@keylo-console/authz/actions'
-import { RoleSchema } from '@keylo-console/contract'
-import { DataScopeTypeSchema, type DataScopeType } from '@keylo-console/contract/enums'
-import { roles, userRoles, users } from '@keylo-console/db/schema'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
+import { isPermission, type Permission } from '@likanug-console/authz/actions'
+import { RoleSchema } from '@likanug-console/contract'
+import { DataScopeTypeSchema, type DataScopeType } from '@likanug-console/contract/enums'
+import { roles, userRoles, users } from '@likanug-console/db/schema'
 
 import { scopeStrategy } from '../composition/scope-strategy.gen.ts'
 import { toAuthzPrincipalSlice, type AuthenticatedUser } from './data-scope.ts'
@@ -247,7 +247,7 @@ function parseCachedPrincipal(raw: string, expectedUserId: string): Authenticate
 }
 
 /**
- * 读路径优先走 Redis 版本化主体缓存（`keyloConsoleGetPrincipalCache`），未命中/损坏/Redis 不可用时回源 PG
+ * 读路径优先走 Redis 版本化主体缓存（`likanugConsoleGetPrincipalCache`），未命中/损坏/Redis 不可用时回源 PG
  * 并按读前版本号回填。事务、危险操作及强制绑定策略下直读数据库，避免短暂使用旧角色或旧验证状态。
  */
 export const loadPrincipalFromDb = Effect.fn('authz.loadPrincipal')(function* (

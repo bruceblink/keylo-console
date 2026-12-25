@@ -95,7 +95,7 @@ it('单个客户端失败时保留其他进程，重启只创建目标客户端'
 })
 
 it('API 子进程异常退出后自动重试，正常退出后停止', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'keylo-console-retry-'))
+  const dir = await mkdtemp(join(tmpdir(), 'likanug-console-retry-'))
   // 只替代 --serve 子进程，保留真实的父进程、退出码和重试计时。
   const fixture = `
     import { existsSync, writeFileSync } from 'node:fs'

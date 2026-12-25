@@ -15,9 +15,9 @@ import {
   OPENAPI_CONTRACT_SCOPES,
   SCOPE_DEFINITIONS,
   type ContractScope,
-} from '@keylo-console/contract'
-import { formatErrorMessage } from '@keylo-console/contract/errors'
-import { type EffectRuntimeLike } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import { formatErrorMessage } from '@likanug-console/contract/errors'
+import { type EffectRuntimeLike } from '@likanug-console/runtime'
 
 import { generateAdminRpcSpec } from '../admin-rpc-spec.ts'
 import { createPublicContextFromBase } from '../context.ts'
@@ -65,7 +65,7 @@ export async function docsPlugin(app: FastifyInstance, options: DocsPluginOption
       const spec = await generateOpenApiSpec(
         createSingleScopeOpenApiRouter(scope, options.routers[scope]),
         options.env,
-        { title: `KeyloConsole ${SCOPE_DEFINITIONS[scope].label} API（${scope}）` },
+        { title: `LikanugConsole ${SCOPE_DEFINITIONS[scope].label} API（${scope}）` },
       )
       return reply.code(200).send(spec)
     })
@@ -83,7 +83,7 @@ export async function docsPlugin(app: FastifyInstance, options: DocsPluginOption
         specPath: '/spec.json',
         docsPath: '/doc',
         provider: 'scalar',
-        docsTitle: 'KeyloConsole API 文档',
+        docsTitle: 'LikanugConsole API 文档',
         providerConfig: {
           // 显式置空以覆盖 @orpc/openapi 默认注入的内联 content，避免 Scalar 忽略 sources 或重复渲染
           content: undefined,

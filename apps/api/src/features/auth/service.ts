@@ -21,7 +21,7 @@ import { CurrentActor, CurrentRequestContext } from '#shared/request-context'
 import { SseHubService } from '#shared/sse-hub'
 import { issueProof, readChallenge } from '#shared/step-up'
 import { requiresTwoFactor } from '#shared/two-factor-policy'
-import { ALL_PERMISSIONS, GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { ALL_PERMISSIONS, GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   AUTH_PROFILE_PATCH_FIELDS,
   pickProvidedPatch,
@@ -29,7 +29,7 @@ import {
   type StepUpInput,
   type ChangePasswordInput,
   type UpdateProfileInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { toAuthMe, toAuthUser, toOnlineSession } from './logic.ts'
 import {

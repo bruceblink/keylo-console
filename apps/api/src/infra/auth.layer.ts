@@ -20,7 +20,7 @@ import { Clock, Context, Effect, Layer, Option } from 'effect'
 
 import { appError, type AppError, CapacityUnavailable } from '#shared/errors'
 import { hasMandatoryEnrollment } from '#shared/two-factor-policy'
-import { UsernameSchema } from '@keylo-console/contract'
+import { UsernameSchema } from '@likanug-console/contract'
 import {
   users,
   accounts,
@@ -28,7 +28,7 @@ import {
   sessions,
   twoFactors,
   verifications,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import {
   makeAuthHooks,
@@ -255,7 +255,7 @@ function authRelations(schema: typeof authSchema) {
  * 直接依赖 `DbService` 并纳入共享 `CoreAppLayer` 拓扑。
  */
 export class AuthService extends Context.Service<AuthService, AuthServiceShape>()(
-  '@keylo-console/api/AuthService',
+  '@likanug-console/api/AuthService',
 ) {
   static layerLive(
     env: Pick<
@@ -685,7 +685,7 @@ export class AuthService extends Context.Service<AuthService, AuthServiceShape>(
           }
         }
 
-        const secondFactor = twoFactor({ issuer: 'KeyloConsole' })
+        const secondFactor = twoFactor({ issuer: 'LikanugConsole' })
         const { verifyTOTP, disableTwoFactor, enableTwoFactor } = secondFactor.endpoints
         // 登录挑战由 SDK 独立核销。已登录的启用、确认与关闭在同一连接锁定原会话并更新凭据。
         async function withEnrollment<A>(
@@ -745,7 +745,7 @@ export class AuthService extends Context.Service<AuthService, AuthServiceShape>(
           }
         }
         const auth = betterAuth({
-          appName: 'KeyloConsole',
+          appName: 'LikanugConsole',
           basePath: '/api/auth',
           baseURL: env.BETTER_AUTH_URL,
           secret: env.BETTER_AUTH_SECRET,
@@ -853,7 +853,7 @@ export class AuthService extends Context.Service<AuthService, AuthServiceShape>(
             },
             passkey({
               rpID: adminUrl.hostname,
-              rpName: 'KeyloConsole',
+              rpName: 'LikanugConsole',
               origin: adminUrl.origin,
               authenticatorSelection: { userVerification: 'required' },
             }),
@@ -862,7 +862,7 @@ export class AuthService extends Context.Service<AuthService, AuthServiceShape>(
             ...(env.AUTH_DBSC_ENABLED === true
               ? [
                   {
-                    id: 'keylo-console-dbsc',
+                    id: 'likanug-console-dbsc',
                     hooks: {
                       after: [
                         {

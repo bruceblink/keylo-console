@@ -7,7 +7,7 @@ import { afterAll, beforeAll } from 'vitest'
 import { appError } from '#shared/errors'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { createHatchetStub, hatchetLayerStub } from '#testing/stubs/index'
-import { idempotencyKeys, outboxEvents, webhookEvents } from '@keylo-console/db/schema'
+import { idempotencyKeys, outboxEvents, webhookEvents } from '@likanug-console/db/schema'
 
 import { DbService } from './db.layer.ts'
 import {

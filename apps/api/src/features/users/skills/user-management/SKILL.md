@@ -2,8 +2,8 @@
 name: user-management
 description: 查找成员、按部门和启停状态筛选，或核对所选账号范围时使用。
 metadata:
-  keylo-console-status: enabled
-  keylo-console-requires: queryUsers getUserDetail
+  likanug-console-status: enabled
+  likanug-console-requires: queryUsers getUserDetail
 ---
 
 # 核对用户范围

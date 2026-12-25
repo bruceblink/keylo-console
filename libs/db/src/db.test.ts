@@ -10,7 +10,7 @@ import { drizzle } from 'drizzle-orm/pglite'
 import { migrate } from 'drizzle-orm/pglite/migrator'
 import { describe, expect, it as baseTest } from 'vitest'
 
-import { runCommentsCommand } from '@keylo-console/db-comments'
+import { runCommentsCommand } from '@likanug-console/db-comments'
 
 import { dateToInstant, instantToDate } from './columns.ts'
 import { commentDescriptors } from './comments.ts'
@@ -63,7 +63,7 @@ function verifyScryptPassword(password: string, storedHash: string): boolean {
   return candidate.toString('hex') === derivedKey
 }
 
-describe('@keylo-console/db（PGlite 迁移、pgInstant、幂等种子与 Opt-in RLS 测试）', () => {
+describe('@likanug-console/db（PGlite 迁移、pgInstant、幂等种子与 Opt-in RLS 测试）', () => {
   it('pgInstant 读取 PostgreSQL 文本时保留微秒及历史时区偏移秒', () => {
     const column = schema.params.createdAt
     expect(column.mapFromDriverValue(' 1900-01-01 12:00:00.123456+00:09:21 ').toString()).toBe(

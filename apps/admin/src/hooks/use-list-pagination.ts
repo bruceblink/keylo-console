@@ -2,7 +2,7 @@ import { readListSearch, type ListDefaults } from '@/lib/list-search'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '@keylo-console/contract'
+import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '@likanug-console/contract'
 
 import { useListPagination } from './use-pagination'
 

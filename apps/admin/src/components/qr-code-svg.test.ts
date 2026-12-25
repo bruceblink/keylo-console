@@ -7,7 +7,7 @@ import { QrCodeSvg } from './qr-code-svg'
 it('绑定双因素认证时在本地渲染带无障碍名称的 SVG', () => {
   const svg = renderToStaticMarkup(
     createElement(QrCodeSvg, {
-      value: 'otpauth://totp/KeyloConsole:admin?secret=JBSWY3DPEHPK3PXP&issuer=KeyloConsole',
+      value: 'otpauth://totp/LikanugConsole:admin?secret=JBSWY3DPEHPK3PXP&issuer=LikanugConsole',
       title: '绑定验证器',
     }),
   )

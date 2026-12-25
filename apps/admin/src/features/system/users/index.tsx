@@ -98,7 +98,7 @@ import {
   RecordStatusSchema,
   type AdminUser,
   type RecordStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { RoleScopeSummary } from '../roles/role-scope'
 import { AccessDiagnosisDrawer } from './access-diagnosis-drawer'
@@ -1152,7 +1152,7 @@ function UsersList({ userId }: { readonly userId: string }) {
               <FormLabel>{m.users_field_email()}</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="user@keylo-console.dev"
+                  placeholder="user@likanug-console.dev"
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
                   onBlur={field.handleBlur}

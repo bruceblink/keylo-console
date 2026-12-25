@@ -18,7 +18,7 @@ import { KeyRound, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import type { StepUpInput } from '@keylo-console/contract'
+import type { StepUpInput } from '@likanug-console/contract'
 
 const labels = new Map([
   ['users.create', m.users_create],

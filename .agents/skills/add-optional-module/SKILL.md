@@ -1,6 +1,6 @@
 ---
 name: add-optional-module
-description: 在 KeyloConsole 模板仓新增可裁剪模块、声明装配依赖或调整模块交付文件时使用。
+description: 在 LikanugConsole 模板仓新增可裁剪模块、声明装配依赖或调整模块交付文件时使用。
 ---
 
 # 可裁剪模块

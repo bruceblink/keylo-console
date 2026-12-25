@@ -40,8 +40,8 @@ import {
   type ExportJobStatus,
   type ExportJobType,
   type ListExportJobsInput,
-} from '@keylo-console/contract'
-import { type ExportJobSource } from '@keylo-console/contract/enums'
+} from '@likanug-console/contract'
+import { type ExportJobSource } from '@likanug-console/contract/enums'
 import {
   auditLogs,
   dictTypes,
@@ -53,7 +53,7 @@ import {
   resources,
   storageDeleteQueue,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { exportJobSourcesFor, type ParsedExportFilter } from './logic.ts'
 

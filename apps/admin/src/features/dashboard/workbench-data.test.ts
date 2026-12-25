@@ -12,7 +12,7 @@ import {
   WorkbenchViewSchema,
   WorkbenchHistoryInputSchema,
   type WorkbenchCard,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { workbenchRequests } from './workbench-data'
 

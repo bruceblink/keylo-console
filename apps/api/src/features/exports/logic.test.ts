@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { EXPORT_JOB_STATUSES } from '@keylo-console/contract/enums'
+import { EXPORT_JOB_STATUSES } from '@likanug-console/contract/enums'
 
 import {
   canDownloadExport,

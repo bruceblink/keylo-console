@@ -8,7 +8,7 @@ const secondDict = { id: '0195b4e2-0000-7000-8000-000000000303', code: 'channel'
 async function openDicts(page: Page, role: MockRole = 'admin') {
   await installMockApi(page, role)
   if (role === 'member') {
-    await page.context().clearCookies({ name: 'keylo_console_mock_role' })
+    await page.context().clearCookies({ name: 'likanug_console_mock_role' })
   }
   await page.route('**/api/rpc/admin/dicts/list', async (route) => {
     const { json: input } = route.request().postDataJSON() as {

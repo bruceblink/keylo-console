@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 
-import { CONTRACT_SCOPE_ENTRIES, getAccessMeta } from '@keylo-console/contract'
+import { CONTRACT_SCOPE_ENTRIES, getAccessMeta } from '@likanug-console/contract'
 
 import { buildCedarSchemaJson, isPermission } from './actions.ts'
 import {
@@ -20,7 +20,7 @@ export interface AuthzSensorReport {
 
 /**
  * 按 `ACTIONS` 单一真理源重写 `cedar.schema.json`（保持与 `buildCedarSchemaJson()` 逐字一致）。
- * `scaffold-slice --wire` 与 `pnpm --filter @keylo-console/authz authz:sync` 都会调用，避免新增权限点后 schema 漂移。
+ * `scaffold-slice --wire` 与 `pnpm --filter @likanug-console/authz authz:sync` 都会调用，避免新增权限点后 schema 漂移。
  */
 export async function writeCedarSchema(): Promise<string> {
   const schema = buildCedarSchemaJson()
@@ -64,7 +64,7 @@ function collectProcedures(
  * Feedback Sensor #3（`cedar validate` + 权限点唯一真理源校验）：
  * 1. 校验磁盘 `cedar.schema.json` 与 `actions.ts` 生成结果逐字一致（零漂移）；
  * 2. 使用 `cedar-wasm` 严格模式校验静态 `.cedar` 底线策略与 Policy Templates；
- * 3. 遍历 `@keylo-console/contract` 中所有 `auth === 'authenticated'` 作用域的路由，校验每条非 `self` 权限均登记在 `ACTIONS` 中。
+ * 3. 遍历 `@likanug-console/contract` 中所有 `auth === 'authenticated'` 作用域的路由，校验每条非 `self` 权限均登记在 `ACTIONS` 中。
  */
 export async function runAuthzValidationSensor(
   schemaPath = CEDAR_SCHEMA_PATH,
@@ -103,7 +103,7 @@ export async function runAuthzValidationSensor(
     errors.push(...cedarResult.errors)
   }
 
-  // 3. 校验 @keylo-console/contract 声明的每一条权限动作均存在于 ACTIONS SSOT 中
+  // 3. 校验 @likanug-console/contract 声明的每一条权限动作均存在于 ACTIONS SSOT 中
   let checkedContractRoutes = 0
   const authenticatedEntries = CONTRACT_SCOPE_ENTRIES.filter(
     (entry) => entry.auth === 'authenticated',

@@ -9,7 +9,7 @@ import {
   workbenchEntries,
   type WorkbenchCard,
   type WorkbenchCapabilities,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { dashboardCapabilities } from './workbench-data'
 

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { type Permission, isPermission } from '@keylo-console/contract'
+import { type Permission, isPermission } from '@likanug-console/contract'
 
 export const AI_ORG_METRICS = {
   users_by_status: {

@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
 import { moduleManifest as dictsModule } from '#features/dicts/module'
-import { DictCodeInputSchema, contractRoute, publicProcedure } from '@keylo-console/contract'
+import { DictCodeInputSchema, contractRoute, publicProcedure } from '@likanug-console/contract'
 
 import { createPublicMcpHandler, type McpEnhancer } from './mcp.ts'
 
-const DICT_APP_URI = 'ui://keylo-console/public-dict.html'
+const DICT_APP_URI = 'ui://likanug-console/public-dict.html'
 const MCP_APP_MIME_TYPE = 'text/html;profile=mcp-app'
 
 const publicDictContract = {

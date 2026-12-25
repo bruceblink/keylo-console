@@ -259,5 +259,5 @@ export function parseAiEnv(source: Record<string, string | undefined>): AiEnv {
 }
 
 export class AiEnvService extends Context.Service<AiEnvService, AiEnv>()(
-  '@keylo-console/api/AiEnvService',
+  '@likanug-console/api/AiEnvService',
 ) {}

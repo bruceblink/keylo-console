@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 import { m } from '@/paraglide/messages.js'
 import { useLayoutEffect, useRef, useState } from 'react'
 
-import type { DashboardRange } from '@keylo-console/contract'
+import type { DashboardRange } from '@likanug-console/contract'
 
 export const RANGE_OPTIONS = [
   { value: '7d', label: m.dashboard_last_7_days },

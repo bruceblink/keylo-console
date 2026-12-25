@@ -11,7 +11,7 @@ import { RedisService } from '#infra/redis.layer'
 import { SseHubService } from '#shared/sse-hub'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { redisLayerStub } from '#testing/stubs/index'
-import { seedDatabase } from '@keylo-console/db/seed'
+import { seedDatabase } from '@likanug-console/db/seed'
 
 import { MAX_SSE_WRITABLE_LENGTH_BYTES, ssePlugin } from './sse.plugin.ts'
 
@@ -156,7 +156,7 @@ describe('http/plugins/sse.plugin（异步鉴权断连回收、会话到期踢�
   const session: AuthSessionRecord = {
     sessionId: 'sess-check',
     userId: ADMIN_USER_ID,
-    email: 'admin@keylo-console.dev',
+    email: 'admin@likanug-console.dev',
     name: '系统超管',
     expiresAt: Temporal.Instant.fromEpochMilliseconds(BASE_NOW_MS + 60_000).toString(),
   }
@@ -380,7 +380,7 @@ describe('http/plugins/sse.plugin（异步鉴权断连回收、会话到期踢�
           return {
             sessionId: 'sess-pending',
             userId: ADMIN_USER_ID,
-            email: 'admin@keylo-console.dev',
+            email: 'admin@likanug-console.dev',
             name: '系统超管',
             expiresAt: Temporal.Instant.fromEpochMilliseconds(BASE_NOW_MS + 60_000).toString(),
           }
@@ -442,7 +442,7 @@ describe('http/plugins/sse.plugin（异步鉴权断连回收、会话到期踢�
       expect(server.hub.getStats().totalConnections).toBe(1)
     } finally {
       if (reader) {
-        // oxlint-disable-next-line keylo-console/no-empty-catch -- 即使读取器已断开，也要继续关闭测试服务器。
+        // oxlint-disable-next-line likanug-console/no-empty-catch -- 即使读取器已断开，也要继续关闭测试服务器。
         await reader.cancel().catch(() => undefined)
       }
       await server.close()
@@ -487,7 +487,7 @@ describe('http/plugins/sse.plugin（异步鉴权断连回收、会话到期踢�
         Effect.succeed({
           sessionId: 'sess-expiry-probe',
           userId: ADMIN_USER_ID,
-          email: 'admin@keylo-console.dev',
+          email: 'admin@likanug-console.dev',
           name: '系统超管',
           expiresAt: Temporal.Instant.fromEpochMilliseconds(
             BASE_NOW_MS + nextExpiresOffsetMs,
@@ -563,7 +563,7 @@ describe('http/plugins/sse.plugin（异步鉴权断连回收、会话到期踢�
       expect(server.hub.getStats().totalConnections).toBe(1)
     } finally {
       if (longReader) {
-        // oxlint-disable-next-line keylo-console/no-empty-catch -- 即使读取器已断开，也要继续关闭测试服务器。
+        // oxlint-disable-next-line likanug-console/no-empty-catch -- 即使读取器已断开，也要继续关闭测试服务器。
         await longReader.cancel().catch(() => undefined)
       }
       await server.close()
@@ -582,7 +582,7 @@ describe('http/plugins/sse.plugin（异步鉴权断连回收、会话到期踢�
         Effect.succeed({
           sessionId: 'sess-slow-consumer',
           userId: ADMIN_USER_ID,
-          email: 'admin@keylo-console.dev',
+          email: 'admin@likanug-console.dev',
           name: '系统超管',
           expiresAt: Temporal.Instant.fromEpochMilliseconds(BASE_NOW_MS + 60_000).toString(),
         }),
@@ -673,7 +673,7 @@ describe('http/plugins/sse.plugin（异步鉴权断连回收、会话到期踢�
         Effect.succeed({
           sessionId: 'sess-first-frame-fail',
           userId: ADMIN_USER_ID,
-          email: 'admin@keylo-console.dev',
+          email: 'admin@likanug-console.dev',
           name: '系统超管',
           expiresAt: Temporal.Instant.fromEpochMilliseconds(BASE_NOW_MS + 60_000).toString(),
         }),

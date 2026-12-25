@@ -25,7 +25,7 @@ import { Download, Trash2, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { type ListResourcesOutput } from '@keylo-console/contract'
+import { type ListResourcesOutput } from '@likanug-console/contract'
 
 type Resource = ListResourcesOutput['items'][number]
 

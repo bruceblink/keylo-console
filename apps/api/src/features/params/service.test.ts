@@ -7,9 +7,9 @@ import { CurrentTx, DbService } from '#infra/db.layer'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub } from '#testing/stubs/index'
-import { UpdateParamInputSchema } from '@keylo-console/contract'
-import { params } from '@keylo-console/db/schema'
-import { SEED_IDS } from '@keylo-console/db/seed'
+import { UpdateParamInputSchema } from '@likanug-console/contract'
+import { params } from '@likanug-console/db/schema'
+import { SEED_IDS } from '@likanug-console/db/seed'
 
 import { AI_CONVERSATION_RETENTION_DAYS_KEY } from './logic.ts'
 import {
@@ -24,7 +24,7 @@ import {
 
 const actor: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '测试管理员',
   departmentId: null,
   isSuperAdmin: true,

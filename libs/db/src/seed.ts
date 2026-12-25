@@ -18,7 +18,7 @@ import {
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 
-import { ALL_PERMISSIONS, isPermission } from '@keylo-console/contract/permissions'
+import { ALL_PERMISSIONS, isPermission } from '@likanug-console/contract/permissions'
 
 import * as schema from './schema/index.ts'
 import { departmentSeeds, seedDemoShowcaseData } from './seed-demo.ts'
@@ -85,9 +85,9 @@ async function verifyCredentialPassword(password: string, storedHash: string): P
 }
 
 /** 仅限本地开发/测试的预置演示密码；共享库必须通过 `superAdminPassword` 显式注入 */
-const PRESET_SUPER_ADMIN_PASSWORD = 'KeyloConsoleAdmin!2026'
-const PRESET_MEMBER_PASSWORD = 'KeyloConsoleMember!2026'
-const PRESET_DEMO_PASSWORD = 'KeyloConsoleDemo!2026'
+const PRESET_SUPER_ADMIN_PASSWORD = 'LikanugConsoleAdmin!2026'
+const PRESET_MEMBER_PASSWORD = 'LikanugConsoleMember!2026'
+const PRESET_DEMO_PASSWORD = 'LikanugConsoleDemo!2026'
 
 export interface SeedDatabaseOptions {
   /**
@@ -183,7 +183,7 @@ export async function seedDatabase<TRelations extends AnyRelations = EmptyRelati
 }
 
 async function seedRoles<TRelations extends AnyRelations>(tx: SeedDb<TRelations>): Promise<void> {
-  // 预置角色与数据权限范围（super_admin 权限点初始化时与 @keylo-console/contract/permissions 保持同步）
+  // 预置角色与数据权限范围（super_admin 权限点初始化时与 @likanug-console/contract/permissions 保持同步）
   await tx
     .insert(schema.roles)
     .values([
@@ -248,7 +248,7 @@ async function seedAccounts<TRelations extends AnyRelations>(
     seedUsers.push({
       id: SEED_IDS.userSuperAdmin,
       name: '系统超管',
-      email: 'admin@keylo-console.dev',
+      email: 'admin@likanug-console.dev',
       emailVerified: true,
       username: 'admin',
       displayUsername: 'admin',
@@ -261,7 +261,7 @@ async function seedAccounts<TRelations extends AnyRelations>(
     seedUsers.push({
       id: SEED_IDS.userMember,
       name: '研发成员',
-      email: 'member@keylo-console.dev',
+      email: 'member@likanug-console.dev',
       emailVerified: true,
       username: 'member',
       displayUsername: 'member',
@@ -520,7 +520,7 @@ async function seedParams<TRelations extends AnyRelations>(tx: SeedDb<TRelations
       {
         key: 'sys.site_name',
         name: '平台名称',
-        value: 'KeyloConsole 管理平台',
+        value: 'LikanugConsole 管理平台',
         valueType: 'string',
         description: '前台与管理后台展示的系统标题',
         isPublic: true,

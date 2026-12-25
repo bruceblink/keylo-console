@@ -1,6 +1,6 @@
 ---
 name: safe-db-migration
-description: 在 KeyloConsole 修改 PostgreSQL 18 / Drizzle Schema、生成或审查迁移时使用。个人开发库支持 push，共享环境使用版本化迁移、DDL 门禁与中文注释同步。
+description: 在 LikanugConsole 修改 PostgreSQL 18 / Drizzle Schema、生成或审查迁移时使用。个人开发库支持 push，共享环境使用版本化迁移、DDL 门禁与中文注释同步。
 ---
 
 # 安全数据库迁移
@@ -17,10 +17,10 @@ description: 在 KeyloConsole 修改 PostgreSQL 18 / Drizzle Schema、生成或�
 1. 在 `libs/db/src/schema/*.ts` 用 `baseColumns`（PG 18 `DEFAULT uuidv7()` + `pgInstant`）定义表/列。
    - 表名、列名、枚举与索引按现有 `org.ts` / `platform.ts` 风格使用 snake_case。
    - 每个表和列补中文注释；同步维护 `*.comments.ts`。
-2. 需要反复试表结构时，在根目录 `.env` 设置 `DATABASE_PUSH_URL`，指向已用现有迁移初始化的个人可重建库，运行 `pnpm --filter @keylo-console/db db:push`。功能定稿后生成迁移：
+2. 需要反复试表结构时，在根目录 `.env` 设置 `DATABASE_PUSH_URL`，指向已用现有迁移初始化的个人可重建库，运行 `pnpm --filter @likanug-console/db db:push`。功能定稿后生成迁移：
 
 ```bash
-pnpm --filter @keylo-console/db db:generate
+pnpm --filter @likanug-console/db db:generate
 ```
 
 3. 人工审查新 `libs/db/migrations/<tag>/migration.sql`：
@@ -30,26 +30,26 @@ pnpm --filter @keylo-console/db db:generate
 4. 跑门禁与类型检查：
 
 ```bash
-pnpm --filter @keylo-console/db db:check-ddl
+pnpm --filter @likanug-console/db db:check-ddl
 pnpm typecheck
 ```
 
 5. 将 `DATABASE_MIGRATE_URL` 指向另一份处于上一版的验证库，执行迁移并核对数据回填。`push` 过的库没有此次迁移的账本记录，重放可能遇到列已存在。
 
 ```bash
-pnpm --filter @keylo-console/db db:migrate
-pnpm --filter @keylo-console/db db:seed
+pnpm --filter @likanug-console/db db:migrate
+pnpm --filter @likanug-console/db db:seed
 ```
 
 6. 同步 PG 注释（按实际可用子命令）：
 
 ```bash
-pnpm exec keylo-console-db-comments diff --module libs/db/src/comments.ts
-pnpm exec keylo-console-db-comments check --module libs/db/src/comments.ts
-pnpm exec keylo-console-db-comments apply --module libs/db/src/comments.ts
+pnpm exec likanug-console-db-comments diff --module libs/db/src/comments.ts
+pnpm exec likanug-console-db-comments check --module libs/db/src/comments.ts
+pnpm exec likanug-console-db-comments apply --module libs/db/src/comments.ts
 ```
 
-> 亦可直接用 `pnpm --filter @keylo-console/db db:comments:diff|check|apply`（已在 `libs/db/package.json` 内置 `--module ./src/comments.ts`）。
+> 亦可直接用 `pnpm --filter @likanug-console/db db:comments:diff|check|apply`（已在 `libs/db/package.json` 内置 `--module ./src/comments.ts`）。
 
 7. 用 PGlite 回归：`pnpm test libs/db/src/db.test.ts`（必要时加新断言）。
 

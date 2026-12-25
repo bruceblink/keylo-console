@@ -1,7 +1,7 @@
 import type { z } from 'zod'
 
 import { defineReadTool } from '#shared/ai-capability-types'
-import { ACTIONS, type Permission } from '@keylo-console/contract'
+import { ACTIONS, type Permission } from '@likanug-console/contract'
 
 type Direction<S extends z.ZodRawShape> = Pick<
   Parameters<typeof defineReadTool<S>>[0],

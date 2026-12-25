@@ -13,7 +13,7 @@ import { noticeProposal } from '#features/notices/proposal'
 import { noticeVersion } from '#features/notices/queries'
 import { getNoticeById } from '#features/notices/service'
 import type { ExternalConfig } from '#infra/external-config'
-import { NoticeHandoffSchema, UuidSchema } from '@keylo-console/contract'
+import { NoticeHandoffSchema, UuidSchema } from '@likanug-console/contract'
 
 const page = '/system/notices'
 export const draftInput = NoticeHandoffSchema.shape.draft.extend({ id: UuidSchema })

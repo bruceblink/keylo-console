@@ -95,7 +95,7 @@ function parseCliArgs(argv: readonly string[]): {
   const command = argv[0]
   if (command !== 'check' && command !== 'diff' && command !== 'apply' && command !== 'emit') {
     throw new Error(
-      '用法：keylo-console-db-comments <check|diff|apply|emit> --module <路径> [--url <连接串>] [--out <文件>] [--prune]',
+      '用法：likanug-console-db-comments <check|diff|apply|emit> --module <路径> [--url <连接串>] [--out <文件>] [--prune]',
     )
   }
 

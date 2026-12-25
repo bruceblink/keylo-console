@@ -12,7 +12,7 @@ import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import type { z } from 'zod'
 
-import { AiFormRunSchema, FinishFormRunInputSchema } from '@keylo-console/contract'
+import { AiFormRunSchema, FinishFormRunInputSchema } from '@likanug-console/contract'
 
 import { AI_CRUD_FORMS, AI_PAGE_PERMISSIONS } from './navigation.gen'
 import { createPageRegistry } from './page-registry'

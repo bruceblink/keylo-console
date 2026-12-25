@@ -12,8 +12,8 @@ import {
   AiToolExecutionStatusSchema,
   UuidSchema,
   type AiToolCard,
-} from '@keylo-console/contract'
-import { isPermission } from '@keylo-console/contract/permissions'
+} from '@likanug-console/contract'
+import { isPermission } from '@likanug-console/contract/permissions'
 
 export type ApprovalCard = Extract<AiToolCard, { visibility: 'current' }>
 export type ApprovalTrigger = 'approve-tool' | 'reject-tool'

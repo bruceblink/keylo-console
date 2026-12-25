@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { NOTICE_STATUSES, NOTICE_TARGET_SCOPES, NOTICE_TYPES } from '@keylo-console/contract'
+import { NOTICE_STATUSES, NOTICE_TARGET_SCOPES, NOTICE_TYPES } from '@likanug-console/contract'
 
 import {
   NOTICE_TRANSITIONS,

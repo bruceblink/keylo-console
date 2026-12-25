@@ -8,7 +8,7 @@ import { type SessionStoreShape } from './session-store.ts'
 
 export const DBSC_REGISTER_PATH = '/api/auth/dbsc/register'
 export const DBSC_REFRESH_PATH = '/api/auth/dbsc/refresh'
-const COOKIE_NAME = '__Host-keylo-console-dbsc'
+const COOKIE_NAME = '__Host-likanug-console-dbsc'
 const COOKIE_ATTRIBUTES = 'Path=/; Secure; HttpOnly; SameSite=Lax'
 const GRANT_SECONDS = 300
 const REGISTER_SECONDS = 90
@@ -117,7 +117,7 @@ export function createDbsc(
   const now = () => Math.floor(nowMillis() / 1000)
   const signedValue = (purpose: string, sessionId: string, value: number) =>
     `${value}.${createHmac('sha256', secret)
-      .update(`keylo-console-dbsc:${purpose}:${adminOrigin}:${sessionId}:${value}`)
+      .update(`likanug-console-dbsc:${purpose}:${adminOrigin}:${sessionId}:${value}`)
       .digest('base64url')}`
 
   function verifyValue(purpose: string, sessionId: string, input: string | undefined) {

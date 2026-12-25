@@ -7,7 +7,7 @@ import {
   type WorkbenchCapabilities,
   type WorkbenchCard,
   type WorkbenchProjection,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export function dashboardCapabilities(user: AuthzSubject | null): WorkbenchCapabilities {
   return {

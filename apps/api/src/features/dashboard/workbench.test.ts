@@ -15,8 +15,8 @@ import {
   type SaveWorkbenchInput,
   workbenchEntries,
   workbenchBoard,
-} from '@keylo-console/contract'
-import { users, workbenchSelections, workbenchVersions } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { users, workbenchSelections, workbenchVersions } from '@likanug-console/db/schema'
 
 import {
   workbench,
@@ -50,7 +50,7 @@ const actor = () => ({
   departmentId: null,
   roles: [],
 })
-const pg = process.env['KEYLO_CONSOLE_TEST_WORKBENCH_POSTGRES_URL']
+const pg = process.env['LIKANUG_CONSOLE_TEST_WORKBENCH_POSTGRES_URL']
 const history = () => workbenchHistory({ page: 1, pageSize: 20 })
 
 function fixture<A, E, R>(program: Effect.Effect<A, E, R>) {

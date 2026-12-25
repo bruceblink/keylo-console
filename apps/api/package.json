@@ -1,5 +1,5 @@
 {
-  "name": "@keylo-console/api",
+  "name": "@likanug-console/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -55,13 +55,13 @@
     "@fastify/rate-limit": "catalog:",
     "@fastify/sse": "catalog:",
     "@hatchet-dev/typescript-sdk": "catalog:",
-    "@keylo-console/authz": "workspace:*",
-    "@keylo-console/contract": "workspace:*",
-    "@keylo-console/csv": "workspace:*",
-    "@keylo-console/db": "workspace:*",
-    "@keylo-console/excelize": "workspace:*",
-    "@keylo-console/runtime": "workspace:*",
-    "@keylo-console/typst": "workspace:*",
+    "@likanug-console/authz": "workspace:*",
+    "@likanug-console/contract": "workspace:*",
+    "@likanug-console/csv": "workspace:*",
+    "@likanug-console/db": "workspace:*",
+    "@likanug-console/excelize": "workspace:*",
+    "@likanug-console/runtime": "workspace:*",
+    "@likanug-console/typst": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@opentelemetry/api": "catalog:",
     "@opentelemetry/exporter-logs-otlp-http": "catalog:",
@@ -98,7 +98,7 @@
   "devDependencies": {
     "@effect/vitest": "catalog:",
     "@electric-sql/pglite": "catalog:",
-    "@keylo-console/registry-plugin": "workspace:*",
+    "@likanug-console/registry-plugin": "workspace:*",
     "fflate": "catalog:",
     "vite": "catalog:"
   }

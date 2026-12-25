@@ -1,10 +1,10 @@
-import { ConfirmUploadInputSchema, ResourceSchema } from '@keylo-console/contract'
-import { ResourcePurposeSchema } from '@keylo-console/contract/enums'
+import { ConfirmUploadInputSchema, ResourceSchema } from '@likanug-console/contract'
+import { ResourcePurposeSchema } from '@likanug-console/contract/enums'
 import {
   describeTable,
   extractSchemaComment,
   extractSchemaComments,
-} from '@keylo-console/db-comments'
+} from '@likanug-console/db-comments'
 
 import { baseColumnComments, softDeleteColumnComments } from '../columns.ts'
 import { resources, storageDeleteQueue, storageMultipartUploads } from './resources.ts'

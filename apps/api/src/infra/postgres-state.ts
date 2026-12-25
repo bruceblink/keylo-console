@@ -4,7 +4,7 @@ import { Effect, Layer, Option } from 'effect'
 import postgres, { type Sql, type TransactionSql } from 'postgres'
 
 import { appError } from '#shared/errors'
-import { HealthRegistry } from '@keylo-console/runtime'
+import { HealthRegistry } from '@likanug-console/runtime'
 
 import { assertOutsideTransaction } from './db.layer.ts'
 import {
@@ -188,7 +188,7 @@ function broadcasts(sql: Sql): Pick<RedisServiceShape, 'publish' | 'subscribeSco
     publish: (channel, message) =>
       stateOperation(async () => {
         await sql`with e as (insert into state_events(channel,message,expires_at) values (${channel},${message},clock_timestamp()+interval '5 minutes') returning id)
-    select pg_notify('keylo-console_state',id::text) from e`
+    select pg_notify('likanug-console_state',id::text) from e`
         return 1
       }),
     subscribeScoped: (channel, onMessage, onSubscribed) =>
@@ -236,7 +236,7 @@ function broadcasts(sql: Sql): Pick<RedisServiceShape, 'publish' | 'subscribeSco
         yield* Effect.acquireRelease(
           stateOperation(() =>
             sql.listen(
-              'keylo-console_state',
+              'likanug-console_state',
               (id) => {
                 if (/^[a-f0-9]{8}-[a-f0-9]{4}-7[a-f0-9]{3}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id)) {
                   if (pending.size >= 500) {
@@ -294,7 +294,7 @@ export function postgresStateLayer(url: string) {
             connect_timeout: 4,
             idle_timeout: 30,
             connection: {
-              application_name: 'keylo-console-state',
+              application_name: 'likanug-console-state',
               statement_timeout: 5000,
               lock_timeout: 2000,
             },

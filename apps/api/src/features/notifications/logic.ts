@@ -6,7 +6,7 @@ import {
   UserNotificationSchema,
   type InboxNoticeItem,
   type UnreadSummaryOutput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 收件箱公告行：映射前仅缺 `isRead`，时间列仍为 `Temporal.Instant` */
 type InboxNoticeRow = WithInstant<Omit<InboxNoticeItem, 'isRead'>, 'publishedAt' | 'readAt'>

@@ -12,8 +12,8 @@ import { createAppRouters } from '#router'
 import { appError } from '#shared/errors'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { authLayerStub, createHatchetStub } from '#testing/stubs/index'
-import { outboxEvents, webhookEvents } from '@keylo-console/db/schema'
-import { HealthRegistry, WideEventSink, type WideEventPayload } from '@keylo-console/runtime'
+import { outboxEvents, webhookEvents } from '@likanug-console/db/schema'
+import { HealthRegistry, WideEventSink, type WideEventPayload } from '@likanug-console/runtime'
 
 import { AuthService } from './auth.layer.ts'
 import { parseEnv } from './env.ts'
@@ -45,14 +45,14 @@ describe('Hatchet v1 Effect 任务包装与 Webhook 幂等收单/兜底补漏闭
     APP_TRUST_PROXY: 'loopback',
     APP_PUBLIC_URL: 'http://localhost:3000',
     ADMIN_ORIGIN: 'http://localhost:5173',
-    DATABASE_URL: 'postgres://keylo_console_app:dev@localhost:5432/keylo-console',
-    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/keylo-console',
+    DATABASE_URL: 'postgres://likanug_console_app:dev@localhost:5432/likanug-console',
+    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/likanug-console',
     REDIS_URL: 'redis://localhost:6379/0',
     BETTER_AUTH_SECRET: 'test-only-secret-at-least-32-characters-long',
     BETTER_AUTH_URL: 'http://localhost:3000',
     S3_ENDPOINT: 'http://localhost:9000',
     S3_REGION: 'us-east-1',
-    S3_BUCKET: 'keylo-console-private',
+    S3_BUCKET: 'likanug-console-private',
     S3_ACCESS_KEY_ID: 'minioadmin',
     S3_SECRET_ACCESS_KEY: 'minioadmin',
     S3_FORCE_PATH_STYLE: 'true',
@@ -60,7 +60,7 @@ describe('Hatchet v1 Effect 任务包装与 Webhook 幂等收单/兜底补漏闭
     HATCHET_PROVIDER: 'stub',
     HATCHET_CLIENT_TOKEN: '',
     OTEL_EXPORTER_OTLP_ENDPOINT: 'http://localhost:4318',
-    OTEL_SERVICE_NAME: 'keylo-console-api',
+    OTEL_SERVICE_NAME: 'likanug-console-api',
     LOG_LEVEL: 'info',
   })
 

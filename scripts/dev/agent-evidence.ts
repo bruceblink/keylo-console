@@ -6,7 +6,7 @@ import { isDeepStrictEqual } from 'node:util'
 
 import { Option, Schema } from 'effect'
 
-import { readDomainIndex } from '@keylo-console/registry-plugin'
+import { readDomainIndex } from '@likanug-console/registry-plugin'
 
 const digest = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex')
 const sha = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))

@@ -13,7 +13,7 @@ import {
   type AiRun,
   type AiRunViewSchema,
   type ContinueAiRunInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { createPageRegistry } from './page-registry'
 

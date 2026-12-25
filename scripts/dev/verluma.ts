@@ -191,7 +191,7 @@ function showChanges(base: FileVersion, local: FileVersion, upstream: FileVersio
   console.log(
     `base ${base?.mode ?? '缺失'} | local ${local?.mode ?? '缺失'} | upstream ${upstream?.mode ?? '缺失'}`,
   )
-  const dir = mkdtempSync(join(tmpdir(), 'keylo-console-diff-'))
+  const dir = mkdtempSync(join(tmpdir(), 'likanug-console-diff-'))
   try {
     for (const [name, version] of Object.entries({ base, local, upstream })) {
       writeFileSync(join(dir, name), version?.data ?? '')

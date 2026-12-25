@@ -4,8 +4,8 @@ import { Effect } from 'effect'
 import { DbService } from '#infra/db.layer'
 import { currentInstant } from '#shared/current-instant'
 import { userDepartment } from '#shared/scope-strategy'
-import { instantToDate } from '@keylo-console/db/columns'
-import { accounts, users, twoFactors, passkeys, toDomainUser } from '@keylo-console/db/schema'
+import { instantToDate } from '@likanug-console/db/columns'
+import { accounts, users, twoFactors, passkeys, toDomainUser } from '@likanug-console/db/schema'
 
 /** 凭据登录账号的固定 Provider 标识（与 Better Auth 约定一致） */
 const CREDENTIAL_PROVIDER_ID = 'credential'

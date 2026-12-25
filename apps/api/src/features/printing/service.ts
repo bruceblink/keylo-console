@@ -2,9 +2,9 @@ import { Effect } from 'effect'
 import { z } from 'zod'
 
 import { appError } from '#shared/errors'
-import { DICT_ITEMS_PDF_LIMIT, DictItemSchema, DictTypeSchema } from '@keylo-console/contract'
-import { CurrentWideEvent } from '@keylo-console/runtime'
-import { TypstError, type TypstCompiler } from '@keylo-console/typst'
+import { DICT_ITEMS_PDF_LIMIT, DictItemSchema, DictTypeSchema } from '@likanug-console/contract'
+import { CurrentWideEvent } from '@likanug-console/runtime'
+import { TypstError, type TypstCompiler } from '@likanug-console/typst'
 
 import { readDictItemsPdfRepo } from './repo.ts'
 import { readPrintingTemplate, templates } from './templates/catalog.ts'

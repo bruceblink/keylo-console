@@ -16,22 +16,51 @@ import { runScript, trySync } from '../effect-script.ts'
 
 const args = process.argv.slice(2)
 const dryRun = args.includes('--dry-run')
-const targetName = args.find((a) => !a.startsWith('-'))
-
-if (!targetName || !/^[a-z][a-z0-9-]{1,30}$/.test(targetName)) {
-  console.error('用法：pnpm rename <project-name> [--dry-run]')
-  console.error('示例：pnpm rename acme-cloud --dry-run')
-  console.error('要求：小写字母开头，仅含 a-z / 0-9 / -，长度 2~31 位。')
+let sourceName = 'verluma'
+let targetName: string | undefined
+let invalidArgs = false
+for (let i = 0; i < args.length; i++) {
+  const arg = args[i]
+  if (arg === '--dry-run') {
+    continue
+  }
+  if (arg === '--from') {
+    sourceName = args[++i] ?? ''
+  } else if (arg.startsWith('-') || targetName !== undefined) {
+    invalidArgs = true
+  } else {
+    targetName = arg
+  }
+}
+const projectPattern = /^[a-z][a-z0-9-]{1,30}$/
+if (
+  invalidArgs ||
+  !targetName ||
+  !projectPattern.test(targetName) ||
+  !projectPattern.test(sourceName) ||
+  sourceName === targetName
+) {
+  console.error('用法：pnpm rename <project-name> [--from <old-project-name>] [--dry-run]')
+  console.error('示例：pnpm rename acme-cloud --from old-console --dry-run')
+  console.error('要求：小写字母开头，仅含 a-z / 0-9 / -，长度 2~31 位，源名与目标名必须不同。')
   process.exit(1)
 }
 
-const snakeName = targetName.replaceAll('-', '_')
-const upperSnakeName = snakeName.toUpperCase()
-const pascalName = targetName
-  .split('-')
-  .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-  .join('')
-const camelName = pascalName.charAt(0).toLowerCase() + pascalName.slice(1)
+function spellings(name: string) {
+  const snake = name.replaceAll('-', '_')
+  const words = name.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+  const pascal = words.join('')
+  return {
+    snake,
+    upper: snake.toUpperCase(),
+    pascal,
+    camel: pascal.charAt(0).toLowerCase() + pascal.slice(1),
+    title: words.join(' '),
+  }
+}
+const targetSlug = targetName
+const source = spellings(sourceName)
+const target = spellings(targetName)
 
 const SKIP_DIRS = new Set([
   'node_modules',
@@ -76,14 +105,30 @@ const fixedToolNames = [
   /VERLUMA_UPSTREAM(?:=\.\.\/verluma)?/,
 ]
 const replacements = new Map([
-  ['@verluma/', `@${targetName}/`],
-  ['verluma_app', `${snakeName}_app`],
-  ['verluma_mock', `${snakeName}_mock`],
-  ['VERLUMA', upperSnakeName],
-  ['Verluma', pascalName],
+  [`@${sourceName}/`, `@${targetName}/`],
+  [`${source.snake}_`, `${target.snake}_`],
+  [source.upper, target.upper],
+  [source.pascal, target.pascal],
 ])
+if (source.snake !== sourceName) {
+  replacements.set(source.snake, target.snake)
+}
+if (source.camel !== sourceName) {
+  replacements.set(source.camel, target.camel)
+}
+if (source.title !== source.pascal) {
+  replacements.set(source.title, target.title)
+}
+
+function escapeRegex(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
 const renameTokens = new RegExp(
-  [...fixedToolNames.map((name) => name.source), ...replacements.keys(), 'verluma'].join('|'),
+  [
+    ...fixedToolNames.map((name) => name.source),
+    ...Array.from(replacements.keys(), escapeRegex),
+    escapeRegex(sourceName),
+  ].join('|'),
   'g',
 )
 
@@ -100,7 +145,7 @@ function collectFiles(dir: string, acc: string[] = []) {
       entry.isFile() &&
       (name === 'Dockerfile' || name === '.env.example' || TEXT_EXTS.has(extname(name)))
     ) {
-      if (name !== 'pnpm-lock.yaml' && name !== 'rename.ts') {
+      if (name !== 'pnpm-lock.yaml' && name !== 'rename.ts' && name !== 'template-origin.md') {
         acc.push(full)
       }
     }
@@ -122,13 +167,15 @@ await runScript(
 
     for (const file of files) {
       const original = yield* trySync(() => readFileSync(file, 'utf8'))
-      const projectName = extname(file) === '.sql' ? snakeName : targetName
+      const projectName = extname(file) === '.sql' ? target.snake : targetSlug
       const updated = original.replace(renameTokens, (token, offset: number) => {
-        if (token !== 'verluma') {
+        if (token !== sourceName) {
           return replacements.get(token) ?? token
         }
         // 包名允许连字符，TypeScript 标识符和同名的 Redis 命令须保留驼峰写法。
-        return /[A-Z]/.test(original.charAt(offset + token.length)) ? camelName : projectName
+        return sourceName === source.camel && /[A-Z]/.test(original.charAt(offset + token.length))
+          ? target.camel
+          : projectName
       })
 
       if (updated !== original) {

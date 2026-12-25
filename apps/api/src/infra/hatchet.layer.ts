@@ -17,7 +17,7 @@ import { type z } from 'zod'
 
 import { appError, compactDefined, isAppErrorLike, type AppError } from '#shared/errors'
 import { CurrentRequestContext } from '#shared/request-context'
-import { ERROR_CATALOG } from '@keylo-console/contract/errors'
+import { ERROR_CATALOG } from '@likanug-console/contract/errors'
 import {
   CurrentWideEvent,
   HealthRegistry,
@@ -25,7 +25,7 @@ import {
   type EffectRuntimeLike,
   type HealthRegistryShape,
   type WideEventSinkShape,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 export interface EffectTaskContext {
   readonly runId: string
@@ -482,7 +482,7 @@ export interface HatchetStubController {
  * - 测试通过 `#testing/stubs/hatchet.stub` 提供内存 Stub 适配器。
  */
 export class HatchetService extends Context.Service<HatchetService, HatchetServiceShape>()(
-  '@keylo-console/api/HatchetService',
+  '@likanug-console/api/HatchetService',
 ) {
   static layerLive(params: {
     readonly token: string
@@ -692,7 +692,7 @@ export class HatchetService extends Context.Service<HatchetService, HatchetServi
                   }),
               })
               const startPromise = worker.start()
-              // oxlint-disable-next-line keylo-console/no-empty-catch -- 先接住启动拒绝，waitForLoop 会从同一个 Promise 取得原始错误。
+              // oxlint-disable-next-line likanug-console/no-empty-catch -- 先接住启动拒绝，waitForLoop 会从同一个 Promise 取得原始错误。
               void startPromise.catch(() => undefined)
               const waitForLoop = Effect.tryPromise({
                 try: () => startPromise,

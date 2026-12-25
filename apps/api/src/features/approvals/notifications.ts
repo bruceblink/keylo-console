@@ -14,8 +14,12 @@ import {
   ApprovalNotificationSchema,
   type ApprovalEventKind,
   type ApprovalNotificationsInputSchema,
-} from '@keylo-console/contract'
-import { approvalEvents, approvalNotifications, userNotifications } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import {
+  approvalEvents,
+  approvalNotifications,
+  userNotifications,
+} from '@likanug-console/db/schema'
 
 import { markMyNotificationRead } from '../notifications/service.ts'
 import type { ApprovalNotificationEvent } from './ports.ts'

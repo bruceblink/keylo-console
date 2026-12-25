@@ -52,7 +52,7 @@ import {
   isPresetDict,
   type DictItem,
   type DictType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { DictItemsTable } from './dict-items-table'
 import type { DictRunPage } from './dict-run-page'

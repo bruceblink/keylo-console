@@ -20,8 +20,8 @@ import {
   decodeCursor,
   type ExportJob,
   type ExportDownloadOutput,
-} from '@keylo-console/contract'
-import { ERROR_CATALOG } from '@keylo-console/contract/errors'
+} from '@likanug-console/contract'
+import { ERROR_CATALOG } from '@likanug-console/contract/errors'
 
 import { createOrpcRequestContextFromBase, type HttpContextDeps } from '../context.ts'
 import { getReplyTraceId } from '../utils.ts'
@@ -207,7 +207,7 @@ export async function a2aPlugin(app: FastifyInstance, options: A2aPluginOptions)
   )
 
   app.get('/.well-known/agent-card.json', async () => ({
-    name: 'KeyloConsole 数据导出',
+    name: 'LikanugConsole 数据导出',
     description: '提交字典 CSV 导出任务，查询状态并获取下载地址。',
     version: '1.0.0',
     supportedInterfaces: [

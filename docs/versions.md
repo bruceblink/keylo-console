@@ -74,6 +74,6 @@
 
 ### 表格文件处理
 
-`@keylo-console/excelize` 使用 Go 1.27.5 和 Excelize v2.11.1，仅 API 的 `infra/spreadsheet.ts` 可导入。
-`@keylo-console/csv` 的 Rust WASM 与 Worker 由 `infra/csv.ts` 管理。两个包只允许从根入口调用，必须传入安全预算与中断信号。
-`fflate` 仅用于测试构造与检查小型 ZIP 样本。部署时须按实测配置 `KEYLO_CONSOLE_TRANSFER_BUDGET`。
+`@likanug-console/excelize` 使用 Go 1.27.5 和 Excelize v2.11.1，仅 API 的 `infra/spreadsheet.ts` 可导入。
+`@likanug-console/csv` 的 Rust WASM 与 Worker 由 `infra/csv.ts` 管理。两个包只允许从根入口调用，必须传入安全预算与中断信号。
+`fflate` 仅用于测试构造与检查小型 ZIP 样本。部署时须按实测配置 `LIKANUG_CONSOLE_TRANSFER_BUDGET`。

@@ -12,7 +12,7 @@ import {
   storageLayerStub,
 } from '#testing/stubs/index'
 import { insertTestUsersAsync } from '#testing/user-membership'
-import { isPermission } from '@keylo-console/authz/actions'
+import { isPermission } from '@likanug-console/authz/actions'
 import {
   ALL_PERMISSIONS,
   AuthMeOutputSchema,
@@ -22,10 +22,10 @@ import {
   OPENAPI_CONTRACT_SCOPES,
   RoleSchema,
   getAccessMeta,
-} from '@keylo-console/contract'
-import { aiConversations, departments, roles, userRoles, users } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
-import { HealthRegistry, WideEventSink } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import { aiConversations, departments, roles, userRoles, users } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
+import { HealthRegistry, WideEventSink } from '@likanug-console/runtime'
 
 import { createHttpApp } from './http/app.ts'
 import { AiEnvService, parseAiEnv } from './infra/ai-env.ts'
@@ -146,14 +146,14 @@ describe('4 条契约一致性铁律测试（Step 9 机械门禁）', () => {
     APP_TRUST_PROXY: 'loopback',
     APP_PUBLIC_URL: 'http://localhost:3000',
     ADMIN_ORIGIN: 'http://localhost:5173',
-    DATABASE_URL: 'postgres://keylo_console_app:dev@localhost:5432/keylo-console',
-    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/keylo-console',
+    DATABASE_URL: 'postgres://likanug_console_app:dev@localhost:5432/likanug-console',
+    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/likanug-console',
     REDIS_URL: 'redis://localhost:6379/0',
     BETTER_AUTH_SECRET: 'test-only-secret-at-least-32-characters-long',
     BETTER_AUTH_URL: 'http://localhost:3000',
     S3_ENDPOINT: 'http://localhost:9000',
     S3_REGION: 'us-east-1',
-    S3_BUCKET: 'keylo-console-private',
+    S3_BUCKET: 'likanug-console-private',
     S3_ACCESS_KEY_ID: 'minioadmin',
     S3_SECRET_ACCESS_KEY: 'minioadmin',
     S3_FORCE_PATH_STYLE: 'true',
@@ -161,7 +161,7 @@ describe('4 条契约一致性铁律测试（Step 9 机械门禁）', () => {
     HATCHET_PROVIDER: 'stub',
     HATCHET_CLIENT_TOKEN: '',
     OTEL_EXPORTER_OTLP_ENDPOINT: 'http://localhost:4318',
-    OTEL_SERVICE_NAME: 'keylo-console-api',
+    OTEL_SERVICE_NAME: 'likanug-console-api',
     LOG_LEVEL: 'info',
   })
 
@@ -292,7 +292,7 @@ describe('4 条契约一致性铁律测试（Step 9 机械门禁）', () => {
       .returning()
     const [isolatedUser] = await insertTestUsersAsync(pgDb, {
       name: '销售隔离用户',
-      email: 'sales.isolated@keylo-console.dev',
+      email: 'sales.isolated@likanug-console.dev',
       username: 'sales.isolated',
       departmentId: otherDept!.id,
       status: 'active',
@@ -302,7 +302,7 @@ describe('4 条契约一致性铁律测试（Step 9 机械门禁）', () => {
       .insert(users)
       .values({
         name: '已禁用账号',
-        email: 'disabled.user@keylo-console.dev',
+        email: 'disabled.user@likanug-console.dev',
         username: 'disabled.user',
         status: 'disabled',
         isSuperAdmin: false,
@@ -322,7 +322,7 @@ describe('4 条契约一致性铁律测试（Step 9 机械门禁）', () => {
       .returning()
     const [scopedManager] = await insertTestUsersAsync(pgDb, {
       name: '研发部受限主管',
-      email: 'rd.scoped.manager@keylo-console.dev',
+      email: 'rd.scoped.manager@likanug-console.dev',
       username: 'rd.scoped.manager',
       departmentId: SEED_IDS.deptRd,
       status: 'active',
@@ -367,14 +367,14 @@ describe('4 条契约一致性铁律测试（Step 9 机械门禁）', () => {
             'member-cookie': {
               sessionId: 'sess-member',
               userId: SEED_IDS.userMember,
-              email: 'member@keylo-console.dev',
+              email: 'member@likanug-console.dev',
               name: '研发成员',
               expiresAt: '2027-01-01T00:00:00Z',
             },
             'disabled-cookie': {
               sessionId: 'sess-disabled',
               userId: disabledUser!.id,
-              email: 'disabled.user@keylo-console.dev',
+              email: 'disabled.user@likanug-console.dev',
               name: '已禁用账号',
               expiresAt: '2027-01-01T00:00:00Z',
             },
@@ -382,7 +382,7 @@ describe('4 条契约一致性铁律测试（Step 9 机械门禁）', () => {
             'scoped-cookie': {
               sessionId: 'sess-scoped',
               userId: scopedManager!.id,
-              email: 'rd.scoped.manager@keylo-console.dev',
+              email: 'rd.scoped.manager@likanug-console.dev',
               name: '研发部受限主管',
               expiresAt: '2027-01-01T00:00:00Z',
             },

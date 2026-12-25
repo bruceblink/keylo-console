@@ -1,6 +1,6 @@
-# @keylo-console/excelize
+# @likanug-console/excelize
 
-仅供 API 表格适配层使用。先安装 Go 1.27.5，运行 `pnpm --filter @keylo-console/excelize build`，再运行 `pnpm test libs/excelize/src`。生产设置绝对路径 `EXCELIZE_BIN_PATH`。开发和测试可使用工作区内的本机构建。每次调用启动一个受限进程，进程不接收业务路径、数据库或对象存储配置。
+仅供 API 表格适配层使用。先安装 Go 1.27.5，运行 `pnpm --filter @likanug-console/excelize build`，再运行 `pnpm test libs/excelize/src`。生产设置绝对路径 `EXCELIZE_BIN_PATH`。开发和测试可使用工作区内的本机构建。每次调用启动一个受限进程，进程不接收业务路径、数据库或对象存储配置。
 
 ## 标准流协议 v1
 

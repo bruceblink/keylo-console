@@ -55,7 +55,7 @@ function loadDraft(key: string) {
 type DraftStatus = ReturnType<typeof loadDraft>['status'] | 'saveFailed'
 
 export function useWorkflowDraft(userId: string, serverDraft?: Workflow) {
-  const key = `keylo-console:approval-flow:${userId}`
+  const key = `likanug-console:approval-flow:${userId}`
   const [initial] = useState(() =>
     serverDraft ? { workflow: serverDraft, status: 'example' as const } : loadDraft(key),
   )

@@ -14,9 +14,9 @@ import { currentInstant } from '#shared/current-instant'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, redisLayerStub } from '#testing/stubs/index'
-import { SITE_NAME_PARAM_KEY } from '@keylo-console/contract'
-import { auditLogs, dictTypes, params } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { SITE_NAME_PARAM_KEY } from '@likanug-console/contract'
+import { auditLogs, dictTypes, params } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { getDashboardAuditStats } from './dashboard/service.ts'
 import {
@@ -45,7 +45,7 @@ import {
 
 const adminActor: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '测试超管',
   departmentId: null,
   isSuperAdmin: true,
@@ -55,7 +55,7 @@ const adminActor: AuthenticatedUser = {
 
 const normalActor: AuthenticatedUser = {
   id: SEED_IDS.userMember,
-  email: 'member@keylo-console.dev',
+  email: 'member@likanug-console.dev',
   name: '普通用户',
   departmentId: null,
   isSuperAdmin: false,

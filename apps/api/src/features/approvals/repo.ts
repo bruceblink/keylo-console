@@ -9,7 +9,7 @@ import type {
   ApprovalExecutionStatus,
   ApprovalInstanceStatus,
   ApprovalNodeStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   approvalActiveDefinitions,
   approvalAssignments,
@@ -22,7 +22,7 @@ import {
   roles,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 type DefinitionInsert = typeof approvalDefinitions.$inferInsert
 type InstanceInsert = typeof approvalInstances.$inferInsert

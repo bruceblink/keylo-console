@@ -175,7 +175,7 @@ function checkComponents() {
 }
 
 function smoke() {
-  const dir = mkdtempSync(join(tmpdir(), 'keylo-console-check-'))
+  const dir = mkdtempSync(join(tmpdir(), 'likanug-console-check-'))
   try {
     const file = join(dir, 'probe.ndjson')
     const event = {
@@ -222,6 +222,29 @@ function smoke() {
       'pnpm verluma updates --json\npnpm run verluma updates --json\nProject SampleConsole and @sample-console/api.\n',
       'rename must preserve both upstream update command forms',
     )
+    const namespaceFixture = join(dir, 'namespace.txt')
+    const namespaceText =
+      'sample-console @sample-console/api sample_console_owner SAMPLE_CONSOLE_FLAG SampleConsole sampleConsoleRegistry Sample Console\n' +
+      'https://github.com/zhe-qi/verluma verluma.lock pnpm run verluma VERLUMA_UPSTREAM=../verluma\n'
+    writeFileSync(namespaceFixture, namespaceText)
+    const sourceFixture = join(dir, 'template-origin.md')
+    writeFileSync(sourceFixture, 'Original sample-console\n')
+    const renameArgs = [
+      resolve('scripts/codegen/rename.ts'),
+      'next-console',
+      '--from',
+      'sample-console',
+    ]
+    execFileSync(process.execPath, [...renameArgs, '--dry-run'], { cwd: dir, stdio: 'pipe' })
+    assert.equal(read(namespaceFixture), namespaceText, 'dry-run must not change namespace')
+    execFileSync(process.execPath, renameArgs, { cwd: dir, stdio: 'pipe' })
+    assert.equal(
+      read(namespaceFixture),
+      'next-console @next-console/api next_console_owner NEXT_CONSOLE_FLAG NextConsole nextConsoleRegistry Next Console\n' +
+        'https://github.com/zhe-qi/verluma verluma.lock pnpm run verluma VERLUMA_UPSTREAM=../verluma\n',
+      'second rename must migrate all namespace spellings while preserving upstream locators',
+    )
+    assert.equal(read(sourceFixture), 'Original sample-console\n', 'preserve template provenance')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

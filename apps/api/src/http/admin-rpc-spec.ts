@@ -9,7 +9,7 @@ import {
 import { ZodToJsonSchemaConverter } from '@orpc/zod'
 
 import { ORPC_ERROR_STATUS_MAP } from '#shared/orpc'
-import { getAccessMeta } from '@keylo-console/contract'
+import { getAccessMeta } from '@likanug-console/contract'
 
 function rpcEnvelope(schema: OpenAPIV3_2.SchemaObject): OpenAPIV3_2.SchemaObject {
   return { type: 'object', properties: { json: schema }, required: ['json'] }
@@ -34,7 +34,7 @@ export async function generateAdminRpcSpec(router: AnyRouter) {
     const permission = access?.auth === 'authenticated' ? `权限：\`${access.permission}\`` : ''
     const stepUp =
       access?.auth === 'authenticated' && access.stepUp
-        ? `操作复验（${access.stepUp}）：收到 STEP_UP_REQUIRED 后使用 auth.verifyStepUp 验证，携带 X-KeyloConsole-Step-Up 请求头重试一次。`
+        ? `操作复验（${access.stepUp}）：收到 STEP_UP_REQUIRED 后使用 auth.verifyStepUp 验证，携带 X-LikanugConsole-Step-Up 请求头重试一次。`
         : ''
     const operationId = ['admin', ...path].join('.')
     const builder = os.meta(
@@ -78,7 +78,7 @@ export async function generateAdminRpcSpec(router: AnyRouter) {
       errorResponseBodySchema: (_errors, _status, defaultSchema) => rpcEnvelope(defaultSchema()),
       base: {
         info: {
-          title: 'KeyloConsole 管理端 RPC',
+          title: 'LikanugConsole 管理端 RPC',
           version: '1.0.0',
           description:
             '管理端接口使用 Better Auth 会话 Cookie。JSON 请求和响应通过 `json` 字段承载业务数据。',

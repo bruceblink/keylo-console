@@ -2,7 +2,7 @@ import { getStoredValue, removeStoredValue, setStoredValue } from '@/lib/storage
 import { displayPreferencesSchema } from '@/lib/table-display'
 import { z } from 'zod'
 
-import { RecordStatusSchema } from '@keylo-console/contract'
+import { RecordStatusSchema } from '@likanug-console/contract'
 
 export const savedUsersViewNameLimit = 60
 
