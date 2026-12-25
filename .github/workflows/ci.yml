@@ -143,9 +143,19 @@ jobs:
       - run: pnpm --filter @likanug-console/authz authz:validate
       - name: 运行本地 verify 选中的管理台浏览器和端到端测试
         if: github.event_name == 'pull_request'
+        id: ui_verify
         env:
           PLAYWRIGHT_CHANNEL: chromium
         run: node scripts/dev/ci.mjs "$RUNNER_TEMP/changes" --ui
+      - name: 保留失败的部门排序视觉证据
+        if: failure() && steps.ui_verify.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: department-table-visual-${{ github.run_attempt }}
+          path: apps/admin/.vitest/attachments/src/components/admin-components.browser.test.tsx/department-table-sorted-*-chromium-linux.png
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 7
       - name: 验证生产镜像入口与静态资源
         if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         run: |
