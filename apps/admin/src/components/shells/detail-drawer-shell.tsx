@@ -12,7 +12,7 @@ import type { DetailNavigation } from '@/hooks/use-linked-detail-drawer'
 import { cn } from '@/lib/utils'
 import { m } from '@/paraglide/messages.js'
 import { AlertCircle, RefreshCw } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 
 import { DetailNavigationActions } from './detail-navigation'
 
@@ -54,10 +54,30 @@ export function DetailDrawerShell({
 }: DetailDrawerShellProps) {
   // 共享元素需要在打开抽屉的同一帧可见，Base UI 的挂载状态会在布局阶段同步。
   const captureProps = keepMounted && open ? { hidden: false } : {}
+  const popupRef = useRef<HTMLDivElement>(null)
+  function handleOpenChangeComplete(nextOpen: boolean) {
+    const popup = popupRef.current
+    // 浮层关闭默认字段聚焦；实际打开完成后仅将键盘焦点交给仍打开的抽屉本身。
+    // Base UI 会取消过时的动画回调，这里也核对当前状态与 DOM，保留用户已经选中的控件。
+    if (
+      nextOpen &&
+      open &&
+      popup?.isConnected &&
+      !popup.hidden &&
+      popup.hasAttribute('data-open') &&
+      !popup.hasAttribute('data-nested-dialog-open') &&
+      !popup.contains(popup.ownerDocument.activeElement)
+    ) {
+      popup.focus({ preventScroll: true })
+    }
+    onOpenChangeComplete?.(nextOpen)
+  }
   return (
-    <Sheet open={open} onOpenChange={onOpenChange} onOpenChangeComplete={onOpenChangeComplete}>
+    <Sheet open={open} onOpenChange={onOpenChange} onOpenChangeComplete={handleOpenChangeComplete}>
       <SheetContent
         variant="inset"
+        ref={popupRef}
+        initialFocus={false}
         finalFocus={navigation?.returnFocus}
         keepMounted={keepMounted}
         {...captureProps}
