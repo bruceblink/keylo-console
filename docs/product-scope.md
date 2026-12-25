@@ -20,11 +20,11 @@
 
 ## 来源与许可
 
-使用 [Verluma 固定提交](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b) 的官方模板生成器，完整保留初始模块并重命名为 likanug-console。详细来源记录见仓库根目录 verluma.lock、LICENSE 和 docs/third-party-notices.md。
+使用 [Verluma 固定提交](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b) 的官方模板生成器，完整保留初始模块并重命名为 likanug-console。详细来源记录见仓库根目录 verluma.lock、LICENSE 和 docs/third-party-notices.md（项目整体 AGPL-3.0-only；上游 MIT 声明保留）。
 
 ## 产品定位与研发主线
 
-Likanug Console 面向独立开发者、小型技术团队和多产品维护者，作为自托管项目生态控制平面。完整现代后台、通用业务模块与工程体系是核心；项目目录、可裁剪产品 Adapter、研发证据、统一账号与设备、可选数据同步是逐步探索的增量，不替代各产品权威服务、执行器或数据库。Keylo 为可选独立身份及信任服务，不要求所有项目部署 Keylo。见 [产品定位与长期研发方向](product-positioning.md) 与 [分阶段开发计划](development-plan.md)。
+Likanug Console 面向独立开发者、小型技术团队和多产品维护者，作为完整、现代、可自托管的业务管理平台，产品化、易用性和易部署性优先。完整现代后台、通用业务模块与工程体系是核心；项目目录、可裁剪产品 Adapter、研发证据、统一账号与设备、可选数据同步是逐步探索的增量，不替代各产品权威服务、执行器或数据库。Keylo 为可选独立身份及信任服务，不要求所有项目部署 Keylo。见 [产品定位与长期研发方向](product-positioning.md) 与 [分阶段开发计划](development-plan.md)。
 
 统一登录与同步为独立可选研究方向，非整体产品主线；事实、边界和验收见 [product-connectivity.md](product-connectivity.md)。
 

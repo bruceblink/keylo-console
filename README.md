@@ -1,6 +1,6 @@
 # Likanug Console
 
-[English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [平台演进路线](docs/platform-evolution.md) · [AI 开发指南](docs/ai-workflow.md)
+[English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [平台演进路线](docs/platform-evolution.md) · [产品化实施规格](docs/implementation-plan.md) · [AI 开发指南](docs/ai-workflow.md)
 
 **Likanug Console** 是基于 Verluma 独立发展的现代化、功能完整、模块化 Web 管理平台及业务应用工程基础。保留现有后台界面、权限、业务模块、AI 助手和工程验证能力，以完整管理体验为默认产品，支持一份源码构建多产品组合管理与单产品独立部署。
 
@@ -223,4 +223,4 @@ pnpm verluma diff apps/api/src/shared/scope-sql.ts --to origin/main
 
 ## 开源协议
 
-LikanugConsole 自有代码采用 [MIT License](./LICENSE)。随附材料及素材来源见[第三方材料与许可](./docs/third-party-notices.md)。
+Likanug Console 项目整体及自主改动采用 [GNU Affero General Public License v3.0 (AGPL-3.0-only)](./LICENSE)。上游 Verluma 和 shadcn 的 MIT 许可原样保留，见 [第三方声明](./docs/third-party-notices.md)。网络部署使用对应版本源码与许可入口。随附材料及素材来源见[第三方材料与许可](./docs/third-party-notices.md)。

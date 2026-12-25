@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Likanug Console — modular connection mark</title>
+  <rect width="128" height="128" rx="29" fill="#101D2C"/>
+  <path d="M27 27h18v54h56v18H27z" fill="#5CE0C1"/>
+  <rect x="56" y="27" width="19" height="19" rx="4" fill="#F1F7FA"/>
+  <rect x="82" y="27" width="19" height="19" rx="4" fill="#F1F7FA"/>
+  <rect x="56" y="54" width="19" height="19" rx="4" fill="#F1F7FA"/>
+  <rect x="82" y="54" width="19" height="19" rx="4" fill="#5CE0C1"/>
+</svg>
