@@ -154,6 +154,15 @@ test.describe('字典助手', () => {
       },
     })
     await expect.poll(() => receipts).toEqual([{ type: 'drafted' }])
+    // 等待已接收并持久化的新回执游标，而不仅是服务端收到请求。
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const stored = sessionStorage.getItem('ai.dict.pending')
+          return stored ? JSON.parse(stored)[1]?.version : undefined
+        }),
+      )
+      .toBe(2)
     await page.reload()
     await expect.poll(() => receipts).toEqual([{ type: 'drafted' }, { type: 'resume' }])
     await page.getByRole('button', { name: '新建字典' }).click()

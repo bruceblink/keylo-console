@@ -88,6 +88,8 @@ export function NotificationBell({ renderTrigger }: NotificationBellProps) {
           ? lastPage.pagination.page + 1
           : undefined,
     }),
+    // 列表提供明确的重试按钮；禁止全局自动重试吞掉分页失败。
+    retry: false,
     enabled: isAuthenticated && open && activeTab === 'messages',
   })
 
@@ -104,6 +106,8 @@ export function NotificationBell({ renderTrigger }: NotificationBellProps) {
           ? lastPage.pagination.page + 1
           : undefined,
     }),
+    // 列表提供明确的重试按钮；禁止全局自动重试吞掉分页失败。
+    retry: false,
     enabled: isAuthenticated && open && activeTab === 'notices',
   })
 

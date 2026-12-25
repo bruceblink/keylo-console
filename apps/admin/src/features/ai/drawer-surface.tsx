@@ -73,6 +73,7 @@ type PanelDrag =
       readonly x: number
       readonly y: number
       readonly bounds: DOMRect
+      readonly viewportWidth: number
       readonly handle: ResizeHandle
     }
   | {
@@ -81,7 +82,20 @@ type PanelDrag =
       readonly x: number
       readonly y: number
       readonly bounds: DOMRect
+      readonly viewportWidth: number
     }
+
+// Chromium 的固定定位包含块可能因根元素的 stable scrollbar gutter 小于
+// documentElement.clientWidth。以实际 border-box 右缘与已解析 CSS right
+// 恢复同一坐标系，避免拖拽或纯纵向缩放时横向漂移一个滚动条宽度。
+export function fixedPanelInlineExtent(
+  rightEdge: number,
+  usedRight: string,
+  fallbackWidth: number,
+) {
+  const inset = Number.parseFloat(usedRight)
+  return Number.isFinite(inset) && usedRight.endsWith('px') ? rightEdge + inset : fallbackWidth
+}
 
 function limitSize(size: number, min: number, max: number) {
   return Math.min(max, Math.max(min, size))
@@ -109,17 +123,26 @@ export function DrawerSurface({
       ? defaultFloatingHeight
       : `min(${height}px, calc(100dvh - ${2 * floatingInset}px))`
 
+  function viewportWidth(panel: HTMLElement, bounds: DOMRect) {
+    const fallback = document.documentElement.clientWidth
+    return pinned
+      ? fallback
+      : fixedPanelInlineExtent(bounds.right, getComputedStyle(panel).right, fallback)
+  }
+
   function startResize(event: PointerEvent<HTMLButtonElement>, handle: ResizeHandle) {
-    const bounds = event.currentTarget.parentElement?.getBoundingClientRect()
-    if (!event.isPrimary || event.button !== 0 || !bounds) {
+    const panel = event.currentTarget.parentElement
+    if (!event.isPrimary || event.button !== 0 || !panel) {
       return
     }
+    const bounds = panel.getBoundingClientRect()
     drag.current = {
       kind: 'resize',
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
       bounds,
+      viewportWidth: viewportWidth(panel, bounds),
       handle,
     }
     event.preventDefault()
@@ -127,8 +150,14 @@ export function DrawerSurface({
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
-  function resizePanel(bounds: DOMRect, handle: ResizeHandle, dx: number, dy: number) {
-    const { clientWidth, clientHeight } = document.documentElement
+  function resizePanel(
+    bounds: DOMRect,
+    clientWidth: number,
+    handle: ResizeHandle,
+    dx: number,
+    dy: number,
+  ) {
+    const { clientHeight } = document.documentElement
     const widthLimit = Math.min(maxWidth, Math.floor(clientWidth / 2))
     const nextWidth = Math.round(bounds.width + dx * handle.x)
     if (pinned) {
@@ -170,12 +199,15 @@ export function DrawerSurface({
     ) {
       return
     }
+    const panel = event.currentTarget
+    const bounds = panel.getBoundingClientRect()
     drag.current = {
       kind: 'move',
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
-      bounds: event.currentTarget.getBoundingClientRect(),
+      bounds,
+      viewportWidth: viewportWidth(panel, bounds),
     }
     event.preventDefault()
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -189,10 +221,11 @@ export function DrawerSurface({
     const dx = event.clientX - active.x
     const dy = event.clientY - active.y
     if (active.kind === 'resize') {
-      resizePanel(active.bounds, active.handle, dx, dy)
+      resizePanel(active.bounds, active.viewportWidth, active.handle, dx, dy)
       return
     }
-    const { clientWidth, clientHeight } = document.documentElement
+    const { clientHeight } = document.documentElement
+    const clientWidth = active.viewportWidth
     const { right, top, width, height } = active.bounds
     setFloatingPosition({
       right: Math.max(
@@ -281,10 +314,11 @@ export function DrawerSurface({
               handle.x && (event.key === 'ArrowLeft' ? -16 : event.key === 'ArrowRight' ? 16 : 0)
             const dy =
               handle.y && (event.key === 'ArrowUp' ? -16 : event.key === 'ArrowDown' ? 16 : 0)
-            const bounds = event.currentTarget.parentElement?.getBoundingClientRect()
-            if (bounds && (dx || dy)) {
+            const panel = event.currentTarget.parentElement
+            if (panel && (dx || dy)) {
+              const bounds = panel.getBoundingClientRect()
               event.preventDefault()
-              resizePanel(bounds, handle, dx, dy)
+              resizePanel(bounds, viewportWidth(panel, bounds), handle, dx, dy)
             }
           }}
         />
