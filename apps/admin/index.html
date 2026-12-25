@@ -5,11 +5,11 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/images/favicon.png" sizes="64x64" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KeyloConsole 管理控制台</title>
-    <meta name="title" content="KeyloConsole 管理控制台" />
+    <title>LikanugConsole 管理控制台</title>
+    <meta name="title" content="LikanugConsole 管理控制台" />
     <meta
       name="description"
-      content="KeyloConsole 全栈管理控制台 — 基于 Effect v4、oRPC、Cedar 与 shadcn/ui 构建。"
+      content="LikanugConsole 全栈管理控制台 — 基于 Effect v4、oRPC、Cedar 与 shadcn/ui 构建。"
     />
     <style>
       /* 首屏静态加载骨架，JS 加载与路由解析期间避免白屏 */
@@ -75,12 +75,12 @@
           }
         }
         if (
-          readStorage('keylo-console-reduced-motion') === 'true' ||
+          readStorage('likanug-console-reduced-motion') === 'true' ||
           window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ) {
           root.setAttribute('data-reduced-motion', '')
         }
-        var textScale = readStorage('keylo-console-text-scale')
+        var textScale = readStorage('likanug-console-text-scale')
         if (textScale === '110' || textScale === '125') {
           root.dataset.textScale = textScale
         }
@@ -94,7 +94,7 @@
         if (resolved === 'dark' || resolved === 'light') {
           root.classList.add(resolved)
         }
-        var lightBackground = readStorage('keylo-console-light-background')
+        var lightBackground = readStorage('likanug-console-light-background')
         if (
           lightBackground === 'white' ||
           lightBackground === 'mist' ||
@@ -102,7 +102,7 @@
           lightBackground === 'custom'
         ) {
           root.dataset.lightBackground = lightBackground
-          var lightColor = readStorage('keylo-console-custom-light-background')
+          var lightColor = readStorage('likanug-console-custom-light-background')
           var customLight = /^#[0-9a-f]{6}$/i.test(lightColor) ? lightColor : '#fafafa'
           root.style.setProperty('--custom-light-background', customLight)
           var lightPresets = {
@@ -113,7 +113,7 @@
           }
           root.style.setProperty('--loading-light-background', lightPresets[lightBackground])
         }
-        var savedBackground = readStorage('keylo-console-dark-background')
+        var savedBackground = readStorage('likanug-console-dark-background')
         var background =
           savedBackground === 'charcoal' ||
           savedBackground === 'cool' ||
@@ -121,7 +121,7 @@
             ? savedBackground
             : 'black'
         root.dataset.darkBackground = background
-        var customColor = readStorage('keylo-console-custom-dark-background')
+        var customColor = readStorage('likanug-console-custom-dark-background')
         var custom = /^#[0-9a-f]{6}$/i.test(customColor) ? customColor : '#121212'
         root.style.setProperty('--custom-dark-background', custom)
         var presets = {

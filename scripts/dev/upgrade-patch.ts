@@ -156,7 +156,7 @@ export function preparePatch(
   suppliedPatch?: string,
   sourceDirty?: boolean,
 ) {
-  const dir = mkdtempSync(join(tmpdir(), 'keylo-console-patch-'))
+  const dir = mkdtempSync(join(tmpdir(), 'likanug-console-patch-'))
   let keep = false
   try {
     const mergeDir = join(dir, 'merge')

@@ -5,7 +5,7 @@ import {
   ApprovalGraphSchema,
   ApprovalFieldsSchema,
   type ApprovalGraph,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { graphIssue, tallyVotes, traverse } from './logic.ts'
 

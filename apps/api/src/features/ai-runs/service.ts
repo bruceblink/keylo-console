@@ -32,7 +32,7 @@ import {
   type AiRun,
   type ContinueAiRunInput,
   type StartAiRunInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   formStateSchema,

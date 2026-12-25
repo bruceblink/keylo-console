@@ -7,7 +7,7 @@ import {
   AI_PAGE_SELECTION_LIMIT,
   AiChatRequestSchema,
   AiPageReadResultSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   AiChatConnectionError,

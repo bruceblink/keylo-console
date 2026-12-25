@@ -20,7 +20,7 @@ import {
   type Notice,
   type NoticeTargetScope,
   type UpdateNoticeInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { normalizeNoticeTargetIds, toNotice, toNoticeSummary } from './logic.ts'
 import { noticeVersion } from './queries.ts'

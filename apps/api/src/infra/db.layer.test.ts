@@ -13,9 +13,9 @@ import {
   pgDateTimestamp,
   instantToDate,
   TENANT_SETTING_KEY,
-} from '@keylo-console/db/columns'
-import { dictItems, params, rlsOptInRecords } from '@keylo-console/db/schema'
-import { createWideEventCollector, withWideEvent } from '@keylo-console/runtime'
+} from '@likanug-console/db/columns'
+import { dictItems, params, rlsOptInRecords } from '@likanug-console/db/schema'
+import { createWideEventCollector, withWideEvent } from '@likanug-console/runtime'
 
 import {
   AFTER_COMMIT_HOOK_TIMEOUT_MS,
@@ -158,7 +158,7 @@ describe('infra/db.layer（PGlite 非特权快照、SAVEPOINT、跨 Fiber 拦截
   const relations = defineRelations({ probe }, (r) => ({
     probe: { owner: r.one.probe({ from: r.probe.parent, to: r.probe.id }) },
   }))
-  const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+  const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
   const layers = [
     ['PGlite', () => harness.dbLayer],
     ...(pgUrl ? [['PostgreSQL', () => DbService.layerPostgres(pgUrl, { max: 1 })] as const] : []),

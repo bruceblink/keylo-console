@@ -5,7 +5,7 @@ import { Hatchet } from '@hatchet-dev/typescript-sdk'
 import { type BaseWorkflowDeclaration, type JsonObject } from '@hatchet-dev/typescript-sdk/v1'
 import { Context, Effect, Exit, Layer, ManagedRuntime, Scope } from 'effect'
 
-import { HealthRegistry, WideEventSink, type WideEventPayload } from '@keylo-console/runtime'
+import { HealthRegistry, WideEventSink, type WideEventPayload } from '@likanug-console/runtime'
 
 import {
   HATCHET_WORKER_HEALTH_PROBE_NAME,
@@ -128,7 +128,7 @@ describe('infra/hatchet.layer（Live Worker 健康探针、异常退出桥接与
       const starting = Effect.runPromise(
         Scope.provide(
           hatchet.startWorker({
-            workerName: 'keylo-console-worker-crash',
+            workerName: 'likanug-console-worker-crash',
             tasks: [],
             runtime: emptyRuntime,
             wideEventSink,
@@ -157,7 +157,7 @@ describe('infra/hatchet.layer（Live Worker 健康探针、异常退出桥接与
       fake.rejectStart(new Error('gRPC stream disconnected permanently'))
       await waitUntil(() => unexpectedExits.length === 1)
 
-      assert.strictEqual(unexpectedExits[0]?.workerName, 'keylo-console-worker-crash')
+      assert.strictEqual(unexpectedExits[0]?.workerName, 'likanug-console-worker-crash')
       assert.strictEqual(unexpectedExits[0]?.reason, 'error')
       assert.include(
         unexpectedExits[0]?.error.message ?? '',
@@ -175,7 +175,7 @@ describe('infra/hatchet.layer（Live Worker 健康探针、异常退出桥接与
         emitted.some(
           (event) =>
             event.kind === 'job' &&
-            event.jobName === 'keylo-console-worker-crash' &&
+            event.jobName === 'likanug-console-worker-crash' &&
             event.errorTag === 'HatchetWorkerLoopError',
         ),
       )
@@ -218,7 +218,7 @@ describe('infra/hatchet.layer（Live Worker 健康探针、异常退出桥接与
       await Effect.runPromise(
         Scope.provide(
           hatchet.startWorker({
-            workerName: 'keylo-console-worker-early-resolve',
+            workerName: 'likanug-console-worker-early-resolve',
             tasks: [],
             runtime: emptyRuntime,
             wideEventSink,
@@ -276,7 +276,7 @@ describe('infra/hatchet.layer（Live Worker 健康探针、异常退出桥接与
       await Effect.runPromise(
         Scope.provide(
           hatchet.startWorker({
-            workerName: 'keylo-console-worker-graceful',
+            workerName: 'likanug-console-worker-graceful',
             tasks: [],
             runtime: emptyRuntime,
             wideEventSink,

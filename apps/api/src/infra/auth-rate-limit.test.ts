@@ -37,7 +37,7 @@ describe('Better Auth 跨实例限流', () => {
     })
   })
 
-  const pg = process.env.KEYLO_CONSOLE_TEST_POSTGRES_URL
+  const pg = process.env.LIKANUG_CONSOLE_TEST_POSTGRES_URL
   it.live.skipIf(!pg)('生产认证入口在计数故障时返回 503', () =>
     Effect.gen(function* () {
       const context = yield* Layer.build(postgresStateLayer(pg!))
@@ -55,7 +55,7 @@ describe('Better Auth 跨实例限流', () => {
       const response = yield* Effect.promise(() =>
         auth.handler(
           new Request('https://api.example.test/api/auth/ok', {
-            headers: { 'x-keylo-console-client-ip': '192.0.2.1' },
+            headers: { 'x-likanug-console-client-ip': '192.0.2.1' },
           }),
         ),
       )
@@ -66,8 +66,8 @@ describe('Better Auth 跨实例限流', () => {
   )
 
   for (const [backend, url] of [
-    ['postgres', process.env.KEYLO_CONSOLE_TEST_POSTGRES_URL],
-    ['redis', process.env.KEYLO_CONSOLE_AUTH_TEST_REDIS_URL],
+    ['postgres', process.env.LIKANUG_CONSOLE_TEST_POSTGRES_URL],
+    ['redis', process.env.LIKANUG_CONSOLE_AUTH_TEST_REDIS_URL],
   ] as const) {
     it.live.skipIf(!pg || !url)(`${backend} 生产登录入口在两个实例间共享同一个限流窗口`, () =>
       Effect.gen(function* () {
@@ -93,7 +93,7 @@ describe('Better Auth 跨实例限流', () => {
                 headers: {
                   origin: production.ADMIN_ORIGIN,
                   'content-type': 'application/json',
-                  'x-keylo-console-client-ip': ip,
+                  'x-likanug-console-client-ip': ip,
                 },
                 body: '{}',
               }),

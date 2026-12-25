@@ -6,8 +6,8 @@ import { currentInstant } from '#shared/current-instant'
 import { type AppError } from '#shared/errors'
 import { requireReturningRow } from '#shared/sql-filters'
 import { SseHubService } from '#shared/sse-hub'
-import { type NotificationCategory } from '@keylo-console/contract/enums'
-import { userNotifications } from '@keylo-console/db/schema'
+import { type NotificationCategory } from '@likanug-console/contract/enums'
+import { userNotifications } from '@likanug-console/db/schema'
 
 import { DbService } from './db.layer.ts'
 
@@ -66,7 +66,7 @@ export interface InboxServiceShape {
  * 供导出、导入、密码重置及后续业务切片安全写入 `user_notifications` 并联动 SSE 实时通知。
  */
 export class InboxService extends Context.Service<InboxService, InboxServiceShape>()(
-  '@keylo-console/api/InboxService',
+  '@likanug-console/api/InboxService',
 ) {
   static readonly layerLive = Layer.effect(
     InboxService,

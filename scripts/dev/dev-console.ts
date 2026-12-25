@@ -27,7 +27,7 @@ export async function listenForApi(session: string, forward: ReturnType<typeof e
   const directory = process.platform === 'win32' ? undefined : mkdtempSync(join(tmpdir(), 'vl-'))
   const path = directory
     ? join(directory, 'dev')
-    : `\\\\.\\pipe\\keylo-console-${randomBytes(16).toString('hex')}`
+    : `\\\\.\\pipe\\likanug-console-${randomBytes(16).toString('hex')}`
   const ticket = randomBytes(32).toString('hex')
   const sockets = new Set<Socket>()
   const server = createServer((socket) => {
@@ -95,7 +95,7 @@ export async function listenForApi(session: string, forward: ReturnType<typeof e
     close()
     throw error
   }
-  return { close, env: { KEYLO_CONSOLE_DEV_SOCKET: path, KEYLO_CONSOLE_DEV_TICKET: ticket } }
+  return { close, env: { LIKANUG_CONSOLE_DEV_SOCKET: path, LIKANUG_CONSOLE_DEV_TICKET: ticket } }
 }
 
 function saveTerminal() {
@@ -121,7 +121,7 @@ export async function viewSession(socket: Socket, session: string) {
   let binary
   try {
     binary =
-      process.stdin.isTTY && process.stdout.isTTY && process.env.KEYLO_CONSOLE_DEV_PLAIN !== '1'
+      process.stdin.isTTY && process.stdout.isTTY && process.env.LIKANUG_CONSOLE_DEV_PLAIN !== '1'
         ? consoleExecutable()
         : undefined
   } catch {
@@ -180,7 +180,7 @@ export async function viewSession(socket: Socket, session: string) {
     })
   } else {
     console.error(
-      process.stdout.isTTY && process.env.KEYLO_CONSOLE_DEV_PLAIN !== '1'
+      process.stdout.isTTY && process.env.LIKANUG_CONSOLE_DEV_PLAIN !== '1'
         ? '使用普通日志。运行 pnpm dev install 安装终端，Ctrl+C 停止服务。'
         : '使用普通日志，Ctrl+C 停止服务。',
     )

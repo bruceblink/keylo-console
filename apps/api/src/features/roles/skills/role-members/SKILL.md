@@ -2,8 +2,8 @@
 name: role-members
 description: 按一个角色核对可见成员，区分当前生效的成员和管理台保留的绑定。
 metadata:
-  keylo-console-status: enabled
-  keylo-console-requires: queryRoles queryRoleMembers
+  likanug-console-status: enabled
+  likanug-console-requires: queryRoles queryRoleMembers
 ---
 
 # 按角色核对成员

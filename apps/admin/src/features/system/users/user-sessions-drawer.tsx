@@ -17,7 +17,7 @@ import { LogOut, MonitorSmartphone, RefreshCw } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { type AdminUser, type OnlineSession } from '@keylo-console/contract'
+import { type AdminUser, type OnlineSession } from '@likanug-console/contract'
 
 interface UserSessionsDrawerProps {
   readonly user: AdminUser | null

@@ -1,7 +1,7 @@
 import type { StatusTone } from '@/components/status-badge'
 import { m } from '@/paraglide/messages.js'
 
-import { WEBHOOK_EVENT_STATUSES, type WebhookEventStatus } from '@keylo-console/contract'
+import { WEBHOOK_EVENT_STATUSES, type WebhookEventStatus } from '@likanug-console/contract'
 
 interface WebhookStatusMetaEntry {
   readonly label: () => string

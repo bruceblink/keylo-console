@@ -20,7 +20,7 @@ import {
   type WorkbenchEdits,
   type WorkbenchProjection,
   type WorkbenchView,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { DashboardSkeleton } from './dashboard-skeleton'
 import { WorkbenchCatalog } from './workbench-catalog'

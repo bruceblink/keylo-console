@@ -1,7 +1,7 @@
 import { useNavigate, useRouter } from '@tanstack/react-router'
 import { startTransition, useEffect, useId, useState } from 'react'
 
-import { UuidSchema } from '@keylo-console/contract'
+import { UuidSchema } from '@likanug-console/contract'
 
 import { useDetailDrawer } from './use-detail-drawer'
 

@@ -11,7 +11,7 @@ import {
   type ResolvedIdentity,
 } from '#shared/orpc'
 import { loadPrincipalFromDb } from '#shared/principal-loader'
-import { type WideEventCollector } from '@keylo-console/runtime'
+import { type WideEventCollector } from '@likanug-console/runtime'
 
 /** 三种认证模式：浏览器 Cookie、非浏览器 Bearer、公开（无会话） */
 export type AuthMode = 'cookie' | 'bearer' | 'public'
@@ -112,8 +112,8 @@ export function createOrpcRequestContextFromBase(
       userAgent:
         typeof request.headers['user-agent'] === 'string' ? request.headers['user-agent'] : null,
       authMode,
-      ...(typeof request.headers['x-keylo-console-step-up'] === 'string' && {
-        stepUpProof: request.headers['x-keylo-console-step-up'],
+      ...(typeof request.headers['x-likanug-console-step-up'] === 'string' && {
+        stepUpProof: request.headers['x-likanug-console-step-up'],
       }),
       sessionId: null,
       user: null,

@@ -17,7 +17,7 @@ import {
   type UserImportIssue,
   type ImportStage,
   type ImportReportStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { baseColumns, pgInstant } from '../columns.ts'
 import { users } from './auth.ts'

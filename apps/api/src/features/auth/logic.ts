@@ -5,7 +5,7 @@ import {
   AuthUserSchema,
   type OnlineSession,
   OnlineSessionSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** `findAuthProfileRepo` 返回的跨表聚合读模型（用户 + 所属部门） */
 export interface AuthMeProfileSource {

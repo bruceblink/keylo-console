@@ -18,7 +18,7 @@ import { registerExternalClients } from '#infra/external-register'
 import { moduleAvailable } from '#testing/module-availability'
 import { createPgliteTestHarness } from '#testing/pglite-harness'
 import { redisLayerStub } from '#testing/stubs/index'
-import { accounts, users, sessions, oauthClients, oauthConsents } from '@keylo-console/db/schema'
+import { accounts, users, sessions, oauthClients, oauthConsents } from '@likanug-console/db/schema'
 
 import { authPlugin } from './auth.plugin.ts'
 import { externalPlugin } from './external.plugin.ts'

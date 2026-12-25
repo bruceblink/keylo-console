@@ -6,7 +6,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { type Mutation, useMutation, useMutationState, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { type DictItem, type ListDictItemsOutput } from '@keylo-console/contract'
+import { type DictItem, type ListDictItemsOutput } from '@likanug-console/contract'
 
 type RenameInput = Pick<DictItem, 'id' | 'value' | 'label' | 'dictTypeId' | 'dictCode'> & {
   readonly actorId: string

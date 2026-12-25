@@ -14,7 +14,7 @@ vi.mock('node:fs/promises', () => ({
 }))
 
 it('联合启动只代理到本次会话，首批请求等待同一次就绪检查', async () => {
-  vi.stubEnv('KEYLO_CONSOLE_DEV_SESSION', session)
+  vi.stubEnv('LIKANUG_CONSOLE_DEV_SESSION', session)
   const { resolveDevApi } = await import('../../../scripts/dev/api-endpoint.ts')
   const own = `1-${process.pid}-${session}.url`
   const ready = Promise.withResolvers<Response>()

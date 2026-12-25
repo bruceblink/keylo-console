@@ -7,7 +7,7 @@ import {
   wideEventContext,
   type EffectRuntimeLike,
   type WideEventCollector,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { toWebHeaders } from '../context.ts'
 import { getReplyTraceId } from '../utils.ts'

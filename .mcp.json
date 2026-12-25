@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "keylo-console-ts-symbols": {
+    "likanug-console-ts-symbols": {
       "command": "node",
       "args": ["scripts/mcp/ts-lsp-mcp.mjs"]
     }

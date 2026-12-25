@@ -14,7 +14,7 @@ import {
 } from 'ai'
 import { Context, Layer, Redacted } from 'effect'
 
-import type { AiReasoningEffort } from '@keylo-console/contract'
+import type { AiReasoningEffort } from '@likanug-console/contract'
 
 import { isDeepSeekReasoningModel, type AiModelConfig, type AiEnv } from './ai-env.ts'
 import { createAiTelemetryIntegration } from './ai-telemetry.ts'
@@ -38,7 +38,7 @@ interface StubOptions {
 function makeStub(config: AiModelConfig, options?: StubOptions): ProviderModel {
   return {
     specificationVersion: 'v4',
-    provider: 'keylo-console-stub',
+    provider: 'likanug-console-stub',
     modelId: config.model,
     supportedUrls: {},
     doGenerate: () => Promise.reject(new Error('模拟模型仅支持流式生成')),
@@ -295,7 +295,7 @@ export function createAiService(
 }
 
 export class AiService extends Context.Service<AiService, AiServiceShape>()(
-  '@keylo-console/api/AiService',
+  '@likanug-console/api/AiService',
 ) {
   static layer(env: AiEnv) {
     return Layer.sync(AiService, () => createAiService(env))

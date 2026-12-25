@@ -27,7 +27,7 @@ import {
   type ListAiConversationsInput,
   type ListAiMessagesInput,
   type RenameAiConversationInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   aiConversations,
   aiMessages,
@@ -35,7 +35,7 @@ import {
   aiToolExecutionAuditLogs,
   aiToolExecutions,
   auditLogs,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { AI_APPROVAL_TRANSITIONS, type AiApprovalTrigger } from './logic.ts'
 

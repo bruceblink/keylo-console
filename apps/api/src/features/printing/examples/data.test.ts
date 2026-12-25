@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { createTypstCompiler } from '@keylo-console/typst'
+import { createTypstCompiler } from '@likanug-console/typst'
 
 import { readPrintingTemplate } from '../templates/catalog.ts'
 import { quotationCodes } from './codes.ts'

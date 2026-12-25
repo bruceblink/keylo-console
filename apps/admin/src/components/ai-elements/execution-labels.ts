@@ -5,7 +5,7 @@ import type {
   AiApprovalStatusSchema,
   AiToolExecutionStatusSchema,
   AiToolRiskTierSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export const approvalLabels: Record<
   (typeof AiApprovalStatusSchema)['options'][number],

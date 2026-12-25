@@ -39,8 +39,8 @@ import {
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, hatchetLayerStub } from '#testing/stubs/index'
 import { insertTestUsers } from '#testing/user-membership'
-import { AdminUserSchema } from '@keylo-console/contract'
-import { instantToDate } from '@keylo-console/db/columns'
+import { AdminUserSchema } from '@likanug-console/contract'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   departments,
   roleDepartments,
@@ -48,8 +48,8 @@ import {
   userRoles,
   users,
   verifications,
-} from '@keylo-console/db/schema'
-import { seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { seedDatabase } from '@likanug-console/db/seed'
 
 import { createDepartment, listDepartments, removeDepartment, updateDepartment } from './service.ts'
 
@@ -97,7 +97,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
   function makeDeptAdminActor(): AuthenticatedUser {
     return {
       id: MEMBER_ID,
-      email: 'member@keylo-console.dev',
+      email: 'member@likanug-console.dev',
       name: '部门管理员',
       departmentId: DEPT_ENGINEERING_ID,
       isSuperAdmin: false,
@@ -118,7 +118,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
   function makeSuperAdminActor(): AuthenticatedUser {
     return {
       id: SUPER_ADMIN_ID,
-      email: 'admin@keylo-console.dev',
+      email: 'admin@likanug-console.dev',
       name: '系统超管',
       departmentId: DEPT_OTHER_ID,
       isSuperAdmin: true,
@@ -633,7 +633,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
       const badRoleExit = yield* runAsDeptAdmin(
         createUser({
           name: '越权新用户',
-          email: 'escalate@keylo-console.dev',
+          email: 'escalate@likanug-console.dev',
           username: 'escalate_probe',
           password: 'Password123!',
           mustChangePassword: true,
@@ -647,7 +647,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
       const noDeptExit = yield* runAsDeptAdmin(
         createUser({
           name: '无部门用户',
-          email: 'nodept@keylo-console.dev',
+          email: 'nodept@likanug-console.dev',
           username: 'nodept_probe',
           password: 'Password123!',
           mustChangePassword: true,
@@ -716,7 +716,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
           yield* insertTestUsers({
             id: HIGHER_PEER_USER_ID,
             name: '同部门高权主管',
-            email: 'senior-peer@keylo-console.dev',
+            email: 'senior-peer@likanug-console.dev',
             username: 'senior-peer',
             departmentId: DEPT_ENGINEERING_ID,
             status: 'active',
@@ -768,7 +768,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
             {
               id: HIGHER_PEER_USER_ID,
               name: '同部门高权主管',
-              email: 'senior-session@keylo-console.dev',
+              email: 'senior-session@likanug-console.dev',
               username: 'senior-session',
               departmentId: DEPT_ENGINEERING_ID,
               status: 'active',
@@ -777,7 +777,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
             {
               id: JUNIOR_PEER_USER_ID,
               name: '同部门普通成员',
-              email: 'junior-session@keylo-console.dev',
+              email: 'junior-session@likanug-console.dev',
               username: 'junior-session',
               departmentId: DEPT_ENGINEERING_ID,
               status: 'active',
@@ -939,7 +939,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
           yield* insertTestUsers({
             id: CUSTOM_TARGET_USER_ID,
             name: '越权自定义目标用户',
-            email: 'custom-target@keylo-console.dev',
+            email: 'custom-target@likanug-console.dev',
             username: 'custom-target',
             departmentId: DEPT_ENGINEERING_ID,
             status: 'active',
@@ -955,7 +955,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
           const grantCreateExit = yield* Effect.exit(
             createUser({
               name: '越权自定义新用户',
-              email: 'custom-create-probe@keylo-console.dev',
+              email: 'custom-create-probe@likanug-console.dev',
               username: 'custom_create_probe',
               password: 'Password123!',
               mustChangePassword: true,
@@ -1062,7 +1062,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
           yield* insertTestUsers({
             id: SOFT_DELETED_USER_ID,
             name: '软删除成员',
-            email: 'soft-deleted-user@keylo-console.dev',
+            email: 'soft-deleted-user@likanug-console.dev',
             username: 'soft-deleted-user',
             departmentId: SOFT_DELETED_DEPT_ID,
             status: 'active',
@@ -1189,7 +1189,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
           yield* insertTestUsers({
             id: OUT_OF_SCOPE_LEADER_ID,
             name: '范围外负责人',
-            email: 'out-scope-leader@keylo-console.dev',
+            email: 'out-scope-leader@likanug-console.dev',
             username: 'out-scope-leader',
             departmentId: DEPT_OTHER_ID,
             status: 'active',
@@ -1389,7 +1389,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: ACTOR_A_ID,
                     name: '复合范围操作者A',
-                    email: 'mix-actor-a@keylo-console.dev',
+                    email: 'mix-actor-a@likanug-console.dev',
                     username: 'mix-actor-a',
                     departmentId: DEPT_A_ID,
                     status: 'active',
@@ -1398,7 +1398,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: USER_B_DX_PLAIN_ID,
                     name: 'DX普通成员',
-                    email: 'mix-dx-plain@keylo-console.dev',
+                    email: 'mix-dx-plain@likanug-console.dev',
                     username: 'mix-dx-plain',
                     departmentId: DEPT_X_ID,
                     status: 'active',
@@ -1407,7 +1407,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: USER_B_DX_TREE_ID,
                     name: 'DX子树主管',
-                    email: 'mix-dx-tree@keylo-console.dev',
+                    email: 'mix-dx-tree@likanug-console.dev',
                     username: 'mix-dx-tree',
                     departmentId: DEPT_X_ID,
                     status: 'active',
@@ -1416,7 +1416,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: USER_B_LEAF_TREE_ID,
                     name: '叶节点X子树主管',
-                    email: 'mix-leaf-tree@keylo-console.dev',
+                    email: 'mix-leaf-tree@likanug-console.dev',
                     username: 'mix-leaf-tree',
                     departmentId: DEPT_LEAF_X_ID,
                     status: 'active',
@@ -1425,7 +1425,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: USER_B_DA1_TREE_ID,
                     name: 'DA1子树主管',
-                    email: 'mix-da1-tree@keylo-console.dev',
+                    email: 'mix-da1-tree@likanug-console.dev',
                     username: 'mix-da1-tree',
                     departmentId: DEPT_A1_ID,
                     status: 'active',
@@ -1434,7 +1434,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: USER_B_DA1_PLAIN_ID,
                     name: 'DA1普通成员',
-                    email: 'mix-da1-plain@keylo-console.dev',
+                    email: 'mix-da1-plain@likanug-console.dev',
                     username: 'mix-da1-plain',
                     departmentId: DEPT_A1_ID,
                     status: 'active',
@@ -1501,7 +1501,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                 const createTreeInDx = yield* runAsActorA(
                   createUser({
                     name: 'DX越权子树新用户',
-                    email: 'mix-create-dx-tree@keylo-console.dev',
+                    email: 'mix-create-dx-tree@likanug-console.dev',
                     username: 'mix_create_dx_tree',
                     password: 'Password123!',
                     mustChangePassword: true,
@@ -1513,7 +1513,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                 const createTreeInLeaf = yield* runAsActorA(
                   createUser({
                     name: '叶节点越权子树新用户',
-                    email: 'mix-create-leaf-tree@keylo-console.dev',
+                    email: 'mix-create-leaf-tree@likanug-console.dev',
                     username: 'mix_create_leaf_tree',
                     password: 'Password123!',
                     mustChangePassword: true,
@@ -1547,7 +1547,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                 const createDeptOnlyInDx = yield* runAsActorA(
                   createUser({
                     name: 'DX合法单部门用户',
-                    email: 'mix-create-dx-deptonly@keylo-console.dev',
+                    email: 'mix-create-dx-deptonly@likanug-console.dev',
                     username: 'mix_create_dx_deptonly',
                     password: 'Password123!',
                     mustChangePassword: true,
@@ -1559,7 +1559,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                 const createTreeInDa1 = yield* runAsActorA(
                   createUser({
                     name: 'DA1合法子树用户',
-                    email: 'mix-create-da1-tree@keylo-console.dev',
+                    email: 'mix-create-da1-tree@likanug-console.dev',
                     username: 'mix_create_da1_tree',
                     password: 'Password123!',
                     mustChangePassword: true,
@@ -1814,7 +1814,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: MIXED_ACTOR_ID,
                     name: '暂禁测试操作者',
-                    email: 'dis-actor@keylo-console.dev',
+                    email: 'dis-actor@likanug-console.dev',
                     username: 'dis-actor',
                     departmentId: DEPT_A_ID,
                     status: 'active',
@@ -1823,7 +1823,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: TARGET_DISABLED_HIGH_ID,
                     name: '持暂禁高权角色目标',
-                    email: 'dis-high-target@keylo-console.dev',
+                    email: 'dis-high-target@likanug-console.dev',
                     username: 'dis-high-target',
                     departmentId: DEPT_A1_ID,
                     status: 'active',
@@ -1832,7 +1832,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: TARGET_DISABLED_TREE_DA1_ID,
                     name: '持暂禁子树角色DA1目标',
-                    email: 'dis-tree-da1@keylo-console.dev',
+                    email: 'dis-tree-da1@likanug-console.dev',
                     username: 'dis-tree-da1',
                     departmentId: DEPT_A1_ID,
                     status: 'active',
@@ -1841,7 +1841,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
                   {
                     id: TARGET_DISABLED_TREE_DX_ID,
                     name: '持暂禁子树角色DX目标',
-                    email: 'dis-tree-dx@keylo-console.dev',
+                    email: 'dis-tree-dx@likanug-console.dev',
                     username: 'dis-tree-dx',
                     departmentId: DEPT_X_ID,
                     status: 'active',
@@ -2022,7 +2022,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
               {
                 id: TARGET_A_ID,
                 name: '2FA改密目标',
-                email: '2fa-reset@keylo-console.dev',
+                email: '2fa-reset@likanug-console.dev',
                 username: 'twofa_reset_target',
                 departmentId: DEPT_ENGINEERING_ID,
                 status: 'active',
@@ -2031,7 +2031,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
               {
                 id: TARGET_B_ID,
                 name: '2FA停用目标',
-                email: '2fa-disable@keylo-console.dev',
+                email: '2fa-disable@likanug-console.dev',
                 username: 'twofa_disable_target',
                 departmentId: DEPT_ENGINEERING_ID,
                 status: 'active',
@@ -2040,7 +2040,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
               {
                 id: TARGET_C_ID,
                 name: '2FA批量删除目标',
-                email: '2fa-delete@keylo-console.dev',
+                email: '2fa-delete@likanug-console.dev',
                 username: 'twofa_delete_target',
                 departmentId: DEPT_ENGINEERING_ID,
                 status: 'active',
@@ -2049,7 +2049,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
               {
                 id: TARGET_D_ID,
                 name: '2FA批量停用目标',
-                email: '2fa-batch-disable@keylo-console.dev',
+                email: '2fa-batch-disable@likanug-console.dev',
                 username: 'twofa_batch_disable_target',
                 departmentId: DEPT_ENGINEERING_ID,
                 status: 'active',
@@ -2058,7 +2058,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
               {
                 id: TARGET_E_ID,
                 name: '2FA单条删除目标',
-                email: '2fa-single-delete@keylo-console.dev',
+                email: '2fa-single-delete@likanug-console.dev',
                 username: 'twofa_single_delete_target',
                 departmentId: DEPT_ENGINEERING_ID,
                 status: 'active',
@@ -2067,7 +2067,7 @@ describe('用户与角色管理防提权守卫（PGlite + Cedar WASM）', () => 
               {
                 id: BYSTANDER_ID,
                 name: '2FA旁观用户',
-                email: '2fa-bystander@keylo-console.dev',
+                email: '2fa-bystander@likanug-console.dev',
                 username: 'twofa_bystander',
                 departmentId: DEPT_ENGINEERING_ID,
                 status: 'active',

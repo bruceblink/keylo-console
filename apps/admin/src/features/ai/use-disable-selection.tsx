@@ -24,7 +24,7 @@ import {
   DisableSelectionHandoffSchema,
   DisableSelectionPreviewSchema,
   UuidSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { createPageRegistry } from './page-registry'
 
@@ -133,7 +133,7 @@ export function useDisableSelection(ids: readonly string[], blocked: boolean) {
       if (!id) {
         toast.warning(m.users_disable_none())
       } else if (available(page)) {
-        window.dispatchEvent(new CustomEvent('keylo-console:proposal', { detail: { id } }))
+        window.dispatchEvent(new CustomEvent('likanug-console:proposal', { detail: { id } }))
       }
     }
   }

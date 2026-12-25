@@ -1,6 +1,6 @@
 import { inArray, sql } from 'drizzle-orm'
 
-import { outboxEvents } from '@keylo-console/db/schema'
+import { outboxEvents } from '@likanug-console/db/schema'
 
 import { type DbServiceShape } from './db.layer.ts'
 

@@ -2,7 +2,7 @@ import { and, eq, isNull } from 'drizzle-orm'
 import { Effect } from 'effect'
 
 import { DbService } from '#infra/db.layer'
-import { dictTypes, dictItems } from '@keylo-console/db/schema'
+import { dictTypes, dictItems } from '@likanug-console/db/schema'
 
 /**
  * 读取 AI 写提案的目标字典项及冻结前值。

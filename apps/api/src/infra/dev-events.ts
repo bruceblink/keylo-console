@@ -4,9 +4,9 @@ import process from 'node:process'
 import { SpanStatusCode } from '@opentelemetry/api'
 import type { ReadableSpan } from '@opentelemetry/sdk-trace'
 
-import { ERROR_CATALOG, INFRA_ERROR_CATALOG } from '@keylo-console/contract/errors'
-import { consoleProtocol, encodeEvent, eventWriter } from '@keylo-console/runtime/dev-channel'
-import { devSeverity, type WideEventPayload } from '@keylo-console/runtime/wide-event'
+import { ERROR_CATALOG, INFRA_ERROR_CATALOG } from '@likanug-console/contract/errors'
+import { consoleProtocol, encodeEvent, eventWriter } from '@likanug-console/runtime/dev-channel'
+import { devSeverity, type WideEventPayload } from '@likanug-console/runtime/wide-event'
 
 let channel: { session: string; write: ReturnType<typeof eventWriter> } | undefined
 let tracing = false
@@ -30,9 +30,9 @@ export function linkDevTasks(requestId: string | undefined, intents: readonly { 
 /** 仅由开发启动入口开启。连接失败、超时或关闭后继续使用原来宽事件输出。 */
 export function connectDevEvents() {
   const {
-    KEYLO_CONSOLE_DEV_SOCKET: path,
-    KEYLO_CONSOLE_DEV_SESSION: session,
-    KEYLO_CONSOLE_DEV_TICKET: ticket,
+    LIKANUG_CONSOLE_DEV_SOCKET: path,
+    LIKANUG_CONSOLE_DEV_SESSION: session,
+    LIKANUG_CONSOLE_DEV_TICKET: ticket,
   } = process.env
   if (
     process.env.NODE_ENV !== 'development' ||
@@ -43,11 +43,11 @@ export function connectDevEvents() {
   ) {
     return
   }
-  delete process.env.KEYLO_CONSOLE_DEV_TICKET
+  delete process.env.LIKANUG_CONSOLE_DEV_TICKET
   const socket = createConnection({ path })
   socket.unref()
   const client = { session, write: eventWriter(socket, session) }
-  tracing = process.env.KEYLO_CONSOLE_DEV_SPANS !== '0'
+  tracing = process.env.LIKANUG_CONSOLE_DEV_SPANS !== '0'
   const deadline = setTimeout(() => socket.destroy(), 2000).unref()
   socket.on('error', () => socket.destroy())
   socket.once('close', () => {
@@ -78,7 +78,7 @@ export function devTracing() {
 }
 
 export function devDetails() {
-  return channel !== undefined && process.env.KEYLO_CONSOLE_DEV_DETAILS !== '0'
+  return channel !== undefined && process.env.LIKANUG_CONSOLE_DEV_DETAILS !== '0'
 }
 
 export function sendDevEvent(type: string, data: Record<string, unknown>): void {

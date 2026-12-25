@@ -16,7 +16,7 @@ import { RedisService } from './redis.layer.ts'
 const quotaKeyOf = (actor: string, now: number) =>
   `ai:quota:${actor}:${Temporal.Instant.fromEpochMilliseconds(now).toString().slice(0, 10)}`
 
-const testRedis = process.env.KEYLO_CONSOLE_AI_TEST_REDIS_URL
+const testRedis = process.env.LIKANUG_CONSOLE_AI_TEST_REDIS_URL
 const layer = testRedis ? RedisService.layerLive(testRedis) : createQuotaStubRedisLayer()
 
 it.effect('缺少真实 Redis 客户端时严格失败关闭，不再回退生产内存分支', () =>
@@ -228,7 +228,7 @@ it.effect('轻量开发环境的预测同样单独限流并共享预算', () =>
   ),
 )
 
-const pgUrl = process.env.KEYLO_CONSOLE_TEST_POSTGRES_URL
+const pgUrl = process.env.LIKANUG_CONSOLE_TEST_POSTGRES_URL
 it.live.skipIf(!pgUrl)('PostgreSQL 日配额预留、幂等结算、补偿和预测通道遵守相同边界', () =>
   Effect.andThen(budgetBoundary, predictionBudget).pipe(Effect.provide(postgresStateLayer(pgUrl!))),
 )

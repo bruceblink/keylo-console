@@ -1,5 +1,5 @@
 {
-  "name": "@keylo-console/db",
+  "name": "@likanug-console/db",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -25,8 +25,8 @@
     "db:check-ddl": "squawk check --config ../../.squawk.toml migrations"
   },
   "dependencies": {
-    "@keylo-console/contract": "workspace:*",
-    "@keylo-console/db-comments": "workspace:*",
+    "@likanug-console/contract": "workspace:*",
+    "@likanug-console/db-comments": "workspace:*",
     "drizzle-orm": "catalog:",
     "postgres": "catalog:"
   },

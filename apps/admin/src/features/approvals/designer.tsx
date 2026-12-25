@@ -29,7 +29,7 @@ import {
   SaveApprovalDraftSchema,
   type ApprovalDefinition,
   type ApprovalGraph,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { approvalBusinessLabel } from './presentation'
 import { cacheApprovalActivation } from './queries'

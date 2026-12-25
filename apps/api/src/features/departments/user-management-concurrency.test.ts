@@ -26,12 +26,19 @@ import { setUserDepartment } from '#shared/scope-strategy'
 import { postgresAuditLayer, whileWriterHoldsLock } from '#testing/postgres-lock'
 import { auditLayerStub } from '#testing/stubs/index'
 import { insertTestUsers } from '#testing/user-membership'
-import { AdminUserSchema } from '@keylo-console/contract'
-import { accounts, auditLogs, departments, roles, userRoles, users } from '@keylo-console/db/schema'
+import { AdminUserSchema } from '@likanug-console/contract'
+import {
+  accounts,
+  auditLogs,
+  departments,
+  roles,
+  userRoles,
+  users,
+} from '@likanug-console/db/schema'
 
 import { removeDepartment, updateDepartment } from './service.ts'
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 describe.skipIf(!pgUrl)('PostgreSQL 多连接用户与角色管理', () => {
   it.effect('并发增量授权保留双方结果，软删在等待后观察新增引用，角色更新检测新增成员', () =>

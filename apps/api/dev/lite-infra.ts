@@ -16,7 +16,7 @@ import { buildLiteOtelLayer } from '#infra/otel.layer'
 import { appError } from '#shared/errors'
 import { resolveWorkspacePath } from '#shared/workspace-path'
 import { captchaLayerStub, redisLayerStub } from '#testing/stubs/index'
-import { seedDatabase } from '@keylo-console/db/seed'
+import { seedDatabase } from '@likanug-console/db/seed'
 
 import type { CoreAppLayerOptions } from '../src/composition/layers.ts'
 import { createLocalDevStorage } from './local-storage.ts'
@@ -29,7 +29,7 @@ const DEFAULT_LITE_SECRET = 'dev-only-lite-secret-do-not-use-in-production-32'
 export function resolveLiteDataDir(
   source: Record<string, string | undefined> = process.env,
 ): string {
-  const configured = source.KEYLO_CONSOLE_DEV_LITE_DIR?.trim()
+  const configured = source.LIKANUG_CONSOLE_DEV_LITE_DIR?.trim()
   return configured && configured.length > 0 ? configured : resolveWorkspacePath('.cache/dev-lite')
 }
 
@@ -62,15 +62,15 @@ export function applyLiteEnvDefaults(
   setIfMissing('ADMIN_ORIGIN', DEFAULT_LITE_ADMIN_ORIGIN)
   setIfMissing('BETTER_AUTH_URL', source.APP_PUBLIC_URL ?? DEFAULT_LITE_PUBLIC_URL)
   setIfMissing('BETTER_AUTH_SECRET', DEFAULT_LITE_SECRET)
-  setIfMissing('DATABASE_URL', 'postgres://lite:lite@127.0.0.1:5432/keylo-console_lite')
+  setIfMissing('DATABASE_URL', 'postgres://lite:lite@127.0.0.1:5432/likanug-console_lite')
   setIfMissing('REDIS_URL', 'redis://127.0.0.1:6379/0')
   setIfMissing('S3_ENDPOINT', 'http://127.0.0.1:9000')
-  setIfMissing('S3_BUCKET', 'keylo-console-lite')
+  setIfMissing('S3_BUCKET', 'likanug-console-lite')
   setIfMissing('S3_ACCESS_KEY_ID', 'lite')
   setIfMissing('S3_SECRET_ACCESS_KEY', 'lite')
   setIfMissing('OTEL_EXPORTER_OTLP_ENDPOINT', 'http://127.0.0.1:4318')
   // 忽略完整开发环境的任务预算和引擎配置，避免接收无法执行的文件任务。
-  delete source.KEYLO_CONSOLE_TRANSFER_BUDGET
+  delete source.LIKANUG_CONSOLE_TRANSFER_BUDGET
   source.CAPTCHA_PROVIDER = 'stub'
   source.HATCHET_PROVIDER = 'stub'
   source.HATCHET_CLIENT_TOKEN = ''
@@ -149,7 +149,7 @@ export const acquireLiteInfra = Effect.fn('acquireLiteInfra')(function* (
       await mkdir(dataDir, { recursive: true })
       // 仅认领空目录，避免普通启动把已有业务目录自动授权给 --reset。
       if ((await readdir(dataDir)).length === 0) {
-        await writeFile(join(dataDir, '.keylo-console-dev-lite'), '', { flag: 'wx' })
+        await writeFile(join(dataDir, '.likanug-console-dev-lite'), '', { flag: 'wx' })
       }
       await Promise.all([
         mkdir(pgliteDir, { recursive: true }),
@@ -170,7 +170,7 @@ export const acquireLiteInfra = Effect.fn('acquireLiteInfra')(function* (
       try: () => PGlite.create({ extensions: { pg_trgm }, dataDir: pgliteDir }),
       catch: (cause) =>
         new Error(
-          `启动本地 PGlite 失败（若已有另一个 dev:lite 进程正在运行，请先关闭或通过 KEYLO_CONSOLE_DEV_LITE_DIR 指定独立目录）：${cause instanceof Error ? cause.message : String(cause)}`,
+          `启动本地 PGlite 失败（若已有另一个 dev:lite 进程正在运行，请先关闭或通过 LIKANUG_CONSOLE_DEV_LITE_DIR 指定独立目录）：${cause instanceof Error ? cause.message : String(cause)}`,
           { cause },
         ),
     }),

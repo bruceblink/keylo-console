@@ -24,8 +24,8 @@ import { Cause, Context, Effect, Exit, Option } from 'effect'
 import { AuthzService } from '#infra/authz.layer'
 import { mapPgUniqueViolation } from '#infra/db.layer'
 import { EnvService } from '#infra/env'
-import { isPermission } from '@keylo-console/authz/actions'
-import { getAccessMeta } from '@keylo-console/contract'
+import { isPermission } from '@likanug-console/authz/actions'
+import { getAccessMeta } from '@likanug-console/contract'
 import {
   ALL_ERROR_STATUS_MAP,
   ERROR_CATALOG,
@@ -33,8 +33,8 @@ import {
   type ErrorData,
   type ErrorIssue,
   type ErrorResponse,
-} from '@keylo-console/contract/errors'
-import { wideEventContext, type WideEventCollector } from '@keylo-console/runtime'
+} from '@likanug-console/contract/errors'
+import { wideEventContext, type WideEventCollector } from '@likanug-console/runtime'
 
 import { authorizeAction, type AuthenticatedUser } from './data-scope.ts'
 import {
@@ -92,7 +92,7 @@ export interface OrpcHandlerContext<Services = never> extends WithEffectContext<
 export type { MiddlewareGenOptions }
 
 /**
- * KeyloConsole 过程处理器可 yield 的 Effect 约束：除契约声明的 `ORPCError` 外，允许直接 yield `AppError`，
+ * LikanugConsole 过程处理器可 yield 的 Effect 约束：除契约声明的 `ORPCError` 外，允许直接 yield `AppError`，
  * 由 `createOrpcEffectContextFromBase` 注入的 `'effect/wrap'`（`wrapEffectWithWideEvent`）统一翻译为 `ORPCError`。
  */
 export type AppHandlerGenYield<
@@ -122,7 +122,7 @@ export interface AppHandlerGen<
 /**
  * 对 `@orpc/effect` `handlerGen` 的项目级薄封装：
  * `@orpc/effect` 2.0.0-beta.55 起收紧了 `HandlerGenYield` 只允许 `ORPCError`，
- * 而 KeyloConsole 通过 `'effect/wrap'` 在执行边界统一将 `AppError` 转为 `ORPCError`。
+ * 而 LikanugConsole 通过 `'effect/wrap'` 在执行边界统一将 `AppError` 转为 `ORPCError`。
  */
 export function handlerGen<
   TCurrentContext extends OrpcContext,
@@ -141,7 +141,7 @@ export function handlerGen<
 }
 
 /**
- * KeyloConsole 中间件可 yield 的 Effect 约束：允许 yield `AppError` 或 `ORPCError`，
+ * LikanugConsole 中间件可 yield 的 Effect 约束：允许 yield `AppError` 或 `ORPCError`，
  * 由 `'effect/wrap'` 在执行边界统一翻译并记录宽事件。
  */
 export type AppMiddlewareGenYield<TInContext extends OrpcContext> = Effect.Effect<
@@ -229,7 +229,7 @@ function resolveOrpcValidation(error: AnyORPCError): {
  * - 绝不向客户端泄漏内部堆栈或数据库原始异常；
  * - 冗余携带 `traceId` 方便前端报错弹窗一键复制排查。
  */
-function toKeyloConsoleOrpcError(error: unknown, traceId?: string): ORPCError<string, ErrorData> {
+function toLikanugConsoleOrpcError(error: unknown, traceId?: string): ORPCError<string, ErrorData> {
   if (error instanceof ORPCError) {
     const existingData =
       typeof error.data === 'object' && error.data !== null
@@ -338,7 +338,7 @@ function recordAndNormalizeOrpcError(
       })
     }
   }
-  const normalized = toKeyloConsoleOrpcError(error, options.traceId)
+  const normalized = toLikanugConsoleOrpcError(error, options.traceId)
   NORMALIZED_WIDE_EVENT_ERRORS.add(normalized)
   return normalized
 }
@@ -403,7 +403,7 @@ export function createOrpcEffectContextFromBase<R>(
 }
 
 /**
- * 契约访问控制拦截器：作为全站功能权限点（RBAC）的统一执行入口，依据 `@keylo-console/contract` 声明的 `accessMeta`
+ * 契约访问控制拦截器：作为全站功能权限点（RBAC）的统一执行入口，依据 `@likanug-console/contract` 声明的 `accessMeta`
  * 强制完成登录态、账号禁用态与 Cedar 动作权限校验；缺少元数据一律默认拒绝。
  * - 当 `access.auth === 'authenticated'` 且携带延迟身份解析器时，身份解析与 Cedar 动作授权在同一 Effect Fiber 内连续完成；
  * - 缺凭证头、无效权限点、缺失 `AuthzService` 或 `public` 路由均在进入 Effect 之前零 Fiber 短路；
@@ -608,7 +608,7 @@ export function createAccessMetaInterceptor<
         throw recordAndNormalizeOrpcError(uniqueViolation, errorCtx)
       }
       // 兜底规范化 oRPC 边界自身抛出的校验/协议异常（未进入 Effect 壳），确保稳定携带 traceId 与标准 code
-      const normalized = toKeyloConsoleOrpcError(error, options.context.requestContext.traceId)
+      const normalized = toLikanugConsoleOrpcError(error, options.context.requestContext.traceId)
       options.context.wideEvent?.recordError({
         errorTag: error instanceof Error ? error.name : 'OrpcBoundaryError',
         errorCode: normalized.code,

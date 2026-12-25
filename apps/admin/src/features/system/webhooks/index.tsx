@@ -27,7 +27,7 @@ import { Eye, RefreshCw, RotateCcw, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { type WebhookEventStatus, type WebhookEventSummary } from '@keylo-console/contract'
+import { type WebhookEventStatus, type WebhookEventSummary } from '@likanug-console/contract'
 
 import { WebhookDetailDrawer } from './webhook-detail-drawer'
 import {

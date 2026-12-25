@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { DataScopeType } from '@keylo-console/contract/enums'
+import type { DataScopeType } from '@likanug-console/contract/enums'
 
 import {
   isDataScopeReachable,

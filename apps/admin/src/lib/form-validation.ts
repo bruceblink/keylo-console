@@ -6,7 +6,7 @@ import {
   CodeKeySchema,
   PasswordSchema,
   UsernameSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 function localizeStringSchema(
   schema: z.ZodType<string, string>,

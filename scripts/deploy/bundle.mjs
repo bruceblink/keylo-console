@@ -121,7 +121,7 @@ function releaseTag(name, id) {
   if (!/^sha256:[0-9a-f]{64}$/.test(id)) {
     throw new Error('发布镜像缺少 SHA-256 ID')
   }
-  const tag = 'keylo-console-bundle/' + name + ':' + id.slice(7)
+  const tag = 'likanug-console-bundle/' + name + ':' + id.slice(7)
   const existing = docker([
     'image',
     'ls',

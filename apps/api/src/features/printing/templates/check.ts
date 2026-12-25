@@ -1,6 +1,6 @@
 import process from 'node:process'
 
-import { createTypstCompiler } from '@keylo-console/typst'
+import { createTypstCompiler } from '@likanug-console/typst'
 
 import { readPrintingTemplate, templates } from './catalog.ts'
 

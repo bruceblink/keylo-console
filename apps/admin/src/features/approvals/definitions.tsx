@@ -35,7 +35,7 @@ import { CirclePause, CirclePlay, FlaskConical, Pencil, Plus, Trash2 } from 'luc
 import { useId, useState } from 'react'
 import { toast } from 'sonner'
 
-import { SaveApprovalDraftSchema, type ApprovalDefinition } from '@keylo-console/contract'
+import { SaveApprovalDraftSchema, type ApprovalDefinition } from '@likanug-console/contract'
 
 import { approvalBusinessLabel, type DefinitionSummary } from './presentation'
 import { cacheApprovalActivation } from './queries'

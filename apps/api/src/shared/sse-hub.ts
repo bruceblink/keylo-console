@@ -5,8 +5,8 @@ import { match } from 'ts-pattern'
 import { z } from 'zod'
 
 import { RedisService } from '#infra/redis.layer'
-import { UuidSchema } from '@keylo-console/contract'
-import { NoticeTargetScopeSchema } from '@keylo-console/contract/enums'
+import { UuidSchema } from '@likanug-console/contract'
+import { NoticeTargetScopeSchema } from '@likanug-console/contract/enums'
 
 export interface SseEventMessage {
   readonly event: string
@@ -90,7 +90,7 @@ export interface SseHubLayerOptions<R = never> {
   readonly subscribeBroadcast?: boolean
 }
 
-const SSE_BROADCAST_CHANNEL = 'keylo-console:sse:broadcast'
+const SSE_BROADCAST_CHANNEL = 'likanug-console:sse:broadcast'
 const DEFAULT_MAX_CONNECTIONS_PER_USER = 5
 const DEFAULT_MAX_TOTAL_CONNECTIONS = 5_000
 const SAFE_SSE_EVENT_NAME = /^[a-zA-Z0-9._:-]{1,64}$/
@@ -153,7 +153,7 @@ type SseBroadcastPayload = z.infer<typeof SseBroadcastPayloadSchema>
  * - Redis 初始订阅失败时保留本地分发。PostgreSQL 初始订阅失败时拒绝启动。
  */
 export class SseHubService extends Context.Service<SseHubService, SseHubServiceShape>()(
-  '@keylo-console/api/SseHubService',
+  '@likanug-console/api/SseHubService',
 ) {
   static layer<R = never>(options?: SseHubLayerOptions<R>) {
     const maxPerUser = options?.maxPerUser ?? DEFAULT_MAX_CONNECTIONS_PER_USER
@@ -289,7 +289,7 @@ export class SseHubService extends Context.Service<SseHubService, SseHubServiceS
                 try {
                   parsedJson = JSON.parse(raw)
                 } catch {
-                  // oxlint-disable-next-line keylo-console/no-empty-catch -- 丢弃当前非法广播，订阅仍需接收后续消息。
+                  // oxlint-disable-next-line likanug-console/no-empty-catch -- 丢弃当前非法广播，订阅仍需接收后续消息。
                   return
                 }
                 const parsed = SseBroadcastPayloadSchema.safeParse(parsedJson)

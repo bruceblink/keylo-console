@@ -11,7 +11,7 @@ import { m } from '@/paraglide/messages.js'
 import { Ellipsis, type LucideIcon } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
-import { type Permission } from '@keylo-console/contract/permissions'
+import { type Permission } from '@likanug-console/contract/permissions'
 
 interface SecondaryAction {
   readonly label: string

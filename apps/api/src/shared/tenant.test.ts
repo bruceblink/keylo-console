@@ -10,7 +10,7 @@ import {
   type EffectTaskContext,
   type RegisteredEffectTask,
 } from '#infra/hatchet.layer'
-import { CurrentWideEvent, createWideEventCollector } from '@keylo-console/runtime'
+import { CurrentWideEvent, createWideEventCollector } from '@likanug-console/runtime'
 
 import { appError } from './errors.ts'
 import { createOrpcEffectContextFromBase, handlerGen, type OrpcHandlerContext } from './orpc.ts'

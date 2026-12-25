@@ -8,7 +8,7 @@ import postgres from 'postgres'
 
 import { assertMigrationHistory, readRequiredMigrations } from './migration-history.ts'
 
-const ADVISORY_LOCK_KEY = 'keylo-console:migrations'
+const ADVISORY_LOCK_KEY = 'likanug-console:migrations'
 
 export interface MigratePostgresOptions {
   readonly lockTimeout?: string
@@ -65,7 +65,7 @@ export async function migratePostgres(
         await sql`GRANT SELECT (name, hash) ON drizzle.__drizzle_migrations TO ${role}`
       }
     } finally {
-      // oxlint-disable-next-line keylo-console/no-empty-catch -- 连接断开或主迁移失败时，不能让解锁异常覆盖原始错误。
+      // oxlint-disable-next-line likanug-console/no-empty-catch -- 连接断开或主迁移失败时，不能让解锁异常覆盖原始错误。
       await sql`SELECT pg_advisory_unlock(hashtext(${ADVISORY_LOCK_KEY}))`.catch(() => undefined)
     }
   } finally {

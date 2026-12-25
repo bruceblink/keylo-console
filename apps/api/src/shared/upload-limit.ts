@@ -1,4 +1,4 @@
-import { type ParamValueType } from '@keylo-console/contract'
+import { type ParamValueType } from '@likanug-console/contract'
 
 export const UPLOAD_MAX_MB_PARAM_KEY = 'sys.upload_max_mb' as const
 export const BYTES_PER_MIB = 1024 * 1024

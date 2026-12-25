@@ -1,7 +1,7 @@
 import { and, eq, exists, isNull, sql } from 'drizzle-orm'
 
-import type { ListUsersInput } from '@keylo-console/contract'
-import { roles, userRoles, users } from '@keylo-console/db/schema'
+import type { ListUsersInput } from '@likanug-console/contract'
+import { roles, userRoles, users } from '@likanug-console/db/schema'
 
 import { toScopeSql, type DataScopePlan } from './scope-sql.ts'
 import { userDepartmentFilter, usersInDepartments } from './scope-strategy.ts'

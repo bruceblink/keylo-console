@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 
-import { DictWithItemsSchema, type DictWithItems } from '@keylo-console/contract'
+import { DictWithItemsSchema, type DictWithItems } from '@likanug-console/contract'
 
 import { connectDictHost } from './host.ts'
 

@@ -8,7 +8,7 @@ import { promisify } from 'node:util'
 import { Clock, Effect } from 'effect'
 import { expect, it } from 'vitest'
 
-import { lineReader } from '@keylo-console/runtime/dev-channel'
+import { lineReader } from '@likanug-console/runtime/dev-channel'
 
 it('普通日志结束时提交未换行尾行，重复刷新不会重复输出', () => {
   const lines: string[] = []
@@ -21,7 +21,7 @@ it('普通日志结束时提交未换行尾行，重复刷新不会重复输出'
 })
 
 it('开发日志支持两种追踪标识、精确请求和任务、相对时间与终端异常分级', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'keylo-console-logs-'))
+  const dir = await mkdtemp(join(tmpdir(), 'likanug-console-logs-'))
   const file = join(dir, 'events.ndjson')
   const script = join(import.meta.dirname, '../../../scripts/dev/logs.ts')
   const query = async (...args: string[]) =>

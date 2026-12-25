@@ -20,8 +20,8 @@ import {
   type ListUsersInput,
   type RecordStatus,
   type UpdateUserInput,
-} from '@keylo-console/contract'
-import { instantToDate } from '@keylo-console/db/columns'
+} from '@likanug-console/contract'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   accounts,
   loginLogs,
@@ -29,7 +29,7 @@ import {
   userRoles,
   users,
   toDomainUser,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import type { prepareUserProvisioning } from './provisioning.ts'
 

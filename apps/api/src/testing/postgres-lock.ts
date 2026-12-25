@@ -11,7 +11,7 @@ import {
   CurrentRequestContext,
   type AuthenticatedUser,
 } from '#shared/request-context'
-import { auditLogs, users } from '@keylo-console/db/schema'
+import { auditLogs, users } from '@likanug-console/db/schema'
 
 // 两条业务连接分别持锁和等待，用 PG 锁表确认等待已经发生后才提交持锁事务。
 export const whileWriterHoldsLock = Effect.fnUntraced(function* <A, E, R, B, F, S>(

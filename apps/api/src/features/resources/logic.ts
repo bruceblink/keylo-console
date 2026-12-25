@@ -11,11 +11,11 @@ import {
   type ParamValueType,
   type Resource,
   type ResourceUploadStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   type ResourceDownloadDisposition,
   type ResourcePurpose,
-} from '@keylo-console/contract/enums'
+} from '@likanug-console/contract/enums'
 
 /** 纯函数核心：资源行 → 契约 DTO（时间统一转 ISO 8601 字符串） */
 export const toResource = createRowMapper(ResourceSchema, ['createdAt', 'updatedAt'])

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-import type { Notice } from '@keylo-console/contract'
+import type { Notice } from '@likanug-console/contract'
 
 import type { NoticeRow } from './logic.ts'
 

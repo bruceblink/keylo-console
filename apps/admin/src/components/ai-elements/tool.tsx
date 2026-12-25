@@ -12,7 +12,7 @@ import {
 import { m } from '@/paraglide/messages.js'
 import { LoaderCircle, TriangleAlert, Wrench } from 'lucide-react'
 
-import type { AiActionableToolError, AiToolCard } from '@keylo-console/contract'
+import type { AiActionableToolError, AiToolCard } from '@likanug-console/contract'
 
 import { getToolLabel, ToolResultCards, type AiToolTarget } from './tool-result-cards'
 

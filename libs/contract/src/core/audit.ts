@@ -36,7 +36,7 @@ type ValidatedAuditOptions<Opts extends AuditOptions> =
       }
 
 const [auditMeta, getAuditMeta] = defineMeta(
-  'keylo-console:audit',
+  'likanug-console:audit',
   (incoming: AuditOptions) => incoming,
 )
 export { getAuditMeta }

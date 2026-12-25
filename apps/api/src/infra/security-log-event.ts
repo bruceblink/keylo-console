@@ -1,4 +1,4 @@
-import type { AuditLog, LoginLog } from '@keylo-console/contract'
+import type { AuditLog, LoginLog } from '@likanug-console/contract'
 
 export interface SecurityLogSource {
   readonly service: string

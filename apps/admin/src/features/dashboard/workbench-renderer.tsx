@@ -33,7 +33,7 @@ import {
   type WorkbenchCard,
   type WorkbenchEdit,
   type WorkbenchProjection,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { ActivityFeedCard, KpiCard, ModuleRankCard } from './dashboard-panels'
 import { DashboardRangePicker, RANGE_OPTIONS } from './dashboard-range-picker'

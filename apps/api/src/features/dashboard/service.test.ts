@@ -16,8 +16,8 @@ import {
   DashboardAuditStatsOutputSchema,
   DashboardOpsStatsOutputSchema,
   DashboardOverviewOutputSchema,
-} from '@keylo-console/contract'
-import { instantToDate } from '@keylo-console/db/columns'
+} from '@likanug-console/contract'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   auditLogs,
   departments,
@@ -29,7 +29,7 @@ import {
   userRoles,
   users,
   webhookEvents,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { moduleManifest as noticesModule } from '../notices/module.ts'
 import { listMyVisibleNotices } from '../notifications/service.ts'
@@ -98,7 +98,7 @@ const ROLE_B = '01950000-0000-7000-8000-000000000021'
 
 const adminActor: AuthenticatedUser = {
   id: USER_A,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '超管',
   departmentId: null,
   isSuperAdmin: true,
@@ -108,7 +108,7 @@ const adminActor: AuthenticatedUser = {
 
 const selfActor: AuthenticatedUser = {
   id: USER_B,
-  email: 'member@keylo-console.dev',
+  email: 'member@likanug-console.dev',
   name: '成员B',
   departmentId: null,
   isSuperAdmin: false,
@@ -208,14 +208,14 @@ describe('dashboard.service SQL 下推聚合语义等价测试（PGlite）', () 
         id: USER_A,
         name: '用户A',
         username: 'user-a',
-        email: 'a@keylo-console.dev',
+        email: 'a@likanug-console.dev',
         status: 'active',
       },
       {
         id: USER_B,
         name: '用户B',
         username: 'user-b',
-        email: 'b@keylo-console.dev',
+        email: 'b@likanug-console.dev',
         status: 'disabled',
       },
     ])
@@ -289,21 +289,21 @@ describe('dashboard.service SQL 下推聚合语义等价测试（PGlite）', () 
         id: USER_A,
         name: '用户A',
         username: 'user-a',
-        email: 'a@keylo-console.dev',
+        email: 'a@likanug-console.dev',
         status: 'active',
       },
       {
         id: USER_B,
         name: '用户B',
         username: 'user-b',
-        email: 'b@keylo-console.dev',
+        email: 'b@likanug-console.dev',
         status: 'active',
       },
       {
         id: USER_C,
         name: '用户C',
         username: 'user-c',
-        email: 'c@keylo-console.dev',
+        email: 'c@likanug-console.dev',
         status: 'disabled',
       },
     ])
@@ -725,8 +725,8 @@ describe('dashboard.service SQL 下推聚合语义等价测试（PGlite）', () 
       const login = { eventType: 'login_failed', status: 'failed', createdAt } as const
       yield* Effect.promise(async () => {
         await pgDb.insert(users).values([
-          { id: USER_A, name: '用户A', username: 'user-a', email: 'a@keylo-console.dev' },
-          { id: USER_B, name: '用户B', username: 'user-b', email: 'b@keylo-console.dev' },
+          { id: USER_A, name: '用户A', username: 'user-a', email: 'a@likanug-console.dev' },
+          { id: USER_B, name: '用户B', username: 'user-b', email: 'b@likanug-console.dev' },
         ])
         await pgDb.insert(auditLogs).values({
           ...audit,
@@ -803,21 +803,21 @@ describe('dashboard.service SQL 下推聚合语义等价测试（PGlite）', () 
             departmentId: DEPT_A,
             name: '主管A',
             username: 'user-a',
-            email: 'a@keylo-console.dev',
+            email: 'a@likanug-console.dev',
           },
           {
             id: USER_B,
             departmentId: DEPT_A,
             name: '成员A',
             username: 'user-b',
-            email: 'b@keylo-console.dev',
+            email: 'b@likanug-console.dev',
           },
           {
             id: USER_C,
             departmentId: DEPT_B,
             name: '成员B',
             username: 'user-c',
-            email: 'c@keylo-console.dev',
+            email: 'c@likanug-console.dev',
           },
         ])
         await pgDb.insert(auditLogs).values({

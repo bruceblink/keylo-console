@@ -405,7 +405,7 @@ describe('独立进程的协议失败', () => {
       await writeFile(
         file,
         `#!${process.execPath}
-if(process.env.KEYLO_CONSOLE_TEST_CREDENTIAL){process.exit(13)}
+if(process.env.LIKANUG_CONSOLE_TEST_CREDENTIAL){process.exit(13)}
 function send(type,obj){
   const body=Buffer.from(obj?JSON.stringify(obj):'')
   const head=Buffer.alloc(5)
@@ -440,7 +440,7 @@ await stream.return()
 process.stdin.resume()`,
         { mode: 0o700 },
       )
-      vi.stubEnv('KEYLO_CONSOLE_TEST_CREDENTIAL', '不允许传给子进程')
+      vi.stubEnv('LIKANUG_CONSOLE_TEST_CREDENTIAL', '不允许传给子进程')
       vi.stubEnv('EXCELIZE_BIN_PATH', file)
       await expect(
         inspectWorkbook(source(Buffer.of(1)), {

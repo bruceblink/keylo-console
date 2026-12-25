@@ -10,7 +10,7 @@ import { verifyUserSelection } from '#features/ai-runs/ai.service'
 import { finishFormRun, continueRun, startRun, explainProposal } from '#features/ai-runs/service'
 import { handlerGen } from '#shared/orpc'
 import { requireAuthMiddleware, type AppRouterContext } from '#shared/router-context'
-import { adminContract } from '@keylo-console/contract'
+import { adminContract } from '@likanug-console/contract'
 
 import {
   getConversation,

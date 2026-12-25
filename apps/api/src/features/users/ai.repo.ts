@@ -5,8 +5,8 @@ import { DbService } from '#infra/db.layer'
 import { toScopeSql, type DataScopePlan } from '#shared/scope-sql'
 import { userDepartmentId } from '#shared/scope-strategy'
 import { usersListWhere } from '#shared/users-list-filters'
-import { dateToInstant } from '@keylo-console/db/columns'
-import { users } from '@keylo-console/db/schema'
+import { dateToInstant } from '@likanug-console/db/columns'
+import { users } from '@likanug-console/db/schema'
 
 function visibleUsers(scope: DataScopePlan) {
   return and(

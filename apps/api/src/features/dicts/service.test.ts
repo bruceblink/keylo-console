@@ -9,9 +9,9 @@ import { appError } from '#shared/errors'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub } from '#testing/stubs/index'
-import type { MoveDictItemInput } from '@keylo-console/contract'
-import { dictItems, dictTypes } from '@keylo-console/db/schema'
-import { SEED_IDS } from '@keylo-console/db/seed'
+import type { MoveDictItemInput } from '@likanug-console/contract'
+import { dictItems, dictTypes } from '@likanug-console/db/schema'
+import { SEED_IDS } from '@likanug-console/db/seed'
 
 import {
   createDictItem,
@@ -27,7 +27,7 @@ import {
 
 const actor: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '测试管理员',
   departmentId: null,
   isSuperAdmin: true,

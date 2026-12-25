@@ -11,7 +11,7 @@ import {
 import { Clock, Context, Option } from 'effect'
 import type { FastifyRequest } from 'fastify'
 
-import type { WideEventPayload } from '@keylo-console/runtime'
+import type { WideEventPayload } from '@likanug-console/runtime'
 
 // 只接受明确开启且由 Fastify 核验过的直连代理。代理必须覆盖外部 traceparent。
 // 不继承客户端的 baggage、tracestate 或全局活动上下文。
@@ -60,7 +60,7 @@ export function startRequestSpan(
       attributes: {
         'http.request.method': method,
         'http.route': route,
-        'keylo-console.request_id': requestId,
+        'likanug-console.request_id': requestId,
       },
     },
     parentContext(request, trusted),

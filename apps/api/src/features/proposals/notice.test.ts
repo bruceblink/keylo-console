@@ -26,9 +26,9 @@ import {
   CreateNoticeInputSchema,
   ProposedChangeSchema,
   type ProposalCard,
-} from '@keylo-console/contract'
-import { ALL_PERMISSIONS } from '@keylo-console/contract/permissions'
-import { auditLogs, notices, proposals, roles, userRoles, users } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { ALL_PERMISSIONS } from '@likanug-console/contract/permissions'
+import { auditLogs, notices, proposals, roles, userRoles, users } from '@likanug-console/db/schema'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { DelegationCheck } from './ports.ts'
@@ -152,7 +152,7 @@ function decide({ id, digest, version }: ProposalCard, action: 'confirm' | 'reje
   return reviewProposal(id, { id, digest, version, decision: { action } })
 }
 
-const url = process.env['KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
+const url = process.env['LIKANUG_CONSOLE_PROPOSAL_TEST_DATABASE_URL']
 describe('修改已有公告草稿', () => {
   let harness: PgliteTestHarness
   beforeAll(async () => {

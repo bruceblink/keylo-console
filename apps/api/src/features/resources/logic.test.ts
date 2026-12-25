@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { RESOURCE_UPLOAD_STATUSES, type ResourcePurpose } from '@keylo-console/contract/enums'
+import { RESOURCE_UPLOAD_STATUSES, type ResourcePurpose } from '@likanug-console/contract/enums'
 
 import {
   canConfirmResourceUpload,

@@ -21,7 +21,7 @@ import { Bell, Pin } from 'lucide-react'
 import { useRef, useState, type ReactNode, type RefObject } from 'react'
 import { toast } from 'sonner'
 
-import { type InboxNoticeItem, type UserNotification } from '@keylo-console/contract'
+import { type InboxNoticeItem, type UserNotification } from '@likanug-console/contract'
 
 import { InboxList } from './inbox-list'
 import { NOTICE_TYPE_META, NOTIFICATION_CATEGORY_META } from './inbox-meta'

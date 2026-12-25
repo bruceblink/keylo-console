@@ -14,9 +14,9 @@ import { setUserDepartment } from '#shared/scope-strategy'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { redisLayerStub } from '#testing/stubs/index'
 import { insertTestUsers } from '#testing/user-membership'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
-import { departments, roleDepartments, roles, userRoles, users } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
+import { departments, roleDepartments, roles, userRoles, users } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { currentInstant } from './current-instant.ts'
 import { authorizeAction } from './data-scope.ts'
@@ -165,8 +165,8 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
         const [p1, p2] = yield* Effect.all([Fiber.join(follower1), Fiber.join(follower2)], {
           concurrency: 2,
         })
-        assert.strictEqual(p1?.email, 'member@keylo-console.dev')
-        assert.strictEqual(p2?.email, 'member@keylo-console.dev')
+        assert.strictEqual(p1?.email, 'member@likanug-console.dev')
+        assert.strictEqual(p2?.email, 'member@likanug-console.dev')
         assert.strictEqual(dbUseCalls, 3)
       }).pipe(Effect.provide(scopedLayer))
     }).pipe(Effect.provide(harness.dbLayer)),
@@ -212,13 +212,13 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
         const first = yield* loadPrincipalFromDb(MEMBER_USER_ID)
         assert.equal((yield* redis.getPrincipalCache(MEMBER_USER_ID)).raw, JSON.stringify(first))
         const second = yield* loadPrincipalFromDb(MEMBER_USER_ID)
-        assert.strictEqual(first?.email, 'member@keylo-console.dev')
-        assert.strictEqual(second?.email, 'member@keylo-console.dev')
+        assert.strictEqual(first?.email, 'member@likanug-console.dev')
+        assert.strictEqual(second?.email, 'member@likanug-console.dev')
         assert.strictEqual(dbUseCalls, 1)
 
         yield* authz.invalidateUserCache(MEMBER_USER_ID)
         const third = yield* loadPrincipalFromDb(MEMBER_USER_ID)
-        assert.strictEqual(third?.email, 'member@keylo-console.dev')
+        assert.strictEqual(third?.email, 'member@likanug-console.dev')
         assert.strictEqual(dbUseCalls, 2)
       }).pipe(Effect.provide(testLayer))
     }).pipe(Effect.provide(harness.dbLayer)),
@@ -286,8 +286,8 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
       return yield* Effect.gen(function* () {
         const first = yield* loadPrincipalFromDb(MEMBER_USER_ID)
         const second = yield* loadPrincipalFromDb(MEMBER_USER_ID)
-        assert.strictEqual(first?.email, 'member@keylo-console.dev')
-        assert.strictEqual(second?.email, 'member@keylo-console.dev')
+        assert.strictEqual(first?.email, 'member@likanug-console.dev')
+        assert.strictEqual(second?.email, 'member@likanug-console.dev')
         assert.strictEqual(dbUseCalls, 2)
       }).pipe(Effect.provide(Layer.succeed(DbService, countingDb)))
     }).pipe(Effect.provide(harness.dbLayer)),
@@ -296,7 +296,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
   it.effect('无 RedisService 时仍可加载完整 PG 权限主体', () =>
     Effect.gen(function* () {
       const principal = yield* loadPrincipalFromDb(MEMBER_USER_ID)
-      assert.strictEqual(principal?.email, 'member@keylo-console.dev')
+      assert.strictEqual(principal?.email, 'member@likanug-console.dev')
       assert.strictEqual(resolveActionAuthority(principal!, 'dict:read').dataScope, 'SELF_ONLY')
       assert.include(principal?.roles.map((r) => r.code) ?? [], 'member')
     }).pipe(Effect.provide(harness.dbLayer)),
@@ -360,7 +360,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
       sessionId: 'sess-ext',
       user: {
         id: MEMBER_USER_ID,
-        email: 'member@keylo-console.dev',
+        email: 'member@likanug-console.dev',
         name: '研发成员',
         departmentId: null,
         isSuperAdmin: false,
@@ -495,7 +495,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
               {
                 id: MIXED_USER_ID,
                 name: '复合范围主管',
-                email: 'mixed-scope@keylo-console.dev',
+                email: 'mixed-scope@likanug-console.dev',
                 username: 'mixed-scope',
                 departmentId: DEPT_A_ID,
                 status: 'active',
@@ -504,7 +504,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
               {
                 id: UNASSIGNED_MIXED_USER_ID,
                 name: '无部门复合范围用户',
-                email: 'unassigned-mixed@keylo-console.dev',
+                email: 'unassigned-mixed@likanug-console.dev',
                 username: 'unassigned-mixed',
                 departmentId: null,
                 status: 'active',
@@ -610,7 +610,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
               {
                 id: USER_NULL_DEPT_ONLY_ID,
                 name: '无部门本部门角色用户',
-                email: 'null-dept-only@keylo-console.dev',
+                email: 'null-dept-only@likanug-console.dev',
                 username: 'null-dept-only',
                 departmentId: null,
                 status: 'active',
@@ -619,7 +619,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
               {
                 id: USER_NULL_TREE_ID,
                 name: '无部门子树角色用户',
-                email: 'null-tree@keylo-console.dev',
+                email: 'null-tree@likanug-console.dev',
                 username: 'null-tree',
                 departmentId: null,
                 status: 'active',
@@ -628,7 +628,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
               {
                 id: USER_DELETED_DEPT_ONLY_ID,
                 name: '软删部门本部门角色用户',
-                email: 'deleted-dept-only@keylo-console.dev',
+                email: 'deleted-dept-only@likanug-console.dev',
                 username: 'deleted-dept-only',
                 departmentId: DELETED_DEPT_ID,
                 status: 'active',
@@ -637,7 +637,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
               {
                 id: USER_DELETED_TREE_ID,
                 name: '软删部门子树角色用户',
-                email: 'deleted-tree@keylo-console.dev',
+                email: 'deleted-tree@likanug-console.dev',
                 username: 'deleted-tree',
                 departmentId: DELETED_DEPT_ID,
                 status: 'active',
@@ -705,7 +705,7 @@ describe('PG 权限主体与可拓展 authorizeAction 守卫', () => {
   )
 })
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 describe.skipIf(!pgUrl)('PostgreSQL 主体快照', () => {
   it.effect('跨连接提交角色撤权与部门移动时，正在读取的主体只看到同一版数据', () =>

@@ -22,7 +22,7 @@ import {
   UpdateParamInputSchema,
   UuidSchema,
   type UpdateParamInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   AI_CONVERSATION_RETENTION_DAYS_KEY,

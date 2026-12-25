@@ -10,7 +10,7 @@ import { createAiCapabilityRegistry } from '#shared/ai-capabilities'
 import { CurrentActor } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub } from '#testing/stubs/index'
-import { params } from '@keylo-console/db/schema'
+import { params } from '@likanug-console/db/schema'
 
 import { createAiCapabilities, paramForm } from './ai.ts'
 import { updateParam } from './service.ts'

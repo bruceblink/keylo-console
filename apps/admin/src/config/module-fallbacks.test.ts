@@ -2,7 +2,7 @@ import { getTabRouteId } from '@/lib/route-chunks'
 import { QueryClient } from '@tanstack/react-query'
 import { expect, expectTypeOf, it, vi } from 'vitest'
 
-import { adminContract } from '@keylo-console/contract'
+import { adminContract } from '@likanug-console/contract'
 
 import * as ai from './ai.absent'
 import * as approvals from './approvals.absent'

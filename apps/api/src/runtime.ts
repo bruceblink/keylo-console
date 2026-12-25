@@ -6,7 +6,7 @@ import {
   HealthRegistry,
   type HealthRegistryShape,
   type WideEventSinkShape,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import {
   buildCoreAppLayer,

@@ -1,4 +1,4 @@
-import { describeTable } from '@keylo-console/db-comments'
+import { describeTable } from '@likanug-console/db-comments'
 
 import { baseColumnComments, softDeleteColumnComments } from '../columns.ts'
 import {

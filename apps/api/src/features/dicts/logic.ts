@@ -6,7 +6,7 @@ import {
   type DictItem,
   type DictWithItems,
   type PublicDictItem,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 纯函数核心：字典类型行 → 契约 DTO */
 export const toDictType = createRowMapper(DictTypeSchema, ['createdAt', 'updatedAt'])

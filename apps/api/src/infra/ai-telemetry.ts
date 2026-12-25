@@ -33,7 +33,7 @@ function finishSpan(span: Span, reason: FinishReason, usage?: LanguageModelUsage
 
 /** 每次生成独立捕获请求上下文，后续 SDK 回调只读取白名单标量。 */
 export function createAiTelemetryIntegration(signal?: AbortSignal): Telemetry {
-  const tracer = trace.getTracer('keylo-console-ai')
+  const tracer = trace.getTracer('likanug-console-ai')
   const parent = context.active()
   let generation: Span | undefined
   let step: { index: number; span: Span } | undefined

@@ -26,7 +26,7 @@ import { useMutation, useMutationState, useQueryClient } from '@tanstack/react-q
 import { GripVertical, Pencil, Trash2 } from 'lucide-react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import { isPresetDict, type DictItem } from '@keylo-console/contract'
+import { isPresetDict, type DictItem } from '@likanug-console/contract'
 
 type MoveInput = Parameters<typeof orpcClient.dicts.moveItem>[0]
 type ItemMove = Omit<MoveInput, 'dictTypeId'>

@@ -20,7 +20,7 @@ const server = fileURLToPath(new URL('./ts-lsp-mcp.mjs', import.meta.url))
 
 const main = Effect.gen(function* () {
   const fixture = yield* Effect.acquireRelease(
-    tryAsync(() => mkdtempDisposable(join(tmpdir(), 'keylo-console-mcp-'))),
+    tryAsync(() => mkdtempDisposable(join(tmpdir(), 'likanug-console-mcp-'))),
     (directory) => tryAsync(() => directory.remove()).pipe(Effect.orDie),
   )
   const files = {
@@ -36,7 +36,7 @@ const main = Effect.gen(function* () {
     { concurrency: 3, discard: true },
   )
   const client = yield* Effect.acquireRelease(
-    Effect.sync(() => new Client({ name: 'keylo-console-smoke', version: '1' })),
+    Effect.sync(() => new Client({ name: 'likanug-console-smoke', version: '1' })),
     (client) => tryAsync(() => client.close()).pipe(Effect.orDie),
   )
   yield* tryAsync(async () => {

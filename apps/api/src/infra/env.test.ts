@@ -147,12 +147,12 @@ describe('infra/env（启动环境变量校验）', () => {
   })
 
   it('.env.example 保留运行必填项、本地迁移连接和已安装文件模块的安全预算', async () => {
-    const { DATABASE_MIGRATE_URL, KEYLO_CONSOLE_TRANSFER_BUDGET, ...runtime } = parseDotEnvFile(
+    const { DATABASE_MIGRATE_URL, LIKANUG_CONSOLE_TRANSFER_BUDGET, ...runtime } = parseDotEnvFile(
       await readFile(ENV_EXAMPLE_PATH, 'utf8'),
     )
     expect(DATABASE_MIGRATE_URL).toBeTruthy()
     // 完整预算由文件模块自身的启动与模板测试校验。裁剪后无需该变量。
-    expect(() => JSON.parse(KEYLO_CONSOLE_TRANSFER_BUDGET ?? '{}')).not.toThrow()
+    expect(() => JSON.parse(LIKANUG_CONSOLE_TRANSFER_BUDGET ?? '{}')).not.toThrow()
     for (const key of Object.keys(runtime)) {
       const withoutKey = { ...runtime, [key]: undefined }
       expect(() => parseEnv(withoutKey), `${key} 可以从模板省略`).toThrow(new RegExp(key))

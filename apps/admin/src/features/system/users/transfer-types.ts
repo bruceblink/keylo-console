@@ -1,4 +1,4 @@
-import type { ListUsersInput } from '@keylo-console/contract'
+import type { ListUsersInput } from '@likanug-console/contract'
 
 export interface UsersExportSelection {
   readonly filters: Pick<ListUsersInput, 'keyword' | 'status' | 'departmentId'>

@@ -117,7 +117,7 @@ export function devServices(
       const child = spawn(command[0]!, command.slice(1), {
         detached: !windows,
         stdio: 'pipe',
-        env: { ...process.env, KEYLO_CONSOLE_DEV_SESSION: session, ...(api ? apiEnv : {}) },
+        env: { ...process.env, LIKANUG_CONSOLE_DEV_SESSION: session, ...(api ? apiEnv : {}) },
       })
       child.stdin.on('error', () => child.stdin.destroy())
       child.on('error', (error) => log(cleanLine(error.message), 'error'))

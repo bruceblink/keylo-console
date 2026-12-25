@@ -2,7 +2,7 @@ import { Effect } from 'effect'
 
 import { CurrentActor } from '#shared/request-context'
 import { resolveDataScope } from '#shared/scope-plan'
-import { buildOffsetPage } from '@keylo-console/contract'
+import { buildOffsetPage } from '@likanug-console/contract'
 
 import {
   type DepartmentPage,

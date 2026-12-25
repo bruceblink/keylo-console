@@ -35,7 +35,7 @@ await runScript(
     })
 
     if (values.help || !values.pattern) {
-      console.log(`KeyloConsole ast-grep 结构化改写
+      console.log(`LikanugConsole ast-grep 结构化改写
 
 用法：pnpm codemod --pattern '<AST 模式>' [--rewrite '<替换>'] [选项]
 

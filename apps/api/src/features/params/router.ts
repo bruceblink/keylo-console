@@ -2,7 +2,7 @@ import { implement } from '@orpc/server'
 
 import { handlerGen } from '#shared/orpc'
 import { requireAuthMiddleware, type AppRouterContext } from '#shared/router-context'
-import { adminContract, clientContract, publicContract } from '@keylo-console/contract'
+import { adminContract, clientContract, publicContract } from '@likanug-console/contract'
 
 import {
   createParam,

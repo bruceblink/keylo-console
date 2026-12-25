@@ -21,7 +21,7 @@ import { createRoot } from 'react-dom/client'
 import { expect, onTestFinished, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 
-import { createWorkbenchPreset } from '@keylo-console/contract'
+import { createWorkbenchPreset } from '@likanug-console/contract'
 
 import { navigateToAiPage } from './navigation'
 

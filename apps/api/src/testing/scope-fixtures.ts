@@ -6,7 +6,7 @@ import {
   type TargetUserAuthority,
   type GrantTarget,
 } from '#shared/scope-plan'
-import type { Permission, DataScopeType } from '@keylo-console/contract'
+import type { Permission, DataScopeType } from '@likanug-console/contract'
 
 export interface ReadFixture {
   readonly id: string

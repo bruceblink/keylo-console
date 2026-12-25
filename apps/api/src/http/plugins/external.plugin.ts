@@ -30,8 +30,12 @@ import type { PublishQuery } from '#shared/agent-query'
 import { appError, type AppError } from '#shared/errors'
 import type { AppRouterServices } from '#shared/module-manifest'
 import { CurrentActor, CurrentRequestContext } from '#shared/request-context'
-import type { Permission } from '@keylo-console/contract'
-import { CurrentWideEvent, wideEventContext, type WideEventCollector } from '@keylo-console/runtime'
+import type { Permission } from '@likanug-console/contract'
+import {
+  CurrentWideEvent,
+  wideEventContext,
+  type WideEventCollector,
+} from '@likanug-console/runtime'
 
 import {
   externalQueries,
@@ -205,7 +209,7 @@ async function serveMcp(
   const run = Effect.runPromiseExitWith(context)
   // 即使交集为空也要挂载 tools/list，否则 SDK 会将空目录当成不支持该方法。
   const server = new McpServer(
-    { name: 'keylo-console-admin', version: '0.1.0' },
+    { name: 'likanug-console-admin', version: '0.1.0' },
     { capabilities: { tools: { listChanged: false } } },
   )
   paginate(server, config, access.grant)

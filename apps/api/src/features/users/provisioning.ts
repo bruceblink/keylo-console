@@ -2,7 +2,7 @@ import { Effect } from 'effect'
 
 import { appError } from '#shared/errors'
 import { hashPasswordEffect } from '#shared/password'
-import { EmailSchema, UsernameSchema } from '@keylo-console/contract'
+import { EmailSchema, UsernameSchema } from '@likanug-console/contract'
 
 /** 在写事务前准备新账号与凭据所需的值，角色及部门仍由调用方校验。 */
 export const prepareUserProvisioning = Effect.fn('users.prepareProvisioning')(function* (input: {

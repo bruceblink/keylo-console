@@ -13,7 +13,7 @@ import { loadPrincipalFromDb } from '#shared/principal-loader'
 import { CurrentActor } from '#shared/request-context'
 import { createRowMapper } from '#shared/row-types'
 import { keywordFilter, resolveWindowPage, windowTotalCountSql } from '#shared/sql-filters'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   ApprovalDefinitionSchema,
   ApprovalDefinitionSummarySchema,
@@ -29,7 +29,7 @@ import {
   type ApprovalTableInputSchema,
   type ListApprovalInstancesSchema,
   type ListApprovalVersionsSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   approvalActiveDefinitions,
   approvalAssignments,
@@ -39,7 +39,7 @@ import {
   approvalNodes,
   approvalVersions,
   approvalVotes,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { ApprovalBusinessAdapters, ApprovalOrganization } from './ports.ts'
 

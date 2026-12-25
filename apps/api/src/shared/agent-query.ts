@@ -4,7 +4,7 @@ import { z } from 'zod'
 import type { AppError } from '#shared/errors'
 import type { CoreRouterServices } from '#shared/module-manifest'
 import type { CurrentActor } from '#shared/request-context'
-import { createOffsetPageSchema, MAX_PAGE, type Permission } from '@keylo-console/contract'
+import { createOffsetPageSchema, MAX_PAGE, type Permission } from '@likanug-console/contract'
 
 /** 两个入口和标准 CRUD 共用分页上限，不能由业务筛选项覆盖。 */
 const aiPaginationShape = {

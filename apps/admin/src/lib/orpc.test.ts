@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/react-query'
 import { expect, test } from 'vitest'
 
-import { buildOffsetPage, SITE_NAME_PARAM_KEY } from '@keylo-console/contract'
+import { buildOffsetPage, SITE_NAME_PARAM_KEY } from '@likanug-console/contract'
 
 import { dictQueryOptions, invalidateDictItems } from './dict-query'
 import { orpc, orpcPublic } from './orpc'

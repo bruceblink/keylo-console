@@ -36,7 +36,7 @@ export interface AuthzResourceSlice {
 
 /**
  * 动作级（功能权限点）校验使用的合成资源实体。
- * 策略侧以 `resource == KeyloConsole::Resource::"global"` 作为作用域锚点，
+ * 策略侧以 `resource == LikanugConsole::Resource::"global"` 作为作用域锚点，
  * 使“只校验功能权限点”成为显式语义；具体资源实例不由 RBAC 策略放行，
  * 行级可见性由 `assertDataScopeAccess()` 单点承担。
  */
@@ -225,12 +225,12 @@ function createPreparsedSlotCache<T>(
 }
 
 const preparsedSchemaCache = createPreparsedSlotCache<cedar.SchemaJson<string>>(
-  'keylo-console:schema',
+  'likanug-console:schema',
   (slotId, schema) => cedar.preparseSchema(slotId, schema),
 )
 
 const preparsedPolicySetCache = createPreparsedSlotCache<cedar.PolicySet>(
-  'keylo-console:pset',
+  'likanug-console:pset',
   (slotId, policies) => cedar.preparsePolicySet(slotId, policies),
 )
 
@@ -239,7 +239,7 @@ function buildSliceEntities(
   resource: AuthzResourceSlice,
 ): cedar.Entities {
   // 按不可变主键 role.id 去重并合并有效权限集合：
-  // `User.parents` 已完整保留 `principal in KeyloConsole::Role::"<id>"` 层级语义，
+  // `User.parents` 已完整保留 `principal in LikanugConsole::Role::"<id>"` 层级语义，
   // 不再重复序列化每个 Role 实体的 permissions 数组跨 JS↔WASM 边界，避免多角色多权限点下的线性反序列化放大。
   const uniqueRoleIds = new Set<string>()
   const effectivePermissions = new Set<string>()

@@ -1,6 +1,6 @@
 import { m } from '@/paraglide/messages.js'
 
-import { type PresignUploadOutput } from '@keylo-console/contract'
+import { type PresignUploadOutput } from '@likanug-console/contract'
 
 export async function uploadPresignedFile(
   file: File,

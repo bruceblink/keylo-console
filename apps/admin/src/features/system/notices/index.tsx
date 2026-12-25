@@ -45,7 +45,7 @@ import {
   type NoticeSummary,
   type NoticeStatus,
   type NoticeType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { NoticeDetailDrawer } from './notice-detail-drawer'
 import { NoticeFormDialog, type NoticeDraftEdit } from './notice-form-dialog'

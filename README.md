@@ -1,8 +1,8 @@
-# Keylo Console
+# Likanug Console
 
 [English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [AI 开发指南](docs/ai-workflow.md)
 
-**Keylo Console** 是以单一维护源构建的模块化、可裁剪、多产品 Web 管理平台。目标是允许统一管理多个独立产品实例，也允许任何已支持产品从同一代码基线独立构建和部署自己的管理端。Keylo 是首要适配候选，但不是其他产品的强制依赖。
+**Likanug Console** 是以单一维护源构建的模块化、可裁剪、多产品 Web 管理平台。目标是允许统一管理多个独立产品实例，也允许任何已支持产品从同一代码基线独立构建和部署自己的管理端。Keylo 是首要适配候选，但不是其他产品的强制依赖。
 
 本项目使用 [Verluma](https://github.com/zhe-qi/verluma) 的官方模板生成器，固定来源提交 [6637debbac8b41b511524a43cfc7e9abe1b9975b](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b)。保留上游 MIT 许可及[第三方声明](docs/third-party-notices.md)。当前为完整模板初始化基线；下列能力继承自模板，不表示 Keylo API 互操作、真实多租户、独立裁剪 profile 或生产部署已经验收。
 
@@ -10,7 +10,7 @@
 
 ## 应用架构
 
-KeyloConsole 提供 React 管理台和 Fastify 后端，可用于企业业务系统、C 端应用后端和开放 API。
+LikanugConsole 提供 React 管理台和 Fastify 后端，可用于企业业务系统、C 端应用后端和开放 API。
 
 React 19 · Fastify 5 · Effect 4 · PostgreSQL 18 · oRPC · Drizzle · Cedar · Hatchet
 
@@ -64,7 +64,7 @@ pnpm verify apps/api/src/features/users/repo.ts --explain --json
 
 ## 防止代码腐化的工程约束
 
-KeyloConsole 按业务领域组织代码，在领域内部区分纯业务逻辑、服务编排与数据访问。不同类型的约束由不同工具检查。
+LikanugConsole 按业务领域组织代码，在领域内部区分纯业务逻辑、服务编排与数据访问。不同类型的约束由不同工具检查。
 
 - **依赖方向**　除服务层的 SQL 限制外，`no-io-in-logic` 限制纯逻辑层引入 Effect、数据库 Schema 和 Node 内置模块。管理台的[导入规则](.oxlintrc.json)限制前端直接依赖后端运行时与数据库包。
 - **契约一致性**　Zod 定义接口输入与输出，oRPC 调用类型和 OpenAPI 文档共用这份定义。接口变更后，TypeScript 编译器可定位类型不兼容的调用方。
@@ -72,7 +72,7 @@ KeyloConsole 按业务领域组织代码，在领域内部区分纯业务逻辑�
 
 ## 设计理念与技术选型
 
-KeyloConsole 按**人机协同（AI Coding）时代**的工程成本结构设计，而非沿用纯手写时代的权衡标准：
+LikanugConsole 按**人机协同（AI Coding）时代**的工程成本结构设计，而非沿用纯手写时代的权衡标准：
 
 - **强类型与严格约束是对人和 AI 的双向优势**　后端选择 **Effect v4**（显式表达成功值、预期错误与依赖上下文 `Effect<A, E, R>`，内置结构化并发与中断控制），配合 FCIS 分层、自定义 Oxlint 架构规则、[Agent Skills](.agents/skills) 以及 `context` / `slice` / `verify` 工具链，把隐性规范与新版本 API 用法变成确定的静态与测试反馈。规矩清晰、约束前置，反而能显著降低 AI 和团队长期改动、排障、维护工具链以及按需开启多租户的成本。
 - **基于当前主流稳定基线选型**　**Node.js 26** 为当前 Active LTS 稳定版本；前端采用 shadcn 当前默认底层 **Base UI**（`@base-ui/react`）以及 React 生态公认成熟的 **TanStack 全家桶**（Router / Query / Form / Table），配合 React 19 + React Compiler 与 Tailwind CSS v4。
@@ -110,7 +110,7 @@ pnpm dev:all
 
 > **可选模块：打印（`printing`）**　完整开发模式自动准备固定版本的 Typst 和中文字体，也可运行 `pnpm build:printing` 预置。进入「系统管理 → 字典管理」，选择字典后点击「预览 PDF」，即可下载或打印完整清单。查看[打印样例](apps/api/src/features/printing/examples/README.md)。打印可以独立于导入导出使用。
 
-> **可选模块：导入导出（`exports` / `imports`）**　完整开发环境配置文件预算后，启动时自动复用本地产物或下载并校验预编译包。下载失败时自动尝试源码构建，此时需要 Go 1.27.5 和 Rust 1.92.0，运行 `rustup target add wasm32-unknown-unknown --toolchain 1.92.0`。也可手动运行 `pnpm build:transfers`。API 与 Worker 使用同一份 `KEYLO_CONSOLE_TRANSFER_BUDGET`，本地示例在 `.env.example`。未配置预算时不受理新文件任务。上线前须在目标硬件上核实[容量与恢复](docs/testing.md#本地导出-smoke已安装导出模块)。
+> **可选模块：导入导出（`exports` / `imports`）**　完整开发环境配置文件预算后，启动时自动复用本地产物或下载并校验预编译包。下载失败时自动尝试源码构建，此时需要 Go 1.27.5 和 Rust 1.92.0，运行 `rustup target add wasm32-unknown-unknown --toolchain 1.92.0`。也可手动运行 `pnpm build:transfers`。API 与 Worker 使用同一份 `LIKANUG_CONSOLE_TRANSFER_BUDGET`，本地示例在 `.env.example`。未配置预算时不受理新文件任务。上线前须在目标硬件上核实[容量与恢复](docs/testing.md#本地导出-smoke已安装导出模块)。
 
 <details>
 <summary>启动排障、数据库体检与存储配置</summary>
@@ -141,12 +141,12 @@ pnpm deployment plan ../erp-config
 
 日常开发用 `pnpm dev`。在交互终端中，它并行启动 API 和工作区 `apps/*` 下带 `dev` 脚本的客户端。管理台代理等待本次启动的 API 就绪后再转发请求。非交互环境默认只启动 API，要同时启动客户端用 `pnpm dev:all`。
 
-- 可用 `pnpm dev install` 提前安装当前平台的预编译终端。安装时校验 SHA-256 和协议。离线时设置 `KEYLO_CONSOLE_DEV_CONSOLE_OFFLINE=1`，将本机二进制及同名 `.sha256` 放入 `dist/dev-console/0.1.0/<平台>-<架构>/`。尚无发布包时，源码仓库可运行 `cargo build --manifest-path tools/dev-console/Cargo.toml --locked --release`。交互式 `pnpm dev` 缺少终端时会自动尝试安装，失败后显示普通日志。
+- 可用 `pnpm dev install` 提前安装当前平台的预编译终端。安装时校验 SHA-256 和协议。离线时设置 `LIKANUG_CONSOLE_DEV_CONSOLE_OFFLINE=1`，将本机二进制及同名 `.sha256` 放入 `dist/dev-console/0.1.0/<平台>-<架构>/`。尚无发布包时，源码仓库可运行 `cargo build --manifest-path tools/dev-console/Cargo.toml --locked --release`。交互式 `pnpm dev` 缺少终端时会自动尝试安装，失败后显示普通日志。
 - 按 `h` 仅看 HTTP，`e` 查看错误和告警。按 `/` 后输入普通文本或组合条件，如 `service:api method:post status:5xx duration:>500`、`path:/exports db:>10`。↑ ↓ 选中记录，Enter 打开详情，Tab 查看概览、请求、响应和调用链。`c` 复制查询命令，End 跟随最新，`?` 查看帮助。
 - ← → 选择服务，`r` 重启、`x` 停止、`s` 启动，`R` 重启全部。选中客户端按 `i` 转发键盘输入，Esc 返回。原生终端快捷键需要 macOS 或 Linux 和 Python 3.9+，其他环境转发标准输入。单个服务失败时保留会话。
 - `d` 转入后台，`pnpm dev attach` 重新连接。也可用 `pnpm dev up` 或 `pnpm dev up lite` 直接启动后台会话。每个工作区一个会话，`q`、Ctrl+C 或 `pnpm dev down` 关闭整个会话，包括其他已连接终端。
 - 用 `pnpm dev status --json` 查看服务，`pnpm dev restart admin` 单独重启管理台。`pnpm dev inspect <requestId>` 和 `pnpm dev trace <traceId>` 查询会话内允许展示的详情。正文只留在内存，最多保留 10 分钟，缓存满时提前淘汰。终端列表显示最近 500 条，历史摘要可用 `pnpm logs --trace <业务或 OTel ID>` 查询。
-- 单独启动某个应用用 `pnpm dev:api`、`pnpm dev:admin` 或 `pnpm dev <应用目录名>`。设置 `KEYLO_CONSOLE_DEV_PLAIN=1` 可切换为普通文本输出。
+- 单独启动某个应用用 `pnpm dev:api`、`pnpm dev:admin` 或 `pnpm dev <应用目录名>`。设置 `LIKANUG_CONSOLE_DEV_PLAIN=1` 可切换为普通文本输出。
 
 </details>
 
@@ -173,7 +173,7 @@ pnpm verluma patch rename-upstream-links --json
 旧工程如果没有这些子命令，可在工程根目录用 [v0.1.0 发布版](https://github.com/zhe-qi/verluma/releases/tag/v0.1.0)的工具。以下命令把上游克隆到临时目录，依赖仍装在你的项目里，供后续验证使用。
 
 ```bash
-upstream="$(mktemp -d)/keylo-console"
+upstream="$(mktemp -d)/verluma"
 git clone --branch v0.1.0 --single-branch https://github.com/zhe-qi/verluma.git "$upstream"
 pnpm install --frozen-lockfile
 node "$upstream/scripts/dev/verluma.ts" updates --upstream "$upstream" --json
@@ -185,7 +185,7 @@ node "$upstream/scripts/dev/verluma.ts" updates --upstream "$upstream" --json
 
 ### 比对单个文件的上游修复
 
-假设模板克隆就在相邻的 `../keylo-console`，可以在派生工程根目录这样比较一个文件。若只想本次指定模板目录，用 `--upstream <目录>`。
+假设模板克隆就在相邻的 `../verluma`，可以在派生工程根目录这样比较一个文件。若只想本次指定模板目录，用 `--upstream <目录>`。
 
 ```bash
 export VERLUMA_UPSTREAM=../verluma
@@ -212,4 +212,4 @@ pnpm verluma diff apps/api/src/shared/scope-sql.ts --to origin/main
 
 ## 开源协议
 
-KeyloConsole 自有代码采用 [MIT License](./LICENSE)。随附材料及素材来源见[第三方材料与许可](./docs/third-party-notices.md)。
+LikanugConsole 自有代码采用 [MIT License](./LICENSE)。随附材料及素材来源见[第三方材料与许可](./docs/third-party-notices.md)。

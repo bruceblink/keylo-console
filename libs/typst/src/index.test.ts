@@ -33,7 +33,7 @@ beforeEach(async () => {
   const temp = await mkdtempDisposable(join(tmpdir(), 'test-typst-'))
   vi.stubEnv('TMPDIR', temp.path)
   vi.stubEnv('TEMP', temp.path)
-  root = join(temp.path, 'keylo-console-typst-' + (process.getuid?.() ?? 'user'))
+  root = join(temp.path, 'likanug-console-typst-' + (process.getuid?.() ?? 'user'))
   return () => temp.remove()
 })
 
@@ -42,7 +42,7 @@ afterEach(() => {
 })
 
 it('中文与 SVG 一起编译，业务值只作 JSON 读取，子进程不继承环境与原文', async () => {
-  vi.stubEnv('KEYLO_CONSOLE_TEST_CREDENTIAL', '不得传入子进程')
+  vi.stubEnv('LIKANUG_CONSOLE_TEST_CREDENTIAL', '不得传入子进程')
   const { compile } = createTypstCompiler()
   const pdf = await compile({
     ...input,

@@ -5,7 +5,7 @@ import { MAX_SCENARIOS, readSavedScenarios, type SavedScenario } from './workflo
 type StorageStatus = 'ready' | 'readFailed' | 'writeFailed'
 
 export function useWorkflowScenarios(userId: string, enabled: boolean) {
-  const key = `keylo-console:approval-flow:scenarios:${userId}`
+  const key = `likanug-console:approval-flow:scenarios:${userId}`
   const [saved, setSaved] = useState<SavedScenario[] | undefined>(() => {
     if (!enabled) {
       return []

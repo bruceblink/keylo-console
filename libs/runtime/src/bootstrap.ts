@@ -48,7 +48,7 @@ export interface ShutdownControllerOptions {
 export class ShutdownController extends Context.Service<
   ShutdownController,
   ShutdownControllerShape
->()('@keylo-console/runtime/ShutdownController') {
+>()('@likanug-console/runtime/ShutdownController') {
   static layer(options?: ShutdownControllerOptions) {
     return Layer.effect(
       ShutdownController,

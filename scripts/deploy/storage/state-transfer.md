@@ -6,7 +6,7 @@
 
 1. 升级到支持两个后端的同一应用版本。保持原后端，先由迁移所有者执行新增迁移。验证数据库、配置和状态恢复演练，记录源端与目标端的实例、库名和应用版本。
 2. 安排维护窗口，通知用户。关闭入口和新任务投递，等待在途请求、AI 流、模型用量结算与补偿、任务和租约结束。停止所有 API、Worker 和定时任务写入方，禁止旧进程自动重启。对整个站点做一致备份，隔离保存并核查。只为迁移启动两端数据库。
-3. 使用同一业务库的 PostgreSQL 18 主库和 KeyloConsole 专用的单主 Redis 7+ 或 Valkey 8.1 逻辑库，禁止指向只读副本、Redis Cluster 或共享键空间。时钟须同步，工具要求两端时差加本轮通信耗时不超过 500 毫秒。为计数和脚本预留足够内存，使用 `noeviction`。
+3. 使用同一业务库的 PostgreSQL 18 主库和 LikanugConsole 专用的单主 Redis 7+ 或 Valkey 8.1 逻辑库，禁止指向只读副本、Redis Cluster 或共享键空间。时钟须同步，工具要求两端时差加本轮通信耗时不超过 500 毫秒。为计数和脚本预留足够内存，使用 `noeviction`。
 4. **目标必须为空**。Redis 目标必须是新的独立库。PostgreSQL 目标要求 `state_entries`、`state_events`、`state_leases`、`state_usage` 四张表均无任何行，包括已过期行。若已有旧状态，请在隔离环境从当前一致备份恢复业务库，保留这四张表的结构和授权，排除它们的数据。核验业务数据与权限，再以该新库为目标。禁止为通过预检清空已有实例。
 5. 由凭据管理工具注入专用环境变量 `STATE_TRANSFER_POSTGRES_URL` 和 `STATE_TRANSFER_REDIS_URL`。使用应用账号或专用维护账号，Redis 地址显式指定逻辑库号，形式如 `rediss://账号:密码@域名:6379/1`，不接受查询串。PostgreSQL 账号需要读表和取得表锁的权限，写入方还需对 `state_entries` 有插入权限。Redis 需要建连、`SELECT`、`ROLE`、`TIME`、`DBSIZE`，源端还需 `SCAN`、`EXISTS`、`GET`、`PEXPIRETIME`、`ZCOUNT`、`HVALS`，目标端需要 `EVAL`、`GET`、`PEXPIRETIME`、`SET`、`DEL`。不要将凭据放进命令参数、提交记录或调试日志。
 

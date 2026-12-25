@@ -18,7 +18,7 @@ import { createModuleRegistry, ModuleRegistry } from '#shared/module-manifest'
 import { CurrentActor } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, storageLayerStub } from '#testing/stubs/index'
-import { auditLogs, loginLogs, params } from '@keylo-console/db/schema'
+import { auditLogs, loginLogs, params } from '@likanug-console/db/schema'
 
 import { createParam } from '../params/service.ts'
 import { cleanupExpiredLogs, getAuditLogById, listAuditLogs } from './service.ts'

@@ -1,7 +1,7 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 
-import { RESOURCE_UPLOAD_STATUSES } from '@keylo-console/contract'
+import { RESOURCE_UPLOAD_STATUSES } from '@likanug-console/contract'
 
 import {
   evaluateResourceAccess,

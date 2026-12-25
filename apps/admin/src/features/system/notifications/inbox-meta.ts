@@ -1,6 +1,6 @@
 import { m } from '@/paraglide/messages.js'
 
-import { type NoticeType, type NotificationCategory } from '@keylo-console/contract'
+import { type NoticeType, type NotificationCategory } from '@likanug-console/contract'
 
 /** 消息中心徽章可用的语义化样式变体，直接透传给 `Badge` 的 `variant`。 */
 type InboxBadgeVariant = 'default' | 'secondary' | 'destructive' | 'outline'

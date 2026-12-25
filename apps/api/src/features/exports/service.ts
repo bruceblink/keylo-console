@@ -29,7 +29,7 @@ import { digest } from '#shared/proposal-digest'
 import { CurrentActor } from '#shared/request-context'
 import { resolveDataScope } from '#shared/scope-plan'
 import { SseHubService } from '#shared/sse-hub'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   buildOffsetPage,
   buildCursorPage,
@@ -41,9 +41,9 @@ import {
   type ExportJobType,
   type ExportDownloadOutput,
   type ListExportJobsInput,
-} from '@keylo-console/contract'
-import { ERROR_CATALOG } from '@keylo-console/contract/errors'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import { ERROR_CATALOG } from '@likanug-console/contract/errors'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import { scopeStrategy } from '../../composition/scope-strategy.gen.ts'
 import { compensateUnregisteredObject } from '../resources/service.ts'

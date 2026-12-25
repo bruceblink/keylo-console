@@ -35,7 +35,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
-import { AiPageReadRequestSchema } from '@keylo-console/contract'
+import { AiPageReadRequestSchema } from '@likanug-console/contract'
 
 import {
   canDecideApproval,
@@ -261,7 +261,7 @@ function useAssistantRuntime({
           }
         }
       } else if (part.type === 'data-proposal' && 'transient' in part && part.transient === true) {
-        window.dispatchEvent(new CustomEvent('keylo-console:proposal', { detail: part.data }))
+        window.dispatchEvent(new CustomEvent('likanug-console:proposal', { detail: part.data }))
       } else if (part.type === 'data-form-run') {
         if (lastRequest.current && 'transient' in part && part.transient === true) {
           formRun.current?.receive(part.data)

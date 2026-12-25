@@ -747,7 +747,7 @@ describe('infra/redis.layer（空值防穿透、鉴权版本号失效与 redlock
       await waitUntil(() => fakeServer.getSubscribeCount() >= 1)
 
       fakeServer.publishToSubscribers(
-        'keylo-console:sse:broadcast',
+        'likanug-console:sse:broadcast',
         JSON.stringify({
           originId: 'remote-worker-1',
           kind: 'publish',
@@ -767,7 +767,7 @@ describe('infra/redis.layer（空值防穿透、鉴权版本号失效与 redlock
       await waitUntil(() => fakeServer.getSubscribeCount() > countBeforeDrop)
 
       fakeServer.publishToSubscribers(
-        'keylo-console:sse:broadcast',
+        'likanug-console:sse:broadcast',
         JSON.stringify({
           originId: 'remote-worker-2',
           kind: 'publish',
@@ -789,7 +789,7 @@ describe('infra/redis.layer（空值防穿透、鉴权版本号失效与 redlock
       assert.isAtLeast(fakeServer.getUnsubscribeCount(), 1)
     } finally {
       if (layerBuilt) {
-        // oxlint-disable-next-line keylo-console/no-empty-catch -- Scope 清理失败时仍需关闭测试用 Redis 服务器。
+        // oxlint-disable-next-line likanug-console/no-empty-catch -- Scope 清理失败时仍需关闭测试用 Redis 服务器。
         await Effect.runPromise(Scope.close(appScope, Exit.void)).catch(() => undefined)
       }
       await fakeServer.close()
@@ -958,7 +958,7 @@ describe('infra/redis.layer（空值防穿透、鉴权版本号失效与 redlock
       assert.strictEqual(err.status, 500)
     } finally {
       if (built) {
-        // oxlint-disable-next-line keylo-console/no-empty-catch -- Scope 清理失败时仍需关闭测试用 Redis 服务器。
+        // oxlint-disable-next-line likanug-console/no-empty-catch -- Scope 清理失败时仍需关闭测试用 Redis 服务器。
         await Effect.runPromise(Scope.close(appScope, Exit.void)).catch(() => undefined)
       }
       await fakeServer.close()

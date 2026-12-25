@@ -181,15 +181,15 @@ export function embeddedAssets(
 }
 
 export function devAssets() {
-  const cache = process.env.KEYLO_CONSOLE_HATCHET_CACHE
+  const cache = process.env.LIKANUG_CONSOLE_HATCHET_CACHE
   if (cache && !isAbsolute(cache)) {
-    throw new Error('KEYLO_CONSOLE_HATCHET_CACHE 必须是绝对路径')
+    throw new Error('LIKANUG_CONSOLE_HATCHET_CACHE 必须是绝对路径')
   }
   return embeddedAssets(cache || resolveWorkspacePath('.cache/hatchet-assets'))
 }
 
 if (import.meta.main) {
   const assets = devAssets()
-  await assets.prepare(process.env.KEYLO_CONSOLE_HATCHET_OFFLINE === '1')
+  await assets.prepare(process.env.LIKANUG_CONSOLE_HATCHET_OFFLINE === '1')
   process.stdout.write(`已验证 Hatchet Embedded 和 PostgreSQL 运行文件 ${assets.home}\n`)
 }

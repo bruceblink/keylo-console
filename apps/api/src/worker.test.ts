@@ -2,7 +2,7 @@ import { assert, describe, it } from '@effect/vitest'
 import { Context, Deferred, Effect, Exit, Layer, ManagedRuntime } from 'effect'
 
 import { createHatchetStub } from '#testing/stubs/index'
-import { HealthRegistry, WideEventSink, type ShutdownSignal } from '@keylo-console/runtime'
+import { HealthRegistry, WideEventSink, type ShutdownSignal } from '@likanug-console/runtime'
 
 import { parseEnv } from './infra/env.ts'
 import { HATCHET_WORKER_HEALTH_PROBE_NAME, HatchetService } from './infra/hatchet.layer.ts'
@@ -17,14 +17,14 @@ const testEnv = parseEnv({
   APP_TRUST_PROXY: 'loopback',
   APP_PUBLIC_URL: 'http://localhost:3000',
   ADMIN_ORIGIN: 'http://localhost:5173',
-  DATABASE_URL: 'postgres://keylo_console_app:dev@localhost:5432/keylo-console',
-  DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/keylo-console',
+  DATABASE_URL: 'postgres://likanug_console_app:dev@localhost:5432/likanug-console',
+  DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/likanug-console',
   REDIS_URL: 'redis://localhost:6379/0',
   BETTER_AUTH_SECRET: 'test-only-secret-at-least-32-characters-long',
   BETTER_AUTH_URL: 'http://localhost:3000',
   S3_ENDPOINT: 'http://localhost:9000',
   S3_REGION: 'us-east-1',
-  S3_BUCKET: 'keylo-console-private',
+  S3_BUCKET: 'likanug-console-private',
   S3_ACCESS_KEY_ID: 'minioadmin',
   S3_SECRET_ACCESS_KEY: 'minioadmin',
   S3_FORCE_PATH_STYLE: 'true',
@@ -32,7 +32,7 @@ const testEnv = parseEnv({
   HATCHET_PROVIDER: 'stub',
   HATCHET_CLIENT_TOKEN: '',
   OTEL_EXPORTER_OTLP_ENDPOINT: 'http://localhost:4318',
-  OTEL_SERVICE_NAME: 'keylo-console-api',
+  OTEL_SERVICE_NAME: 'likanug-console-api',
   LOG_LEVEL: 'info',
 })
 

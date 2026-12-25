@@ -8,7 +8,7 @@ import {
   DashboardOverviewOutputSchema,
   type DashboardClientChannelKey,
   type DashboardRange,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   buildClientDistribution,

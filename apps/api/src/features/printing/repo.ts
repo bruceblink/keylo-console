@@ -2,8 +2,8 @@ import { and, asc, eq, isNull } from 'drizzle-orm'
 import { Effect } from 'effect'
 
 import { DbService } from '#infra/db.layer'
-import { DICT_ITEMS_PDF_LIMIT } from '@keylo-console/contract'
-import { dictItems, dictTypes } from '@keylo-console/db/schema'
+import { DICT_ITEMS_PDF_LIMIT } from '@likanug-console/contract'
+import { dictItems, dictTypes } from '@likanug-console/db/schema'
 
 // 字典是全局配置，沿用管理端可见性。软删过滤放在连接条件，保留空字典。
 export const readDictItemsPdfRepo = Effect.fnUntraced(function* (dictTypeId: string) {

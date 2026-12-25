@@ -8,8 +8,8 @@ import { currentInstant } from '#shared/current-instant'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { redisLayerStub } from '#testing/stubs/index'
-import { instantToDate } from '@keylo-console/db/columns'
-import { noticeReads, notices, users } from '@keylo-console/db/schema'
+import { instantToDate } from '@likanug-console/db/columns'
+import { noticeReads, notices, users } from '@likanug-console/db/schema'
 
 import {
   getMyVisibleNotice,

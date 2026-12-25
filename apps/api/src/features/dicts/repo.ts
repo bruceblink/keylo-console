@@ -21,8 +21,8 @@ import {
   type MoveDictItemInput,
   type UpdateDictItemInput,
   type UpdateDictTypeInput,
-} from '@keylo-console/contract'
-import { dictItems, dictTypes } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { dictItems, dictTypes } from '@likanug-console/db/schema'
 
 const DICT_TYPE_SORT_COLUMNS = {
   code: dictTypes.code,

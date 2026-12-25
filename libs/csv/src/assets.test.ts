@@ -50,7 +50,7 @@ test('生产工作目录与源码无关，只复制两个产物即可启动线�
         JSON.stringify(config) +
         ');await pool.close()',
     ],
-    { cwd: dir.path, env: { NODE_ENV: 'production', KEYLO_CONSOLE_CSV_ASSET_DIR: dir.path } },
+    { cwd: dir.path, env: { NODE_ENV: 'production', LIKANUG_CONSOLE_CSV_ASSET_DIR: dir.path } },
   )
   expect(stdout + stderr).toBe('')
 })

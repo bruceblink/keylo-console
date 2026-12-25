@@ -1,5 +1,5 @@
-import { ImportJobSchema } from '@keylo-console/contract'
-import { describeTable, extractSchemaComments } from '@keylo-console/db-comments'
+import { ImportJobSchema } from '@likanug-console/contract'
+import { describeTable, extractSchemaComments } from '@likanug-console/db-comments'
 
 import { baseColumnComments } from '../columns.ts'
 import { importJobs, importRecords, importAttempts } from './imports.ts'

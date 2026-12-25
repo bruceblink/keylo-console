@@ -95,7 +95,7 @@ export const moduleNamespaceConventions = [
 ] as const
 
 const aiNavigationOutput = 'apps/admin/src/features/ai/navigation.gen.ts'
-const header = '// 此文件由 @keylo-console/registry-plugin 自动生成，请勿手动修改。'
+const header = '// 此文件由 @likanug-console/registry-plugin 自动生成，请勿手动修改。'
 const codegenOptions = { singleQuotes: true }
 const segmentPattern = /^[a-z][a-z0-9-]*$/
 const identifierPattern = /^[$_\p{ID_Start}][$\u200c\u200d\p{ID_Continue}]*$/u
@@ -211,7 +211,7 @@ function serializeByWorkspace<T>(rootDir: string, task: () => Promise<T>): Promi
   const previous = workspaceLocks.get(key) ?? Promise.resolve()
   const run = previous.then(task)
   const tracked = run
-    // oxlint-disable-next-line keylo-console/no-empty-catch -- 队列尾指针仅用于串行等待，真实异常由调用方持有的 run 抛出
+    // oxlint-disable-next-line likanug-console/no-empty-catch -- 队列尾指针仅用于串行等待，真实异常由调用方持有的 run 抛出
     .catch(() => undefined)
     .finally(() => {
       if (workspaceLocks.get(key) === tracked) {
@@ -310,15 +310,15 @@ async function readBusinessSkills(rootDir: string, path: string, violations: str
       const file = `${folder}/SKILL.md`
       const source = normalizeEol(await readFile(join(rootDir, file), 'utf8'))
       const [start, name, summary, metadata, state, tools, ...lines] = source.split('\n')
-      const external = lines[0] === '  keylo-console-external: true'
+      const external = lines[0] === '  likanug-console-external: true'
       if (external) {
         lines.shift()
       }
       const end = lines.shift()
       const description = summary?.match(/^description: (.+)$/)?.[1]?.trim()
-      const status = state?.match(/^  keylo-console-status: (enabled|disabled)$/)?.[1]
+      const status = state?.match(/^  likanug-console-status: (enabled|disabled)$/)?.[1]
       const requiredTools = tools
-        ?.match(/^  keylo-console-requires: ([a-zA-Z][\w-]*(?: [a-zA-Z][\w-]*)*)$/)?.[1]
+        ?.match(/^  likanug-console-requires: ([a-zA-Z][\w-]*(?: [a-zA-Z][\w-]*)*)$/)?.[1]
         ?.split(' ')
       const body = lines.join('\n').trim()
       if (
@@ -334,7 +334,7 @@ async function readBusinessSkills(rootDir: string, path: string, violations: str
         body.length > 4096
       ) {
         violations.push(
-          `${file}：依次声明与目录同名的 name、单行 description 和 metadata 下的 keylo-console-status、keylo-console-requires，可选 keylo-console-external: true，正文限 1 至 4096 字符。`,
+          `${file}：依次声明与目录同名的 name、单行 description 和 metadata 下的 likanug-console-status、likanug-console-requires，可选 likanug-console-external: true，正文限 1 至 4096 字符。`,
         )
         return
       }
@@ -611,7 +611,7 @@ function generateRouters(scopes: readonly string[], domains: readonly Slice[]): 
     [
       ...imports,
       renderImport('#shared/router-context', ['type AppRouterContext']),
-      renderImport('@keylo-console/contract', [
+      renderImport('@likanug-console/contract', [
         ...scopes.map((scope) => `${scope}Contract`),
         'type ContractScope',
       ]),
@@ -1120,7 +1120,7 @@ function parseCrudPage(
       contract.expression.name.text !== domain ||
       !ts.isIdentifier(contract.expression.expression) ||
       contract.expression.expression.text !== 'adminContract' ||
-      !importsValue(file, '@keylo-console/contract', 'adminContract')
+      !importsValue(file, '@likanug-console/contract', 'adminContract')
     ) {
       return fail(`${kind} 须引用本切片 adminContract.${domain} 的契约`)
     }
@@ -1472,7 +1472,7 @@ async function isDirectory(path: string): Promise<boolean> {
 }
 
 const guardExemptMarker = '{{GUARD_EXEMPT_CLAUSE}}'
-const guardExemptHeader = '-- 此文件由 @keylo-console/registry-plugin 自动生成，请勿手动修改。'
+const guardExemptHeader = '-- 此文件由 @likanug-console/registry-plugin 自动生成，请勿手动修改。'
 
 async function listDeliveryFiles(rootDir: string): Promise<readonly string[]> {
   const files: string[] = []

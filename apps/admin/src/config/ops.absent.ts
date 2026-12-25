@@ -1,6 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query'
 
-import type { DashboardOpsStatsOutput, DashboardRange } from '@keylo-console/contract'
+import type { DashboardOpsStatsOutput, DashboardRange } from '@likanug-console/contract'
 
 export function useOpsStats(
   _range: DashboardRange,

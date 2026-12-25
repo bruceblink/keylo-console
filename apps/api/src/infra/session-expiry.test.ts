@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { instantToDate } from '@keylo-console/db/columns'
+import { instantToDate } from '@likanug-console/db/columns'
 
 import { parseSessionExpiry } from './session-expiry.ts'
 

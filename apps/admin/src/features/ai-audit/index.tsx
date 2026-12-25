@@ -48,7 +48,7 @@ import {
   type ListAiAuditConversationsOutputSchema,
   type ListAiAuditConversationsInput,
   type ListAiAuditToolExecutionsInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { AuditExecutionCard, AuditLogLinks, type AuditExecution } from './audit-execution'
 import { ConversationReplay } from './conversation-replay'

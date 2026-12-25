@@ -4,8 +4,8 @@ import { type AnyRouter } from '@orpc/server'
 import { type Context } from 'effect'
 import { type FastifyInstance } from 'fastify'
 
-import { MCP_CONTRACT_SCOPES, type ContractScope } from '@keylo-console/contract'
-import { type EffectRuntimeLike } from '@keylo-console/runtime'
+import { MCP_CONTRACT_SCOPES, type ContractScope } from '@likanug-console/contract'
+import { type EffectRuntimeLike } from '@likanug-console/runtime'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { createPublicContextFromBase, toWebHeaders, type HttpContextDeps } from '../context.ts'

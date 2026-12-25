@@ -31,7 +31,7 @@ pnpm verify --changed
 
 ### 修改数据库
 
-CI 运行 `pnpm --filter @keylo-console/db db:check-migrations`，用 Drizzle Kit 的 `generate` 只读预演比对 Schema 与迁移快照，只有 `no_changes` 通过。它不连接目标库，也不能判断手写 SQL 是否已在生产执行。若有差异，运行 `pnpm --filter @keylo-console/db db:generate` 并审查 SQL 和快照，再用 `pnpm --filter @keylo-console/db db:check-ddl` 检查 DDL。
+CI 运行 `pnpm --filter @likanug-console/db db:check-migrations`，用 Drizzle Kit 的 `generate` 只读预演比对 Schema 与迁移快照，只有 `no_changes` 通过。它不连接目标库，也不能判断手写 SQL 是否已在生产执行。若有差异，运行 `pnpm --filter @likanug-console/db db:generate` 并审查 SQL 和快照，再用 `pnpm --filter @likanug-console/db db:check-ddl` 检查 DDL。
 
 运行 `pnpm test libs/db/src`。每个派生工程都保留 [db.test.ts](../libs/db/src/db.test.ts)，用 PGlite 执行本项目的真实迁移文件，验证表和字段注释、时间精度、重复写入种子数据的结果，以及非特权账号下的租户隔离。涉及多连接或行锁时，还要[使用真实 PostgreSQL](#可选的真实服务)。
 
@@ -41,34 +41,34 @@ CI 运行 `pnpm --filter @keylo-console/db db:check-migrations`，用 Drizzle Ki
 
 看到 `skipped` 时，先运行 `pnpm verify <文件路径> --json`，看 `unitResults.skippedFiles` 和 `environmentHints`。提示列出测试源码引用的环境变量，跳过的实际原因以测试日志为准。若文件本身不在派生工程里，先用 `pnpm context` 确认对应模块是否安装。
 
-**只使用隔离的临时服务。** 部分用例会写入并提交数据。为每个 PostgreSQL 测试库分别运行一次迁移，然后把相应测试变量指向这个库。下面以通用并发用例为例，假设 `KEYLO_CONSOLE_TEST_POSTGRES_URL` 已在当前终端中指向一个新建的专用测试库，且账号有迁移权限。
+**只使用隔离的临时服务。** 部分用例会写入并提交数据。为每个 PostgreSQL 测试库分别运行一次迁移，然后把相应测试变量指向这个库。下面以通用并发用例为例，假设 `LIKANUG_CONSOLE_TEST_POSTGRES_URL` 已在当前终端中指向一个新建的专用测试库，且账号有迁移权限。
 
 ```bash
-DATABASE_MIGRATE_URL="${KEYLO_CONSOLE_TEST_POSTGRES_URL:?请先指定独立测试库}" pnpm --filter @keylo-console/db db:migrate
+DATABASE_MIGRATE_URL="${LIKANUG_CONSOLE_TEST_POSTGRES_URL:?请先指定独立测试库}" pnpm --filter @likanug-console/db db:migrate
 ```
 
 测试变量可设置在进程环境或根目录的 `.env.test.local` 中。上面的命令读取终端变量。若使用单独的迁移账号，请把 `DATABASE_MIGRATE_URL` 设置为该账号连接同一测试库的地址。[变量前缀清单](../scripts/dev/test-env.ts)供 Vitest 加载环境、任务缓存和跳过提示共同使用。
 
 注意 Vitest 还会读取根目录已有的 `.env`。即使当前终端没有导出测试变量，`pnpm test`、`pnpm verify --changed` 和 `pnpm check:ci` 也可能运行真实服务测试。先核对所有测试地址的主机、端口、数据库和 Redis 逻辑库。若旧配置指向日常开发服务，在当前进程显式指定隔离地址。不要为通过测试给日常开发库迁移或清库。
 
-- **事务和缓存**用 `KEYLO_CONSOLE_TEST_POSTGRES_URL` 验证事务、行锁和并发。通用缓存与认证用例分别用 `KEYLO_CONSOLE_TEST_REDIS_URL` 和 `KEYLO_CONSOLE_AUTH_TEST_REDIS_URL` 连接 Valkey。
+- **事务和缓存**用 `LIKANUG_CONSOLE_TEST_POSTGRES_URL` 验证事务、行锁和并发。通用缓存与认证用例分别用 `LIKANUG_CONSOLE_TEST_REDIS_URL` 和 `LIKANUG_CONSOLE_AUTH_TEST_REDIS_URL` 连接 Valkey。
 
-- **AI 配额与流式请求**用 `KEYLO_CONSOLE_AI_TEST_REDIS_URL` 验证配额脚本。流式 HTTP 测试默认使用 PGlite，配置 `KEYLO_CONSOLE_AI_TEST_DATABASE_URL` 后会往指定的独立空库写入种子数据。其中的审批回滚故障注入要创建函数和触发器，请单独使用该测试库的所有者账号，保持应用账号无 DDL 权限。这组 HTTP 测试和负载测试还需要部门和导出模块。
-- **AI 负载对照**用 `KEYLO_CONSOLE_PILOT_LOAD=1` 启用。它使用本地模拟模型。请在同一台空闲机器上比较各场景的耗时和查询次数。
+- **AI 配额与流式请求**用 `LIKANUG_CONSOLE_AI_TEST_REDIS_URL` 验证配额脚本。流式 HTTP 测试默认使用 PGlite，配置 `LIKANUG_CONSOLE_AI_TEST_DATABASE_URL` 后会往指定的独立空库写入种子数据。其中的审批回滚故障注入要创建函数和触发器，请单独使用该测试库的所有者账号，保持应用账号无 DDL 权限。这组 HTTP 测试和负载测试还需要部门和导出模块。
+- **AI 负载对照**用 `LIKANUG_CONSOLE_PILOT_LOAD=1` 启用。它使用本地模拟模型。请在同一台空闲机器上比较各场景的耗时和查询次数。
 
-- **公告提案**使用已迁移的独立空库 `KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL`。运行 `pnpm test apps/api/src/features/external-notices/service.test.ts apps/api/src/features/proposals/notice.test.ts`，通过两条 PostgreSQL 连接检查撤销与确认顺序、并发重试和业务审计。保留已提交的测试记录。浏览器交接用 `pnpm --filter @keylo-console/admin test:e2e e2e/external-notice.spec.ts`，该用例模拟管理端接口。
+- **公告提案**使用已迁移的独立空库 `LIKANUG_CONSOLE_PROPOSAL_TEST_DATABASE_URL`。运行 `pnpm test apps/api/src/features/external-notices/service.test.ts apps/api/src/features/proposals/notice.test.ts`，通过两条 PostgreSQL 连接检查撤销与确认顺序、并发重试和业务审计。保留已提交的测试记录。浏览器交接用 `pnpm --filter @likanug-console/admin test:e2e e2e/external-notice.spec.ts`，该用例模拟管理端接口。
 
-- **导出提案**的跨请求事务测试使用 `KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL`。它还需要 AI 模块，运行结束后会保留已提交的记录。
+- **导出提案**的跨请求事务测试使用 `LIKANUG_CONSOLE_PROPOSAL_TEST_DATABASE_URL`。它还需要 AI 模块，运行结束后会保留已提交的记录。
 
-- **审批执行器**同时需要 `KEYLO_CONSOLE_TEST_APPROVAL_DATABASE_URL` 和 `KEYLO_CONSOLE_TEST_APPROVAL_HATCHET_TOKEN`。准备独立测试库，并确认本机能连接令牌指向的 Hatchet 实例。
+- **审批执行器**同时需要 `LIKANUG_CONSOLE_TEST_APPROVAL_DATABASE_URL` 和 `LIKANUG_CONSOLE_TEST_APPROVAL_HATCHET_TOKEN`。准备独立测试库，并确认本机能连接令牌指向的 Hatchet 实例。
 
 ## 生产组合与恢复演练
 
 在可销毁的隔离环境运行下列命令。状态、对象和部署脚本会建立临时 Docker 项目，真实业务验收会执行迁移、创建用户、签发会话和写入文件。请预留磁盘和 inode，切勿指向开发库或线上端点。
 
-- 双后端行为测试需要 `KEYLO_CONSOLE_TEST_POSTGRES_URL`、`KEYLO_CONSOLE_TEST_REDIS_URL` 和 `KEYLO_CONSOLE_AI_TEST_REDIS_URL`。按上文迁移后，执行 `pnpm test apps/api/src/infra/state.integration.test.ts apps/api/src/infra/captcha.layer.test.ts apps/api/src/infra/ai-quota.test.ts`。两个实例分别建连接，检查一次核销、限流、广播和租约。
-- 会话始终使用 PostgreSQL 主库。保留上述通用测试变量，另将 `KEYLO_CONSOLE_AUTH_TEST_POSTGRES_URL` 指向单独迁移的认证测试库，`KEYLO_CONSOLE_AUTH_TEST_REDIS_URL` 指向独立的 Valkey 逻辑库。执行 `pnpm test apps/api/src/infra/session-store.test.ts apps/api/src/infra/auth-rate-limit.test.ts apps/api/src/http/plugins/auth.plugin.test.ts`，验证会话撤销、设备绑定、TOTP 轮换、跨实例限流，以及两种共享状态下登录和续期与撤销的竞争。
-- [会话和 SSE 压测](../apps/api/src/http/plugins/session-load.test.ts)仅手动执行。在 `127.0.0.1` 准备启用 `pg_stat_statements`、已迁移且未运行种子的独立空库 `vl_session_bench`，用 `KEYLO_CONSOLE_TEST_POSTGRES_URL` 指定该库。执行 `KEYLO_CONSOLE_SESSION_BENCH=postgres pnpm test apps/api/src/http/plugins/session-load.test.ts`。改测 `redis` 时还需用 `KEYLO_CONSOLE_AUTH_TEST_REDIS_URL` 指定本机独立的非零空逻辑库。用例创建 400 个合成账号，验证 500 和 2,000 条本地长连接的首轮复核。目标不满足条件时跳过，须核对实际执行结果。
+- 双后端行为测试需要 `LIKANUG_CONSOLE_TEST_POSTGRES_URL`、`LIKANUG_CONSOLE_TEST_REDIS_URL` 和 `LIKANUG_CONSOLE_AI_TEST_REDIS_URL`。按上文迁移后，执行 `pnpm test apps/api/src/infra/state.integration.test.ts apps/api/src/infra/captcha.layer.test.ts apps/api/src/infra/ai-quota.test.ts`。两个实例分别建连接，检查一次核销、限流、广播和租约。
+- 会话始终使用 PostgreSQL 主库。保留上述通用测试变量，另将 `LIKANUG_CONSOLE_AUTH_TEST_POSTGRES_URL` 指向单独迁移的认证测试库，`LIKANUG_CONSOLE_AUTH_TEST_REDIS_URL` 指向独立的 Valkey 逻辑库。执行 `pnpm test apps/api/src/infra/session-store.test.ts apps/api/src/infra/auth-rate-limit.test.ts apps/api/src/http/plugins/auth.plugin.test.ts`，验证会话撤销、设备绑定、TOTP 轮换、跨实例限流，以及两种共享状态下登录和续期与撤销的竞争。
+- [会话和 SSE 压测](../apps/api/src/http/plugins/session-load.test.ts)仅手动执行。在 `127.0.0.1` 准备启用 `pg_stat_statements`、已迁移且未运行种子的独立空库 `vl_session_bench`，用 `LIKANUG_CONSOLE_TEST_POSTGRES_URL` 指定该库。执行 `LIKANUG_CONSOLE_SESSION_BENCH=postgres pnpm test apps/api/src/http/plugins/session-load.test.ts`。改测 `redis` 时还需用 `LIKANUG_CONSOLE_AUTH_TEST_REDIS_URL` 指定本机独立的非零空逻辑库。用例创建 400 个合成账号，验证 500 和 2,000 条本地长连接的首轮复核。目标不满足条件时跳过，须核对实际执行结果。
 - 执行 `pnpm state:check --seconds 60 --concurrency 16 --users 200` 注入数据库停机并核对恢复。用 `pnpm state:transfer:check` 验证冻结后的双向切换。运维工具的授权边界见[部署手册](../scripts/deploy/README.md)。
 - [对象存储验证](../scripts/deploy/storage/README.md)涵盖断线、进程中止、低容量、版本、备份恢复、摘要和引用迁移。执行 `pnpm storage:check --full --migration --browser` 和 `pnpm storage:check --disk-only`。
 - 按[开发引擎说明](../scripts/deploy/workflow/README.md)预取对应平台的 Embedded 资源。生产组合需先按部署手册构建镜像，传入 `--api-image`、`--admin-image`，或使用验收默认的 `:ci` 标签。完整模块项目运行下列四组命令。先加 `--plan` 可只校验配置。
@@ -80,23 +80,23 @@ node scripts/deploy/verify.mjs --state postgres --storage external --split --bro
 node scripts/deploy/verify.mjs --state postgres --storage versitygw --browser --offline --recovery
 ```
 
-长稳试验请先在目标 Linux 确认空间预算，另开独立测试窗口。在上面任一条命令前添加 `KEYLO_CONSOLE_DEPLOYMENT_SOAK_MINUTES=1440` 或 `4320`，会在同一隔离部署中每分钟最多运行一轮浏览器业务，逐轮记录整条链路的 P50/P95/P99 和最大耗时，出现首个错误即失败退出。每轮使用两个浏览器上下文，会创建测试账号、附件、审批与任务。将状态测试的 `--seconds` 设为 86400 或 259200，存储测试可用 `--hours 24` 或 `--hours 72`，按需要配合 `--prefill 1000000`。单项并发和回环网络的结果无法代替整机业务混合负载。还需在实际网络按业务比例播放登录、审批、文件与定时任务，观察时延分位数、错误率、资源余量、积压、恢复耗时、越权和重复结算。单独记录预期故障和人工复核。
+长稳试验请先在目标 Linux 确认空间预算，另开独立测试窗口。在上面任一条命令前添加 `LIKANUG_CONSOLE_DEPLOYMENT_SOAK_MINUTES=1440` 或 `4320`，会在同一隔离部署中每分钟最多运行一轮浏览器业务，逐轮记录整条链路的 P50/P95/P99 和最大耗时，出现首个错误即失败退出。每轮使用两个浏览器上下文，会创建测试账号、附件、审批与任务。将状态测试的 `--seconds` 设为 86400 或 259200，存储测试可用 `--hours 24` 或 `--hours 72`，按需要配合 `--prefill 1000000`。单项并发和回环网络的结果无法代替整机业务混合负载。还需在实际网络按业务比例播放登录、审批、文件与定时任务，观察时延分位数、错误率、资源余量、积压、恢复耗时、越权和重复结算。单独记录预期故障和人工复核。
 
 ## Browser Mode 视觉回归
 
 首次运行或升级 Playwright 后，先安装匹配的 Chromium。第二条命令在浏览器中测试组件，无需另起开发服务。第三条从登录开始，测试整个页面流程。
 
 ```bash
-pnpm --filter @keylo-console/admin test:browser:install
-pnpm --filter @keylo-console/admin test:browser
-PLAYWRIGHT_CHANNEL=chromium pnpm --filter @keylo-console/admin test:e2e
+pnpm --filter @likanug-console/admin test:browser:install
+pnpm --filter @likanug-console/admin test:browser
+PLAYWRIGHT_CHANNEL=chromium pnpm --filter @likanug-console/admin test:e2e
 ```
 
 **登录准备失败时先检查 `E2E_BASE_URL`。** 默认情况下，Playwright 在 `http://localhost:4173` 启动管理台，本地已有服务时可复用。`installMockApi` 会模拟后端响应，权限、持久化和异步执行还要靠服务测试验证。设置 `E2E_BASE_URL` 后，Playwright 直接访问指定地址，跳过自动启动和这组模拟响应，部分依赖模拟数据的用例也会跳过。仅想复用本地开发服务器时，保留默认设置。
 
-安装脚本用 `--no-shell` 下载完整浏览器，因此端到端命令指定 `PLAYWRIGHT_CHANNEL=chromium`。若需要默认的 headless shell，可运行 `pnpm --filter @keylo-console/admin exec playwright install chromium`。
+安装脚本用 `--no-shell` 下载完整浏览器，因此端到端命令指定 `PLAYWRIGHT_CHANNEL=chromium`。若需要默认的 headless shell，可运行 `pnpm --filter @likanug-console/admin exec playwright install chromium`。
 
-组件用例与源码放在同一目录，文件名用 `*.browser.test.{ts,tsx}`。按角色和可访问名称定位元素，等界面稳定后再用 `toMatchScreenshot()` 比对。失败时打开 `apps/admin/.vitest/index.html` 查看报告和 Trace。确认差异符合预期后，才用 `pnpm --filter @keylo-console/admin test:browser --update=all` 更新当前平台的基线。把 `__screenshots__/` 中对应系统的截图随用例一起提交。
+组件用例与源码放在同一目录，文件名用 `*.browser.test.{ts,tsx}`。按角色和可访问名称定位元素，等界面稳定后再用 `toMatchScreenshot()` 比对。失败时打开 `apps/admin/.vitest/index.html` 查看报告和 Trace。确认差异符合预期后，才用 `pnpm --filter @likanug-console/admin test:browser --update=all` 更新当前平台的基线。把 `__screenshots__/` 中对应系统的截图随用例一起提交。
 
 ## 怎样判断回归测试有效
 
@@ -141,27 +141,27 @@ node scripts/dev/pglite-trial.ts apps/api/src/infra/db.layer.test.ts apps/api/sr
 
 ## 本地导出 Smoke（已安装导出模块）
 
-先运行 `pnpm build:transfers` 和 `pnpm test:transfers`。API 与 Worker 同步配置 `KEYLO_CONSOLE_TRANSFER_BUDGET`，示例见 `.env.example`。安全预算分别限制输入、输出、解压、临时文件、列、单元格、单条记录及字段字节。可选 `quotas` 按 `imports`、`users`、`dicts`、`params`、`audit_logs`、`login_logs` 设置业务行数。文件任务的槽位成本为 `slotCost`，每个工作流的并发上限为 `maxRuns`。不同工作流的同名分组不共享一个总额度。
+先运行 `pnpm build:transfers` 和 `pnpm test:transfers`。API 与 Worker 同步配置 `LIKANUG_CONSOLE_TRANSFER_BUDGET`，示例见 `.env.example`。安全预算分别限制输入、输出、解压、临时文件、列、单元格、单条记录及字段字节。可选 `quotas` 按 `imports`、`users`、`dicts`、`params`、`audit_logs`、`login_logs` 设置业务行数。文件任务的槽位成本为 `slotCost`，每个工作流的并发上限为 `maxRuns`。不同工作流的同名分组不共享一个总额度。
 
-真实联调用一次性 PostgreSQL 18、Hatchet Lite 和独立 S3 测试服务。仅连接独立库，在执行迁移后设置 `KEYLO_CONSOLE_TEST_TRANSFER_DATABASE_URL`、`KEYLO_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN` 和 `KEYLO_CONSOLE_TEST_TRANSFER_S3`。对象存储的临时凭据见 [storage-stream.test.ts](../apps/api/src/infra/storage-stream.test.ts)。本机 Hatchet 的 gRPC 连接需绕开代理。脚本使用独立命名空间和存储桶，保留已提交的样本供复核。
+真实联调用一次性 PostgreSQL 18、Hatchet Lite 和独立 S3 测试服务。仅连接独立库，在执行迁移后设置 `LIKANUG_CONSOLE_TEST_TRANSFER_DATABASE_URL`、`LIKANUG_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN` 和 `LIKANUG_CONSOLE_TEST_TRANSFER_S3`。对象存储的临时凭据见 [storage-stream.test.ts](../apps/api/src/infra/storage-stream.test.ts)。本机 Hatchet 的 gRPC 连接需绕开代理。脚本使用独立命名空间和存储桶，保留已提交的样本供复核。
 
 ```bash
 pnpm test apps/api/src/infra/storage-stream.test.ts apps/api/src/features/exports/transfer.integration.test.ts --maxWorkers=1
 ```
 
-默认检查 513 行，并在同一 Node 进程创建两个独立 SDK Worker 和连接池。另可设置 `KEYLO_CONSOLE_TEST_TRANSFER_ROWS=100000` 或 `1000000`。百万行字典样本的 CSV 大于 64 MiB，单独的成功样本使用 128 MiB 输出、768 MiB 展开和 1 GiB 临时文件预算。分别检查预算拒绝、摘要回读、重复调度、模拟已结束调度后的接管和上传后取消。跨主机断网、容器组扩缩容及生产连接池余量仍要在交付环境单独验证。
+默认检查 513 行，并在同一 Node 进程创建两个独立 SDK Worker 和连接池。另可设置 `LIKANUG_CONSOLE_TEST_TRANSFER_ROWS=100000` 或 `1000000`。百万行字典样本的 CSV 大于 64 MiB，单独的成功样本使用 128 MiB 输出、768 MiB 展开和 1 GiB 临时文件预算。分别检查预算拒绝、摘要回读、重复调度、模拟已结束调度后的接管和上传后取消。跨主机断网、容器组扩缩容及生产连接池余量仍要在交付环境单独验证。
 
-混合调度测试用同一个导出测试文件，设置 `KEYLO_CONSOLE_TEST_TRANSFER_MIXED=1`，保留默认 513 行和文件权重 4。两个 SDK Worker 在同一个进程，各有 4 槽。并发创建 50 个 CSV、50 个 XLSX 和 20 个执行数据库探测的普通任务，分别记录等待及完成分位数。每 20 ms 获取一次进程 RSS 和两个 PostgreSQL 池的即时占用与等待数量。
+混合调度测试用同一个导出测试文件，设置 `LIKANUG_CONSOLE_TEST_TRANSFER_MIXED=1`，保留默认 513 行和文件权重 4。两个 SDK Worker 在同一个进程，各有 4 槽。并发创建 50 个 CSV、50 个 XLSX 和 20 个执行数据库探测的普通任务，分别记录等待及完成分位数。每 20 ms 获取一次进程 RSS 和两个 PostgreSQL 池的即时占用与等待数量。
 
-独立进程故障测试会巡检整个库。请在一次性 PostgreSQL 实例中创建名为 `xferfault` 的专用库，应用迁移后将 `KEYLO_CONSOLE_TEST_FAULT_DATABASE_URL` 指向它。测试在连接前会核对库名。断连场景要求 `HATCHET_CLIENT_HOST_PORT` 指向本机 Hatchet gRPC 端口，只中断测试进程的本地连接。该用例会强杀或暂停自己启动的进程，使用独立命名空间，检查接管、旧执行恢复、超时、取消、排空、重复发布及对象回收。
+独立进程故障测试会巡检整个库。请在一次性 PostgreSQL 实例中创建名为 `xferfault` 的专用库，应用迁移后将 `LIKANUG_CONSOLE_TEST_FAULT_DATABASE_URL` 指向它。测试在连接前会核对库名。断连场景要求 `HATCHET_CLIENT_HOST_PORT` 指向本机 Hatchet gRPC 端口，只中断测试进程的本地连接。该用例会强杀或暂停自己启动的进程，使用独立命名空间，检查接管、旧执行恢复、超时、取消、排空、重复发布及对象回收。
 
 导入多进程用例为 `apps/api/src/features/imports/worker-fault.integration.test.ts`。使用相同的隔离服务、专用故障测试库与独立命名空间，核对逐行提交之间强杀接管、中途撤权和检查点。测试只修改本轮创建的合成身份。
 
-用户导入实测另设专用库 `KEYLO_CONSOLE_TEST_IMPORT_DATABASE_URL`。默认 100 行和显式指定的 1,000 行用例会真实创建合成账号及密码凭据，检查报告内容、大小与摘要。10 万和百万行用例只预检并取消。不要指向开发或生产数据库。避免将大样本和 AI 提案事务测试放在同一库。
+用户导入实测另设专用库 `LIKANUG_CONSOLE_TEST_IMPORT_DATABASE_URL`。默认 100 行和显式指定的 1,000 行用例会真实创建合成账号及密码凭据，检查报告内容、大小与摘要。10 万和百万行用例只预检并取消。不要指向开发或生产数据库。避免将大样本和 AI 提案事务测试放在同一库。
 
 ```bash
 pnpm test apps/api/src/features/exports/worker-fault.integration.test.ts apps/api/src/features/imports/worker-fault.integration.test.ts --maxWorkers=1
-KEYLO_CONSOLE_TEST_IMPORT_ROWS=100 pnpm test apps/api/src/features/imports/transfer.integration.test.ts --maxWorkers=1
+LIKANUG_CONSOLE_TEST_IMPORT_ROWS=100 pnpm test apps/api/src/features/imports/transfer.integration.test.ts --maxWorkers=1
 ```
 
 要验证从发起任务到下载文件的完整流程，先运行 `pnpm run setup --workflows` 并启动 API 和 Worker。在另一个终端中设置 `SMOKE_ADMIN_PASSWORD`，必要时用 `SMOKE_ADMIN_USERNAME` 更换默认的 `admin` 测试账号，然后运行以下命令。

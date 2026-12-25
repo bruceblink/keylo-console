@@ -80,7 +80,7 @@ function renderSettingsModal(initialSection?: 'appearance' | 'layout' | 'tables'
     window.localStorage.removeItem('layout_table_scroll')
     window.localStorage.removeItem('layout_content_padding')
     window.localStorage.removeItem('layout_settings_modal_style')
-    window.localStorage.removeItem('keylo-console-ui-theme')
+    window.localStorage.removeItem('likanug-console-ui-theme')
   })
 
   flushSync(() => {

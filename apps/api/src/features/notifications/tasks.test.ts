@@ -5,7 +5,7 @@ import { afterAll, beforeAll } from 'vitest'
 import { DbService } from '#infra/db.layer'
 import { currentInstant } from '#shared/current-instant'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { userNotifications, users } from '@keylo-console/db/schema'
+import { userNotifications, users } from '@likanug-console/db/schema'
 
 import { createTasks } from './tasks.ts'
 

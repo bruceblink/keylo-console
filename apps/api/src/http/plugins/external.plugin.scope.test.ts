@@ -20,8 +20,8 @@ import { hasDepartmentScope } from '#testing/module-availability'
 import { createPgliteTestHarness } from '#testing/pglite-harness'
 import { redisLayerStub } from '#testing/stubs/index'
 import { insertTestUsersAsync } from '#testing/user-membership'
-import { accounts, roles, userRoles } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { accounts, roles, userRoles } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { authPlugin } from './auth.plugin.ts'
 import { externalPlugin } from './external.plugin.ts'
@@ -30,8 +30,8 @@ import { externalPlugin } from './external.plugin.ts'
 vi.mock('../../composition/external.gen.ts', async () => {
   const { Effect } = await import('effect')
   const { z } = await import('zod')
-  const { UuidSchema } = await import('@keylo-console/contract')
-  const { SEED_IDS } = await import('@keylo-console/db/seed')
+  const { UuidSchema } = await import('@likanug-console/contract')
+  const { SEED_IDS } = await import('@likanug-console/db/seed')
   const { defineAgentQuery } = await import('#shared/agent-query')
   const { agentQuery } = await import('#features/roles/agent')
   const { getUserById, listUsers } = await import('#features/users/service')

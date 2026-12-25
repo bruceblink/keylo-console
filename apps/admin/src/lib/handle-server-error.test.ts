@@ -2,7 +2,7 @@ import { getLocale, overwriteGetLocale } from '@/paraglide/runtime.js'
 import { ORPCError, ResponseError } from '@orpc/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { INFRA_ERROR_CATALOG } from '@keylo-console/contract/errors'
+import { INFRA_ERROR_CATALOG } from '@likanug-console/contract/errors'
 
 import {
   applyServerError,

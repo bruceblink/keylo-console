@@ -9,15 +9,18 @@ import type { Base } from 'effect/sql/SqlClient'
 import { isSqlError } from 'effect/sql/SqlError'
 
 import { appError, AppError, type TaggedAppErrorShape } from '#shared/errors'
-import { UuidSchema } from '@keylo-console/contract'
-import { TENANT_SETTING_KEY } from '@keylo-console/db/columns'
-import { assertMigrationHistory, readRequiredMigrations } from '@keylo-console/db/migration-history'
+import { UuidSchema } from '@likanug-console/contract'
+import { TENANT_SETTING_KEY } from '@likanug-console/db/columns'
+import {
+  assertMigrationHistory,
+  readRequiredMigrations,
+} from '@likanug-console/db/migration-history'
 import {
   CurrentWideEvent,
   HealthRegistry,
   recordWideEventDbQuery,
   recordWideEventTx,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { resolveMigrationsDir } from '../migration-directory.ts'
 import { createPgAdapterDb } from './pg-async-adapter.ts'
@@ -38,7 +41,7 @@ interface ActiveTxState {
 }
 
 export const CurrentTx = Context.Reference<ActiveTxState | undefined>(
-  '@keylo-console/api/CurrentTx',
+  '@likanug-console/api/CurrentTx',
   {
     defaultValue: () => undefined,
   },
@@ -549,7 +552,7 @@ interface PgliteLayerOptions extends TenantRlsLayerOptions {
  * 屏蔽驱动差异并内建 Fiber 事务隔离、子 `SAVEPOINT`、SQLSTATE 映射与 `onAfterCommit` 副作用边界。
  */
 export class DbService extends Context.Service<DbService, DbServiceShape>()(
-  '@keylo-console/api/DbService',
+  '@likanug-console/api/DbService',
 ) {
   static layerPostgres(connectionString: string, options?: PostgresLayerOptions) {
     return Layer.effect(

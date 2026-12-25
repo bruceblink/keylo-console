@@ -2,7 +2,7 @@ import { Effect, Layer } from 'effect'
 
 import { CurrentTx, DbService } from '#infra/db.layer'
 import { ModuleRegistry, type ModuleManifest } from '#shared/module-manifest'
-import { approvalBusinessExecutions } from '@keylo-console/db/schema'
+import { approvalBusinessExecutions } from '@likanug-console/db/schema'
 
 import { makeApprovalNotifications } from './notifications.ts'
 import {

@@ -8,7 +8,7 @@ import process from 'node:process'
  */
 export function acquireHatchetDirectory(directory: string, reset = false) {
   const stat = (path: string) => lstatSync(path, { throwIfNoEntry: false })
-  const marker = join(directory, '.keylo-console-hatchet')
+  const marker = join(directory, '.likanug-console-hatchet')
   const lock = directory + '.running'
   mkdirSync(dirname(directory), { recursive: true, mode: 0o700 })
   try {

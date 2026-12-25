@@ -353,7 +353,7 @@ describe('infra/captcha.layer（一次性票据原子核销与并发重放拦截
   )
 })
 
-const pgUrl = process.env.KEYLO_CONSOLE_TEST_POSTGRES_URL
+const pgUrl = process.env.LIKANUG_CONSOLE_TEST_POSTGRES_URL
 it.live.skipIf(!pgUrl)('PostgreSQL 跨请求并发核销挑战和验证票据', () =>
   Effect.gen(function* () {
     yield* runConcurrentReplayScenario(yield* CaptchaService)

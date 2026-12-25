@@ -19,7 +19,7 @@ import { m } from '@/paraglide/messages.js'
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 
-import type { AuditLog } from '@keylo-console/contract'
+import type { AuditLog } from '@likanug-console/contract'
 
 interface AuditLogDrawerProps {
   readonly logId: string | undefined

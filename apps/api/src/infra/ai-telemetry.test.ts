@@ -128,7 +128,7 @@ it('将生成、步骤和工具 Span 接到活跃请求，仅导出允许的标�
     })
     for (const span of spans) {
       expect(span.spanContext().traceId).toBe(request.spanContext().traceId)
-      expect(span.instrumentationScope.name).toBe('keylo-console-ai')
+      expect(span.instrumentationScope.name).toBe('likanug-console-ai')
       expect(span.events).toEqual([])
       expect(JSON.stringify(span.attributes)).not.toContain('private-')
     }

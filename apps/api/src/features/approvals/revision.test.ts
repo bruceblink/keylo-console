@@ -18,8 +18,8 @@ import {
   PublishApprovalSchema,
   SaveApprovalDraftSchema,
   SetApprovalActiveSchema,
-} from '@keylo-console/contract'
-import { approvalDefinitions, auditLogs, users } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { approvalDefinitions, auditLogs, users } from '@likanug-console/db/schema'
 
 import { ApprovalBusinessAdapters } from './ports.ts'
 import { getDefinition, listVersions } from './queries.ts'
@@ -176,7 +176,7 @@ describe('PGlite', () => {
 })
 
 // 仅用随机账号和回滚事务，不需要执行器专用库。复用 CI 已初始化的并发测试库。
-const url = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const url = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 describe.skipIf(!url)('独立 PostgreSQL', () => {
   it.live('校验修订号冲突、满值删除和审计', () =>
     Effect.gen(function* () {

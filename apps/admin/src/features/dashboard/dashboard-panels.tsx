@@ -27,8 +27,8 @@ import type {
   DashboardKpi,
   DashboardKpiKey,
   DashboardModuleActivity,
-} from '@keylo-console/contract'
-import { isPermission } from '@keylo-console/contract/permissions'
+} from '@likanug-console/contract'
+import { isPermission } from '@likanug-console/contract/permissions'
 
 const MODULE_TONES = [1, 0.74, 0.52, 0.34, 0.2] as const
 

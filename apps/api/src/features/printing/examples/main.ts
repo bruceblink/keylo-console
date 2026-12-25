@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 
-import { createTypstCompiler } from '@keylo-console/typst'
+import { createTypstCompiler } from '@likanug-console/typst'
 
 import { readPrintingTemplate } from '../templates/catalog.ts'
 import { examples, regressions, sample } from './data.ts'

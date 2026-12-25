@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { adminContract } from '@keylo-console/contract'
+import { adminContract } from '@likanug-console/contract'
 
 import { ADMIN_PROFILE, installMockApi } from './fixtures/mock-api'
 

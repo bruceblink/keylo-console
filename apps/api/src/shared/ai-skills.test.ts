@@ -9,7 +9,7 @@ import {
   type AiCapabilityContribution,
 } from '#shared/ai-capabilities'
 import { AI_SKILL_READ_TOOL } from '#shared/ai-skills'
-import type { Permission } from '@keylo-console/contract'
+import type { Permission } from '@likanug-console/contract'
 
 // 使用真实业务工具和独立的测试目录，允许部署方停用任意内置技能。
 const contributions: readonly AiCapabilityContribution[] = createFeatureAiCapabilities()

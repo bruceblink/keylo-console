@@ -10,8 +10,8 @@ import { stateRateStore } from '../http/state-rate-limit.ts'
 import { postgresStateLayer, cleanExpiredState } from './postgres-state.ts'
 import { RedisService } from './redis.layer.ts'
 
-const pg = process.env.KEYLO_CONSOLE_TEST_POSTGRES_URL
-const url = process.env.KEYLO_CONSOLE_TEST_REDIS_URL
+const pg = process.env.LIKANUG_CONSOLE_TEST_POSTGRES_URL
+const url = process.env.LIKANUG_CONSOLE_TEST_REDIS_URL
 
 for (const [backend, connection] of [
   ['postgres', pg],

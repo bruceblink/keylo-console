@@ -11,7 +11,7 @@ import {
   withWideEvent,
   type BootstrapOptions,
   type RuntimeServices,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { type CreateHttpAppOptions } from '../http/app.ts'
 import { AuthService } from '../infra/auth.layer.ts'
@@ -65,7 +65,7 @@ function buildServerLayer(
         yield* startAppWorker({ env, runtime, wideEventSink, health })
         yield* Effect.sync(() => {
           process.stdout.write(
-            `\n✓ KeyloConsole Worker 已启动 | env=${env.NODE_ENV} | role=worker | hatchet=${env.HATCHET_PROVIDER}${env.HATCHET_DASHBOARD_URL.length > 0 ? ` | dashboard=${env.HATCHET_DASHBOARD_URL}` : ''}\n\n`,
+            `\n✓ LikanugConsole Worker 已启动 | env=${env.NODE_ENV} | role=worker | hatchet=${env.HATCHET_PROVIDER}${env.HATCHET_DASHBOARD_URL.length > 0 ? ` | dashboard=${env.HATCHET_DASHBOARD_URL}` : ''}\n\n`,
           )
         })
         return
@@ -113,7 +113,7 @@ function buildServerLayer(
 
       yield* Effect.sync(() => {
         const elapsedMs = Math.round(performance.now() - startedAtMs)
-        process.stdout.write(`KeyloConsole API 已启动 ${env.APP_PUBLIC_URL} (${elapsedMs} ms)\n`)
+        process.stdout.write(`LikanugConsole API 已启动 ${env.APP_PUBLIC_URL} (${elapsedMs} ms)\n`)
         if (!isProduction(env)) {
           process.stdout.write(`API 文档 ${new URL('/doc', env.APP_PUBLIC_URL).href}\n`)
         }

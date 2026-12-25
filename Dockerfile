@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ==============================================================================
-# KeyloConsole API / Worker 生产镜像（前后端独立部署，前端请使用 apps/admin/Dockerfile）
+# LikanugConsole API / Worker 生产镜像（前后端独立部署，前端请使用 apps/admin/Dockerfile）
 # 支持启动：
 # - API 服务：node apps/api/dist/server.js（APP_ROLE=all|api）
 # - 独立 Worker：node apps/api/dist/worker.js（APP_ROLE=worker）
@@ -61,11 +61,11 @@ RUN --mount=type=bind,from=rust-tools,source=/usr/local/rustup,target=/usr/local
     --mount=type=bind,from=rust-tools,source=/usr/local/cargo/bin,target=/opt/rust/bin \
     --mount=type=bind,from=rust-tools,source=/usr/local/cargo/registry,target=/opt/rust/registry,rw \
     CARGO_HOME=/opt/rust CARGO_NET_OFFLINE=true RUSTUP_HOME=/usr/local/rustup \
-    PATH="/opt/rust/bin:$PATH" pnpm --filter @keylo-console/csv build
+    PATH="/opt/rust/bin:$PATH" pnpm --filter @likanug-console/csv build
 COPY --from=typst-builder /printing /printing
 ENV TYPST_BIN_PATH=/printing/typst TYPST_FONT_DIR=/printing/fonts
-RUN pnpm --filter @keylo-console/api build \
-  && pnpm --filter @keylo-console/api deploy --prod --legacy /prod/api
+RUN pnpm --filter @likanug-console/api build \
+  && pnpm --filter @likanug-console/api deploy --prod --legacy /prod/api
 
 FROM node:26-slim AS runtime
 RUN apt-get update \
@@ -81,7 +81,7 @@ ENV APP_PORT=3000
 WORKDIR /app
 COPY --from=builder /app/LICENSE ./LICENSE
 ENV EXCELIZE_BIN_PATH=/app/bin/verluma-excelize
-ENV KEYLO_CONSOLE_CSV_ASSET_DIR=/app/apps/api/dist/csv
+ENV LIKANUG_CONSOLE_CSV_ASSET_DIR=/app/apps/api/dist/csv
 COPY --from=excelize-builder --chmod=0555 /out/verluma-excelize /app/bin/verluma-excelize
 COPY --from=builder --chmod=a=rX /app/libs/excelize/LICENSES.md ./libs/excelize/LICENSES.md
 COPY --from=builder --chmod=a=rX /app/libs/csv/LICENSES.md ./libs/csv/LICENSES.md
@@ -92,9 +92,9 @@ COPY --from=builder --chmod=a=rX /app/libs/typst/LICENSES.md ./libs/typst/LICENS
 COPY --from=builder --chmod=a=rX /app/docs/third-party-notices.md ./docs/third-party-notices.md
 COPY --from=builder --chown=node:node /prod/api/package.json ./apps/api/package.json
 COPY --from=builder --chown=node:node \
-    --exclude=**/@keylo-console/csv --exclude=**/@keylo-console/excelize \
-    --exclude=.pnpm/@keylo-console+csv@* --exclude=.pnpm/@keylo-console+excelize@* \
-    --exclude=**/@keylo-console/typst --exclude=.pnpm/@keylo-console+typst@* \
+    --exclude=**/@likanug-console/csv --exclude=**/@likanug-console/excelize \
+    --exclude=.pnpm/@likanug-console+csv@* --exclude=.pnpm/@likanug-console+excelize@* \
+    --exclude=**/@likanug-console/typst --exclude=.pnpm/@likanug-console+typst@* \
     /prod/api/node_modules ./apps/api/node_modules
 COPY --from=builder --chown=node:node /app/apps/api/dist ./apps/api/dist
 COPY --from=builder --chown=node:node /app/apps/api/dev/state-transfer.mjs ./apps/api/dev/state-transfer.mjs
@@ -104,11 +104,11 @@ USER node
 RUN --mount=type=bind,from=excelize-check,source=/check-excelize,target=/check-excelize \
     test -x "$EXCELIZE_BIN_PATH" && test -w /tmp \
     && test -r libs/excelize/LICENSES.md && test -r libs/csv/LICENSES.md \
-    && test ! -e apps/api/node_modules/@keylo-console/csv && test ! -e apps/api/node_modules/@keylo-console/excelize \
-    && test -s "$KEYLO_CONSOLE_CSV_ASSET_DIR/csv-worker.mjs" && test -s "$KEYLO_CONSOLE_CSV_ASSET_DIR/csv.wasm" \
+    && test ! -e apps/api/node_modules/@likanug-console/csv && test ! -e apps/api/node_modules/@likanug-console/excelize \
+    && test -s "$LIKANUG_CONSOLE_CSV_ASSET_DIR/csv-worker.mjs" && test -s "$LIKANUG_CONSOLE_CSV_ASSET_DIR/csv.wasm" \
     && cd /tmp && node /check-excelize/scripts/check.mjs
 
-RUN --network=none test -r libs/typst/LICENSES.md && test ! -e apps/api/node_modules/@keylo-console/typst \
+RUN --network=none test -r libs/typst/LICENSES.md && test ! -e apps/api/node_modules/@likanug-console/typst \
     && cd /tmp && node /app/apps/api/dist/printing-check.js
 
 FROM runtime AS worker

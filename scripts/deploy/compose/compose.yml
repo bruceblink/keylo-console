@@ -13,7 +13,7 @@ x-runtime: &runtime
 x-settings: &settings
   NODE_ENV: production
   STATE_PROVIDER: ${STATE_PROVIDER:?}
-  DATABASE_URL: postgres://keylo_console_app:${APP_DB_PASSWORD:?}@postgres:5432/keylo-console
+  DATABASE_URL: postgres://likanug_console_app:${APP_DB_PASSWORD:?}@postgres:5432/likanug-console
   ADMIN_ORIGIN: ${ADMIN_ORIGIN:?}
   APP_PUBLIC_URL: ${ADMIN_ORIGIN:?}
   BETTER_AUTH_URL: ${ADMIN_ORIGIN:?}
@@ -53,8 +53,8 @@ services:
     profiles: [maintenance]
     command: ['node', 'apps/api/dist/migrate.js']
     environment:
-      DATABASE_MIGRATE_URL: postgres://keylo-console_owner:${OWNER_DB_PASSWORD:?}@postgres:5432/keylo-console
-      DATABASE_APP_ROLE: keylo_console_app
+      DATABASE_MIGRATE_URL: postgres://likanug-console_owner:${OWNER_DB_PASSWORD:?}@postgres:5432/likanug-console
+      DATABASE_APP_ROLE: likanug_console_app
 
   bootstrap:
     image: ${API_IMAGE:?}
@@ -63,7 +63,7 @@ services:
     environment:
       NODE_ENV: production
       SEED_SUPER_ADMIN_PASSWORD: ${SEED_SUPER_ADMIN_PASSWORD:-}
-      DATABASE_URL: postgres://keylo_console_app:${APP_DB_PASSWORD:?}@postgres:5432/keylo-console
+      DATABASE_URL: postgres://likanug_console_app:${APP_DB_PASSWORD:?}@postgres:5432/likanug-console
 
   api:
     <<: *runtime

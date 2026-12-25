@@ -12,7 +12,7 @@ import {
   type PurgeCacheByPrefixInput,
   type WebhookEventDetail,
   type WebhookEventSummary,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /**
  * 受控缓存命名空间目录：与契约 `OPS_CACHE_NAMESPACES` 一一对应，

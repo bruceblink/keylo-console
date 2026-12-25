@@ -3,7 +3,7 @@ import { Effect } from 'effect'
 
 import { DbService } from '#infra/db.layer'
 import { keywordFilter } from '#shared/sql-filters'
-import { userRoles, roles, dictTypes, dictItems, proposals } from '@keylo-console/db/schema'
+import { userRoles, roles, dictTypes, dictItems, proposals } from '@likanug-console/db/schema'
 
 export type ProposalRow = typeof proposals.$inferSelect
 export const readProposalRepo = Effect.fnUntraced(function* (id: string, lock = false) {

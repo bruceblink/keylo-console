@@ -6,8 +6,8 @@ import { inboxChannelFilter } from '#shared/approval-bindings'
 import { currentInstant } from '#shared/current-instant'
 import { buildVisibleNoticeWhere, type NoticeVisibilityContext } from '#shared/notice-visibility'
 import { keywordFilter, resolveWindowPage, windowTotalCountSql } from '#shared/sql-filters'
-import { type ListInboxNoticesInput, type ListNotificationsInput } from '@keylo-console/contract'
-import { noticeReads, notices, userNotifications, users } from '@keylo-console/db/schema'
+import { type ListInboxNoticesInput, type ListNotificationsInput } from '@likanug-console/contract'
+import { noticeReads, notices, userNotifications, users } from '@likanug-console/db/schema'
 
 /** 两类未读数使用同一条语句的快照，各自按接收人或公告受众过滤。 */
 export const getUnreadCountsRepo = Effect.fnUntraced(function* (ctx: NoticeVisibilityContext) {

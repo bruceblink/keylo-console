@@ -9,9 +9,9 @@ import {
   ParamValueTypeSchema,
   RecordStatusSchema,
   SortOrderSchema,
-} from '@keylo-console/contract/enums'
-import { ALL_ERROR_STATUS_MAP } from '@keylo-console/contract/errors'
-import type { WideEventCollector } from '@keylo-console/runtime'
+} from '@likanug-console/contract/enums'
+import { ALL_ERROR_STATUS_MAP } from '@likanug-console/contract/errors'
+import type { WideEventCollector } from '@likanug-console/runtime'
 
 import { devDetails, sendDevEvent } from '../infra/dev-events.ts'
 

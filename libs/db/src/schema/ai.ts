@@ -17,7 +17,7 @@ import {
   type AiExecutionSnapshot,
   type AiScopeSnapshot,
   type AiWriteProposal,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { baseColumns, pgInstant, pgInstantNow, softDeleteColumns } from '../columns.ts'
 import { auditLogs } from './audit-logs.ts'

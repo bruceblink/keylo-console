@@ -1,4 +1,8 @@
-import { ERROR_CATALOG, INFRA_ERROR_CATALOG, type ErrorCode } from '@keylo-console/contract/errors'
+import {
+  ERROR_CATALOG,
+  INFRA_ERROR_CATALOG,
+  type ErrorCode,
+} from '@likanug-console/contract/errors'
 
 const catalog = { ...ERROR_CATALOG, ...INFRA_ERROR_CATALOG }
 type HttpErrorCode = keyof typeof catalog

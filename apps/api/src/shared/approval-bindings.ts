@@ -3,8 +3,8 @@ import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 import { Effect, Option } from 'effect'
 
 import { DbService } from '#infra/db.layer'
-import type { Permission } from '@keylo-console/contract/permissions'
-import { roles, userNotifications, userRoles, users } from '@keylo-console/db/schema'
+import type { Permission } from '@likanug-console/contract/permissions'
+import { roles, userNotifications, userRoles, users } from '@likanug-console/db/schema'
 
 import type { AppError } from './errors.ts'
 import { ModuleRegistry, type CoreRouterServices } from './module-manifest.ts'

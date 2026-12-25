@@ -18,14 +18,14 @@ import { collectStaleMultipart } from '#features/resources/tasks'
 import { DbService } from '#infra/db.layer'
 import { appError } from '#shared/errors'
 import { resolveWorkspacePath } from '#shared/workspace-path'
-import { storageMultipartUploads } from '@keylo-console/db/schema'
+import { storageMultipartUploads } from '@likanug-console/db/schema'
 
 import { parseEnv } from './env.ts'
 import { storageStreams } from './storage-stream.ts'
 import { StorageService } from './storage.layer.ts'
 
-const endpoint = process.env['KEYLO_CONSOLE_TEST_TRANSFER_S3']
-const database = process.env['KEYLO_CONSOLE_TEST_TRANSFER_DATABASE_URL']
+const endpoint = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_S3']
+const database = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_DATABASE_URL']
 it.skipIf(!endpoint || !database)(
   '隔离存储桶实测小文件、跨页分段、条件读取与取消清理',
   async () => {

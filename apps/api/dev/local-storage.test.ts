@@ -15,7 +15,7 @@ describe('createLocalDevStorage（本地磁盘对象存储与预签名路由）'
   const tempDirs: string[] = []
 
   const makeTempDir = async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'keylo-console-local-storage-'))
+    const dir = await mkdtemp(join(tmpdir(), 'likanug-console-local-storage-'))
     tempDirs.push(dir)
     return dir
   }
@@ -37,7 +37,7 @@ describe('createLocalDevStorage（本地磁盘对象存储与预签名路由）'
     await app.ready()
 
     try {
-      const payload = Buffer.from('{"hello":"keylo-console-lite"}', 'utf8')
+      const payload = Buffer.from('{"hello":"likanug-console-lite"}', 'utf8')
       const checksumHex = createHash('sha256').update(payload).digest('hex')
 
       const presigned = await Effect.runPromise(

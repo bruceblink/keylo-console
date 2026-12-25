@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import process from 'node:process'
 import { parseArgs } from 'node:util'
 
-import { readDomainIndex } from '@keylo-console/registry-plugin'
+import { readDomainIndex } from '@likanug-console/registry-plugin'
 
 import { runScript, tryAsync } from '../effect-script.ts'
 import { impactedTests } from './test-impact.ts'

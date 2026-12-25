@@ -57,7 +57,7 @@ import {
   ListAiMessagesOutputSchema,
   type AiChatRequestSchema,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   aiMessages,
   aiToolExecutionAuditLogs,
@@ -74,15 +74,15 @@ import {
   roles,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 import {
   formatDevWideEvent,
   formatProdWideEventJson,
   HealthRegistry,
   WideEventSink,
   type WideEventPayload,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { AI_SYSTEM_PROMPT, HIDDEN_HISTORY } from './logic.ts'
@@ -2339,7 +2339,7 @@ describe('安全与快照门禁', () => {
 
 // 显式运行，避免在共享 CI 上把机器争用解释为产品性能变化。
 it
-  .skipIf(process.env['KEYLO_CONSOLE_PILOT_LOAD'] !== '1')
+  .skipIf(process.env['LIKANUG_CONSOLE_PILOT_LOAD'] !== '1')
   .each([
     '普通列表',
     '纯流式',

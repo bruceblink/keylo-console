@@ -8,7 +8,7 @@ import {
   type EffectRuntimeLike,
   type WideEventCollector,
   type WideEventSinkShape,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { emitDevDetail } from './dev-detail.ts'
 import { endRequestSpan, startRequestSpan } from './request-span.ts'

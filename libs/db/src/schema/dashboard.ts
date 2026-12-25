@@ -12,7 +12,7 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core'
 
-import { type WorkbenchDefinition } from '@keylo-console/contract'
+import { type WorkbenchDefinition } from '@likanug-console/contract'
 
 import { baseColumns } from '../columns.ts'
 import { users } from './auth.ts'

@@ -21,13 +21,13 @@ import { appError } from '#shared/errors'
 import { loadPrincipalFromDb } from '#shared/principal-loader'
 import { CurrentActor, CurrentRequestContext } from '#shared/request-context'
 import { requiresTwoFactor } from '#shared/two-factor-policy'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   UuidSchema,
   type AllAuditEvents,
   type Permission,
   type ProposedChange,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export type ExternalResource = Extract<
   AllAuditEvents,

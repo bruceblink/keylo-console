@@ -7,7 +7,7 @@ import { CompactSign, exportJWK, generateKeyPair, type CompactJWSHeaderParameter
 import { afterAll, beforeAll } from 'vitest'
 
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { DBSC_REFRESH_PATH, DBSC_REGISTER_PATH, createDbsc } from './dbsc.ts'
 import { SessionStoreService } from './session-store.ts'

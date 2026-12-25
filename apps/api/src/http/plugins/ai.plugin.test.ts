@@ -68,7 +68,7 @@ import {
   AiPageReadRequestSchema,
   type AiChatRequestSchema,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   workbenchVersions,
   aiConversations,
@@ -86,8 +86,8 @@ import {
   params,
   roles,
   users,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 import {
   formatDevWideEvent,
   formatProdWideEventJson,
@@ -96,7 +96,7 @@ import {
   ShutdownController,
   WideEventSink,
   type WideEventPayload,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { createHttpApp } from '../app.ts'
@@ -212,7 +212,7 @@ describe('AI 流式 HTTP 与管理端可见性', () => {
   let dbRuntime: ManagedRuntime.ManagedRuntime<DbService, unknown>
   let disposeRuntime: (() => Promise<void>) | undefined
   let defaults: Record<string, string | undefined>
-  const dbUrl = process.env.KEYLO_CONSOLE_AI_TEST_DATABASE_URL
+  const dbUrl = process.env.LIKANUG_CONSOLE_AI_TEST_DATABASE_URL
   const events: WideEventPayload[] = []
 
   beforeAll(async () => {
@@ -756,7 +756,7 @@ describe('AI 流式 HTTP 与管理端可见性', () => {
       expect(prompt).toContain('用户查询完成')
       expect(prompt).toContain('queryUsers')
       expect(prompt).not.toMatch(
-        /queryDictTypes|setUserStatus|tool-result|核对查询条件|admin@keylo-console|pageSecret/,
+        /queryDictTypes|setUserStatus|tool-result|核对查询条件|admin@likanug-console|pageSecret/,
       )
       expect(await history()).toEqual(before)
       await setScope('ALL', false)
@@ -1961,8 +1961,8 @@ describe('AI 流式 HTTP 与管理端可见性', () => {
       expect(first.body).toContain('data: [DONE]')
       expect(first.headers['access-control-expose-headers']).toContain('X-Ai-Conversation-Id')
       expect(first.body).toContain('tool-output-available')
-      expect(first.body).toContain('admin@keylo-console.dev')
-      expect(JSON.stringify(api.visits)).not.toContain('admin@keylo-console.dev')
+      expect(first.body).toContain('admin@likanug-console.dev')
+      expect(JSON.stringify(api.visits)).not.toContain('admin@likanug-console.dev')
 
       const second = await api.chat(aiRequest('本轮追问', id, 'reasoning'))
       expect(sessionFrame.parse(frames(second.body)[0]).data.conversationId).toBe(id)
@@ -2055,7 +2055,7 @@ describe('AI 流式 HTTP 与管理端可见性', () => {
         expect(outbound).not.toContain(personalEmail)
         expect(outbound).not.toContain(nonVisibleUser)
       } finally {
-        await setMember({ name: '研发成员', email: 'member@keylo-console.dev' })
+        await setMember({ name: '研发成员', email: 'member@likanug-console.dev' })
         await db.adapterDb
           .update(users)
           .set({ name: '系统超管' })
@@ -4585,7 +4585,7 @@ describe('AI 流式 HTTP 与管理端可见性', () => {
       )
       const before = await count()
       vi.stubEnv('NODE_ENV', 'development')
-      vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', '')
+      vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', '')
       const refused = await api.chat(approve(card))
       expect(refused.statusCode).toBe(503)
       expect(refused.json()).toMatchObject({ code: 'SERVICE_UNAVAILABLE' })

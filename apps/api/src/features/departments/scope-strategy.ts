@@ -11,7 +11,7 @@ import {
   userDepartments,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 export function visibleUsers(scope: DataScopePlan) {
   return and(

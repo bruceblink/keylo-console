@@ -6,7 +6,7 @@ import { maxPages, wasmRuntime } from './protocol.ts'
 import { CsvError, type CsvPoolOptions } from './types.ts'
 
 async function locate(assetDir?: string) {
-  const configured = assetDir ?? process.env.KEYLO_CONSOLE_CSV_ASSET_DIR
+  const configured = assetDir ?? process.env.LIKANUG_CONSOLE_CSV_ASSET_DIR
   if (configured !== undefined) {
     if (!isAbsolute(configured)) {
       throw new CsvError('INVALID_CONFIG')
@@ -32,7 +32,7 @@ async function locate(assetDir?: string) {
     ) {
       // oxlint-disable-next-line no-await-in-loop -- 仅核验命中的包
       const manifest = JSON.parse(await readFile(join(pkg, 'package.json'), 'utf8'))
-      if (manifest.name === '@keylo-console/csv') {
+      if (manifest.name === '@likanug-console/csv') {
         return { dir: join(pkg, 'dist'), pkg }
       }
     }

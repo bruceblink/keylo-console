@@ -29,7 +29,7 @@ import {
   type CreateUsersExportInput,
   type ExportFileFormat,
   type UserExportColumn,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { EXPORT_FORMAT_BADGES } from './constants'
 import { FileDropzone } from './file-dropzone'

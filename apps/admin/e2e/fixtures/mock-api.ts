@@ -6,14 +6,14 @@ import {
   type DashboardAuditStatsOutput,
   type DashboardOpsStatsOutput,
   type DashboardOverviewOutput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export type MockRole = 'admin' | 'member'
 
 export const ADMIN_PROFILE = {
   user: {
     id: '0195b4e2-0000-7000-8000-000000000201',
-    email: 'admin@keylo-console.dev',
+    email: 'admin@likanug-console.dev',
     username: 'admin',
     name: '系统超管',
     avatarUrl: null,
@@ -45,7 +45,7 @@ export const ADMIN_PROFILE = {
 export const MEMBER_PROFILE = {
   user: {
     id: '0195b4e2-0000-7000-8000-000000000202',
-    email: 'member@keylo-console.dev',
+    email: 'member@likanug-console.dev',
     username: 'member',
     name: '研发成员',
     avatarUrl: null,
@@ -217,7 +217,7 @@ export async function installMockApi(page: Page, initialRole: MockRole = 'admin'
     id: '0195b4e2-0000-7000-8000-000000000401',
     key: 'sys.site_name',
     name: '平台名称',
-    value: 'KeyloConsole 管理平台',
+    value: 'LikanugConsole 管理平台',
     valueType: 'string',
     description: '系统标题',
     isPublic: true,
@@ -275,7 +275,7 @@ export async function installMockApi(page: Page, initialRole: MockRole = 'admin'
         status: 200,
         headers: {
           'content-type': 'application/json',
-          'set-cookie': `keylo_console_mock_role=${currentRole}; Path=/; SameSite=Lax`,
+          'set-cookie': `likanug_console_mock_role=${currentRole}; Path=/; SameSite=Lax`,
         },
         body: JSON.stringify({
           token: `mock-token-${currentRole}`,
@@ -312,9 +312,9 @@ export async function installMockApi(page: Page, initialRole: MockRole = 'admin'
     const url = new URL(route.request().url())
     const path = url.pathname.replace(/^.*\/api\/rpc\/admin\//, '')
     const cookieHeader = (await route.request().headerValue('cookie')) ?? ''
-    if (cookieHeader.includes('keylo_console_mock_role=member')) {
+    if (cookieHeader.includes('likanug_console_mock_role=member')) {
       currentRole = 'member'
-    } else if (cookieHeader.includes('keylo_console_mock_role=admin')) {
+    } else if (cookieHeader.includes('likanug_console_mock_role=admin')) {
       currentRole = 'admin'
     }
 

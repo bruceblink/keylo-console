@@ -7,7 +7,7 @@ import {
   type Notice,
   type NoticeStatus,
   type NoticeTargetScope,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /**
  * 公告状态机真理表：与 `repo.ts` 的条件原子 SQL 谓词、`service.ts` 的 409 判定共用同一来源。

@@ -16,7 +16,7 @@ import {
   templateSourcePaths,
   validatePlannedSlice,
 } from './generate.ts'
-import { keyloConsoleRegistryPlugin } from './vite-plugin.ts'
+import { likanugConsoleRegistryPlugin } from './vite-plugin.ts'
 
 const scopesPath = 'libs/contract/src/scopes.ts'
 const domainsPath = 'libs/contract/src/domains'
@@ -31,8 +31,8 @@ const skillSource = [
   'name: order-lookup',
   'description: 核对订单状态',
   'metadata:',
-  '  keylo-console-status: enabled',
-  '  keylo-console-requires: findOrder queryUsers',
+  '  likanug-console-status: enabled',
+  '  likanug-console-requires: findOrder queryUsers',
   '---',
   '按订单编号查询。',
 ].join('\n')
@@ -92,7 +92,7 @@ function addSlice(relPath: string, scopes: readonly string[], featureFiles = ['r
 }
 
 beforeEach(async () => {
-  rootDir = await mkdtemp(join(tmpdir(), 'keylo-console-registry-'))
+  rootDir = await mkdtemp(join(tmpdir(), 'likanug-console-registry-'))
   await Promise.all([
     addFile(scopesPath, scopeSource),
     mkdir(join(rootDir, 'libs/db/src/schema'), { recursive: true }),
@@ -134,7 +134,7 @@ describe('注册表同步', () => {
     ])
     for (const output of [domains, routers, tasks, aiCapabilities]) {
       expect(output).toMatch(
-        /^\/\/ 此文件由 @keylo-console\/registry-plugin 自动生成，请勿手动修改。\n/,
+        /^\/\/ 此文件由 @likanug-console\/registry-plugin 自动生成，请勿手动修改。\n/,
       )
     }
     expect(domains).toContain(
@@ -335,7 +335,7 @@ describe('注册表同步', () => {
   it('Vite 插件在开发态布局临时不完整时不崩溃，并在 hotUpdate 中拦截过早热更', async () => {
     await addFile(domainsPath + '/broken/schema.ts')
     const errors: string[] = []
-    const plugin = keyloConsoleRegistryPlugin({ rootDir })
+    const plugin = likanugConsoleRegistryPlugin({ rootDir })
     const logger = {
       info: () => {},
       error: (message: string) => {
@@ -489,7 +489,7 @@ describe('注册表同步', () => {
     await addFile(file, skillSource.replace('order-lookup', 'other'))
     await expect(check()).rejects.toThrow('与目录同名')
     await addFile(file, skillSource.replace('enabled', 'unknown'))
-    await expect(check()).rejects.toThrow('keylo-console-status')
+    await expect(check()).rejects.toThrow('likanug-console-status')
     await rm(join(rootDir, file))
     await symlink(join(rootDir, featuresPath + '/users' + skill), join(rootDir, file))
     await expect(check()).rejects.toThrow('只允许一个常规文件')
@@ -589,7 +589,7 @@ describe('助手能力注册门禁', () => {
   })
 
   const crud = `import { defineCrudAi } from '#shared/ai-crud'
-    import { adminContract } from '@keylo-console/contract'
+    import { adminContract } from '@likanug-console/contract'
     export const createAiCapabilities = defineCrudAi({
       pathname: '/system/dicts', title: '字典', permission: 'dict:read',
       search: ['keyword'], fields: ['code','name'],
@@ -676,7 +676,7 @@ describe('助手能力注册门禁', () => {
     const file = featuresPath + '/dicts/skills/order-lookup/SKILL.md'
     const shared = skillSource.replace(
       'findOrder queryUsers',
-      'lookup listItems\n  keylo-console-external: true',
+      'lookup listItems\n  likanug-console-external: true',
     )
     const source =
       query("external: true, resource: 'dict_type'").replace(
@@ -750,7 +750,7 @@ describe('助手能力注册门禁', () => {
     expect(await read(external)).not.toContain('按订单编号查询。')
     expect(await read(aiCapabilitiesOutput)).toContain('按订单编号查询。')
     await addFile(file, shared.replace('external: true', 'external: yes'))
-    await expect(syncRegistries({ rootDir })).rejects.toThrow('keylo-console-external')
+    await expect(syncRegistries({ rootDir })).rejects.toThrow('likanug-console-external')
     await addFile(file, shared)
     await addFile(agentPath, source.replace("'listItems'", "'lookup'"))
     await expect(syncRegistries({ rootDir })).rejects.toThrow('重名')

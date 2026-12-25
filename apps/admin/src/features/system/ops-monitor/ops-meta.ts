@@ -6,7 +6,7 @@ import {
   type OpsCacheNamespace,
   type OpsProbeStatus,
   type OpsPurgeablePrefix,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export interface StatusMeta {
   readonly label: () => string

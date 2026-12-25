@@ -5,7 +5,7 @@ import {
   AuditLogSummarySchema,
   LoginLogSchema,
   type ParamValueType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 纯函数核心：审计日志行 → 契约 DTO（时间统一转 ISO 8601 字符串） */
 export const toAuditLogSummary = createRowMapper(AuditLogSummarySchema, ['createdAt'])

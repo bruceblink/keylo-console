@@ -5,8 +5,8 @@ import { useEffectEvent, useLayoutEffect } from 'react'
 import { flushSync } from 'react-dom'
 import { z } from 'zod'
 
-import { CreateDictTypeInputSchema, ListDictTypesInputSchema } from '@keylo-console/contract'
-import { type Permission } from '@keylo-console/contract/permissions'
+import { CreateDictTypeInputSchema, ListDictTypesInputSchema } from '@likanug-console/contract'
+import { type Permission } from '@likanug-console/contract/permissions'
 
 const filterSchema = ListDictTypesInputSchema.pick({ keyword: true }).strict()
 const draftSchema = CreateDictTypeInputSchema.pick({

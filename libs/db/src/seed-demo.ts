@@ -8,7 +8,7 @@ import {
   type NoticeType,
   type NotificationCategory,
   type WebhookEventStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import type { AuditEvent } from './audit-event.ts'
 import { instantToDate } from './columns.ts'
@@ -286,10 +286,10 @@ const USER_AGENT_POOL = [
   'Mozilla/5.0 (Linux; Android 15; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
   'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
   // 开放 API / CLI（约 13%）
-  'KeyloConsole-SDK/1.4.2 (Node.js/26.0)',
+  'LikanugConsole-SDK/1.4.2 (Node.js/26.0)',
   'curl/8.9.1',
   // 其他终端（约 7%）
-  'UptimeProbe/2.1 (+https://status.keylo-console.dev)',
+  'UptimeProbe/2.1 (+https://status.likanug-console.dev)',
 ] as const
 
 const OFFICE_IPS = [
@@ -349,7 +349,7 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
       {
         id: DEMO_SEED_IDS.userRdLead,
         name: '研发主管',
-        email: 'rd.lead@keylo-console.dev',
+        email: 'rd.lead@likanug-console.dev',
         emailVerified: true,
         username: 'rd_lead',
         displayUsername: 'rd_lead',
@@ -361,7 +361,7 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
       {
         id: DEMO_SEED_IDS.userOpsLead,
         name: '运营主管',
-        email: 'ops.lead@keylo-console.dev',
+        email: 'ops.lead@likanug-console.dev',
         emailVerified: true,
         username: 'ops_lead',
         displayUsername: 'ops_lead',
@@ -373,7 +373,7 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
       {
         id: DEMO_SEED_IDS.userSecAuditor,
         name: '安全审计员',
-        email: 'auditor@keylo-console.dev',
+        email: 'auditor@likanug-console.dev',
         emailVerified: true,
         username: 'sec_auditor',
         displayUsername: 'sec_auditor',
@@ -385,7 +385,7 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
       {
         id: DEMO_SEED_IDS.userRdBackend,
         name: '后端工程师',
-        email: 'backend@keylo-console.dev',
+        email: 'backend@likanug-console.dev',
         emailVerified: true,
         username: 'rd_backend',
         displayUsername: 'rd_backend',
@@ -397,7 +397,7 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
       {
         id: DEMO_SEED_IDS.userRdFrontend,
         name: '前端工程师',
-        email: 'frontend@keylo-console.dev',
+        email: 'frontend@likanug-console.dev',
         emailVerified: true,
         username: 'rd_frontend',
         displayUsername: 'rd_frontend',
@@ -409,7 +409,7 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
       {
         id: DEMO_SEED_IDS.userOpsSpecialist,
         name: '运营专员',
-        email: 'ops.specialist@keylo-console.dev',
+        email: 'ops.specialist@likanug-console.dev',
         emailVerified: true,
         username: 'ops_specialist',
         displayUsername: 'ops_specialist',
@@ -421,7 +421,7 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
       {
         id: DEMO_SEED_IDS.userDisabledFormer,
         name: '已停用演示账号',
-        email: 'former.ops@keylo-console.dev',
+        email: 'former.ops@likanug-console.dev',
         emailVerified: true,
         username: 'former_ops',
         displayUsername: 'former_ops',
@@ -600,10 +600,14 @@ export async function seedDemoShowcaseData<TRelations extends AnyRelations = Emp
 
     // 6. Webhook 回调事件（30 条：24 processed + 4 failed + 2 received 滞留）
     const webhookProviders = [
-      { provider: 'stripe', merchantAccount: 'acct_keylo-console_main', eventPrefix: 'evt_stripe' },
+      {
+        provider: 'stripe',
+        merchantAccount: 'acct_likanug-console_main',
+        eventPrefix: 'evt_stripe',
+      },
       { provider: 'wechat_pay', merchantAccount: 'mch_1900088621', eventPrefix: 'wx_notify' },
-      { provider: 'github', merchantAccount: 'org_keylo-console_dev', eventPrefix: 'gh_hook' },
-      { provider: 'feishu', merchantAccount: 'cli_a6f2keylo-console', eventPrefix: 'fs_event' },
+      { provider: 'github', merchantAccount: 'org_likanug-console_dev', eventPrefix: 'gh_hook' },
+      { provider: 'feishu', merchantAccount: 'cli_a6f2likanug-console', eventPrefix: 'fs_event' },
     ] as const
 
     const webhookErrors = [
@@ -702,7 +706,7 @@ async function seedDemoNotices<TRelations extends AnyRelations>(
   }> = [
     {
       id: demoUuid('1007', 1),
-      title: 'KeyloConsole 运维工作台正式上线：支持缓存治理与 Webhook 重放',
+      title: 'LikanugConsole 运维工作台正式上线：支持缓存治理与 Webhook 重放',
       content:
         '管理后台现已开放系统运维模块，支持实时查看 Node.js 事件循环与健康探针、按命名空间安全扫描 Redis 缓存以及手工重放失败回调事件。',
       noticeType: 'announcement',
@@ -890,7 +894,7 @@ async function seedDemoNotifications<TRelations extends AnyRelations>(
       idx: 8,
       recipientId: BASE_IDS.userMember,
       category: 'system',
-      title: '欢迎使用 KeyloConsole 管理平台',
+      title: '欢迎使用 LikanugConsole 管理平台',
       content: '您可以从顶部导航快速访问概览看板与系统通知中心。',
       actionUrl: '/',
       read: true,

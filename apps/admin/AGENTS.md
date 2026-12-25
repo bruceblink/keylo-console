@@ -10,7 +10,7 @@
   - 需要让编译器跳过某个函数时，在该函数体首行加 `'use no memo'` 指令并写明中文原因，不要靠改构建配置绕过。
   - 组件必须保持纯函数语义：render 期禁止改 ref / 改 props / 写外部可变状态，否则编译器会静默 bail out（该组件退出优化，但不会报错）。
 - **严禁引入 Effect / Axios / Radix UI**：所有后端通信统一走 [orpc.ts](src/lib/orpc.ts)（`@orpc/client` + `@orpc/tanstack-query`）；登录与登出走 [auth-client.ts](src/lib/auth-client.ts)（Better Auth）。默认「不手写 fetch」；**唯一合理例外**是 S3 预签名直传（`PUT` 直传预签名 URL，如资源上传页），其余业务 API/RPC 仍必须走 `orpc.ts`。
-- **强类型权限**：写操作按钮/敏感区域必须包裹 `<Can permission="..." />`（入参严格限定为 `@keylo-console/contract/permissions` 导出的 `Permission` 联合，严禁裸写字符串）。
+- **强类型权限**：写操作按钮/敏感区域必须包裹 `<Can permission="..." />`（入参严格限定为 `@likanug-console/contract/permissions` 导出的 `Permission` 联合，严禁裸写字符串）。
 - **错误与表单回填**：表单提交与异步操作失败统一调用 `applyServerError(err, form?)`，自动将后端 `400/422` `issues` 回填到 `TanStack Form` 字段，覆盖 `413/503/504`，并在 Toast 中提供一键复制 `traceId`。
 - **界面与美学骨架**：
   - 按场景在[管理台组件清单](component-manifest.json)查找导出名、`@/` 导入路径和实际调用。示例路径相对 `apps/admin`，用 `anchor` 定位调用。带筛选、响应式工具栏和详情抽屉的列表参考[用户管理页](src/features/system/users/index.tsx)与[用户会话抽屉](src/features/system/users/user-sessions-drawer.tsx)。
@@ -19,5 +19,5 @@
   - 严禁硬编码 `#hex` 颜色，统一使用 [theme.css](src/styles/theme.css) 的 OKLCH 语义令牌。
   - 数字、金额、ID 与时间统一使用 `tabular-nums` 与 [formatDateTime](src/lib/format-date.ts)。
   - 管理台通过 Paraglide JS v3 输出静态界面文案。在 `messages/zh-CN.json` 维护简体中文原文，在 `messages/en.json` 同步英文与同名参数。接口返回的预置名称和契约默认错误按稳定键与原文匹配翻译，编辑表单、用户自定义内容和原始诊断保留原值。
-  - 浮层（Dialog / Sheet / AlertDialog）使用 `initialFocus={false}`。`keylo-console/no-default-focus` 拦截浮层内开启自动聚焦的写法，普通页面可按需聚焦。
+  - 浮层（Dialog / Sheet / AlertDialog）使用 `initialFocus={false}`。`likanug-console/no-default-focus` 拦截浮层内开启自动聚焦的写法，普通页面可按需聚焦。
 - **黄金样板**：新增业务模块优先参考 [src/features/_example/index.tsx](src/features/_example/index.tsx) 与 [src/features/system/audit-logs/index.tsx](src/features/system/audit-logs/index.tsx)。

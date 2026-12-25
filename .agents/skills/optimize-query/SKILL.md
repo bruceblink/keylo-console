@@ -1,6 +1,6 @@
 ---
 name: optimize-query
-description: 排查 KeyloConsole 的 N+1、重复读取、列表分页、聚合计数和数据库查询成本回归。
+description: 排查 LikanugConsole 的 N+1、重复读取、列表分页、聚合计数和数据库查询成本回归。
 ---
 
 # 查询优化

@@ -41,7 +41,7 @@ class DevSpanProcessor extends NoopSpanProcessor {
 export function buildLiteOtelLayer(): Layer.Layer<Resource> {
   return devTracing()
     ? NodeSdk.layer(() => ({
-        resource: { serviceName: 'keylo-console-api' },
+        resource: { serviceName: 'likanug-console-api' },
         spanProcessor: new DevSpanProcessor(),
       }))
     : otelLayerEmpty

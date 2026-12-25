@@ -10,7 +10,7 @@ import {
   UnreadSummaryOutputSchema,
   type ListInboxNoticesInput,
   type ListNotificationsInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   buildUnreadSummary,

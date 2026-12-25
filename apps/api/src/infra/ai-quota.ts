@@ -190,7 +190,7 @@ interface AiQuotaBackendShape {
  * - 仅限无容器本地开发入口（`pnpm dev:lite`）显式注入进程内配额后端。
  */
 const AiQuotaBackend = Context.Reference<AiQuotaBackendShape | undefined>(
-  '@keylo-console/api/AiQuotaBackend',
+  '@likanug-console/api/AiQuotaBackend',
   { defaultValue: () => undefined },
 )
 

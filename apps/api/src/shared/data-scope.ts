@@ -1,7 +1,7 @@
 import { Effect } from 'effect'
 
 import { AuthzService } from '#infra/authz.layer'
-import { GLOBAL_RESOURCE, type AuthzPrincipalSlice, type Permission } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE, type AuthzPrincipalSlice, type Permission } from '@likanug-console/authz'
 
 import { appError, type AppError } from './errors.ts'
 import { CurrentRequestContext, type AuthenticatedUser } from './request-context.ts'
@@ -38,7 +38,7 @@ export const requireAuthenticatedUser: Effect.Effect<AuthenticatedUser, AppError
  * 执行**功能权限点**校验（Cedar `permit_action_global`，命中策略自动写入 WideEvent `cedarPolicy`）。
  *
  * 使用边界与可拓展定位：
- * - 常规 oRPC / OpenAPI 路由已由 `createAccessMetaInterceptor()` 依据 `@keylo-console/contract` 的 `accessMeta`
+ * - 常规 oRPC / OpenAPI 路由已由 `createAccessMetaInterceptor()` 依据 `@likanug-console/contract` 的 `accessMeta`
  *   统一强制校验，切片 `service.ts` 通过 `yield* CurrentActor` 取已认证主体即可，无需重复校验；
  * - 保留本函数作为可拓展能力，供以下场景显式调用：
  *   1. 非 oRPC 入口（自定义 Fastify 路由 / WebSocket / CLI / 内部特权边界）需要主动校验动作权限；

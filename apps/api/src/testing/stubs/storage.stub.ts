@@ -21,7 +21,7 @@ import { appError } from '#shared/errors'
 
 /** 对称测试 Stub Layer：生成确定性签名 URL 并模拟对象元信息与删除 */
 export function storageLayerStub(
-  baseUrl = 'https://storage.keylo-console.local',
+  baseUrl = 'https://storage.likanug-console.local',
   options?: {
     readonly versioned?: boolean
     readonly shouldFailDelete?: (key: string) => boolean

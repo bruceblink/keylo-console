@@ -2,9 +2,9 @@
 name: notice-status
 description: 按状态统计公告，分页复核指定公告是否仍为草稿、已发布或已撤回。
 metadata:
-  keylo-console-status: enabled
-  keylo-console-requires: getNoticeStatus queryNotices
-  keylo-console-external: true
+  likanug-console-status: enabled
+  likanug-console-requires: getNoticeStatus queryNotices
+  likanug-console-external: true
 ---
 
 # 核对公告状态

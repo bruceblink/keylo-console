@@ -7,8 +7,8 @@ import {
   type EffectTaskDefinition,
   type RegisteredEffectTask,
 } from '#infra/hatchet.layer'
-import { UuidSchema } from '@keylo-console/contract/primitives'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+import { UuidSchema } from '@likanug-console/contract/primitives'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import { appError, type AppError } from './errors.ts'
 import { middlewareGen, type MiddlewareGenOptions, type OrpcHandlerContext } from './orpc.ts'
@@ -20,7 +20,7 @@ export interface TenantContext {
 
 /** 租户服务无默认值，调用方必须在入口显式提供租户上下文。 */
 export class CurrentTenant extends Context.Service<CurrentTenant, TenantContext>()(
-  '@keylo-console/api/CurrentTenant',
+  '@likanug-console/api/CurrentTenant',
 ) {}
 
 function normalizeTenantId(tenantId: string): string | AppError {

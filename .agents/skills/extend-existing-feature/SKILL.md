@@ -1,6 +1,6 @@
 ---
 name: extend-existing-feature
-description: 在 KeyloConsole 已有业务中增加字段、筛选、批量操作或修改前后端行为时使用。
+description: 在 LikanugConsole 已有业务中增加字段、筛选、批量操作或修改前后端行为时使用。
 ---
 
 # 扩展已有业务

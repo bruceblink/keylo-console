@@ -11,7 +11,7 @@ import {
   type WorkbenchCapabilities,
   type WorkbenchEdits,
   type WorkbenchView,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export const layoutInstructions = [
   '本轮只处理本人的工作台偏好。先 readWorkbench 获取当前布局，目标清晰时必须调用 editWorkbench。仅服务端回执能确认结果。',

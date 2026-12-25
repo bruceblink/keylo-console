@@ -7,14 +7,14 @@ import { currentInstant } from '#shared/current-instant'
 import { toScopeSql, type DataScopePlan } from '#shared/scope-sql'
 import { requireReturningRow, resolveWindowPage, windowTotalCountSql } from '#shared/sql-filters'
 import { UPLOAD_MAX_MB_PARAM_KEY } from '#shared/upload-limit'
-import { escapeLike, type ListResourcesInput } from '@keylo-console/contract'
-import { type ResourcePurpose, type ResourceVisibility } from '@keylo-console/contract/enums'
+import { escapeLike, type ListResourcesInput } from '@likanug-console/contract'
+import { type ResourcePurpose, type ResourceVisibility } from '@likanug-console/contract/enums'
 import {
   params as sysParams,
   resources,
   storageDeleteQueue,
   storageMultipartUploads,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { resourceUploadSourcesFor } from './logic.ts'
 

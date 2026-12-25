@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { canAccessExecutionSnapshot, redactSnapshotValues } from '#shared/ai-snapshot-projection'
-import type { AiExecutionSnapshot, Permission } from '@keylo-console/contract'
+import type { AiExecutionSnapshot, Permission } from '@likanug-console/contract'
 
 const values = {
   cardArgs: { skip: { skip: '忽略子树' }, id: '卡片参数' },

@@ -26,7 +26,7 @@ import { CurrentActor, CurrentRequestContext } from '#shared/request-context'
 import { moduleAvailable } from '#testing/module-availability'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { authLayerStub, redisLayerStub, hatchetLayerStub } from '#testing/stubs/index'
-import { seedDatabase, SEED_IDS } from '@keylo-console/db/seed'
+import { seedDatabase, SEED_IDS } from '@likanug-console/db/seed'
 
 import { externalRegistrars } from '../../composition/external.gen.ts'
 import { moduleRegistry } from '../../composition/modules.gen.ts'

@@ -111,7 +111,7 @@ const main = Effect.gen(function* () {
   }
   const endpoint = URL.parse(mergedEnv.S3_ENDPOINT ?? '')
   const local = endpoint && ['127.0.0.1', 'localhost'].includes(endpoint.hostname)
-  const gateway = local && mergedEnv.S3_ACCESS_KEY_ID === 'keylo-console-dev'
+  const gateway = local && mergedEnv.S3_ACCESS_KEY_ID === 'likanug-console-dev'
   const legacy = local && !gateway && endpoint.port === '9000'
   if (gateway && !skipDocker && endpoint.port !== (mergedEnv.VGW_DEV_PORT || '9000')) {
     return yield* Effect.fail(
@@ -173,7 +173,7 @@ const main = Effect.gen(function* () {
             '--config',
             '/config',
             '--name',
-            'keylo-console-local',
+            'likanug-console-local',
           ],
           { cwd: rootDir, encoding: 'utf8' },
         ),
@@ -212,14 +212,14 @@ const main = Effect.gen(function* () {
 
   console.log('==> [3/4] 执行数据库迁移与中文演示种子初始化...')
   yield* trySync(() =>
-    execSync('pnpm --filter @keylo-console/db db:migrate', {
+    execSync('pnpm --filter @likanug-console/db db:migrate', {
       cwd: rootDir,
       env: mergedEnv,
       stdio: 'inherit',
     }),
   )
   yield* trySync(() =>
-    execSync('pnpm --filter @keylo-console/db db:seed', {
+    execSync('pnpm --filter @likanug-console/db db:seed', {
       cwd: rootDir,
       env: mergedEnv,
       stdio: 'inherit',
@@ -234,7 +234,7 @@ const main = Effect.gen(function* () {
         stdio: 'inherit',
         env: {
           ...mergedEnv,
-          VGW_ROOT_ACCESS_KEY: 'keylo-console-root',
+          VGW_ROOT_ACCESS_KEY: 'likanug-console-root',
           VGW_ROOT_SECRET_KEY: 'dev-only-root-storage-admin',
         },
       }),

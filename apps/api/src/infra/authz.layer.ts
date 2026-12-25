@@ -7,8 +7,8 @@ import {
   type AuthzDecision,
   type AuthzEvaluationInput,
   type AuthzEvaluator,
-} from '@keylo-console/authz'
-import { annotateWideEvent, recordWideEventCedarPolicy } from '@keylo-console/runtime'
+} from '@likanug-console/authz'
+import { annotateWideEvent, recordWideEventCedarPolicy } from '@likanug-console/runtime'
 
 import { RedisService } from './redis.layer.ts'
 
@@ -32,10 +32,10 @@ export interface AuthzServiceShape {
 }
 
 /**
- * AWS Cedar 鉴权服务：基于 `@keylo-console/authz` 按需切片求值，由 PG 提供权威主体，Redis 版本仅用于变更通知。
+ * AWS Cedar 鉴权服务：基于 `@likanug-console/authz` 按需切片求值，由 PG 提供权威主体，Redis 版本仅用于变更通知。
  */
 export class AuthzService extends Context.Service<AuthzService, AuthzServiceShape>()(
-  '@keylo-console/api/AuthzService',
+  '@likanug-console/api/AuthzService',
 ) {
   static readonly layer = Layer.effect(
     AuthzService,

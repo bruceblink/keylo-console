@@ -21,7 +21,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { toast } from 'sonner'
 
-import { ApprovalVoteSchema, type ApprovalDetail } from '@keylo-console/contract'
+import { ApprovalVoteSchema, type ApprovalDetail } from '@likanug-console/contract'
 
 import {
   approvalBusinessLabel,

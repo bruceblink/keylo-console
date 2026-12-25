@@ -16,7 +16,7 @@ import {
   toLoginSecurityLogEvent,
 } from './security-log-event.ts'
 
-const source = { service: 'keylo-console-api', environment: 'test' }
+const source = { service: 'likanug-console-api', environment: 'test' }
 const auditRow = {
   id: 'audit-1',
   createdAt: Temporal.Instant.from('2026-03-01T04:00:00.123456Z'),

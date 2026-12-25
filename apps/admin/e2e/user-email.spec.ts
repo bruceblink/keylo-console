@@ -65,7 +65,7 @@ test('联系邮箱按契约校验并规范化，连续新建重置，英文编�
   await page.getByRole('button', { name: '切换语言' }).click()
   await page.getByRole('menuitem', { name: 'English' }).click()
   await page
-    .getByRole('row', { name: /admin@keylo-console.dev/ })
+    .getByRole('row', { name: /admin@likanug-console.dev/ })
     .getByRole('button', { name: 'Edit' })
     .click()
   const edit = page.getByRole('dialog', { name: 'Edit user' })

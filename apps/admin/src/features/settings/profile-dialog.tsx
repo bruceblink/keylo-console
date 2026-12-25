@@ -21,7 +21,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
-import { NonEmptyStringSchema } from '@keylo-console/contract'
+import { NonEmptyStringSchema } from '@likanug-console/contract'
 
 const formSchema = z.object({
   name: NonEmptyStringSchema.max(100),

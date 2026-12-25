@@ -96,11 +96,11 @@ export const DEV_QUICK_ACCOUNTS: readonly DevQuickAccount[] = [
   {
     roleDesc: m.login_admin_access,
     username: 'admin',
-    password: 'KeyloConsoleAdmin!2026',
+    password: 'LikanugConsoleAdmin!2026',
   },
   {
     roleDesc: m.login_member_access,
     username: 'member',
-    password: 'KeyloConsoleMember!2026',
+    password: 'LikanugConsoleMember!2026',
   },
 ]

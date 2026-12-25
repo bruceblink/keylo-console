@@ -16,7 +16,7 @@ import {
   WorkbenchProjectionSchema,
   WorkbenchReceiptSchema,
   type WorkbenchReceipt,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const previewSchema = z.strictObject({
   requestId: UuidSchema,

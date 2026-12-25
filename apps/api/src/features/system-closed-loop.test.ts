@@ -31,7 +31,7 @@ import {
   storageLayerStub,
 } from '#testing/stubs/index'
 import { insertTestUsersAsync } from '#testing/user-membership'
-import { AdminUserSchema, CreateUsersExportInputSchema } from '@keylo-console/contract'
+import { AdminUserSchema, CreateUsersExportInputSchema } from '@likanug-console/contract'
 import {
   accounts,
   auditLogs,
@@ -44,8 +44,8 @@ import {
   roles,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { moduleRegistry } from '../composition/modules.gen.ts'
 import { cleanupExpiredLogs, listLoginLogs } from './audit-logs/service.ts'
@@ -95,7 +95,7 @@ const DEPT_OPS_ID = '0195b4e2-0000-7000-8000-000000000003'
 
 const adminActor: AuthenticatedUser = {
   id: ADMIN_USER_ID,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '系统超管',
   departmentId: DEPT_ROOT_ID,
   isSuperAdmin: true,
@@ -176,7 +176,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
     await insertTestUsersAsync(pgDb, {
       id: rdImportManagerId,
       name: '研发导入主管',
-      email: 'rd_import_manager@keylo-console.dev',
+      email: 'rd_import_manager@likanug-console.dev',
       emailVerified: true,
       username: 'rd_import_manager',
       displayUsername: 'rd_import_manager',
@@ -188,7 +188,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
 
     rdImportManagerActor = {
       id: rdImportManagerId,
-      email: 'rd_import_manager@keylo-console.dev',
+      email: 'rd_import_manager@likanug-console.dev',
       name: '研发导入主管',
       departmentId: DEPT_RD_ID,
       isSuperAdmin: false,
@@ -548,12 +548,12 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
     const updatedProfile = await runWithLayer(
       updateProfile({
         name: '闭环用户已改名',
-        email: 'closed_loop_new@keylo-console.dev',
+        email: 'closed_loop_new@likanug-console.dev',
       }),
       userActor,
     )
     expect(updatedProfile.name).toBe('闭环用户已改名')
-    expect(updatedProfile.email).toBe('closed_loop_new@keylo-console.dev')
+    expect(updatedProfile.email).toBe('closed_loop_new@likanug-console.dev')
 
     // 用同一个 Bearer 预热主体缓存，调岗提交后会话保留，数据范围切换至新部门和下级部门。
     await runWithLayer(
@@ -600,7 +600,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
     const [deletedUser] = await pgDb.select().from(users).where(eq(users.id, created.id))
     expect(deletedUser?.deletedAt).toBeTruthy()
     expect(deletedUser?.username).not.toBe('closed-loop-user')
-    expect(deletedUser?.email).not.toBe('closed_loop_new@keylo-console.dev')
+    expect(deletedUser?.email).not.toBe('closed_loop_new@likanug-console.dev')
 
     const [opsDept] = await pgDb.select().from(departments).where(eq(departments.id, DEPT_OPS_ID))
     expect(opsDept?.leaderUserId).toBeNull()
@@ -611,7 +611,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
         createUser({
           username: 'batch_u1',
           name: '批量用户1',
-          email: 'batch_u1@keylo-console.dev',
+          email: 'batch_u1@likanug-console.dev',
           password: 'BatchPass#123',
           mustChangePassword: true,
           departmentId: DEPT_RD_ID,
@@ -625,7 +625,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
         createUser({
           username: 'batch_u2',
           name: '批量用户2',
-          email: 'batch_u2@keylo-console.dev',
+          email: 'batch_u2@likanug-console.dev',
           password: 'BatchPass#123',
           mustChangePassword: true,
           departmentId: DEPT_RD_ID,
@@ -852,7 +852,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
       .insert(users)
       .values({
         name: '导出隐私测试',
-        email: 'removed_export@keylo-console.dev',
+        email: 'removed_export@likanug-console.dev',
         username: 'removed_export',
       })
       .returning({ id: users.id, email: users.email, username: users.username })
@@ -1015,12 +1015,12 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
       }
     }
 
-    expect(exportedCells).toContain('admin@keylo-console.dev')
+    expect(exportedCells).toContain('admin@likanug-console.dev')
   })
 
   it('私有导入错误报告资源隔离：同部门低权账号列表不可见，下载与删除均返回 DATA_SCOPE_DENIED', async () => {
     const { finished, jobId } = await runUserImport(rdImportManagerActor, [
-      `admin,重复超管,dup_admin2@keylo-console.dev,${IMPORT_PASSWORD},RD,,active`,
+      `admin,重复超管,dup_admin2@likanug-console.dev,${IMPORT_PASSWORD},RD,,active`,
       `report_owner_ok,报告归属测试,,${IMPORT_PASSWORD},RD,,active`,
     ])
     expect(finished.outcome).toBe('partial_failed')
@@ -1053,7 +1053,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
     // 同部门普通成员（SELF_ONLY）与同部门主管（DEPT_AND_CHILDREN）均不得通过列表看到他人导入错误报告
     const memberActor: AuthenticatedUser = {
       id: MEMBER_USER_ID,
-      email: 'member@keylo-console.dev',
+      email: 'member@likanug-console.dev',
       name: '研发成员',
       departmentId: DEPT_RD_ID,
       isSuperAdmin: false,
@@ -1071,7 +1071,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
     }
     const rdDeptManagerActor: AuthenticatedUser = {
       id: randomUUID(),
-      email: 'rd_viewer@keylo-console.dev',
+      email: 'rd_viewer@likanug-console.dev',
       name: '研发部门主管',
       departmentId: DEPT_RD_ID,
       isSuperAdmin: false,
@@ -1135,7 +1135,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
   it('非超管导入越权 CUSTOM 角色：目标角色绑定越界部门时该行失败且不落库', async () => {
     const username = 'cross_dept_custom_import'
     const { finished, preview } = await runUserImport(rdImportManagerActor, [
-      `${username},越权导入用户,${username}@keylo-console.dev,${IMPORT_PASSWORD},RD,${CROSS_DEPT_CUSTOM_ROLE_CODE},active`,
+      `${username},越权导入用户,${username}@likanug-console.dev,${IMPORT_PASSWORD},RD,${CROSS_DEPT_CUSTOM_ROLE_CODE},active`,
       `role_scope_ok,权限内用户,,${IMPORT_PASSWORD},RD,,active`,
     ])
 
@@ -1288,7 +1288,7 @@ describe('系统域全链路闭环集成测试（PGlite + 真实迁移 + 真实�
       id: randomUUID(),
       username: `staff_export_${index}`,
       name: '导出筛选员工',
-      email: `staff_export_${index}@keylo-console.dev`,
+      email: `staff_export_${index}@likanug-console.dev`,
       status: 'active' as const,
       departmentId: DEPT_RD_ID,
     }))

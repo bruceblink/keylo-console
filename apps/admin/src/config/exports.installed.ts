@@ -2,7 +2,7 @@ import { orpc, orpcClient } from '@/lib/orpc'
 import { m } from '@/paraglide/messages.js'
 import { Upload } from 'lucide-react'
 
-import type { Permission } from '@keylo-console/contract/permissions'
+import type { Permission } from '@likanug-console/contract/permissions'
 
 export const taskCenterPermissions: readonly Permission[] = ['export:read', 'import:read']
 

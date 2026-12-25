@@ -9,7 +9,7 @@ import {
   UuidSchema,
   type AiRun,
   type ContinueAiRunInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const { code, name } = CreateDictTypeInputSchema.shape
 

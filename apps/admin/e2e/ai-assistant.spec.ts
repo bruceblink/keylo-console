@@ -16,7 +16,7 @@ import {
   type AiMessageSchema,
   type AiToolCard,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { ADMIN_PROFILE, MEMBER_PROFILE, installMockApi } from './fixtures/mock-api'
 
@@ -130,7 +130,7 @@ type AiMock = {
   hold?: Promise<void>
   release?: () => void
 }
-const testApiOrigin = process.env.KEYLO_CONSOLE_AI_E2E_API_ORIGIN
+const testApiOrigin = process.env.LIKANUG_CONSOLE_AI_E2E_API_ORIGIN
 const crossOrigin = testApiOrigin ? new URL(testApiOrigin) : undefined
 const cors = {
   'access-control-allow-origin': 'http://localhost:4173',
@@ -1328,7 +1328,7 @@ test('跨源流首帧可靠续接，同策略模型传入目标 ID，跨策略�
   expect(mock.calls[0]?.raw.browserPageRead).toBe(true)
   if (crossOrigin) {
     expect(mock.calls[0]?.origin).toBe('http://localhost:4173')
-    expect(mock.calls[0]?.cookie).toContain('keylo_console_mock_role=admin')
+    expect(mock.calls[0]?.cookie).toContain('likanug_console_mock_role=admin')
   }
   await chooseModel(page, '推理模型')
   await send(page, '同策略第二轮')

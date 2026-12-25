@@ -12,7 +12,7 @@ import {
   auditLogs,
   loginLogs,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import {
   DESKTOP_KEYWORDS,

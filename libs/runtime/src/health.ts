@@ -52,7 +52,7 @@ export interface HealthRegistryShape {
  * 各基础设施 Layer（DB / Redis / Hatchet）在 `Layer.effect` 内调用 `registerScoped` 即可完成自动注册与释放。
  */
 export class HealthRegistry extends Context.Service<HealthRegistry, HealthRegistryShape>()(
-  '@keylo-console/runtime/HealthRegistry',
+  '@likanug-console/runtime/HealthRegistry',
 ) {
   static readonly layer = Layer.effect(
     HealthRegistry,

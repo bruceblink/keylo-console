@@ -7,15 +7,15 @@ import { RedisService } from '#infra/redis.layer'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, redisLayerStub } from '#testing/stubs/index'
-import { webhookEvents } from '@keylo-console/db/schema'
-import { SEED_IDS } from '@keylo-console/db/seed'
+import { webhookEvents } from '@likanug-console/db/schema'
+import { SEED_IDS } from '@likanug-console/db/seed'
 
 import { invalidateAuthzCache, listCacheKeys, listWebhookEvents } from './service.ts'
 
 describe('管理运维服务', () => {
   const actor: AuthenticatedUser = {
     id: SEED_IDS.userSuperAdmin,
-    email: 'admin@keylo-console.dev',
+    email: 'admin@likanug-console.dev',
     name: '测试管理员',
     departmentId: null,
     isSuperAdmin: true,

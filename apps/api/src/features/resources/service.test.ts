@@ -36,7 +36,7 @@ import {
   AdminConfirmUploadOutputSchema,
   ListResourcesOutputSchema,
   ResourceSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   exportJobs,
   importJobs,
@@ -44,8 +44,8 @@ import {
   resources,
   roles,
   storageDeleteQueue,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { moduleManifest as exportsManifest } from '../exports/module.ts'
 import { moduleManifest as importsManifest } from '../imports/module.ts'
@@ -62,7 +62,7 @@ import { collectStaleStorageObjects } from './tasks.ts'
 
 const owner: AuthenticatedUser = {
   id: SEED_IDS.userMember,
-  email: 'member@keylo-console.dev',
+  email: 'member@likanug-console.dev',
   name: '研发成员',
   departmentId: SEED_IDS.deptRd,
   isSuperAdmin: false,
@@ -82,7 +82,7 @@ const owner: AuthenticatedUser = {
 const manager: AuthenticatedUser = {
   ...owner,
   id: SEED_IDS.userSuperAdmin,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '研发主管',
   roles: [{ ...owner.roles[0]!, dataScope: 'DEPT_ONLY' }],
 }

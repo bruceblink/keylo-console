@@ -1,6 +1,6 @@
 import { and, eq, isNull, or, sql, type SQL } from 'drizzle-orm'
 
-import { notices, users } from '@keylo-console/db/schema'
+import { notices, users } from '@likanug-console/db/schema'
 
 /** 已停用或软删除的账号不属于公告受众。 */
 export const activeNoticeRecipientWhere = sql`(${users.status} = 'active' and ${users.deletedAt} is null)`

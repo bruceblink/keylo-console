@@ -9,15 +9,15 @@ import { afterAll, beforeAll } from 'vitest'
 import { currentInstant } from '#shared/current-instant'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { whileWriterHoldsLock } from '#testing/postgres-lock'
-import { instantToDate } from '@keylo-console/db/columns'
-import { sessions, users, verifications } from '@keylo-console/db/schema'
+import { instantToDate } from '@likanug-console/db/columns'
+import { sessions, users, verifications } from '@likanug-console/db/schema'
 
 import { AuthService } from './auth.layer.ts'
 import { DbService } from './db.layer.ts'
 import { redactRedisKeyForLog } from './redis.layer.ts'
 import { SessionStoreService, makeSessionStore } from './session-store.ts'
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 const fixture = Effect.gen(function* () {
   const db = yield* DbService

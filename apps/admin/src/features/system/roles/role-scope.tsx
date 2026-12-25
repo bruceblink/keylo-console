@@ -17,7 +17,7 @@ import {
   type Permission,
   type Role,
   type RoleScopeOverride,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { DepartmentScopePicker } from './department-scope-picker'
 

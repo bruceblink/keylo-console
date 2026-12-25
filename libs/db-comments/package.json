@@ -1,9 +1,9 @@
 {
-  "name": "@keylo-console/db-comments",
+  "name": "@likanug-console/db-comments",
   "version": "0.1.0",
   "private": true,
   "bin": {
-    "keylo-console-db-comments": "./src/cli.ts"
+    "likanug-console-db-comments": "./src/cli.ts"
   },
   "type": "module",
   "sideEffects": false,

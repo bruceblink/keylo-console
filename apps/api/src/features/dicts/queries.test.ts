@@ -5,7 +5,7 @@ import { afterAll, beforeAll, vi } from 'vitest'
 import { DbService } from '#infra/db.layer'
 import { currentInstant } from '#shared/current-instant'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { dictTypes } from '@keylo-console/db/schema'
+import { dictTypes } from '@likanug-console/db/schema'
 
 import { exactDictQuery } from './queries.ts'
 

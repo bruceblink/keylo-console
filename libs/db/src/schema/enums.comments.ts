@@ -21,8 +21,8 @@ import {
   ResourceUploadStatusSchema,
   ResourceVisibilitySchema,
   WebhookEventStatusSchema,
-} from '@keylo-console/contract/enums'
-import { describeEnum, extractSchemaComment } from '@keylo-console/db-comments'
+} from '@likanug-console/contract/enums'
+import { describeEnum, extractSchemaComment } from '@likanug-console/db-comments'
 
 import {
   aiApprovalStatusEnum,

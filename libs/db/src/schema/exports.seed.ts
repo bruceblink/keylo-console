@@ -1,6 +1,6 @@
 import type { AnyRelations } from 'drizzle-orm'
 
-import type { ExportJobType } from '@keylo-console/contract'
+import type { ExportJobType } from '@likanug-console/contract'
 
 import type { SeedDb, DemoJobSeedInput } from '../seed-types.ts'
 import { exportJobs } from './exports.ts'

@@ -4,8 +4,8 @@ import { Effect } from 'effect'
 import { DbService } from '#infra/db.layer'
 import type { ModuleRegistry } from '#shared/module-manifest'
 import { keywordFilter, resolveWindowPage, windowTotalCountSql } from '#shared/sql-filters'
-import { type ListWebhookEventsInput } from '@keylo-console/contract'
-import { webhookEvents } from '@keylo-console/db/schema'
+import { type ListWebhookEventsInput } from '@likanug-console/contract'
+import { webhookEvents } from '@likanug-console/db/schema'
 
 type MetricWindow = Parameters<
   NonNullable<ModuleRegistry['Service']['dashboardMetrics'][number]['asyncTasks']>

@@ -1,7 +1,7 @@
 import { type FastifyInstance, type FastifyRequest } from 'fastify'
 
 import { type WebhookHttpReply, type WebhookInbound } from '#infra/webhook-adapters'
-import { type WideEventCollector } from '@keylo-console/runtime'
+import { type WideEventCollector } from '@likanug-console/runtime'
 
 import { getReplyTraceId, sendHttpError } from '../utils.ts'
 

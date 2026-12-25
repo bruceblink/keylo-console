@@ -7,7 +7,7 @@ import {
   type SaveWorkbenchInput,
   type WorkbenchCard,
   type WorkbenchView,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { installMockApi } from './fixtures/mock-api'
 

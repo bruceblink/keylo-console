@@ -43,8 +43,8 @@ import {
   roles,
   storageDeleteQueue,
   users,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { collectStaleStorageObjects } from '../resources/tasks.ts'
 import { prepareUserProvisioning } from '../users/provisioning.ts'
@@ -112,7 +112,7 @@ function makeSseHarness(options?: { readonly failEvents?: readonly string[] }): 
 
 const adminActor: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,
-  email: 'admin@keylo-console.dev',
+  email: 'admin@likanug-console.dev',
   name: '系统超管',
   departmentId: SEED_IDS.deptHq,
   isSuperAdmin: true,
@@ -154,7 +154,7 @@ function squashFailure<A, E>(exit: Exit.Exit<A, E>): unknown {
 function buildValidCsv(username: string): Uint8Array {
   const content = [
     USER_IMPORT_HEADERS.join(','),
-    `${username},集成测试用户,${username}@keylo-console.dev,${IMPORT_PASSWORD},${hasDepartmentScope ? 'RD' : ''},,active`,
+    `${username},集成测试用户,${username}@likanug-console.dev,${IMPORT_PASSWORD},${hasDepartmentScope ? 'RD' : ''},,active`,
   ].join('\n')
   return new Uint8Array(Buffer.from(`\uFEFF${content}`, 'utf8'))
 }
@@ -512,7 +512,7 @@ describe('imports 服务失败路径与内容校验回归', () => {
       yield* Effect.acquireUseRelease(
         Effect.sync(() =>
           vi.stubEnv(
-            'KEYLO_CONSOLE_TRANSFER_BUDGET',
+            'LIKANUG_CONSOLE_TRANSFER_BUDGET',
             JSON.stringify({ ...budget, timeoutMs: 3600000 }),
           ),
         ),
@@ -600,7 +600,7 @@ describe('imports 服务失败路径与内容校验回归', () => {
       )
       const provisioning = yield* prepareUserProvisioning({
         username: 'resume_first',
-        email: 'resume_first@keylo-console.dev',
+        email: 'resume_first@likanug-console.dev',
         password: IMPORT_PASSWORD,
       })
       yield* TestClock.adjust('1 second')
@@ -1150,8 +1150,8 @@ describe('imports 服务失败路径与内容校验回归', () => {
           const csv = new TextEncoder().encode(
             [
               USER_IMPORT_HEADERS.join(','),
-              `progress_ok,导入测试用户,progress_ok@keylo-console.dev,${IMPORT_PASSWORD},RD,,active`,
-              `progress_reject,导入测试用户,progress_reject@keylo-console.dev,${IMPORT_PASSWORD},RD,member,active`,
+              `progress_ok,导入测试用户,progress_ok@likanug-console.dev,${IMPORT_PASSWORD},RD,,active`,
+              `progress_reject,导入测试用户,progress_reject@likanug-console.dev,${IMPORT_PASSWORD},RD,member,active`,
             ].join('\n'),
           )
           const { job } = yield* uploadAndCreateJob('progress.csv', csv, 'text/csv')
@@ -1345,7 +1345,7 @@ describe('imports 服务失败路径与内容校验回归', () => {
     const amount = 48 * 1024 * 1024
     const config = { ...deploymentBudget(), maxInputBytes: amount, maxTempBytes: amount }
     try {
-      vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', JSON.stringify(config))
+      vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', JSON.stringify(config))
       await runScenario(undefined, () =>
         Effect.gen(function* () {
           const storage = yield* StorageService
@@ -1368,7 +1368,7 @@ describe('imports 服务失败路径与内容校验回归', () => {
             )
             assert.equal((yield* Effect.flip(upload(cap + 1))).code, 'UNPROCESSABLE_ENTITY')
             vi.stubEnv(
-              'KEYLO_CONSOLE_TRANSFER_BUDGET',
+              'LIKANUG_CONSOLE_TRANSFER_BUDGET',
               JSON.stringify({ ...config, maxInputBytes: cap - 1 }),
             )
             const rejected = yield* preflightImport({
@@ -1380,7 +1380,7 @@ describe('imports 服务失败路径与内容校验回归', () => {
               Effect.flip,
             )
             assert.equal(rejected.code, 'UNPROCESSABLE_ENTITY')
-            vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', JSON.stringify(config))
+            vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', JSON.stringify(config))
           }
           expect(sign).toHaveBeenCalledTimes(2)
           expect(head).not.toHaveBeenCalled()
@@ -1418,7 +1418,9 @@ describe('imports 服务失败路径与内容校验回归', () => {
           )
           const budget = { ...deploymentBudget(), maxOutputBytes: 128 }
           yield* Effect.acquireUseRelease(
-            Effect.sync(() => vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', JSON.stringify(budget))),
+            Effect.sync(() =>
+              vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', JSON.stringify(budget)),
+            ),
             () =>
               Effect.gen(function* () {
                 const { id } = yield* preflightImport(source)
@@ -1681,7 +1683,7 @@ describe('imports 服务失败路径与内容校验回归', () => {
   )
 })
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 
 describe.skipIf(!pgUrl)('PostgreSQL 多连接导入', () => {
   effectIt.effect('两个数据库连接争抢、接管和取消同一预检，各阶段只有当前执行能提交', () =>

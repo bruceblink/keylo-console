@@ -1,6 +1,6 @@
 ---
 name: write-service-test
-description: 编写 KeyloConsole Effect 服务、数据库、事务副作用、权限拒绝或并发回归测试。
+description: 编写 LikanugConsole Effect 服务、数据库、事务副作用、权限拒绝或并发回归测试。
 ---
 
 # 服务回归测试

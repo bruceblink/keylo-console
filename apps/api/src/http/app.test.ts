@@ -42,14 +42,14 @@ import {
   contractRoute,
   createOffsetQuerySchema,
   publicProcedure,
-} from '@keylo-console/contract'
-import { users } from '@keylo-console/db/schema'
-import { seedDatabase } from '@keylo-console/db/seed'
-import { HealthRegistry, WideEventSink, type WideEventPayload } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import { users } from '@likanug-console/db/schema'
+import { seedDatabase } from '@likanug-console/db/seed'
+import { HealthRegistry, WideEventSink, type WideEventPayload } from '@likanug-console/runtime'
 
 import { createHttpApp } from './app.ts'
 
-const postgresUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL'] ?? ''
+const postgresUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL'] ?? ''
 
 /**
  * 官方 MCP transport 对 Streamable HTTP 请求以 SSE 帧响应，
@@ -110,14 +110,14 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
     APP_TRUST_PROXY: 'loopback',
     APP_PUBLIC_URL: 'http://localhost:3000',
     ADMIN_ORIGIN: 'http://localhost:5173',
-    DATABASE_URL: 'postgres://keylo_console_app:dev@localhost:5432/keylo-console',
-    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/keylo-console',
+    DATABASE_URL: 'postgres://likanug_console_app:dev@localhost:5432/likanug-console',
+    DATABASE_MIGRATE_URL: 'postgres://postgres:dev@localhost:5432/likanug-console',
     REDIS_URL: 'redis://localhost:6379/0',
     BETTER_AUTH_SECRET: 'test-only-secret-at-least-32-characters-long',
     BETTER_AUTH_URL: 'http://localhost:3000',
     S3_ENDPOINT: 'http://localhost:9000',
     S3_REGION: 'us-east-1',
-    S3_BUCKET: 'keylo-console-private',
+    S3_BUCKET: 'likanug-console-private',
     S3_ACCESS_KEY_ID: 'minioadmin',
     S3_SECRET_ACCESS_KEY: 'minioadmin',
     S3_FORCE_PATH_STYLE: 'true',
@@ -125,7 +125,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
     HATCHET_PROVIDER: 'stub',
     HATCHET_CLIENT_TOKEN: '',
     OTEL_EXPORTER_OTLP_ENDPOINT: 'http://localhost:4318',
-    OTEL_SERVICE_NAME: 'keylo-console-api',
+    OTEL_SERVICE_NAME: 'likanug-console-api',
     LOG_LEVEL: 'info',
   })
 
@@ -204,7 +204,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
                 'session-cookie-ok': {
                   sessionId: 'sess-cookie-1',
                   userId: '0195b4e2-0000-7000-8000-000000000201',
-                  email: 'admin@keylo-console.dev',
+                  email: 'admin@likanug-console.dev',
                   name: '系统超管',
                   expiresAt: '2099-12-31T23:59:59Z',
                 },
@@ -213,14 +213,14 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
                 'bearer-admin-ok': {
                   sessionId: 'sess-bearer-admin',
                   userId: '0195b4e2-0000-7000-8000-000000000201',
-                  email: 'admin@keylo-console.dev',
+                  email: 'admin@likanug-console.dev',
                   name: '系统超管',
                   expiresAt: '2099-12-31T23:59:59Z',
                 },
                 'bearer-token-ok': {
                   sessionId: 'sess-bearer-1',
                   userId: '0195b4e2-0000-7000-8000-000000000202',
-                  email: 'member@keylo-console.dev',
+                  email: 'member@likanug-console.dev',
                   name: '研发成员',
                   expiresAt: '2099-12-31T23:59:59Z',
                 },
@@ -348,7 +348,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
           )
         const root = children(parent).find((span) => span.spanContext().spanId === event.otelSpanId)
         expect(root?.name).toBe('GET /api/v1/public/probe/{result}')
-        expect(root?.attributes['keylo-console.request_id']).toBe(event.requestId)
+        expect(root?.attributes['likanug-console.request_id']).toBe(event.requestId)
         expect(root?.attributes['http.response.status_code']).toBe(event.statusCode)
         expect(root?.status.code).toBe(
           result === 'ok' ? SpanStatusCode.UNSET : SpanStatusCode.ERROR,
@@ -702,7 +702,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       const publicParamsRes = await app.inject({ method: 'GET', url: '/api/v1/public/params' })
       expect(publicParamsRes.statusCode).toBe(200)
       expect(publicParamsRes.json()).toEqual({
-        items: [{ key: 'sys.site_name', value: 'KeyloConsole 管理平台', valueType: 'string' }],
+        items: [{ key: 'sys.site_name', value: 'LikanugConsole 管理平台', valueType: 'string' }],
       })
       const publicPage = await app.inject({
         method: 'GET',
@@ -717,7 +717,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
         payload: {},
       })
       expect(startupParamsRes.statusCode).toBe(200)
-      expect(startupParamsRes.json()).toEqual({ json: { siteName: 'KeyloConsole 管理平台' } })
+      expect(startupParamsRes.json()).toEqual({ json: { siteName: 'LikanugConsole 管理平台' } })
 
       const publicDictRes = await app.inject({
         method: 'GET',
@@ -751,7 +751,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       })
       expect(bearerRes.statusCode).toBe(200)
       expect(bearerRes.json()).toMatchObject({
-        user: { email: 'member@keylo-console.dev', name: '研发成员' },
+        user: { email: 'member@likanug-console.dev', name: '研发成员' },
       })
 
       // 3. 严禁通过 OpenAPI 导出 /api/v1/admin/*
@@ -768,7 +768,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
 
       const docRes = await app.inject({ method: 'GET', url: '/doc' })
       expect(docRes.statusCode).toBe(200)
-      expect(docRes.body).toContain('KeyloConsole API 文档')
+      expect(docRes.body).toContain('LikanugConsole API 文档')
 
       // 5. 每个开放作用域独立快照只含自身路径，绝不含 /admin
       await Promise.all(
@@ -1121,7 +1121,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       const query = mcpSpans.find((span) => span.name === 'params.listPublic')!
       expect(handler.parentSpanContext?.spanId).toBe(mcpEvent?.otelSpanId)
       expect(query.parentSpanContext?.spanId).toBe(handler.spanContext().spanId)
-      expect(JSON.stringify(parseMcpJsonRpc(mcpCallRes.body))).toContain('KeyloConsole 管理平台')
+      expect(JSON.stringify(parseMcpJsonRpc(mcpCallRes.body))).toContain('LikanugConsole 管理平台')
     } finally {
       await close()
     }
@@ -1141,7 +1141,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
         return parseMcpJsonRpc(response.body).result
       }
 
-      const uri = 'ui://keylo-console/public-dict.html'
+      const uri = 'ui://likanug-console/public-dict.html'
       const mimeType = 'text/html;profile=mcp-app'
       expect(await mcp('tools/list')).toMatchObject({
         tools: expect.arrayContaining([
@@ -1261,7 +1261,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       const before = await jobs()
       try {
         vi.stubEnv('NODE_ENV', 'development')
-        vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', '')
+        vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', '')
         const unavailable = await submit(admin, 'unavailable')
         expect(unavailable.statusCode).toBe(503)
         expect(unavailable.json()).toMatchObject({ error: { status: 'UNAVAILABLE' } })
@@ -1320,7 +1320,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
             parts: [
               {
                 mediaType: 'text/csv',
-                url: expect.stringContaining('https://storage.keylo-console.local'),
+                url: expect.stringContaining('https://storage.likanug-console.local'),
               },
             ],
           },
@@ -1526,7 +1526,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       await Effect.runPromise(hub.disconnectUser('0195b4e2-0000-7000-8000-000000000201'))
     } finally {
       if (reader) {
-        // oxlint-disable-next-line keylo-console/no-empty-catch -- 流可能已随强踢断开，仍须执行后续服务清理。
+        // oxlint-disable-next-line likanug-console/no-empty-catch -- 流可能已随强踢断开，仍须执行后续服务清理。
         await reader.cancel().catch(() => undefined)
       }
       await close()
@@ -1582,7 +1582,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
             'session-cookie-ok': {
               sessionId: 'sess-cookie-1',
               userId: '0195b4e2-0000-7000-8000-000000000201',
-              email: 'admin@keylo-console.dev',
+              email: 'admin@likanug-console.dev',
               name: '系统超管',
               expiresAt: '2099-12-31T23:59:59Z',
             },
@@ -1591,7 +1591,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
             'bearer-token-ok': {
               sessionId: 'sess-bearer-1',
               userId: '0195b4e2-0000-7000-8000-000000000202',
-              email: 'member@keylo-console.dev',
+              email: 'member@likanug-console.dev',
               name: '研发成员',
               expiresAt: '2099-12-31T23:59:59Z',
             },
@@ -1725,7 +1725,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
     const disabledErr = await call(routers.admin.auth.me, undefined, {
       context: makeDirectCtx({
         id: '0195b4e2-0000-7000-8000-000000000202',
-        email: 'member@keylo-console.dev',
+        email: 'member@likanug-console.dev',
         name: '研发成员',
         departmentId: null,
         isSuperAdmin: false,
@@ -1740,7 +1740,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
     const meResult = await call(routers.admin.auth.me, undefined, {
       context: makeDirectCtx({
         id: '0195b4e2-0000-7000-8000-000000000202',
-        email: 'member@keylo-console.dev',
+        email: 'member@likanug-console.dev',
         name: '研发成员',
         departmentId: null,
         isSuperAdmin: false,
@@ -1749,7 +1749,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       }),
     })
     expect(meResult).toMatchObject({
-      user: { email: 'member@keylo-console.dev', name: '研发成员' },
+      user: { email: 'member@likanug-console.dev', name: '研发成员' },
     })
   })
 
@@ -1763,7 +1763,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
         method: 'POST',
         url: '/api/auth/sign-in/username',
         headers: { origin: env.ADMIN_ORIGIN },
-        payload: { username: 'member', password: 'KeyloConsoleMember!2026', rememberMe: true },
+        payload: { username: 'member', password: 'LikanugConsoleMember!2026', rememberMe: true },
       })
       expect(login.statusCode).toBe(200)
       const cookie = login.cookies.find((item) => item.name.endsWith('session_token'))!
@@ -1821,7 +1821,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
           sessionId: 'sess-log-truncation',
           user: {
             id: '0195b4e2-0000-7000-8000-000000000201',
-            email: 'admin@keylo-console.dev',
+            email: 'admin@likanug-console.dev',
             name: '系统超管',
             departmentId: '0195b4e2-0000-7000-8000-000000000001',
             isSuperAdmin: true,

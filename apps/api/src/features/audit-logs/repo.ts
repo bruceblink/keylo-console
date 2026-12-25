@@ -5,8 +5,8 @@ import { DbService, type DrizzleDb } from '#infra/db.layer'
 import { LOG_RETENTION_KEYS } from '#shared/log-retention'
 import { toScopeSql, type DataScopePlan } from '#shared/scope-sql'
 import { keywordFilter, resolveWindowPage, windowTotalCountSql } from '#shared/sql-filters'
-import { type ListAuditLogsInput, type ListLoginLogsInput } from '@keylo-console/contract'
-import { auditLogs, loginLogs, params } from '@keylo-console/db/schema'
+import { type ListAuditLogsInput, type ListLoginLogsInput } from '@likanug-console/contract'
+import { auditLogs, loginLogs, params } from '@likanug-console/db/schema'
 
 type RetentionPredicate = (db: DrizzleDb) => SQL | undefined
 

@@ -4,7 +4,7 @@ import { useAiAssistantStore } from '@/stores/ai-assistant-store'
 import { useLocation } from '@tanstack/react-router'
 import { useEffect, useEffectEvent, useLayoutEffect } from 'react'
 
-import { AiNavigationSchema } from '@keylo-console/contract'
+import { AiNavigationSchema } from '@likanug-console/contract'
 
 import { AdminAiPathnameSchema, type AiNavigationPath } from './navigation'
 import { AI_KEYWORD_SEARCH_PATHNAMES, AI_STATUS_SEARCH_PATHNAMES } from './navigation.gen'

@@ -1,7 +1,7 @@
 import { orpc, orpcClient } from '@/lib/orpc'
 import { useQuery, type QueryClient } from '@tanstack/react-query'
 
-import type { ApprovalDefinition } from '@keylo-console/contract'
+import type { ApprovalDefinition } from '@likanug-console/contract'
 
 export function cacheApprovalActivation(queryClient: QueryClient, definition: ApprovalDefinition) {
   if (definition.isActive) {

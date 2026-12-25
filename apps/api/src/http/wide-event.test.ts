@@ -5,7 +5,7 @@ import { Effect, ManagedRuntime } from 'effect'
 import Fastify from 'fastify'
 import { expect, it, vi } from 'vitest'
 
-import { type WideEventPayload } from '@keylo-console/runtime'
+import { type WideEventPayload } from '@likanug-console/runtime'
 
 import {
   createWideEventHooks,

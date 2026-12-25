@@ -39,7 +39,7 @@ function gone(pid: number) {
 let swept: string | undefined
 async function privateDirectory() {
   const uid = process.getuid?.()
-  const root = join(tmpdir(), 'keylo-console-typst-' + (uid ?? 'user'))
+  const root = join(tmpdir(), 'likanug-console-typst-' + (uid ?? 'user'))
   await mkdir(root, { mode: 0o700, recursive: true })
   const info = await lstat(root)
   if (

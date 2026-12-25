@@ -34,8 +34,8 @@ import { SseHubService, type SseEventMessage } from '#shared/sse-hub'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, hatchetLayerStub, storageLayerStub } from '#testing/stubs/index'
 import { insertTestUsers } from '#testing/user-membership'
-import { CreateNoticeInputSchema } from '@keylo-console/contract'
-import { instantToDate } from '@keylo-console/db/columns'
+import { CreateNoticeInputSchema } from '@likanug-console/contract'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   departments,
   noticeReads,
@@ -44,8 +44,8 @@ import {
   userNotifications,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { moduleManifest } from './module.ts'
 import { findNoticeTargetUserIdsRepo } from './repo.ts'
@@ -74,7 +74,7 @@ describe('通知公告与站内信中心集成测试（PGlite + SSE + 业务联�
   function makeSuperAdmin(): AuthenticatedUser {
     return {
       id: SEED_IDS.userSuperAdmin,
-      email: 'admin@keylo-console.dev',
+      email: 'admin@likanug-console.dev',
       name: '系统超管',
       departmentId: SEED_IDS.deptHq,
       isSuperAdmin: true,
@@ -95,7 +95,7 @@ describe('通知公告与站内信中心集成测试（PGlite + SSE + 业务联�
   function makeMember(): AuthenticatedUser {
     return {
       id: SEED_IDS.userMember,
-      email: 'member@keylo-console.dev',
+      email: 'member@likanug-console.dev',
       name: '研发成员',
       departmentId: SEED_IDS.deptRd,
       isSuperAdmin: false,

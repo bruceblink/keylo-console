@@ -8,7 +8,7 @@ import {
   type AiJson,
 } from '#shared/ai-capabilities'
 import type { CrudAiSpec } from '#shared/ai-crud'
-import { getAccessMeta, getOpenAPIMeta } from '@keylo-console/contract'
+import { getAccessMeta, getOpenAPIMeta } from '@likanug-console/contract'
 
 const registry = createAiCapabilityRegistry(createFeatureAiCapabilities())
 const factories: readonly ((() => AiCapabilityContribution) & { spec: CrudAiSpec })[] =

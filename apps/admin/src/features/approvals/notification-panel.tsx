@@ -11,7 +11,7 @@ import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 
-import type { ApprovalNotification } from '@keylo-console/contract'
+import type { ApprovalNotification } from '@likanug-console/contract'
 
 import { displayApprovalNotification } from './presentation'
 import { APPROVAL_PAGE_SIZE, invalidateApprovalNotifications, nextApprovalCursor } from './queries'

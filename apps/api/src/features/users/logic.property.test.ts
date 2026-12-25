@@ -1,7 +1,7 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 
-import { DataScopeTypeSchema } from '@keylo-console/contract'
+import { DataScopeTypeSchema } from '@likanug-console/contract'
 
 import {
   buildSoftDeletedIdentity,

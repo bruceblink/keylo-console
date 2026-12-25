@@ -40,7 +40,7 @@ describe('评估用例集', () => {
   let dir
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'keylo-console-ai-eval-'))
+    dir = await mkdtemp(join(tmpdir(), 'likanug-console-ai-eval-'))
   })
 
   afterEach(async () => {
@@ -98,7 +98,7 @@ describe('评估用例集', () => {
 
     const help = run('--help', '--cases', 'missing.json')
     expect(help.status).toBe(0)
-    expect(help.stdout).toContain('KeyloConsole AI 助手真模型手动评估')
+    expect(help.stdout).toContain('LikanugConsole AI 助手真模型手动评估')
     expect(help.stdout).toContain('--save-baseline <path>')
     expect(help.stderr).toBe('')
 
@@ -328,7 +328,7 @@ describe('评估基线与裁判', () => {
 })
 
 it('经真实 CLI 请求链路用会话审计补证、调用裁判、保存报告并打印基线对比', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'keylo-console-ai-eval-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'likanug-console-ai-eval-cli-'))
   const dataFile = join(dir, 'cases.json')
   const baseline = join(dir, 'baseline.json')
   const requests = []

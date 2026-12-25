@@ -7,7 +7,7 @@ import { DbService } from '#infra/db.layer'
 import { defineAgentQuery } from '#shared/agent-query'
 import { createAiCapabilityRegistry } from '#shared/ai-capabilities'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
-import { dictItems, dictTypes } from '@keylo-console/db/schema'
+import { dictItems, dictTypes } from '@likanug-console/db/schema'
 
 import { agentQuery } from './agent.ts'
 

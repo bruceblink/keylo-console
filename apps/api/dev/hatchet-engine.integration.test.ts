@@ -10,10 +10,10 @@ import { z } from 'zod'
 import { defineEffectTask, HatchetService } from '../src/infra/hatchet.layer.ts'
 import { embeddedHatchetLayer } from './hatchet-embedded.ts'
 
-it.skipIf(process.env.KEYLO_CONSOLE_TEST_HATCHET_EMBEDDED !== '1')(
+it.skipIf(process.env.LIKANUG_CONSOLE_TEST_HATCHET_EMBEDDED !== '1')(
   '离线冷启动、真实 Worker 重试、引擎重启后恢复未消费任务和定时触发',
   async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'keylo-console-hatchet-engine-'))
+    const directory = await mkdtemp(join(tmpdir(), 'likanug-console-hatchet-engine-'))
     const attempts: { id: string; attempt: number; runId: string }[] = []
     let cronCount = 0
     const failures: unknown[] = []
@@ -75,7 +75,7 @@ it.skipIf(process.env.KEYLO_CONSOLE_TEST_HATCHET_EMBEDDED !== '1')(
       })
       expect(failures).toEqual([])
     }
-    vi.stubEnv('KEYLO_CONSOLE_HATCHET_OFFLINE', '1')
+    vi.stubEnv('LIKANUG_CONSOLE_HATCHET_OFFLINE', '1')
     vi.stubEnv('HATCHET_CLIENT_LOG_LEVEL', 'ERROR')
     try {
       let pendingRun = ''

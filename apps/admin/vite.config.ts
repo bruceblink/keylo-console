@@ -71,7 +71,7 @@ function createApiProxy(mode: string) {
           } catch {
             response
               ?.writeHead(503, { 'content-type': 'text/plain; charset=utf-8' })
-              .end('管理台尚未连接到 KeyloConsole API')
+              .end('管理台尚未连接到 LikanugConsole API')
             return request.url
           }
         }
@@ -107,7 +107,7 @@ export default defineConfig(({ command, mode }) => {
     resolve: {
       alias: {
         ...(command === 'serve' &&
-          process.env.KEYLO_CONSOLE_DEV_LITE === '1' && {
+          process.env.LIKANUG_CONSOLE_DEV_LITE === '1' && {
             '@/config/exports.gen': path.resolve(__dirname, 'src/config/exports.absent.ts'),
             '@/config/printing.gen': path.resolve(__dirname, 'src/config/printing.absent.ts'),
           }),

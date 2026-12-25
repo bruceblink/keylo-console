@@ -15,9 +15,9 @@ import { loadRoleDepartmentIds } from '#shared/scope-strategy'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub } from '#testing/stubs/index'
 import { insertTestUsers } from '#testing/user-membership'
-import { AdminUserSchema } from '@keylo-console/contract'
-import { departments, roleDepartments, userRoles } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { AdminUserSchema } from '@likanug-console/contract'
+import { departments, roleDepartments, userRoles } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 const actor: AuthenticatedUser = {
   id: SEED_IDS.userSuperAdmin,

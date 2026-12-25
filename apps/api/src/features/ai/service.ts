@@ -40,7 +40,7 @@ import {
   type AuthenticatedUser,
 } from '#shared/request-context'
 import { canAccessRow, createRowAccessCheck, resolveDataScope } from '#shared/scope-plan'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   ALL_PERMISSIONS,
   isPermission,
@@ -68,8 +68,8 @@ import {
   type PredictAiMessageInput,
   type RenameAiConversationInput,
   UuidSchema,
-} from '@keylo-console/contract'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import {
   type readLayout,

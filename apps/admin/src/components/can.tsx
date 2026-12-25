@@ -3,7 +3,7 @@ import { m } from '@/paraglide/messages.js'
 import { useAuthStore } from '@/stores/auth-store'
 import { type ReactNode } from 'react'
 
-import { isPermission, type Permission } from '@keylo-console/contract/permissions'
+import { isPermission, type Permission } from '@likanug-console/contract/permissions'
 
 export interface AuthzSubject {
   readonly isSuperAdmin?: boolean
@@ -55,7 +55,7 @@ export function canUseOptionalAction(user: AuthzSubject | null, action: string) 
 
 /**
  * 强类型权限 Hook（ADR 0004）：
- * 入参权限点严格限定为 `@keylo-console/contract/permissions` 导出的 `Permission` 联合类型，
+ * 入参权限点严格限定为 `@likanug-console/contract/permissions` 导出的 `Permission` 联合类型，
  * 支持单/多权限组合与行级 `guard` 提示语。
  */
 function useCan({ permission, mode = 'any', guard }: UseCanInput): CanResult {

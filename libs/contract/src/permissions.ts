@@ -10,8 +10,8 @@ export interface ActionMetadata {
 
 /**
  * 全仓权限点唯一真理源（SSOT）。
- * - 零 Node / WASM 依赖，位于 `@keylo-console/contract` 底座，避免 `@keylo-console/contract` 与 `@keylo-console/authz` 循环依赖；
- * - 供 `@keylo-console/contract`（`adminProcedure` / `clientProcedure` 编译期强校验）、`@keylo-console/authz`（生成 `cedar.schema.json`）
+ * - 零 Node / WASM 依赖，位于 `@likanug-console/contract` 底座，避免 `@likanug-console/contract` 与 `@likanug-console/authz` 循环依赖；
+ * - 供 `@likanug-console/contract`（`adminProcedure` / `clientProcedure` 编译期强校验）、`@likanug-console/authz`（生成 `cedar.schema.json`）
  *   与 `apps/admin`（`<Can />`）三端共同消费。
  */
 export const ACTIONS = domainPermissions

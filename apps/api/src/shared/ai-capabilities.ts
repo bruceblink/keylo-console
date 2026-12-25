@@ -11,7 +11,7 @@ import {
 import { AI_SKILL_READ_TOOL, createAiSkillCatalog } from '#shared/ai-skills'
 import { authorizeAction } from '#shared/data-scope'
 import { appError, type AppError } from '#shared/errors'
-import { type Permission } from '@keylo-console/contract'
+import { type Permission } from '@likanug-console/contract'
 
 export * from './ai-capability-types.ts'
 
@@ -121,7 +121,7 @@ export function createAiCapabilityRegistry(
 export class AiCapabilityRegistry extends Context.Service<
   AiCapabilityRegistry,
   AiCapabilityRegistryShape
->()('@keylo-console/api/AiCapabilityRegistry') {
+>()('@likanug-console/api/AiCapabilityRegistry') {
   static layer(contributions: readonly AiCapabilityContribution[]) {
     return Layer.sync(AiCapabilityRegistry, () => createAiCapabilityRegistry(contributions))
   }

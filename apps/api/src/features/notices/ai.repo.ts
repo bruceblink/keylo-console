@@ -2,7 +2,7 @@ import { and, eq, isNull } from 'drizzle-orm'
 import { Effect } from 'effect'
 
 import { DbService } from '#infra/db.layer'
-import { notices } from '@keylo-console/db/schema'
+import { notices } from '@likanug-console/db/schema'
 
 /** 仅核对本人新建、尚未编辑或发布的公告，不把正文或创建人返回助手。 */
 export const matchesNewDraftRepo = Effect.fnUntraced(function* (

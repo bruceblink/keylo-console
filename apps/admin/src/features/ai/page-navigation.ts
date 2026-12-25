@@ -10,7 +10,7 @@ import {
   AI_NAVIGATION_TIMEOUT_MS,
   RecordStatusSchema,
   type AiPageReadRequestSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { sendAiPageReadResponse } from './chat-transport'
 import { resolveAiNavigation } from './navigation'

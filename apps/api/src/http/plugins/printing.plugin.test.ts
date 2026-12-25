@@ -13,10 +13,10 @@ import { DbService, type DbServiceShape } from '#infra/db.layer'
 import { SessionStoreService } from '#infra/session-store'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { authLayerStub } from '#testing/stubs/index'
-import { auditLogs, dictItems, dictTypes, roles, users } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
-import { createWideEventCollector } from '@keylo-console/runtime'
-import { createTypstCompiler, TypstError } from '@keylo-console/typst'
+import { auditLogs, dictItems, dictTypes, roles, users } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
+import { createWideEventCollector } from '@likanug-console/runtime'
+import { createTypstCompiler, TypstError } from '@likanug-console/typst'
 
 import { registerErrorHandlers } from '../errors.ts'
 import { printingPlugin } from './printing.plugin.ts'
@@ -168,7 +168,7 @@ it('真实 Cookie 在编译中被单端撤销，交付前和后续请求都拒�
     new Request(origin + '/api/auth/sign-in/username', {
       method: 'POST',
       headers: { origin, 'content-type': 'application/json' },
-      body: JSON.stringify({ username: 'member', password: 'KeyloConsoleMember!2026' }),
+      body: JSON.stringify({ username: 'member', password: 'LikanugConsoleMember!2026' }),
     }),
   )
   expect(login.status).toBe(200)

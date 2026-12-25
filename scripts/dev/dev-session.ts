@@ -13,7 +13,7 @@ import { listenForApi, viewSession } from './dev-console.ts'
 import { devServices } from './dev-services.ts'
 import type { DevApp } from './workspace.ts'
 
-const directory = join(homedir(), '.keylo-console', 'sessions')
+const directory = join(homedir(), '.likanug-console', 'sessions')
 const key = createHash('sha256')
   .update(import.meta.dirname)
   .digest('hex')
@@ -39,7 +39,7 @@ function active() {
 }
 function endpoint(id: string) {
   return process.platform === 'win32'
-    ? '\\\\.\\pipe\\keylo-console-control-' + id
+    ? '\\\\.\\pipe\\likanug-console-control-' + id
     : join(directory, id.slice(0, 20) + '.sock')
 }
 

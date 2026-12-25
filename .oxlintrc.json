@@ -5,7 +5,7 @@
   "jsPlugins": ["oxlint-plugin-boundaries", "./scripts/oxlint-verluma-plugin.mjs"],
   "settings": {
     "boundaries": {
-      "workspaceScope": "@keylo-console/",
+      "workspaceScope": "@likanug-console/",
       "elements": [
         { "type": "contract", "pattern": "libs/contract/**" },
         { "type": "runtime", "pattern": "libs/runtime/**" },
@@ -95,35 +95,35 @@
     "vitest/no-disabled-tests": "error",
     "vitest/no-focused-tests": "error",
     "boundaries/element-types": "error",
-    "keylo-console/module-manifest-file-glob": "error",
-    "keylo-console/require-ignore-reason": "error",
-    "keylo-console/no-fabricated-record": "error",
-    "keylo-console/no-transaction-io": "error",
-    "keylo-console/require-job-transition": "error",
-    "keylo-console/require-drizzle-write-where": "error",
-    "keylo-console/no-unbounded-concurrency": "error",
-    "keylo-console/no-bare-date": "error",
-    "keylo-console/no-temporal-now": "error",
-    "keylo-console/no-hardcoded-timestamp": "error",
-    "keylo-console/no-sync-io": "error",
-    "keylo-console/no-cross-feature-repo": "error",
-    "keylo-console/no-io-in-logic": "error",
-    "keylo-console/no-sql-in-service": "error",
-    "keylo-console/no-side-effects-in-repo": "error",
-    "keylo-console/no-double-assertion": "error",
-    "keylo-console/no-promise-ignore": "error",
-    "keylo-console/no-empty-catch": "error",
-    "keylo-console/no-try-in-effect-gen": "error",
-    "keylo-console/no-string-cause": "error",
-    "keylo-console/no-nested-run-promise": "error",
-    "keylo-console/no-require-auth-in-feature": "error",
-    "keylo-console/require-auth-middleware-on-router": "error",
-    "keylo-console/no-default-focus": "error",
-    "keylo-console/no-broad-error-status-assert": "error",
-    "keylo-console/require-s3-checksum-policy": "error",
-    "keylo-console/require-spreadsheet-limits": "error",
-    "keylo-console/spreadsheet-boundaries": "error",
-    "keylo-console/no-raw-cors-origin": "error",
+    "likanug-console/module-manifest-file-glob": "error",
+    "likanug-console/require-ignore-reason": "error",
+    "likanug-console/no-fabricated-record": "error",
+    "likanug-console/no-transaction-io": "error",
+    "likanug-console/require-job-transition": "error",
+    "likanug-console/require-drizzle-write-where": "error",
+    "likanug-console/no-unbounded-concurrency": "error",
+    "likanug-console/no-bare-date": "error",
+    "likanug-console/no-temporal-now": "error",
+    "likanug-console/no-hardcoded-timestamp": "error",
+    "likanug-console/no-sync-io": "error",
+    "likanug-console/no-cross-feature-repo": "error",
+    "likanug-console/no-io-in-logic": "error",
+    "likanug-console/no-sql-in-service": "error",
+    "likanug-console/no-side-effects-in-repo": "error",
+    "likanug-console/no-double-assertion": "error",
+    "likanug-console/no-promise-ignore": "error",
+    "likanug-console/no-empty-catch": "error",
+    "likanug-console/no-try-in-effect-gen": "error",
+    "likanug-console/no-string-cause": "error",
+    "likanug-console/no-nested-run-promise": "error",
+    "likanug-console/no-require-auth-in-feature": "error",
+    "likanug-console/require-auth-middleware-on-router": "error",
+    "likanug-console/no-default-focus": "error",
+    "likanug-console/no-broad-error-status-assert": "error",
+    "likanug-console/require-s3-checksum-policy": "error",
+    "likanug-console/require-spreadsheet-limits": "error",
+    "likanug-console/spreadsheet-boundaries": "error",
+    "likanug-console/no-raw-cors-origin": "error",
     "no-restricted-imports": [
       "error",
       {
@@ -209,9 +209,9 @@
     {
       "files": ["apps/admin/**/*.ts", "apps/admin/**/*.tsx"],
       "rules": {
-        "keylo-console/no-bare-date": "off",
-        "keylo-console/no-temporal-now": "off",
-        "keylo-console/no-sync-io": "off",
+        "likanug-console/no-bare-date": "off",
+        "likanug-console/no-temporal-now": "off",
+        "likanug-console/no-sync-io": "off",
         "no-restricted-imports": [
           "error",
           {
@@ -229,21 +229,21 @@
                 "message": "前端 apps/admin 严禁直接引入数据库 ORM。"
               },
               {
-                "name": "@keylo-console/db",
-                "message": "前端 apps/admin 严禁引入数据库包 @keylo-console/db。"
+                "name": "@likanug-console/db",
+                "message": "前端 apps/admin 严禁引入数据库包 @likanug-console/db。"
               },
               {
-                "name": "@keylo-console/authz",
-                "message": "前端 apps/admin 严禁引入 WASM 鉴权包 @keylo-console/authz，请使用 @keylo-console/contract/permissions。"
+                "name": "@likanug-console/authz",
+                "message": "前端 apps/admin 严禁引入 WASM 鉴权包 @likanug-console/authz，请使用 @likanug-console/contract/permissions。"
               },
               {
-                "name": "@keylo-console/runtime",
-                "message": "前端 apps/admin 严禁引入后端运行时包 @keylo-console/runtime。"
+                "name": "@likanug-console/runtime",
+                "message": "前端 apps/admin 严禁引入后端运行时包 @likanug-console/runtime。"
               }
             ],
             "patterns": [
               {
-                "group": ["@keylo-console/db/*", "drizzle-orm/*"],
+                "group": ["@likanug-console/db/*", "drizzle-orm/*"],
                 "message": "前端 apps/admin 严禁直接引入数据库 Schema 或 ORM 子路径。"
               }
             ]
@@ -255,8 +255,8 @@
       "files": ["scripts/**/*.{js,mjs,ts}"],
       "rules": {
         "no-console": "off",
-        "keylo-console/no-sync-io": "off",
-        "keylo-console/no-hardcoded-timestamp": "off"
+        "likanug-console/no-sync-io": "off",
+        "likanug-console/no-hardcoded-timestamp": "off"
       }
     },
     {
@@ -268,8 +268,8 @@
         "**/testing/**/*.ts"
       ],
       "rules": {
-        "keylo-console/no-hardcoded-timestamp": "off",
-        "keylo-console/require-spreadsheet-limits": "off"
+        "likanug-console/no-hardcoded-timestamp": "off",
+        "likanug-console/require-spreadsheet-limits": "off"
       }
     }
   ]

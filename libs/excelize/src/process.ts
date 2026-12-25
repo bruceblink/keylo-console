@@ -114,7 +114,7 @@ async function executable() {
         const folder = join(root, 'libs', 'excelize')
         // oxlint-disable-next-line no-await-in-loop -- 必须核对这个工作区中的包名
         const pkg = JSON.parse(await readFile(join(folder, 'package.json'), 'utf8'))
-        check(pkg.name === '@keylo-console/excelize')
+        check(pkg.name === '@likanug-console/excelize')
         const path = join(folder, 'bin', process.platform + '-' + process.arch, file)
         // oxlint-disable-next-line no-await-in-loop -- 只检查命中的程序
         check((await stat(path)).isFile())

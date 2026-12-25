@@ -3,7 +3,7 @@ import { Effect } from 'effect'
 
 import { hashPasswordEffect, verifyPasswordEffect } from './password.ts'
 
-const PASSWORD = 'KeyloConsoleAdmin!2026'
+const PASSWORD = 'LikanugConsoleAdmin!2026'
 
 describe('shared/password（Better Auth 兼容 scrypt 凭据哈希）', () => {
   it.effect('生成的哈希格式为 salt:derivedKey，且正确密码校验通过', () =>

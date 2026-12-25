@@ -13,7 +13,7 @@ import {
   encodeCursor,
   type AiScopeSnapshot,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { layoutIntent, layoutQuestion, layoutTools } from './ai.logic.ts'
 import {

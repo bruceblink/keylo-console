@@ -1,6 +1,6 @@
 ---
 name: ast-codemod
-description: 在 KeyloConsole 做跨文件 AST 结构化搜索/改写时使用。符号级重命名使用本地 TypeScript MCP 的 references 和 rename；批量语法迁移用 ast-grep（pnpm codemod）。
+description: 在 LikanugConsole 做跨文件 AST 结构化搜索/改写时使用。符号级重命名使用本地 TypeScript MCP 的 references 和 rename；批量语法迁移用 ast-grep（pnpm codemod）。
 ---
 
 # 符号级重构与 AST 改写
@@ -15,7 +15,7 @@ description: 在 KeyloConsole 做跨文件 AST 结构化搜索/改写时使用�
 | 批量语法迁移（API 换姿势、Zod/React/CLI 升级） | `ast-grep`（`pnpm codemod`） |
 | 纯文本配置/文档替换 | `rg` / 编辑器，但不要用于符号级重构 |
 
-本地 MCP 已写入 `.mcp.json`（`keylo-console-ts-symbols`），由支持 MCP 的客户端启动；手工调试可运行 `pnpm mcp:ts`（stdio，日志走 stderr）。
+本地 MCP 已写入 `.mcp.json`（`likanug-console-ts-symbols`），由支持 MCP 的客户端启动；手工调试可运行 `pnpm mcp:ts`（stdio，日志走 stderr）。
 
 ## 符号级重命名流程（MCP）
 

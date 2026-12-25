@@ -15,13 +15,13 @@ import {
 import { HealthRegistry } from './health.ts'
 
 class MockDb extends Context.Service<MockDb, { readonly name: 'db' }>()(
-  '@keylo-console/test/MockDb',
+  '@likanug-console/test/MockDb',
 ) {}
 class MockRedis extends Context.Service<MockRedis, { readonly name: 'redis' }>()(
-  '@keylo-console/test/MockRedis',
+  '@likanug-console/test/MockRedis',
 ) {}
 class MockHttpServer extends Context.Service<MockHttpServer, { readonly name: 'http' }>()(
-  '@keylo-console/test/MockHttpServer',
+  '@likanug-console/test/MockHttpServer',
 ) {}
 
 describe('bootstrap & runManagedLifecycle', () => {

@@ -1,6 +1,6 @@
 import { index, integer, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 
-import type { ProposalDiff, ProposalResult, ProposedChange } from '@keylo-console/contract'
+import type { ProposalDiff, ProposalResult, ProposedChange } from '@likanug-console/contract'
 
 import { pgInstant, pgInstantNow, uuidV7PrimaryKey } from '../columns.ts'
 import { users } from './auth.ts'

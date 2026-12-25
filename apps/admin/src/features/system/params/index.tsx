@@ -43,7 +43,7 @@ import {
   ParamSchema,
   ParamValueTypeSchema,
   type Param,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const paramFormSchema = CreateParamInputSchema.pick({
   name: true,

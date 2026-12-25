@@ -15,7 +15,7 @@ import {
   UuidSchema,
   WebhookEventStatusSchema,
   type RecordStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 // 路由可以同时携带详情链接。逐项校验，避免一个失效字段清空其余筛选或进入查询。
 const listSearchSchema = z.object({

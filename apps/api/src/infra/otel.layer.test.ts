@@ -23,7 +23,7 @@ describe('otel.layer：@effect/opentelemetry NodeSdk 真实导出 Effect Span', 
     const exporter = new InMemorySpanExporter()
     const runtime = ManagedRuntime.make(
       NodeSdk.layer(() => ({
-        resource: { serviceName: 'keylo-console-otel-test' },
+        resource: { serviceName: 'likanug-console-otel-test' },
         spanProcessor: new SimpleSpanProcessor({ exporter }),
       })),
     )
@@ -31,8 +31,8 @@ describe('otel.layer：@effect/opentelemetry NodeSdk 真实导出 Effect Span', 
     try {
       const result = await runtime.runPromise(
         Effect.succeed(42).pipe(
-          Effect.withSpan('keylo-console.test.span', {
-            attributes: { 'keylo-console.test.kind': 'unit' },
+          Effect.withSpan('likanug-console.test.span', {
+            attributes: { 'likanug-console.test.kind': 'unit' },
           }),
         ),
       )
@@ -40,9 +40,9 @@ describe('otel.layer：@effect/opentelemetry NodeSdk 真实导出 Effect Span', 
 
       const spans = exporter.getFinishedSpans()
       expect(spans).toHaveLength(1)
-      expect(spans[0]?.name).toBe('keylo-console.test.span')
-      expect(spans[0]?.attributes['keylo-console.test.kind']).toBe('unit')
-      expect(spans[0]?.resource.attributes['service.name']).toBe('keylo-console-otel-test')
+      expect(spans[0]?.name).toBe('likanug-console.test.span')
+      expect(spans[0]?.attributes['likanug-console.test.kind']).toBe('unit')
+      expect(spans[0]?.resource.attributes['service.name']).toBe('likanug-console-otel-test')
       expect(spans[0]?.spanContext().traceId).toHaveLength(32)
     } finally {
       await runtime.dispose()
@@ -146,7 +146,7 @@ interface ExportedLog {
   body?: { stringValue?: string }
 }
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 for (const backend of ['PGlite', 'PostgreSQL']) {
   it.skipIf(backend === 'PostgreSQL' && !pgUrl)(
     `${backend} 转换失败与嵌套异常在 OTLP 父子追踪和日志均不泄露绑定值`,

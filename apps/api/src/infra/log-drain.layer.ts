@@ -56,7 +56,7 @@ export function createHttpLogDrainAdapter(options: {
           redirect: 'manual',
           signal: AbortSignal.any([signal, deadline]),
         })
-        // oxlint-disable-next-line keylo-console/no-empty-catch -- 响应体可能已因超时关闭，仍以收到的状态码判断投递结果。
+        // oxlint-disable-next-line likanug-console/no-empty-catch -- 响应体可能已因超时关闭，仍以收到的状态码判断投递结果。
         await result.body?.cancel().catch(() => undefined)
         return result
       },
@@ -96,12 +96,12 @@ export interface LogDrainServiceShape {
 }
 
 export const DEFAULT_LOG_DRAIN_SOURCE: SecurityLogSource = {
-  service: 'keylo-console-api',
+  service: 'likanug-console-api',
   environment: process.env.NODE_ENV ?? 'development',
 }
 
 export class LogDrainService extends Context.Service<LogDrainService, LogDrainServiceShape>()(
-  '@keylo-console/api/LogDrainService',
+  '@likanug-console/api/LogDrainService',
 ) {
   static layerLive(options: {
     readonly adapters: readonly LogDrainAdapter[]

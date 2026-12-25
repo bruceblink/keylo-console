@@ -22,7 +22,7 @@ import { appError } from '#shared/errors'
 import { ModuleRegistry } from '#shared/module-manifest'
 import { CurrentActor } from '#shared/request-context'
 import { canAccessRow, resolveDataScope } from '#shared/scope-plan'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   buildOffsetPage,
   type ConfirmUploadInput,
@@ -30,8 +30,8 @@ import {
   type PresignDownloadInput,
   type PresignUploadInput,
   type Resource,
-} from '@keylo-console/contract'
-import { type ResourcePurpose } from '@keylo-console/contract/enums'
+} from '@likanug-console/contract'
+import { type ResourcePurpose } from '@likanug-console/contract/enums'
 
 import {
   canConfirmResourceUpload,

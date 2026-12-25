@@ -18,7 +18,7 @@ import { m } from '@/paraglide/messages.js'
 import { useQuery } from '@tanstack/react-query'
 import { AlertTriangle, RotateCcw } from 'lucide-react'
 
-import { type WebhookEventSummary } from '@keylo-console/contract'
+import { type WebhookEventSummary } from '@likanug-console/contract'
 
 import { describeProvider, isReplayable, WEBHOOK_STATUS_META } from './webhook-meta'
 

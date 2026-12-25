@@ -566,7 +566,7 @@ importers:
       '@ast-grep/cli':
         specifier: 'catalog:'
         version: 0.51.4
-      '@keylo-console/registry-plugin':
+      '@likanug-console/registry-plugin':
         specifier: workspace:*
         version: link:libs/registry-plugin
       '@stryker-mutator/core':
@@ -638,7 +638,7 @@ importers:
       '@json-render/react':
         specifier: 'catalog:'
         version: 0.24.0(react@19.3.1)(zod@4.6.7)
-      '@keylo-console/contract':
+      '@likanug-console/contract':
         specifier: workspace:*
         version: link:../../libs/contract
       '@modelcontextprotocol/ext-apps':
@@ -861,25 +861,25 @@ importers:
       '@hatchet-dev/typescript-sdk':
         specifier: 'catalog:'
         version: 1.52.0(@grpc/grpc-js@1.14.7)(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(@opentelemetry/api@1.10.0)(debug@4.4.3)(zod@4.6.7)
-      '@keylo-console/authz':
+      '@likanug-console/authz':
         specifier: workspace:*
         version: link:../../libs/authz
-      '@keylo-console/contract':
+      '@likanug-console/contract':
         specifier: workspace:*
         version: link:../../libs/contract
-      '@keylo-console/csv':
+      '@likanug-console/csv':
         specifier: workspace:*
         version: link:../../libs/csv
-      '@keylo-console/db':
+      '@likanug-console/db':
         specifier: workspace:*
         version: link:../../libs/db
-      '@keylo-console/excelize':
+      '@likanug-console/excelize':
         specifier: workspace:*
         version: link:../../libs/excelize
-      '@keylo-console/runtime':
+      '@likanug-console/runtime':
         specifier: workspace:*
         version: link:../../libs/runtime
-      '@keylo-console/typst':
+      '@likanug-console/typst':
         specifier: workspace:*
         version: link:../../libs/typst
       '@modelcontextprotocol/server':
@@ -985,7 +985,7 @@ importers:
       '@electric-sql/pglite':
         specifier: 'catalog:'
         version: 0.6.3
-      '@keylo-console/registry-plugin':
+      '@likanug-console/registry-plugin':
         specifier: workspace:*
         version: link:../../libs/registry-plugin
       fflate:
@@ -1000,7 +1000,7 @@ importers:
       '@cedar-policy/cedar-wasm':
         specifier: 'catalog:'
         version: 4.16.0
-      '@keylo-console/contract':
+      '@likanug-console/contract':
         specifier: workspace:*
         version: link:../contract
 
@@ -1023,10 +1023,10 @@ importers:
 
   libs/db:
     dependencies:
-      '@keylo-console/contract':
+      '@likanug-console/contract':
         specifier: workspace:*
         version: link:../contract
-      '@keylo-console/db-comments':
+      '@likanug-console/db-comments':
         specifier: workspace:*
         version: link:../db-comments
       drizzle-orm:

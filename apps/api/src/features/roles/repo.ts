@@ -27,8 +27,8 @@ import {
   type ListRoleMembersInput,
   type ListRolesInput,
   type UpdateRoleInput,
-} from '@keylo-console/contract'
-import { roles, userRoles, users } from '@keylo-console/db/schema'
+} from '@likanug-console/contract'
+import { roles, userRoles, users } from '@likanug-console/db/schema'
 
 export { lockReferencedDepartments } from '#shared/scope-strategy'
 

@@ -4,8 +4,8 @@ import { Effect } from 'effect'
 import { DbService } from '#infra/db.layer'
 import type { DataScopePlan } from '#shared/scope-plan'
 import { resolveWindowPage, windowTotalCountSql } from '#shared/sql-filters'
-import type { ListUsersInput } from '@keylo-console/contract'
-import { departments, userDepartments, users } from '@keylo-console/db/schema'
+import type { ListUsersInput } from '@likanug-console/contract'
+import { departments, userDepartments, users } from '@likanug-console/db/schema'
 
 import { visibleUsers } from './scope-strategy.ts'
 

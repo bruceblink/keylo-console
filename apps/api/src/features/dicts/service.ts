@@ -16,7 +16,7 @@ import {
   type MoveDictItemInput,
   type UpdateDictItemInput,
   type UpdateDictTypeInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { toDictItem, toDictItemAuditSnapshot, toDictType, toPublicDict } from './logic.ts'
 import {

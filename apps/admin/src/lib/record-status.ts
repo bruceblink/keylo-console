@@ -1,6 +1,6 @@
 import { m } from '@/paraglide/messages.js'
 
-import { RECORD_STATUSES, type RecordStatus } from '@keylo-console/contract'
+import { RECORD_STATUSES, type RecordStatus } from '@likanug-console/contract'
 
 export const RECORD_STATUS_DICT_CODE = 'record_status'
 

@@ -1,6 +1,6 @@
 import { orpc } from '@/lib/orpc'
 
-import type { ListDepartmentsInput } from '@keylo-console/contract'
+import type { ListDepartmentsInput } from '@likanug-console/contract'
 
 export function departmentSearchOptions(searchKeyword: string) {
   return orpc.departments.list.infiniteOptions({

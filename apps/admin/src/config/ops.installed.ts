@@ -1,7 +1,7 @@
 import { orpc } from '@/lib/orpc'
 import { keepPreviousData, noop, type QueryClient, useQuery } from '@tanstack/react-query'
 
-import type { DashboardRange } from '@keylo-console/contract'
+import type { DashboardRange } from '@likanug-console/contract'
 
 export function useOpsStats(range: DashboardRange, enabled: boolean) {
   return useQuery({

@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-description: 合并前对 KeyloConsole diff/PR 做只读对抗式审查时使用。重点抓状态机原子性、数据范围、事务外部 IO、PII、权限、契约漂移与 AI 水测试。
+description: 合并前对 LikanugConsole diff/PR 做只读对抗式审查时使用。重点抓状态机原子性、数据范围、事务外部 IO、PII、权限、契约漂移与 AI 水测试。
 ---
 
 # 对抗式审查（只读）

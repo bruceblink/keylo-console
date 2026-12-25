@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import type { InboxNoticeItem, Notice } from '@keylo-console/contract'
+import type { InboxNoticeItem, Notice } from '@likanug-console/contract'
 
 import { ADMIN_PROFILE, installMockApi } from './fixtures/mock-api'
 

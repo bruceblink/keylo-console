@@ -22,7 +22,7 @@ import {
   Webhook,
 } from 'lucide-react'
 
-import { isPermission } from '@keylo-console/contract/permissions'
+import { isPermission } from '@likanug-console/contract/permissions'
 
 import { type NavLink, type SidebarData } from '../types'
 

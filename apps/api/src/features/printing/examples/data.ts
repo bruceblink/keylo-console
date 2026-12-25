@@ -1,6 +1,6 @@
 import * as BigDecimal from 'effect/BigDecimal'
 
-import { centsToDecimal } from '@keylo-console/contract/primitives'
+import { centsToDecimal } from '@likanug-console/contract/primitives'
 
 import { quotationCodes } from './codes.ts'
 import { learningReport } from './report.ts'

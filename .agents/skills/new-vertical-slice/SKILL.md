@@ -1,9 +1,9 @@
 ---
 name: new-vertical-slice
-description: 在 KeyloConsole 新增后端垂直切片或业务域时使用：契约先行、FCIS logic/service/repo/router 定责、权限点、聚合接线、脚手架命令与验收清单。
+description: 在 LikanugConsole 新增后端垂直切片或业务域时使用：契约先行、FCIS logic/service/repo/router 定责、权限点、聚合接线、脚手架命令与验收清单。
 ---
 
-# 新增 KeyloConsole 垂直切片
+# 新增 LikanugConsole 垂直切片
 
 ## 先读
 
@@ -34,15 +34,15 @@ pnpm slice <name> --label "<中文名>" --wire   # 需要业务分组时追加 -
    - PATCH 白名单单点声明 `*_PATCH_FIELDS`，契约 `.refine(hasProvidedField)` 与 repo 共用。
    - 路由 `.errors()` 只挂该路由实际会抛的错误码。
    - 权限字段：涉及权限点数组一律用 `PermissionSchema`（禁止退化为 `z.array(z.string())` 或 `NonEmptyStringSchema`）；DB 表对应列只加类型 `.$type<Permission[]>()`。
-2. **权限点**：在领域的 `permissions.ts` 登记 `<resource>:<action>`，按下方步骤生成注册表后跑 `pnpm --filter @keylo-console/authz authz:sync`。
+2. **权限点**：在领域的 `permissions.ts` 登记 `<resource>:<action>`，按下方步骤生成注册表后跑 `pnpm --filter @likanug-console/authz authz:sync`。
 3. **数据库**：按 `safe-db-migration` Skill 新增表，先 `drizzle-kit generate`，不要 `push`。
-4. **logic.ts**：纯函数核心（禁 `effect` / `#infra/*` / `@keylo-console/db*` / `node:*`）。单表 1:1 读模型映射统一使用 `#shared/row-types` 的 `createRowMapper(XxxSchema, ['createdAt', ...])`（零校验开销白名单投影）；仅跨表聚合或派生字段投影才手写 `to*()`（可配合 `WithInstant<Dto, ...>` 派生行端口），严禁 `{ ...row }` 展开透传。
-   - 枚举与状态字面量：禁止手写与 `@keylo-console/contract/enums` 或 `@keylo-console/db` 枚举重合的字符串字面量联合类型，必须直接导入对应枚举类型（DB-only 枚举从 `pgEnum.enumValues` 导出 TS union）。
+4. **logic.ts**：纯函数核心（禁 `effect` / `#infra/*` / `@likanug-console/db*` / `node:*`）。单表 1:1 读模型映射统一使用 `#shared/row-types` 的 `createRowMapper(XxxSchema, ['createdAt', ...])`（零校验开销白名单投影）；仅跨表聚合或派生字段投影才手写 `to*()`（可配合 `WithInstant<Dto, ...>` 派生行端口），严禁 `{ ...row }` 展开透传。
+   - 枚举与状态字面量：禁止手写与 `@likanug-console/contract/enums` 或 `@likanug-console/db` 枚举重合的字符串字面量联合类型，必须直接导入对应枚举类型（DB-only 枚举从 `pgEnum.enumValues` 导出 TS union）。
    - 端口类型派生：禁止手抄与契约 DTO 大面积重叠的 `interface`——复杂/JOIN 行端口统一基于 `WithInstant<Omit<Dto, ...>, ...>` 派生（参考 `dicts/logic.ts` / `users/logic.ts`），子集参数用 `Pick`，适配器包装优先 `Parameters<>`/`ReturnType<>`。
    - 壳层拼装字段：当读模型仅需额外拼装 1~3 个联表/壳层字段（如 `dictCode`、`departmentName`、`isCurrent`）时，同样优先用 `createRowMapper(XxxSchema.omit({ ... }), [...])` 投影本体字段，再用 `Parameters<typeof mapBase>[0]` 派生入站端口——严禁因多 1 个拼装字段就整段手抄其余字段；纯判定函数的局部实体入参优先 `Pick<Dto, ...>`（参考 `dicts/logic.ts` 的 `toDictItem`、`users/logic.ts` 的 `toAdminUser`、`auth/logic.ts` 的 `toOnlineSession`）。
 5. **repo.ts**：只依赖 `DbService`；简单过滤条件优先内联给 `and()/or()`；状态跃迁用条件原子 SQL `UPDATE ... WHERE id = $1 AND status = $2`；枚举/状态字面量同样直接导入枚举类型，禁止手写重合的字符串联合。
    - 沿响应、审计和提交后副作用确认写入需要返回哪些字段。只需数量时用受影响行数，按实际变更对象刷新缓存时用 `RETURNING id`，需要写后状态时复用 `RETURNING` 的行。再次查询同一记录前，核对这次读取需要的锁、权限范围、关联字段或快照时点。
-6. **service.ts**：`Effect.fn("domain.action")` 线性编排；禁 `drizzle-orm` / `@keylo-console/db/schema`；需要认证主体时 `yield* CurrentActor`（勿再手写 `requireAuthenticatedUser`）；预期错误用 `appError`；审计与多步写收进 `db.withTransaction`，外部副作用挂 `db.onAfterCommit`；端口类型同样优先基于契约 DTO 派生，禁止手抄同构 `interface`。
+6. **service.ts**：`Effect.fn("domain.action")` 线性编排；禁 `drizzle-orm` / `@likanug-console/db/schema`；需要认证主体时 `yield* CurrentActor`（勿再手写 `requireAuthenticatedUser`）；预期错误用 `appError`；审计与多步写收进 `db.withTransaction`，外部副作用挂 `db.onAfterCommit`；端口类型同样优先基于契约 DTO 派生，禁止手抄同构 `interface`。
 7. **router.ts / tasks.ts**：`router.ts` 统一按作用域导出 `adminRouter` / `clientRouter` / `publicRouter`，用 `implement(adminContract.<key>).$context<AppRouterContext>().use(requireAuthMiddleware)` + `handlerGen` 薄绑定，`public` 路由不挂认证中间件；若有异步任务则在 `tasks.ts` 统一导出 `createTasks()`。
 8. **聚合接线**：运行 `pnpm gen` 刷新 `domains.gen.ts`、`routers.gen.ts`、`tasks.gen.ts` 与 `ai-capabilities.gen.ts`。开发态 `pnpm dev:api` 下的 Vite 插件也会自动刷新，`pnpm gen:check` 校验漂移与违规文件。
 9. **前后端**：管理台页面用 `admin-crud-page` Skill；`<Can permission="...">` 只能消费强类型 `Permission`。

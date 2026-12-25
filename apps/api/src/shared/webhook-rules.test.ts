@@ -7,7 +7,7 @@ import {
   WEBHOOK_PROCESSING_TIMEOUT_ERROR,
   WEBHOOK_REPLAY_ALLOWED_STATUSES,
 } from '#shared/webhook-rules'
-import { WEBHOOK_EVENT_STATUSES } from '@keylo-console/contract/enums'
+import { WEBHOOK_EVENT_STATUSES } from '@likanug-console/contract/enums'
 describe('Webhook 共享规则', () => {
   it('仅保留已知业务错误码和安全摘要', () => {
     expect(sanitizeWebhookDisplayError('[INTERNAL_SERVER_ERROR] 业务处理失败')).toBe(

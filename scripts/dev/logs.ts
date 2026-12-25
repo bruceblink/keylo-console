@@ -55,7 +55,7 @@ const { values } = parseArgs({
 })
 
 if (values.help) {
-  console.log(`KeyloConsole 开发态宽事件查询
+  console.log(`LikanugConsole 开发态宽事件查询
 
 用法：pnpm logs [选项]
 
@@ -392,7 +392,7 @@ const main = Effect.gen(function* () {
   if (initialRead._tag === 'Failure') {
     console.error(`✗ 无法读取 ${filePath}：${errorMessage(initialRead.failure)}`)
     console.error(
-      '  先启动 `pnpm dev`（或 `pnpm --filter @keylo-console/api dev`）产生开发态宽事件，或用 --file 指定路径。',
+      '  先启动 `pnpm dev`（或 `pnpm --filter @likanug-console/api dev`）产生开发态宽事件，或用 --file 指定路径。',
     )
     return 1
   }
@@ -444,7 +444,7 @@ const follow = Effect.fnUntraced(function* (initialBuffer: Buffer) {
     try {
       parsed = JSON.parse(trimmed)
     } catch {
-      // oxlint-disable-next-line keylo-console/no-empty-catch -- 跟随日志时跳过这一行损坏的 NDJSON，继续读取后续事件。
+      // oxlint-disable-next-line likanug-console/no-empty-catch -- 跟随日志时跳过这一行损坏的 NDJSON，继续读取后续事件。
       return
     }
     if (!isWideEvent(parsed) || !matchesEvent(parsed)) {

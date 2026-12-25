@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { PublicDictItemSchema } from '@keylo-console/contract'
+import { PublicDictItemSchema } from '@likanug-console/contract'
 
 import { toDictItem, toPublicDict } from './logic.ts'
 

@@ -6,7 +6,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 const directory = join(import.meta.dirname, '../../.cache/dev-api')
 const recordPattern = /^\d+-(\d+)(?:-([\da-f]{32}))?\.url$/
 const DEV_API_CACHE_TTL_MS = 1000
-const clientSession = process.env.KEYLO_CONSOLE_DEV_SESSION
+const clientSession = process.env.LIKANUG_CONSOLE_DEV_SESSION
 let pending: ReturnType<typeof waitForDevApi> | undefined
 let verifiedRecord: string | undefined
 let cachedEndpoint: { origin: string; record?: string; expiresAt: number } | undefined
@@ -114,7 +114,7 @@ export async function waitForDevApi(session: string, signal: AbortSignal) {
           await response.body?.cancel()
           return response.ok
         })
-        // oxlint-disable-next-line keylo-console/no-empty-catch -- 启动和热重启期间探针可能短暂断开，下一轮重试。
+        // oxlint-disable-next-line likanug-console/no-empty-catch -- 启动和热重启期间探针可能短暂断开，下一轮重试。
         .catch(() => false)
       if (ready) {
         signal.throwIfAborted()
@@ -133,6 +133,6 @@ async function verifyApi(origin: string) {
   })
   const body: unknown = response.ok ? await response.json() : null
   if (!body || typeof body !== 'object' || !('ok' in body) || body.ok !== true) {
-    throw new Error('管理台尚未连接到 KeyloConsole API')
+    throw new Error('管理台尚未连接到 LikanugConsole API')
   }
 }

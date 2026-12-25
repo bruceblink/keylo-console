@@ -2,7 +2,7 @@ import { clearStepUp } from '@/lib/step-up'
 import { useAiAssistantStore } from '@/stores/ai-assistant-store'
 import { create } from 'zustand'
 
-import { type AuthMeOutput, type Permission } from '@keylo-console/contract'
+import { type AuthMeOutput, type Permission } from '@likanug-console/contract'
 
 export interface AdminAuthProfile {
   readonly id: string

@@ -20,8 +20,8 @@ import {
   redisLayerStub,
   storageLayerStub,
 } from '#testing/stubs/index'
-import { auditLogs, loginLogs } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { auditLogs, loginLogs } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { buildCoreAppLayer, createDefaultLogDrainAdapters } from '../composition/layers.ts'
 import { revokeUserSession } from '../features/users/service.ts'
@@ -40,8 +40,8 @@ const env = parseEnv({
   NODE_ENV: 'test',
   APP_PUBLIC_URL: origin,
   ADMIN_ORIGIN: origin,
-  DATABASE_URL: 'postgres://localhost/keylo-console',
-  DATABASE_MIGRATE_URL: 'postgres://localhost/keylo-console',
+  DATABASE_URL: 'postgres://localhost/likanug-console',
+  DATABASE_MIGRATE_URL: 'postgres://localhost/likanug-console',
   REDIS_URL: 'redis://localhost:6379',
   BETTER_AUTH_URL: origin,
   BETTER_AUTH_SECRET: 'test-only-secret-at-least-32-characters-long',
@@ -186,7 +186,7 @@ describe('安全日志写入与外发', () => {
                 'x-captcha-token': 'stub-captcha-token',
                 'x-trace-id': 'drain-sign-in',
               },
-              body: JSON.stringify({ username: 'member', password: 'KeyloConsoleMember!2026' }),
+              body: JSON.stringify({ username: 'member', password: 'LikanugConsoleMember!2026' }),
             }),
           ),
         )

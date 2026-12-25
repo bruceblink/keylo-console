@@ -2,7 +2,7 @@ import { implement } from '@orpc/server'
 
 import { handlerGen } from '#shared/orpc'
 import { requireAuthMiddleware, type AppRouterContext } from '#shared/router-context'
-import { adminContract } from '@keylo-console/contract'
+import { adminContract } from '@likanug-console/contract'
 
 import { counts, listNotifications, readNotification } from './notifications.ts'
 import { catalog, detail, getDefinition, list, listDefinitions, listVersions } from './queries.ts'

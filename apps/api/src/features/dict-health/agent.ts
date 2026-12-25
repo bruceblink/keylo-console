@@ -8,7 +8,7 @@ import {
   DictCodeInputSchema,
   ListDictItemsInputSchema,
   RecordStatusSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 export const agentQuery = defineAgentQuery({
   name: 'checkDictHealth',

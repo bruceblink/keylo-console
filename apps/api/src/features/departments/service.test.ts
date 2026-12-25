@@ -12,9 +12,9 @@ import { type AppError } from '#shared/errors'
 import { CurrentActor, type AuthenticatedUser } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub } from '#testing/stubs/index'
-import { ListDepartmentsInputSchema, ListDepartmentsOutputSchema } from '@keylo-console/contract'
-import { departments } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { ListDepartmentsInputSchema, ListDepartmentsOutputSchema } from '@likanug-console/contract'
+import { departments } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { findDepartmentForShareRepo } from './repo.ts'
 import { createDepartment, listDepartmentLevel, listDepartments } from './service.ts'
@@ -22,7 +22,7 @@ import { createDepartment, listDepartmentLevel, listDepartments } from './servic
 function makeActor(): AuthenticatedUser {
   return {
     id: SEED_IDS.userSuperAdmin,
-    email: 'admin@keylo-console.dev',
+    email: 'admin@likanug-console.dev',
     name: '系统超管',
     departmentId: null,
     isSuperAdmin: true,

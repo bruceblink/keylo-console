@@ -5,7 +5,7 @@ import { type Logger, type Plugin } from 'vite'
 import { RegistryValidationError, registrySourcePaths, syncRegistries } from './generate.ts'
 
 /** 在构建和切片结构变化时更新工作区注册表。 */
-export function keyloConsoleRegistryPlugin(options?: { readonly rootDir?: string }): Plugin {
+export function likanugConsoleRegistryPlugin(options?: { readonly rootDir?: string }): Plugin {
   const rootDir = resolve(options?.rootDir ?? resolve(import.meta.dirname, '../../..'))
   const scopesPath = resolve(rootDir, registrySourcePaths.scopes)
   const slicePaths = [
@@ -62,7 +62,7 @@ export function keyloConsoleRegistryPlugin(options?: { readonly rootDir?: string
   }
 
   return {
-    name: 'keylo-console-registry',
+    name: 'likanug-console-registry',
     configResolved(config) {
       isServe = config.command === 'serve'
       logger = config.logger

@@ -19,7 +19,7 @@ import { resolveSemanticDepartmentForAi } from '#shared/ai-department'
 import { updatePreview, type ProposalFormatSpec } from '#shared/ai-write-proposal'
 import { appError } from '#shared/errors'
 import { CurrentActor } from '#shared/request-context'
-import { isPermission } from '@keylo-console/authz/actions'
+import { isPermission } from '@likanug-console/authz/actions'
 import {
   buildOffsetPage,
   ListUsersInputSchema,
@@ -28,7 +28,7 @@ import {
   UpdateUserInputSchema,
   UserIdInputSchema,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { hasDepartmentScope } from '../../composition/scope-mode.gen.ts'
 import {

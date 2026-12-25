@@ -18,7 +18,7 @@ afterEach(() => vi.unstubAllEnvs())
 it('开发模板提供可装载的文件预算，不依赖测试环境兜底值', async () => {
   const env = parseEnv(await readFile(resolveWorkspacePath('.env.example'), 'utf8'))
   vi.stubEnv('NODE_ENV', 'development')
-  vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', env['KEYLO_CONSOLE_TRANSFER_BUDGET'])
+  vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', env['LIKANUG_CONSOLE_TRANSFER_BUDGET'])
   vi.stubEnv('HATCHET_WORKER_SLOTS', env['HATCHET_WORKER_SLOTS'])
   expect(deploymentBudget()).toBeDefined()
 })
@@ -26,7 +26,7 @@ it('开发模板提供可装载的文件预算，不依赖测试环境兜底值'
 it('缺失安全预算不准入，非法或永远无法调度的部署在启动时失败', () => {
   const config = deploymentBudget()!
   vi.stubEnv('NODE_ENV', 'production')
-  vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', '')
+  vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', '')
   expect(deploymentBudget()).toBeUndefined()
   expect(Effect.runSync(Effect.flip(transferPolicy('users'))).retryable).toBe(false)
   vi.stubEnv('HATCHET_WORKER_SLOTS', '16')
@@ -39,8 +39,8 @@ it('缺失安全预算不准入，非法或永远无法调度的部署在启动�
       { unrecognized: 0 },
     ].map((v) => JSON.stringify({ ...config, ...v })),
   ]) {
-    vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', value)
-    expect(deploymentBudget).toThrow(/KEYLO_CONSOLE_TRANSFER_BUDGET/u)
+    vi.stubEnv('LIKANUG_CONSOLE_TRANSFER_BUDGET', value)
+    expect(deploymentBudget).toThrow(/LIKANUG_CONSOLE_TRANSFER_BUDGET/u)
   }
 })
 
@@ -48,7 +48,7 @@ it('调度容量变更不修改冻结的业务限额，收紧安全预算或任�
   const config = deploymentBudget()!
   const frozen = await Effect.runPromise(transferPolicy('users'))
   vi.stubEnv(
-    'KEYLO_CONSOLE_TRANSFER_BUDGET',
+    'LIKANUG_CONSOLE_TRANSFER_BUDGET',
     JSON.stringify({ ...config, maxRuns: 1, maxCells: config.maxCells + 1 }),
   )
   expect(fileTaskOptions('exports').concurrency.maxRuns).toBe(1)
@@ -65,7 +65,10 @@ it('调度容量变更不修改冻结的业务限额，收紧安全预算或任�
       'STATE_TRANSITION_CONFLICT',
     )
   }
-  vi.stubEnv('KEYLO_CONSOLE_TRANSFER_BUDGET', JSON.stringify({ ...config, quotas: { users: 500 } }))
+  vi.stubEnv(
+    'LIKANUG_CONSOLE_TRANSFER_BUDGET',
+    JSON.stringify({ ...config, quotas: { users: 500 } }),
+  )
   expect((await Effect.runPromise(Effect.flip(verifyTransferPolicy('users', frozen)))).code).toBe(
     'STATE_TRANSITION_CONFLICT',
   )

@@ -151,7 +151,7 @@ function verifyFix(
       import { basename, join } from 'node:path'
       import { tanstackRouter } from '@tanstack/router-plugin/vite'
       import { resolveConfig } from 'vite'
-      const scratch = mkdtempSync('src/.keylo-console-routes-')
+      const scratch = mkdtempSync('src/.likanug-console-routes-')
       const output = join('src', basename(scratch) + '.ts')
       try {
         await resolveConfig({
@@ -253,7 +253,7 @@ async function recordAcceptance(
       }
       return { status: 'accepted', reason: 'recorded' }
     }
-    stage = mkdtempSync(join(root, '.keylo-console-accept-'))
+    stage = mkdtempSync(join(root, '.likanug-console-accept-'))
     const output = join(stage, 'verluma.lock')
     writeFileSync(
       output,
@@ -317,7 +317,7 @@ export async function runUpgrade(args: string[]) {
     if (realpathSync(top) !== root) {
       throw new Error('请在派生项目 Git 根目录执行命令')
     }
-    temp = mkdtempSync(join(tmpdir(), 'keylo-console-upgrade-'))
+    temp = mkdtempSync(join(tmpdir(), 'likanug-console-upgrade-'))
     const supplied = values.upstream ?? process.env.VERLUMA_UPSTREAM
     let repo: string | undefined
     let lock

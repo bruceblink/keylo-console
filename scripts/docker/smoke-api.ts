@@ -14,10 +14,10 @@ if (!arg) {
 
 const image = arg
 const suffix = randomUUID().slice(0, 12)
-const network = `keylo-console-smoke-${suffix}`
-const postgres = `keylo-console-smoke-pg-${suffix}`
-const redis = `keylo-console-smoke-redis-${suffix}`
-const api = `keylo-console-smoke-api-${suffix}`
+const network = `likanug-console-smoke-${suffix}`
+const postgres = `likanug-console-smoke-pg-${suffix}`
+const redis = `likanug-console-smoke-redis-${suffix}`
+const api = `likanug-console-smoke-api-${suffix}`
 const containers = [api, redis, postgres]
 
 const docker = (args: string[], timeoutMs = 30_000) =>
@@ -195,7 +195,7 @@ const main = Effect.gen(function* () {
     '-e',
     'ADMIN_ORIGIN=http://localhost:5173',
     '-e',
-    `DATABASE_URL=postgres://keylo_console_app:smoke_app@${postgres}:5432/keylo-console`,
+    `DATABASE_URL=postgres://likanug_console_app:smoke_app@${postgres}:5432/likanug-console`,
     '-e',
     `REDIS_URL=redis://${redis}:6379/0`,
     '-e',
@@ -250,9 +250,9 @@ const main = Effect.gen(function* () {
       '--network',
       network,
       '-e',
-      `DATABASE_MIGRATE_URL=postgres://keylo-console_owner:smoke_owner@${postgres}:5432/keylo-console`,
+      `DATABASE_MIGRATE_URL=postgres://likanug-console_owner:smoke_owner@${postgres}:5432/likanug-console`,
       '-e',
-      'DATABASE_APP_ROLE=keylo_console_app',
+      'DATABASE_APP_ROLE=likanug_console_app',
       image,
       'node',
       'apps/api/dist/migrate.js',

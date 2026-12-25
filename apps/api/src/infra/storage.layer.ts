@@ -16,7 +16,7 @@ import { create as createContentDisposition } from 'content-disposition'
 import { Clock, Context, Effect, Layer } from 'effect'
 
 import { appError, type AppError } from '#shared/errors'
-import { type ResourceDownloadDisposition } from '@keylo-console/contract/enums'
+import { type ResourceDownloadDisposition } from '@likanug-console/contract/enums'
 
 import { assertOutsideTransaction } from './db.layer.ts'
 import { type AppEnv } from './env.ts'
@@ -324,7 +324,7 @@ async function readStreamWithLimit(
  * S3 兼容对象存储服务（统一适配 MinIO / 阿里云 OSS / 腾讯云 COS / Cloudflare R2 + 对称 `StubLayer`）。
  */
 export class StorageService extends Context.Service<StorageService, StorageServiceShape>()(
-  '@keylo-console/api/StorageService',
+  '@likanug-console/api/StorageService',
 ) {
   static layerS3(env: AppEnv) {
     return Layer.effect(

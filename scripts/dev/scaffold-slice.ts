@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * KeyloConsole 垂直切片微型脚手架（纯规则切片）。
+ * LikanugConsole 垂直切片微型脚手架（纯规则切片）。
  *
  * 生成一套可编译、可测试、可挂路由的状态跃迁切片：
  *   contract schema/admin + features logic/service/router + property test + README。
@@ -47,7 +47,7 @@ const GROUP_PATTERN = /^[a-z][a-z0-9-]{0,31}$/
 const PERMISSION_PATTERN = /^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$/
 
 if (values.help || positionals.length === 0) {
-  console.log(`KeyloConsole 垂直切片脚手架
+  console.log(`LikanugConsole 垂直切片脚手架
 
 用法：pnpm slice <name> [选项]
 
@@ -245,7 +245,7 @@ export const contract = {
 
 generatedFiles.set(
   logicFileName,
-  `import type { ${Pascal}Status } from '@keylo-console/contract'
+  `import type { ${Pascal}Status } from '@likanug-console/contract'
 
 export type { ${Pascal}Status }
 
@@ -309,7 +309,7 @@ import { appError, type AppError } from '#shared/errors'
 import {
   type ${Pascal}TransitionInput,
   type ${Pascal}TransitionOutput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { evaluate${Pascal}Transition } from './logic.ts'
 
@@ -341,7 +341,7 @@ generatedFiles.set(
 import { implement } from '@orpc/server'
 
 import { requireAuthMiddleware, type AppRouterContext } from '#shared/router-context'
-import { adminContract } from '@keylo-console/contract'
+import { adminContract } from '@likanug-console/contract'
 
 import { transition${Pascal} } from './service.ts'
 
@@ -471,7 +471,7 @@ ${permissionSource.trimEnd()}
 
 \`\`\`bash
 pnpm gen
-pnpm --filter @keylo-console/authz authz:sync
+pnpm --filter @likanug-console/authz authz:sync
 \`\`\`
 
 \`pnpm dev:api\` 启动后，Vite 插件也会刷新注册表。以下文件由工具维护，不要手动修改。
@@ -507,7 +507,7 @@ pnpm check:static
 | \`roles\` | 软删除时检查关联用户，提交后清除权限缓存 |
 | \`users\` | 限制可见范围，在同一事务中写入业务数据和审计 |
 
-1. 在 \`libs/db/src/schema/\` 用 \`baseColumns\` 定义并导出表，补齐字段注释。运行 \`pnpm gen\`，再用 \`pnpm --filter @keylo-console/db db:generate\` 生成迁移。检查迁移 SQL 并运行 \`pnpm --filter @keylo-console/db db:check-ddl\`。
+1. 在 \`libs/db/src/schema/\` 用 \`baseColumns\` 定义并导出表，补齐字段注释。运行 \`pnpm gen\`，再用 \`pnpm --filter @likanug-console/db db:generate\` 生成迁移。检查迁移 SQL 并运行 \`pnpm --filter @likanug-console/db db:check-ddl\`。
 2. 新增 \`repo.ts\`，通过 \`DbService\` 执行 Drizzle 查询。状态变更时把记录 ID 和旧状态写进同一条 \`UPDATE ... WHERE ... RETURNING ...\`。若记录已被别人更新，服务应返回 \`409\`。
 3. 建表后，在契约 \`admin.ts\` 里用 \`#core/audit\` 的 \`audited(...)\` 声明需要审计的写操作。不规则复数或跨表操作需指定 \`resource\`，已发布接口改名时用 \`action\` 保留原动作名。服务用 \`yield* AuditService\` 取得 \`audit\`，在同一事务中写业务数据并调用 \`audit.record(...)\`，无需手动登记数据库审计动作。
 4. 补充服务测试。两个人同时启用同一条草稿时，检查只有一个人成功。让审计写入失败，检查业务数据也已回滚。最后运行 \`pnpm check\`。
@@ -547,7 +547,7 @@ if (
   generatedFiles.set(
     aiExample,
     `import { defineCrudAi } from '#shared/ai-crud'
-import { adminContract } from '@keylo-console/contract'
+import { adminContract } from '@likanug-console/contract'
 
 import { find${entity}Repo } from './repo.ts'
 import { get${entity}ByCode, list${Pascal} } from './service.ts'
@@ -592,7 +592,7 @@ if (
   generatedFiles.set(
     agentExample,
     `import { defineAgentList, defineAgentQuery } from '#shared/agent-query'
-import { ${entity}Schema, List${Pascal}InputSchema, UuidSchema } from '@keylo-console/contract'
+import { ${entity}Schema, List${Pascal}InputSchema, UuidSchema } from '@likanug-console/contract'
 
 import { get${entity}ById, list${Pascal} } from './service.ts'
 
@@ -778,7 +778,7 @@ await runScript(
       )
       if (cedarResult.status !== 0) {
         console.error(
-          '! 同步 cedar.schema.json 失败，请手动运行 `pnpm --filter @keylo-console/authz authz:sync`。',
+          '! 同步 cedar.schema.json 失败，请手动运行 `pnpm --filter @likanug-console/authz authz:sync`。',
         )
         process.exitCode = 1
       }

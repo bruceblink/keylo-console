@@ -1,7 +1,7 @@
 import { Context } from 'effect'
 
-import { type Permission } from '@keylo-console/authz/actions'
-import { type DataScopeType } from '@keylo-console/contract/enums'
+import { type Permission } from '@likanug-console/authz/actions'
+import { type DataScopeType } from '@likanug-console/contract/enums'
 
 interface AuthenticatedPrincipal {
   readonly id: string
@@ -50,7 +50,7 @@ export type AuthenticatedUser = NonNullable<RequestContext['user']>
  * 基于 Effect v4 `Context.Reference` 的每请求上下文（承载 traceId、客户端元信息与已认证主体）。
  */
 export const CurrentRequestContext = Context.Reference<RequestContext | undefined>(
-  '@keylo-console/api/CurrentRequestContext',
+  '@likanug-console/api/CurrentRequestContext',
   {
     defaultValue: () => undefined,
   },
@@ -63,5 +63,5 @@ export const CurrentRequestContext = Context.Reference<RequestContext | undefine
  * 才能 `yield* CurrentActor`，`public` 路由若误调用已认证 Service 会在编译期直接报错。
  */
 export class CurrentActor extends Context.Service<CurrentActor, AuthenticatedUser>()(
-  '@keylo-console/api/CurrentActor',
+  '@likanug-console/api/CurrentActor',
 ) {}

@@ -1,7 +1,7 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 
-import { NOTICE_TYPES } from '@keylo-console/contract'
+import { NOTICE_TYPES } from '@likanug-console/contract'
 
 import {
   buildUnreadSummary,

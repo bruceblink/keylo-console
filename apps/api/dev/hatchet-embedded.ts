@@ -49,7 +49,7 @@ function launchEngine(directory: string) {
     env: {
       NODE_ENV: 'development',
       HOME: assets.home,
-      KEYLO_CONSOLE_HATCHET_CACHE: process.env.KEYLO_CONSOLE_HATCHET_CACHE,
+      LIKANUG_CONSOLE_HATCHET_CACHE: process.env.LIKANUG_CONSOLE_HATCHET_CACHE,
       PATH: process.env.PATH,
       LANG: process.env.LANG,
       // SDK 的 REST 服务也监听非环回网卡。仅保留带令牌的 SDK 访问。
@@ -75,7 +75,7 @@ export function embeddedHatchetLayer(directory: string) {
     Effect.gen(function* () {
       const assets = devAssets()
       yield* Effect.tryPromise({
-        try: () => assets.prepare(process.env.KEYLO_CONSOLE_HATCHET_OFFLINE === '1'),
+        try: () => assets.prepare(process.env.LIKANUG_CONSOLE_HATCHET_OFFLINE === '1'),
         catch: (cause) =>
           new Error('Hatchet Embedded 预置失败，请检查网络、curl、unzip 和缓存完整性', { cause }),
       })

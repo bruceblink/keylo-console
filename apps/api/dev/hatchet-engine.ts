@@ -11,7 +11,7 @@ export type EngineReady = Pick<EmbeddedSidecar, 'token' | 'grpcAddress' | 'apiUr
 
 const directory = process.argv[2]
 if (!directory || !process.send || process.env.NODE_ENV !== 'development') {
-  throw new Error('请通过 KeyloConsole 开发入口启动 Hatchet Embedded')
+  throw new Error('请通过 LikanugConsole 开发入口启动 Hatchet Embedded')
 }
 
 if (process.getuid?.() === 0) {

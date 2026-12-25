@@ -7,7 +7,7 @@ import {
   type AiJson,
   type AiReadToolCapability,
 } from '#shared/ai-capability-types'
-import type { Permission } from '@keylo-console/contract'
+import type { Permission } from '@likanug-console/contract'
 
 export const AI_SKILL_READ_TOOL = 'readBusinessSkill'
 

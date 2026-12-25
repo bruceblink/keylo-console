@@ -2,8 +2,8 @@
 name: department-members
 description: 查看部门直属成员，或列出有停用成员的部门。
 metadata:
-  keylo-console-status: enabled
-  keylo-console-requires: queryDepartments queryDepartmentMembers queryDepartmentsWithDisabledMembers
+  likanug-console-status: enabled
+  likanug-console-requires: queryDepartments queryDepartmentMembers queryDepartmentsWithDisabledMembers
 ---
 
 # 核对部门和直属成员

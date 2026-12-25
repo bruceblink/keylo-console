@@ -55,7 +55,7 @@ export function createDeliveryFileLookup(rootDir: string): DeliveryFileLookup {
     }
     let entries: Dirent[]
     try {
-      // oxlint-disable-next-line keylo-console/no-sync-io -- Oxlint 规则同步运行，只读取 glob 前缀涉及的目录。
+      // oxlint-disable-next-line likanug-console/no-sync-io -- Oxlint 规则同步运行，只读取 glob 前缀涉及的目录。
       entries = readdirSync(join(rootDir, path), { withFileTypes: true })
     } catch (error) {
       if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) {

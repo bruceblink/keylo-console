@@ -5,7 +5,7 @@ import { checkQuota } from '#features/external/service'
 import { newProposalsEnabled } from '#features/proposals/ports'
 import { propose } from '#features/proposals/service'
 import type { ExternalPublisher } from '#http/plugins/external.plugin'
-import { ProposalCardSchema, ProposedNoticeSchema, UuidSchema } from '@keylo-console/contract'
+import { ProposalCardSchema, ProposedNoticeSchema, UuidSchema } from '@likanug-console/contract'
 
 import { draftInput, draftScopes, makeLink, permissions } from './service.ts'
 

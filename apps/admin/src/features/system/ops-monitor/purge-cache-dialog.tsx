@@ -22,7 +22,7 @@ import {
   OPS_PURGEABLE_PREFIXES,
   PurgeCacheByPrefixInputSchema,
   type OpsPurgeablePrefix,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { PURGE_PREFIX_DESCRIPTIONS, PURGE_PREFIX_LABELS } from './ops-meta'
 

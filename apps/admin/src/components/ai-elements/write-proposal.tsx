@@ -1,7 +1,7 @@
 import { m } from '@/paraglide/messages.js'
 import { ArrowRight, TriangleAlert } from 'lucide-react'
 
-import type { AiWriteProposal } from '@keylo-console/contract'
+import type { AiWriteProposal } from '@likanug-console/contract'
 
 export function WriteProposal({ proposal }: { readonly proposal: AiWriteProposal }) {
   const valueOrEmpty = (value: string | null) => value ?? m.ai_proposal_empty()

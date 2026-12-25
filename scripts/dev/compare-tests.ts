@@ -27,7 +27,7 @@ async function relatedTo(vitest: Vitest, planned: Set<string>, paths: string[]) 
     vitest.config.related = input
     return files(await vitest.getRelevantTestSpecifications())
   }
-  const fallback = await select([resolve('keylo-console-probe-' + randomUUID())])
+  const fallback = await select([resolve('likanug-console-probe-' + randomUUID())])
   return compare(planned, await select(paths), fallback)
 }
 

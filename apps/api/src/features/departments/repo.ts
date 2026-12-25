@@ -26,7 +26,7 @@ import {
   type ListDepartmentLevelInput,
   type ListDepartmentsInput,
   type UpdateDepartmentInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   departments,
   roleDepartments,
@@ -34,7 +34,7 @@ import {
   userDepartments,
   userRoles,
   users,
-} from '@keylo-console/db/schema'
+} from '@likanug-console/db/schema'
 
 import { visibleUsers } from './scope-strategy.ts'
 

@@ -14,7 +14,7 @@ import {
   type AiMessageSchema,
   type AiToolCard,
   type AiToolExecutionOutput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   applyExecutionReceipt,

@@ -16,8 +16,8 @@ import {
   webhookEventDedups,
   webhookEvents,
   type WebhookEventStatus,
-} from '@keylo-console/db/schema'
-import { CurrentWideEvent } from '@keylo-console/runtime'
+} from '@likanug-console/db/schema'
+import { CurrentWideEvent } from '@likanug-console/runtime'
 
 import { DbService } from './db.layer.ts'
 import { HatchetService, defineEffectTask, defineTaskDescriptor } from './hatchet.layer.ts'
@@ -180,7 +180,7 @@ export interface WebhookServiceShape {
  * Webhook 幂等收单与兜底补偿服务（对接 Fastify Raw Body 作用域与 Hatchet v1 异步消费）。
  */
 export class WebhookService extends Context.Service<WebhookService, WebhookServiceShape>()(
-  '@keylo-console/api/WebhookService',
+  '@likanug-console/api/WebhookService',
 ) {
   static layer(options?: {
     readonly adapters?: readonly WebhookProviderAdapter[]

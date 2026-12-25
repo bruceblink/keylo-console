@@ -15,12 +15,12 @@ import { toAuthzPrincipalSlice, type AuthenticatedUser } from '#shared/data-scop
 import { appError, type AppError } from '#shared/errors'
 import { loadPrincipalFromDb } from '#shared/principal-loader'
 import { createRowAccessCheck, evaluateGrantAuthority, prepareGrantActor } from '#shared/scope-plan'
-import { GLOBAL_RESOURCE } from '@keylo-console/authz'
+import { GLOBAL_RESOURCE } from '@likanug-console/authz'
 import {
   USER_IMPORT_FIELDS,
   USER_IMPORT_HEADERS,
   type UserImportIssue,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { scopeStrategy } from '../../composition/scope-strategy.gen.ts'
 import { prepareUserProvisioning } from '../users/provisioning.ts'
@@ -543,7 +543,7 @@ const diskFailure = () =>
 
 // 打开后立即解除路径关联，进程崩溃也由操作系统回收内容。
 const temporaryFile = Effect.fnUntraced(function* () {
-  const path = join(tmpdir(), 'keylo-console-import-' + randomUUID())
+  const path = join(tmpdir(), 'likanug-console-import-' + randomUUID())
   const handle = yield* Effect.acquireRelease(
     Effect.tryPromise({ try: () => open(path, 'wx+', 0o600), catch: diskFailure }),
     (file) => Effect.promise(() => file.close()),

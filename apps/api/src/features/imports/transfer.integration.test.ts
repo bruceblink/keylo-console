@@ -27,7 +27,7 @@ import { SseHubService } from '#shared/sse-hub'
 import { resolveWorkspacePath } from '#shared/workspace-path'
 import { hasDepartmentScope } from '#testing/module-availability'
 import { hatchetLayerStub } from '#testing/stubs/index'
-import { accounts, resources, users } from '@keylo-console/db/schema'
+import { accounts, resources, users } from '@likanug-console/db/schema'
 
 import { USER_IMPORT_HEADERS } from './logic.ts'
 import { createImportSourceTicketRepo } from './repo.ts'
@@ -40,9 +40,9 @@ import {
 } from './service.ts'
 import { executeImportJob } from './tasks.ts'
 
-const url = process.env['KEYLO_CONSOLE_TEST_IMPORT_DATABASE_URL']
-const endpoint = process.env['KEYLO_CONSOLE_TEST_TRANSFER_S3']
-const rows = Number(process.env['KEYLO_CONSOLE_TEST_IMPORT_ROWS'] ?? 100)
+const url = process.env['LIKANUG_CONSOLE_TEST_IMPORT_DATABASE_URL']
+const endpoint = process.env['LIKANUG_CONSOLE_TEST_TRANSFER_S3']
+const rows = Number(process.env['LIKANUG_CONSOLE_TEST_IMPORT_ROWS'] ?? 100)
 const password = 'ImportPass#123'
 
 // 只在独立迁移库运行。随机创建测试桶与合成主体，直接调用阶段处理器以分离调度耗时。

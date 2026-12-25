@@ -1,5 +1,5 @@
-import { RoleSchema } from '@keylo-console/contract'
-import { describeTable, extractSchemaComments } from '@keylo-console/db-comments'
+import { RoleSchema } from '@likanug-console/contract'
+import { describeTable, extractSchemaComments } from '@likanug-console/db-comments'
 
 import { baseColumnComments, softDeleteColumnComments } from '../columns.ts'
 import { roles } from './roles.ts'

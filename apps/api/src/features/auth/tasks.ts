@@ -6,7 +6,7 @@ import { defineEffectTask } from '#infra/hatchet.layer'
 import { cleanupExpiredWebhookEvents } from '#infra/webhook.layer'
 import { deleteExpiredBatch, drainCleanupBatches } from '#shared/batch-cleanup'
 import { currentInstant } from '#shared/current-instant'
-import { idempotencyKeys, sessions, verifications } from '@keylo-console/db/schema'
+import { idempotencyKeys, sessions, verifications } from '@likanug-console/db/schema'
 
 const cleanupOptions = {
   inputSchema: z.record(z.string(), z.json()),

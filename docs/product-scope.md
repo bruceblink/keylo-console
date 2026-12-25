@@ -1,4 +1,4 @@
-# Keylo Console 产品与架构边界
+# Likanug Console 产品与架构边界
 
 状态：初始化候选。项目目标为一套代码、多产品管理、可独立部署、可按需裁剪。目前没有正式产品发行、线上实例或已验证的 Keylo 管理 API 集成。
 
@@ -20,4 +20,8 @@
 
 ## 来源与许可
 
-使用 [Verluma 固定提交](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b) 的官方模板生成器，完整保留初始模块并重命名为 keylo-console。详细来源记录见仓库根目录 verluma.lock、LICENSE 和 docs/third-party-notices.md。
+使用 [Verluma 固定提交](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b) 的官方模板生成器，完整保留初始模块并重命名为 likanug-console。详细来源记录见仓库根目录 verluma.lock、LICENSE 和 docs/third-party-notices.md。
+
+## 产品定位与研发主线
+
+Likanug Console 面向独立开发者、小型技术团队和多产品维护者，作为自托管项目生态控制平面。项目资产目录、版本化研发证据与可裁剪产品 Adapter 是核心能力，不替代各产品权威服务、执行器或数据库。Keylo 为可选独立身份及信任服务，不要求所有项目部署 Keylo。见 [产品定位与长期研发方向](product-positioning.md) 与 [分阶段开发计划](development-plan.md)。

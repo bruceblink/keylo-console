@@ -10,7 +10,7 @@ import {
   DashboardOverviewInputSchema,
   PermissionSchema,
   isPermission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   AI_ORG_METRICS,

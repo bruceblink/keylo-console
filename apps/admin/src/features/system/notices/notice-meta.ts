@@ -8,7 +8,7 @@ import {
   type NoticeStatus,
   type NoticeTargetScope,
   type NoticeType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 徽章配色变体：限定为 `Badge` 组件已支持的语义变体，禁止硬编码颜色。 */
 type NoticeBadgeVariant = 'default' | 'secondary' | 'destructive' | 'outline'

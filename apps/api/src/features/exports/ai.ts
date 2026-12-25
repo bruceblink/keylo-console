@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { defineWriteTool, type AiCapabilityContribution } from '#shared/ai-capability-types'
 import { createPreview, type ProposalFormatSpec } from '#shared/ai-write-proposal'
-import { CreateExportJobInputSchema } from '@keylo-console/contract'
+import { CreateExportJobInputSchema } from '@likanug-console/contract'
 
 import { EXPORT_JOB_READ_PERMISSION } from './logic.ts'
 import { createExportJob } from './service.ts'

@@ -6,7 +6,7 @@ import {
   type HealthRegistryShape,
   type ReadinessReport,
   type WideEventCollector,
-} from '@keylo-console/runtime'
+} from '@likanug-console/runtime'
 
 const READINESS_TTL_NANOS = 2_000_000_000n
 

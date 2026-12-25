@@ -19,9 +19,9 @@ import {
 } from '#shared/request-context'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { auditLayerStub, hatchetLayerStub, inboxLayerStub } from '#testing/stubs/index'
-import { instantToDate } from '@keylo-console/db/columns'
-import { users } from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+import { instantToDate } from '@likanug-console/db/columns'
+import { users } from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { lockTargetUsersRepo } from './repo.ts'
 import {
@@ -64,7 +64,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
   function makeSuperAdminActor(id: string): AuthenticatedUser {
     return {
       id,
-      email: `${id}@keylo-console.dev`,
+      email: `${id}@likanug-console.dev`,
       name: '超级管理员',
       departmentId: null,
       isSuperAdmin: true,
@@ -161,7 +161,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
             d.insert(users).values({
               id: SECOND_SUPER_ADMIN_ID,
               name: '第二超管',
-              email: 'second-super@keylo-console.dev',
+              email: 'second-super@likanug-console.dev',
               username: 'second-super',
               status: 'active',
               isSuperAdmin: true,
@@ -198,7 +198,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
             d.insert(users).values({
               id: DISABLED_SUPER_ADMIN_ID,
               name: '已停用超管',
-              email: 'disabled-super@keylo-console.dev',
+              email: 'disabled-super@likanug-console.dev',
               username: 'disabled-super',
               status: 'disabled',
               isSuperAdmin: true,
@@ -232,7 +232,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
             d.insert(users).values({
               id: DISABLED_SUPER_ADMIN_ID,
               name: '已停用超管',
-              email: 'disabled-super@keylo-console.dev',
+              email: 'disabled-super@likanug-console.dev',
               username: 'disabled-super',
               status: 'disabled',
               isSuperAdmin: true,
@@ -278,7 +278,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
             d.insert(users).values({
               id: SECOND_SUPER_ADMIN_ID,
               name: '第二超管',
-              email: 'second-super@keylo-console.dev',
+              email: 'second-super@likanug-console.dev',
               username: 'second-super',
               status: 'active',
               isSuperAdmin: true,
@@ -319,7 +319,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
               {
                 id: THIRD_SUPER_ADMIN_ID,
                 name: '第三超管',
-                email: 'third-super@keylo-console.dev',
+                email: 'third-super@likanug-console.dev',
                 username: 'third-super',
                 status: 'active',
                 isSuperAdmin: true,
@@ -327,7 +327,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
               {
                 id: SECOND_SUPER_ADMIN_ID,
                 name: '第二超管',
-                email: 'second-super@keylo-console.dev',
+                email: 'second-super@likanug-console.dev',
                 username: 'second-super',
                 status: 'active',
                 isSuperAdmin: true,
@@ -335,7 +335,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
               {
                 id: DISABLED_SUPER_ADMIN_ID,
                 name: '已停用超管',
-                email: 'disabled-super@keylo-console.dev',
+                email: 'disabled-super@likanug-console.dev',
                 username: 'disabled-super',
                 status: 'disabled',
                 isSuperAdmin: true,
@@ -343,7 +343,7 @@ describe('超级管理员启用数不变量守卫（PGlite）', () => {
               {
                 id: SOFT_DELETED_SUPER_ADMIN_ID,
                 name: '已删除超管',
-                email: 'soft-deleted-super@keylo-console.dev',
+                email: 'soft-deleted-super@likanug-console.dev',
                 username: 'soft-deleted-super',
                 status: 'active',
                 isSuperAdmin: true,

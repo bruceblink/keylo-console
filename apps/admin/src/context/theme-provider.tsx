@@ -10,9 +10,9 @@ import { createContext, useContext, useLayoutEffect, useState, useSyncExternalSt
 type Theme = 'dark' | 'light' | 'system'
 export type ResolvedTheme = Exclude<Theme, 'system'>
 export type ColorVision = 'standard' | 'red-green' | 'blue-yellow' | 'monochrome'
-const ENHANCED_FOCUS_KEY = 'keylo-console-enhanced-focus'
-const COLOR_VISION_KEY = 'keylo-console-color-vision'
-const TEXT_SCALE_KEY = 'keylo-console-text-scale'
+const ENHANCED_FOCUS_KEY = 'likanug-console-enhanced-focus'
+const COLOR_VISION_KEY = 'likanug-console-color-vision'
+const TEXT_SCALE_KEY = 'likanug-console-text-scale'
 const ACCESSIBILITY_MEDIA = [
   ['reduced-motion', '(prefers-reduced-motion: reduce)'],
   ['reduced-transparency', '(prefers-reduced-transparency: reduce)'],
@@ -27,21 +27,21 @@ const DEFAULT_ACCESSIBILITY: Record<AccessibilityToggle, boolean> = {
   'increased-contrast': false,
 }
 type LightBackground = 'default' | 'white' | 'mist' | 'warm' | 'custom'
-const LIGHT_BACKGROUND_KEY = 'keylo-console-light-background'
+const LIGHT_BACKGROUND_KEY = 'likanug-console-light-background'
 const DEFAULT_LIGHT_BACKGROUND = 'default'
-const CUSTOM_LIGHT_BACKGROUND_KEY = 'keylo-console-custom-light-background'
+const CUSTOM_LIGHT_BACKGROUND_KEY = 'likanug-console-custom-light-background'
 const DEFAULT_CUSTOM_LIGHT_BACKGROUND = '#fafafa'
 export type DarkBackground = 'charcoal' | 'cool' | 'black' | 'custom'
-const DARK_BACKGROUND_KEY = 'keylo-console-dark-background'
+const DARK_BACKGROUND_KEY = 'likanug-console-dark-background'
 const DEFAULT_DARK_BACKGROUND = 'black'
-const CUSTOM_BACKGROUND_KEY = 'keylo-console-custom-dark-background'
+const CUSTOM_BACKGROUND_KEY = 'likanug-console-custom-dark-background'
 const DEFAULT_CUSTOM_BACKGROUND = '#121212'
 
 type ThemeColors = Record<ResolvedTheme, string | null>
 
 const DEFAULT_THEME = 'system'
 const THEME_STORAGE_KEY = 'vite-ui-theme'
-const THEME_COLOR_STORAGE_KEY = 'keylo-console-theme-color'
+const THEME_COLOR_STORAGE_KEY = 'likanug-console-theme-color'
 const SYSTEM_DARK_QUERY = '(prefers-color-scheme: dark)'
 
 function subscribeToSystemTheme(onChange: () => void) {
@@ -141,7 +141,7 @@ export function ThemeProvider({
   const [accessibility, updateAccessibility] = useState(() => {
     const saved = { ...DEFAULT_ACCESSIBILITY }
     for (const [preference] of ACCESSIBILITY_MEDIA) {
-      saved[preference] = getStoredValue(`keylo-console-${preference}`) === 'true'
+      saved[preference] = getStoredValue(`likanug-console-${preference}`) === 'true'
     }
     return saved
   })
@@ -159,7 +159,7 @@ export function ThemeProvider({
     return () => subscriptions.forEach((unsubscribe) => unsubscribe())
   }, [accessibility])
   const setAccessibilityToggle = (preference: AccessibilityToggle, enabled: boolean) => {
-    setStoredValue(`keylo-console-${preference}`, String(enabled))
+    setStoredValue(`likanug-console-${preference}`, String(enabled))
     updateAccessibility((current) => ({ ...current, [preference]: enabled }))
   }
 
@@ -310,7 +310,7 @@ export function ThemeProvider({
     removeStoredValue(COLOR_VISION_KEY)
     selectColorVision('standard')
     for (const [preference] of ACCESSIBILITY_MEDIA) {
-      removeStoredValue(`keylo-console-${preference}`)
+      removeStoredValue(`likanug-console-${preference}`)
     }
     updateAccessibility(DEFAULT_ACCESSIBILITY)
     removeStoredValue(TEXT_SCALE_KEY)

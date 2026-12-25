@@ -5,7 +5,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { useTabsStore } from '@/stores/tabs-store'
 import type { z } from 'zod'
 
-import { type AiPageReadResult, type AiPageReadTargetSchema } from '@keylo-console/contract'
+import { type AiPageReadResult, type AiPageReadTargetSchema } from '@likanug-console/contract'
 
 import { resolveAiNavigation } from './navigation'
 import { AI_PAGE_SELECTION_PERMISSIONS } from './navigation.gen'

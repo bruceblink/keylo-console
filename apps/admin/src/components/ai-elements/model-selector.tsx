@@ -18,7 +18,7 @@ import {
   AiReasoningEffortSchema,
   type AiModelsSchema,
   type AiReasoningEffort,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 type AiModel = z.infer<typeof AiModelsSchema>[number]
 

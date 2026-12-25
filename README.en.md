@@ -1,12 +1,12 @@
-# Keylo Console
+# Likanug Console
 
 [简体中文](README.md) · [Product scope](docs/product-scope.md) · [Development plan](docs/development-plan.md)
 
-Keylo Console is a modular multi-product web administration platform designed to be maintained from one source tree and deployed as a combined console or an independent product profile. Keylo is a primary integration candidate, not a mandatory dependency of other products.
+Likanug Console is a modular multi-product web administration platform designed to be maintained from one source tree and deployed as a combined console or an independent product profile. Keylo is a primary integration candidate, not a mandatory dependency of other products.
 
 This initial full-profile scaffold was generated from the clean [Verluma](https://github.com/zhe-qi/verluma) commit [6637debbac8b41b511524a43cfc7e9abe1b9975b](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b) using its official generator. The upstream MIT license and [third-party notices](docs/third-party-notices.md) are retained. Inherited template capabilities below are not proof of actual Keylo integration, multi-tenant isolation, pruned standalone builds, or production deployment.
 
-[Upstream architecture](https://zheqi.mom/docs/architecture) · [Upstream demo (not a Keylo Console deployment)](https://demo.zheqi.mom) · [Quick start](#quick-start)
+[Upstream architecture](https://zheqi.mom/docs/architecture) · [Upstream demo (not a Likanug Console deployment)](https://demo.zheqi.mom) · [Quick start](#quick-start)
 
 ## Application architecture
 
@@ -64,7 +64,7 @@ pnpm verify apps/api/src/features/users/repo.ts --explain --json
 
 ## Preventing architectural drift
 
-KeyloConsole organizes code by business domain. Within each domain, it separates pure logic, service orchestration and data access.
+LikanugConsole organizes code by business domain. Within each domain, it separates pure logic, service orchestration and data access.
 
 - **Dependency direction.** Alongside the service-layer SQL rule, `no-io-in-logic` restricts imports of Effect, database schemas and Node built-ins in pure logic. [Admin import rules](.oxlintrc.json) restrict dependencies on the server runtime and database packages.
 - **Contract consistency.** Zod schemas supply both oRPC types and OpenAPI definitions. TypeScript identifies incompatible callers after a contract change.
@@ -72,7 +72,7 @@ KeyloConsole organizes code by business domain. Within each domain, it separates
 
 ## Design rationale and stack choices
 
-KeyloConsole is designed around **AI-assisted development economics** rather than pre-AI hand-coding trade-offs:
+LikanugConsole is designed around **AI-assisted development economics** rather than pre-AI hand-coding trade-offs:
 
 - **Strong typing and strict guardrails benefit both humans and AI.** On the backend, **Effect v4** makes success values, expected errors and service dependencies explicit (`Effect<A, E, R>`) with structured concurrency and interruption control. Combined with FCIS layering, custom Oxlint architectural rules, bundled [agent skills](.agents/skills) and the `context` / `slice` / `verify` toolchain, implicit conventions and newer API usage become deterministic compiler and test feedback—lowering the ongoing cost of changes, tooling maintenance and optional evolutions like multi-tenancy when working with AI.
 - **Built on current mainstream baselines.** **Node.js 26** is the current Active LTS release. The admin console uses **Base UI** (`@base-ui/react`, shadcn's default headless foundation) and the widely proven **TanStack** stack (Router, Query, Form, Table) alongside React 19, React Compiler and Tailwind CSS v4.
@@ -110,7 +110,7 @@ Setup creates `.env` if missing, starts PostgreSQL 18, VersityGW, Hatchet Lite, 
 
 > **Optional module: printing (`printing`).** Full development prepares the pinned Typst CLI and Chinese font automatically. Run `pnpm build:printing` to prepare them ahead of time. In Data Dictionaries, select a dictionary and choose **Preview PDF** to download or print all its entries. Printing works independently of imports and exports. See the [printing examples](apps/api/src/features/printing/examples/README.md) (Chinese).
 
-> **Optional module: imports and exports (`exports` / `imports`).** With a transfer budget, full development starts with cached engines or downloads verified binaries. If downloads fail, automatic source builds require Go 1.27.5 and Rust 1.92.0 with the WASM target. Install it with `rustup target add wasm32-unknown-unknown --toolchain 1.92.0`. Use `pnpm build:transfers` to rebuild manually. Keep `KEYLO_CONSOLE_TRANSFER_BUDGET` identical on the API and workers. See `.env.example` for a local profile. New file jobs require a configured budget. Verify [capacity and recovery](docs/testing.md) on your deployment hardware before release.
+> **Optional module: imports and exports (`exports` / `imports`).** With a transfer budget, full development starts with cached engines or downloads verified binaries. If downloads fail, automatic source builds require Go 1.27.5 and Rust 1.92.0 with the WASM target. Install it with `rustup target add wasm32-unknown-unknown --toolchain 1.92.0`. Use `pnpm build:transfers` to rebuild manually. Keep `LIKANUG_CONSOLE_TRANSFER_BUDGET` identical on the API and workers. See `.env.example` for a local profile. New file jobs require a configured budget. Verify [capacity and recovery](docs/testing.md) on your deployment hardware before release.
 
 <details>
 <summary>Startup diagnostics, database checks and storage settings</summary>
@@ -141,12 +141,12 @@ Choose `--state redis|postgres` and `--storage external|versitygw` independently
 
 For day-to-day development, run `pnpm dev` in an interactive terminal. It starts the API and workspace clients under `apps/*` with a `dev` script in parallel. The admin proxy waits for this session’s API to be ready before forwarding requests. In a non-interactive terminal, `pnpm dev` starts only the API. Use `pnpm dev:all` to start the clients too.
 
-- Use `pnpm dev install` to preinstall the console. Installation checks SHA-256 and protocol compatibility. For offline installs, set `KEYLO_CONSOLE_DEV_CONSOLE_OFFLINE=1` and place the executable and its matching `.sha256` in `dist/dev-console/0.1.0/<platform>-<arch>/`. Before the first release, run `cargo build --manifest-path tools/dev-console/Cargo.toml --locked --release` in the source repository. Interactive `pnpm dev` attempts installation when needed and falls back to plain logs.
+- Use `pnpm dev install` to preinstall the console. Installation checks SHA-256 and protocol compatibility. For offline installs, set `LIKANUG_CONSOLE_DEV_CONSOLE_OFFLINE=1` and place the executable and its matching `.sha256` in `dist/dev-console/0.1.0/<platform>-<arch>/`. Before the first release, run `cargo build --manifest-path tools/dev-console/Cargo.toml --locked --release` in the source repository. Interactive `pnpm dev` attempts installation when needed and falls back to plain logs.
 - Press `h` for HTTP or `e` for errors and warnings. Press `/` and enter text or filters such as `service:api method:post status:5xx duration:>500` or `path:/exports db:>10`. Use ↑ ↓ and Enter to inspect a record, Tab to switch between overview, request, response and trace, `c` to copy a query, End to follow and `?` for help.
 - Select a service with ← → and press `r` to restart, `x` to stop or `s` to start. `R` restarts all. Press `i` to send keys to a client and Esc to return. Native terminal shortcuts require Python 3.9+ on macOS or Linux. Other environments forward standard input. A failed service leaves the session available.
 - Press `d` to detach and run `pnpm dev attach` to reconnect. Use `pnpm dev up` or `pnpm dev up lite` to start in the background. Each workspace has one session. Pressing `q` or Ctrl+C or running `pnpm dev down` stops the entire session for all connected terminals.
 - Use `pnpm dev status --json` to check services and `pnpm dev restart admin` to restart the admin client. Query permitted session details with `pnpm dev inspect <requestId>` and `pnpm dev trace <traceId>`. Bodies stay in memory for up to ten minutes and may be evicted earlier. The console shows up to 500 entries. Use `pnpm logs --trace <id>` with a business or OTel trace ID for historical summaries.
-- To start a single app, use `pnpm dev:api`, `pnpm dev:admin`, or `pnpm dev <app-directory>`. Set `KEYLO_CONSOLE_DEV_PLAIN=1` for plain text output.
+- To start a single app, use `pnpm dev:api`, `pnpm dev:admin`, or `pnpm dev <app-directory>`. Set `LIKANUG_CONSOLE_DEV_PLAIN=1` for plain text output.
 
 </details>
 
@@ -173,7 +173,7 @@ pnpm verluma patch rename-upstream-links --json
 If your project predates these commands, use the CLI from the [v0.1.0 release](https://github.com/zhe-qi/verluma/releases/tag/v0.1.0). From your project root, clone the release into a temporary directory. The verification scripts use dependencies installed in your project.
 
 ```bash
-upstream="$(mktemp -d)/keylo-console"
+upstream="$(mktemp -d)/verluma"
 git clone --branch v0.1.0 --single-branch https://github.com/zhe-qi/verluma.git "$upstream"
 pnpm install --frozen-lockfile
 node "$upstream/scripts/dev/verluma.ts" updates --upstream "$upstream" --json
@@ -185,7 +185,7 @@ For scripts, read `protocolVersion`, `status`, `reason`, and, where present, `id
 
 ### Compare one file with upstream
 
-If you have a copy of the template in the adjacent `../keylo-console` directory, run these commands from your project root. For a single invocation, you can pass `--upstream <directory>` instead of setting the environment variable.
+If you have a copy of the template in the adjacent `../verluma` directory, run these commands from your project root. For a single invocation, you can pass `--upstream <directory>` instead of setting the environment variable.
 
 ```bash
 export VERLUMA_UPSTREAM=../verluma
@@ -212,4 +212,4 @@ Only `fetch` needs a network connection. The diff shows edits made upstream, loc
 
 ## License
 
-KeyloConsole code is released under the [MIT License](./LICENSE). See the [third-party notices](./docs/third-party-notices.md) for bundled materials and asset credits.
+LikanugConsole code is released under the [MIT License](./LICENSE). See the [third-party notices](./docs/third-party-notices.md) for bundled materials and asset credits.

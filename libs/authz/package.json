@@ -1,5 +1,5 @@
 {
-  "name": "@keylo-console/authz",
+  "name": "@likanug-console/authz",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "@cedar-policy/cedar-wasm": "catalog:",
-    "@keylo-console/contract": "workspace:*"
+    "@likanug-console/contract": "workspace:*"
   }
 }

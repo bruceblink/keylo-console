@@ -5,11 +5,11 @@ import { fileURLToPath } from 'node:url'
 import * as ts from 'typescript/ast'
 import { API } from 'typescript/sync'
 
-import { unwrapExpression as unwrapTsExpression } from '@keylo-console/registry-plugin/ast'
+import { unwrapExpression as unwrapTsExpression } from '@likanug-console/registry-plugin/ast'
 import {
   createDeliveryFileLookup,
   deliveryGlobError,
-} from '@keylo-console/registry-plugin/deliverables'
+} from '@likanug-console/registry-plugin/deliverables'
 
 const SYNC_IO_METHODS = new Set([
   'readFileSync',
@@ -47,7 +47,7 @@ const LOGIC_FORBIDDEN_IMPORTS = [
   },
   {
     matches: (specifier) =>
-      specifier === '@keylo-console/db' || specifier.startsWith('@keylo-console/db/'),
+      specifier === '@likanug-console/db' || specifier.startsWith('@likanug-console/db/'),
     message: '纯函数核心（logic.ts）不得依赖数据库 Schema：请让 repo.ts 先投影为纯数据入参。',
   },
   {
@@ -64,7 +64,8 @@ const SERVICE_FORBIDDEN_IMPORTS = [
   },
   {
     matches: (specifier) =>
-      specifier === '@keylo-console/db/schema' || specifier.startsWith('@keylo-console/db/schema/'),
+      specifier === '@likanug-console/db/schema' ||
+      specifier.startsWith('@likanug-console/db/schema/'),
     message:
       '壳层（service.ts）不得依赖数据库列对象：把 resolveDataScope() 的纯计划交给 repo.ts 投影。',
   },
@@ -84,7 +85,7 @@ const REPO_FORBIDDEN_IMPORTS = [
   },
   {
     matches: (specifier) =>
-      specifier === '@keylo-console/authz' || specifier.startsWith('@keylo-console/authz/'),
+      specifier === '@likanug-console/authz' || specifier.startsWith('@likanug-console/authz/'),
     message: 'repo 不得依赖鉴权包：行级数据范围由 service.ts 产出纯计划后传入。',
   },
 ]
@@ -446,7 +447,7 @@ function guardsStatus(expr, table) {
 /** @type {import('vite-plus/lint/plugins').Plugin} */
 const plugin = {
   meta: {
-    name: 'keylo-console',
+    name: 'likanug-console',
   },
   rules: {
     'require-ignore-reason': apiRule('忽略 Effect 失败时就地说明原因', (context) => {
@@ -1714,7 +1715,7 @@ const plugin = {
         if (!/\/apps\/admin\//.test(filename) && /\.(test|spec)\.[cm]?[jt]sx?$/.test(filename)) {
           return {}
         }
-        const scope = context.settings.boundaries?.workspaceScope ?? '@keylo-console/'
+        const scope = context.settings.boundaries?.workspaceScope ?? '@likanug-console/'
         const owner = filename.match(/\/libs\/(excelize|csv)\/(src|scripts|experiment)\//)
         function check(node, source = node.source) {
           const specifier =

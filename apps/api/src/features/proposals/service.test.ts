@@ -18,7 +18,7 @@ import { SseHubService } from '#shared/sse-hub'
 import { moduleAvailable } from '#testing/module-availability'
 import { createPgliteTestHarness } from '#testing/pglite-harness'
 import { hatchetLayerStub } from '#testing/stubs/index'
-import { auditLogs, users } from '@keylo-console/db/schema'
+import { auditLogs, users } from '@likanug-console/db/schema'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { propose, reviewProposal } from './service.ts'

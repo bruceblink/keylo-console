@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ==============================================================================
-# KeyloConsole Admin 前端静态独立部署镜像（Nginx 托管 SPA，与 API 容器解耦独立扩缩容）
+# LikanugConsole Admin 前端静态独立部署镜像（Nginx 托管 SPA，与 API 容器解耦独立扩缩容）
 # 构建参数：
 #   --build-arg VITE_API_BASE_URL=https://api.example.com（若通过同域 Nginx 反代 /api/* 则留空）
 # ==============================================================================
@@ -33,7 +33,7 @@ COPY scripts/dev/api-endpoint.ts scripts/dev/api-endpoint.ts
 ARG VITE_API_BASE_URL=""
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 
-RUN pnpm --filter @keylo-console/admin build
+RUN pnpm --filter @likanug-console/admin build
 
 FROM nginx:1.27-alpine AS runner
 COPY LICENSE /usr/share/nginx/html/LICENSE.txt

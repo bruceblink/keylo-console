@@ -5,7 +5,7 @@ import { type ImgHTMLAttributes } from 'react'
 // 因原图 512×512 的偏移留白被缩成一团、视觉宽高失衡。
 export function Logo({
   className,
-  alt = 'KeyloConsole',
+  alt = 'LikanugConsole',
   ...props
 }: ImgHTMLAttributes<HTMLImageElement>) {
   return (

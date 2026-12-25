@@ -16,7 +16,7 @@ import {
   type ImportJobType,
   type Permission,
   type RecordStatus,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 各导入任务类型对应的目标业务写权限（创建与 Worker 执行双端强制校验） */
 export const IMPORT_JOB_WRITE_PERMISSION = {
@@ -73,7 +73,7 @@ export function evaluateImportErrorReportDownload(
     .otherwise(() => ({ kind: 'no_error_report' as const }))
 }
 
-export { USER_IMPORT_HEADERS } from '@keylo-console/contract'
+export { USER_IMPORT_HEADERS } from '@likanug-console/contract'
 
 export const IMPORT_SOURCE_TICKET_TTL_MINUTES = 15
 

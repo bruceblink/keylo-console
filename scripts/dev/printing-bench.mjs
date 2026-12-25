@@ -107,7 +107,7 @@ assert.deepEqual(
   (await closing).map((r) => r.reason?.code),
   ['CLOSED', 'CLOSED'],
 )
-assert.deepEqual(await readdir('/tmp/keylo-console-typst-' + process.getuid()), [])
+assert.deepEqual(await readdir('/tmp/likanug-console-typst-' + process.getuid()), [])
 const names = await Promise.all(
   (await readdir('/proc'))
     .filter((f) => /^\d+$/.test(f))

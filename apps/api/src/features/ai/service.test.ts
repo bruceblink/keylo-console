@@ -59,7 +59,7 @@ import {
   ListAiMessagesOutputSchema,
   type AiExecutionSnapshot,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 import {
   aiConversations,
   aiMessages,
@@ -75,8 +75,8 @@ import {
   notices,
   exportJobs,
   users,
-} from '@keylo-console/db/schema'
-import { SEED_IDS, seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { SEED_IDS, seedDatabase } from '@likanug-console/db/seed'
 
 import { moduleRegistry } from '../../composition/modules.gen.ts'
 import { AI_SNAPSHOT_PROJECTION_VERSION, HIDDEN_HISTORY, buildModelContextWindow } from './logic.ts'
@@ -279,7 +279,7 @@ const syncClockToDatabase = Effect.gen(function* () {
   yield* TestClock.setTime(Math.floor(row!.now))
 })
 
-const pgUrl = process.env['KEYLO_CONSOLE_TEST_POSTGRES_URL']
+const pgUrl = process.env['LIKANUG_CONSOLE_TEST_POSTGRES_URL']
 it.effect.skipIf(!pgUrl)('PostgreSQL 全量审计的子查询总数与筛选和越界总数均为 JSON 数字', () =>
   Effect.gen(function* () {
     const db = yield* DbService

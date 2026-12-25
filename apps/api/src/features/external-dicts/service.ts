@@ -18,7 +18,7 @@ import {
   DictDraftSchema,
   UuidSchema,
   type DictHandoffSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const pagePath = '/system/dicts'
 const targetSchema = z.discriminatedUnion('kind', [

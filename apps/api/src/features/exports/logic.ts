@@ -18,7 +18,7 @@ import {
   type ExportJobType,
   type ExportJob,
   type Permission,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 各导出任务类型对应的目标业务读权限（创建与 Worker 执行双端强制校验） */
 export const EXPORT_JOB_READ_PERMISSION = {

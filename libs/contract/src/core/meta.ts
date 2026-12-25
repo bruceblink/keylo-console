@@ -23,7 +23,7 @@ export type AccessMeta =
     }
 
 const [accessMeta, getAccessMeta] = defineMeta(
-  'keylo-console:access',
+  'likanug-console:access',
   (incoming: AccessMeta, _current: AccessMeta | undefined) => incoming,
 )
 

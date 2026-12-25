@@ -4,7 +4,7 @@ import { createFeatureAiCapabilities } from '#ai-capabilities'
 import { createAiCapabilityRegistry } from '#shared/ai-capabilities'
 import type { AiJson } from '#shared/ai-capability-types'
 import { canAccessExecutionSnapshot, redactSnapshotValues } from '#shared/ai-snapshot-projection'
-import type { Permission } from '@keylo-console/contract'
+import type { Permission } from '@likanug-console/contract'
 
 const registry = createAiCapabilityRegistry(createFeatureAiCapabilities())
 const id = '0195b4e2-0000-7000-8000-000000000601'

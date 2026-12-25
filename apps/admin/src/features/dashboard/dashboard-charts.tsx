@@ -33,7 +33,7 @@ import type {
   DashboardClientDistribution,
   DashboardHealthDimension,
   DashboardTrend,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 操作与当前值使用主序列色，登录与基线使用虚线辅助区分。 */
 const PRIMARY_TONE = 'var(--chart-1)'

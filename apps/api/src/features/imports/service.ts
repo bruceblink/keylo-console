@@ -20,7 +20,7 @@ import {
   type PreflightImportInput,
   type ConfirmImportInput,
   type ListImportIssuesInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { scopeStrategy } from '../../composition/scope-strategy.gen.ts'
 import {

@@ -17,7 +17,7 @@ import {
   type LoginLogEvent,
   type LoginLogStatus,
   type NoticeType,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 /** 一天的毫秒数（仅用于纯计算，不读取系统时间）。 */
 const MS_PER_DAY = 86_400_000
@@ -60,7 +60,7 @@ export const OPEN_API_KEYWORDS = [
   'node',
   'python',
   'sdk',
-  'keylo-console-cli',
+  'likanug-console-cli',
   'postman',
   'okhttp',
 ] as const

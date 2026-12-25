@@ -21,7 +21,7 @@ import {
   ContinueAiRunInputSchema,
   type AiRun,
   type ContinueAiRunInput,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import {
   canUseDictRun,

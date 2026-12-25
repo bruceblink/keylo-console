@@ -26,7 +26,7 @@ import {
   UuidSchema,
   type ProposalCard,
   type ProposalDecision,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 const labels = {
   pending: m.proposal_pending,
@@ -427,8 +427,8 @@ export function ProposalReview() {
         open(event.detail)
       }
     }
-    window.addEventListener('keylo-console:proposal', receive)
-    return () => window.removeEventListener('keylo-console:proposal', receive)
+    window.addEventListener('likanug-console:proposal', receive)
+    return () => window.removeEventListener('likanug-console:proposal', receive)
   }, [hash])
   if (!userId) {
     return null

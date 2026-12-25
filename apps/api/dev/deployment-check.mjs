@@ -24,7 +24,7 @@ const storage = new URL(env.S3_ENDPOINT)
 assert.ok(['localhost', '127.0.0.1'].includes(origin.hostname) && origin.protocol === 'https:')
 assert.ok(['localhost', '127.0.0.1', 's3.vl.test'].includes(storage.hostname))
 assert.ok(env.SEED_SUPER_ADMIN_PASSWORD)
-const minutes = Number(process.env.KEYLO_CONSOLE_DEPLOYMENT_SOAK_MINUTES ?? 0)
+const minutes = Number(process.env.LIKANUG_CONSOLE_DEPLOYMENT_SOAK_MINUTES ?? 0)
 assert.ok(Number.isSafeInteger(minutes) && minutes >= 0 && minutes <= 10080)
 const browser = await chromium.launch({
   channel: 'chromium',

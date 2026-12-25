@@ -25,7 +25,7 @@ import {
 import { Effect, Layer, ManagedRuntime } from 'effect'
 import postgres from 'postgres'
 
-import { migratePostgres } from '@keylo-console/db/migrate'
+import { migratePostgres } from '@likanug-console/db/migrate'
 
 import { initializeStorage } from '../../../scripts/deploy/storage/init.mjs'
 import { inventory, migrateStorage } from '../../../scripts/deploy/storage/migrate.mjs'
@@ -58,16 +58,16 @@ const { values } = parseArgs({
 const hours = Number(values.hours ?? 0)
 const prefill = Number(values.prefill ?? 0)
 assert.ok(Number.isFinite(hours) && hours >= 0 && Number.isSafeInteger(prefill) && prefill >= 0)
-const dir = await mkdtemp(resolve(tmpdir(), 'keylo-console-storage-'))
+const dir = await mkdtemp(resolve(tmpdir(), 'likanug-console-storage-'))
 const project = 'vl-' + randomUUID()
 const api =
-  process.env.KEYLO_CONSOLE_STORAGE_TEST_API_IMAGE ||
+  process.env.LIKANUG_CONSOLE_STORAGE_TEST_API_IMAGE ||
   'debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c'
 const gateway =
   'ghcr.io/versity/versitygw:v1.12.0@sha256:6c597c8e9f7aa4ea25ebc1c414349949d1b385a08eac84705e1ec2a876bb8158'
 const silo =
   'pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329'
-const Bucket = 'keylo-console-test'
+const Bucket = 'likanug-console-test'
 const originServer = createServer((_req, res) => res.end('<html lang="zh"></html>'))
 await new Promise((ready) => originServer.listen(0, '127.0.0.1', ready))
 const origin = 'http://127.0.0.1:' + originServer.address().port
@@ -175,13 +175,13 @@ async function browserCheck(storage) {
   try {
     const page = await browser.newPage()
     await page.goto(origin)
-    const body = Buffer.from('KeyloConsole')
+    const body = Buffer.from('LikanugConsole')
     const signed = await storage.presignUpload(upload(body))
     const [code, etag] = await page.evaluate(async (signed) => {
       const res = await fetch(signed.uploadUrl, {
         method: 'PUT',
         headers: signed.headers,
-        body: new File(['KeyloConsole'], 'sample.bin'),
+        body: new File(['LikanugConsole'], 'sample.bin'),
       })
       return [res.status, res.headers.get('ETag')]
     }, signed)
@@ -190,7 +190,7 @@ async function browserCheck(storage) {
     const { downloadUrl } = await storage.presignDownload({ objectKey: signed.objectKey })
     assert.equal(
       await page.evaluate(async (address) => (await fetch(address)).text(), downloadUrl),
-      'KeyloConsole',
+      'LikanugConsole',
     )
     await storage.deleteObject(signed.objectKey, { purgeVersions: true })
     output('Chromium 跨源预签名上传、ETag 与下载通过')
@@ -766,7 +766,7 @@ async function migration(source, target) {
         first.versionId,
       )
     }
-    const fresh = 'keylo-console-reverse'
+    const fresh = 'likanug-console-reverse'
     await source.client.send(new CreateBucketCommand({ Bucket: fresh }))
     await source.client.send(
       new PutBucketVersioningCommand({

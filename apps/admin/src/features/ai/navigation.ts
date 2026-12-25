@@ -4,7 +4,7 @@ import { useAiAssistantStore } from '@/stores/ai-assistant-store'
 import { type NavigateFn } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { AiNavigationSchema, isPermission } from '@keylo-console/contract'
+import { AiNavigationSchema, isPermission } from '@likanug-console/contract'
 
 import {
   AI_KEYWORD_SEARCH_PATHNAMES,

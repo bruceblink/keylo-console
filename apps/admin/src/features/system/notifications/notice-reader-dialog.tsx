@@ -16,7 +16,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Pin } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 
-import { type InboxNoticeItem } from '@keylo-console/contract'
+import { type InboxNoticeItem } from '@likanug-console/contract'
 
 import { NOTICE_TYPE_META } from './inbox-meta'
 

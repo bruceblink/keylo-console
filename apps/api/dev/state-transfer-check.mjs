@@ -10,7 +10,7 @@ import { promisify } from 'node:util'
 import { Redis } from 'ioredis'
 import postgres from 'postgres'
 
-import { migratePostgres } from '@keylo-console/db/migrate'
+import { migratePostgres } from '@likanug-console/db/migrate'
 
 const execute = promisify(execFile)
 const created = []

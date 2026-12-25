@@ -18,7 +18,7 @@ import {
   CreateNoticeBaseSchema,
   CreateNoticeInputSchema,
   UuidSchema,
-} from '@keylo-console/contract'
+} from '@likanug-console/contract'
 
 import { matchesNewDraftRepo } from './ai.repo.ts'
 import { createNotice } from './service.ts'

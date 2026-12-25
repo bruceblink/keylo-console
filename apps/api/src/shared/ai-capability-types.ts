@@ -15,8 +15,8 @@ import {
   type Permission,
   RecordStatusSchema,
   UuidSchema,
-} from '@keylo-console/contract'
-import type { CurrentWideEvent } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import type { CurrentWideEvent } from '@likanug-console/runtime'
 
 export { aiPaginationShape } from '#shared/agent-query'
 

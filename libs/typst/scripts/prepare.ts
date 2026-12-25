@@ -33,7 +33,7 @@ const release = releaseFor(platform)
 const root = resolve(import.meta.dirname, '..')
 const destination = join(root, 'bin', platform)
 const cache = resolve(
-  process.env.TYPST_CACHE_DIR || join(homedir(), '.cache', 'keylo-console', 'typst', version),
+  process.env.TYPST_CACHE_DIR || join(homedir(), '.cache', 'likanug-console', 'typst', version),
 )
 const offline = join(root, 'offline', platform)
 const local = values.offline || process.env.TYPST_OFFLINE === '1' || (await exists(offline))

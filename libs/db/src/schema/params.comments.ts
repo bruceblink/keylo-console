@@ -1,5 +1,5 @@
-import { ParamSchema } from '@keylo-console/contract'
-import { describeTable, extractSchemaComments } from '@keylo-console/db-comments'
+import { ParamSchema } from '@likanug-console/contract'
+import { describeTable, extractSchemaComments } from '@likanug-console/db-comments'
 
 import { baseColumnComments } from '../columns.ts'
 import { params } from './params.ts'

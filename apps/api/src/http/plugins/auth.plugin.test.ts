@@ -36,7 +36,7 @@ import { SseHubService } from '#shared/sse-hub'
 import { solveCapChallenge } from '#testing/cap-solver'
 import { createPgliteTestHarness, type PgliteTestHarness } from '#testing/pglite-harness'
 import { redisLayerStub } from '#testing/stubs/index'
-import { instantToDate } from '@keylo-console/db/columns'
+import { instantToDate } from '@likanug-console/db/columns'
 import {
   accounts,
   auditLogs,
@@ -46,17 +46,17 @@ import {
   twoFactors,
   passkeys,
   sessions,
-} from '@keylo-console/db/schema'
-import { seedDatabase } from '@keylo-console/db/seed'
+} from '@likanug-console/db/schema'
+import { seedDatabase } from '@likanug-console/db/seed'
 
 import { authPlugin } from './auth.plugin.ts'
 import { rpcPlugin } from './rpc.plugin.ts'
 
-const testRedisUrl = process.env.KEYLO_CONSOLE_AUTH_TEST_REDIS_URL
-const authStateUrl = process.env.KEYLO_CONSOLE_AUTH_TEST_POSTGRES_URL
+const testRedisUrl = process.env.LIKANUG_CONSOLE_AUTH_TEST_REDIS_URL
+const authStateUrl = process.env.LIKANUG_CONSOLE_AUTH_TEST_POSTGRES_URL
 const origin = 'http://localhost:3000'
-const admin = { username: 'admin', password: 'KeyloConsoleAdmin!2026' }
-const member = { username: 'member', password: 'KeyloConsoleMember!2026' }
+const admin = { username: 'admin', password: 'LikanugConsoleAdmin!2026' }
+const member = { username: 'member', password: 'LikanugConsoleMember!2026' }
 const adminId = '0195b4e2-0000-7000-8000-000000000201'
 const testSecret = 'test-only-secret-at-least-32-characters-long'
 
@@ -303,7 +303,7 @@ describe('真实 Better Auth 登录、二次验证和会话撤销', () => {
         const verified = await rpc('auth/verifyStepUp', headers, input)
         expect(verified.statusCode).toBe(200)
         expect((await rpc('auth/verifyStepUp', headers, input)).statusCode).toBe(403)
-        return { 'x-keylo-console-step-up': verified.json().json.proof as string }
+        return { 'x-likanug-console-step-up': verified.json().json.proof as string }
       }
       const wrongTarget = await check()
       expect(
@@ -382,7 +382,7 @@ describe('真实 Better Auth 登录、二次验证和会话撤销', () => {
       expect((await verify({ method: 'password', password: admin.password })).statusCode).toBe(403)
       const ok = await verify({ method: 'totp', code })
       expect(ok.statusCode).toBe(200)
-      const proof = { ...current, 'x-keylo-console-step-up': ok.json().json.proof }
+      const proof = { ...current, 'x-likanug-console-step-up': ok.json().json.proof }
       // 两次均通过身份复验，随后业务层拒绝不存在的目标，不改动种子角色。
       const send = () => rpc('users/assignRoles', proof, input)
       expect((await send()).json().json.code).toBe('NOT_FOUND')
@@ -542,7 +542,7 @@ describe('真实 Better Auth 登录、二次验证和会话撤销', () => {
       expect(register.statusCode).toBe(200)
       const sessionId: string = register.json().session_identifier
       const shortCookie = register.cookies.find(
-        (value) => value.name === '__Host-keylo-console-dbsc',
+        (value) => value.name === '__Host-likanug-console-dbsc',
       )
       const combined = `${cookie}; ${shortCookie?.name}=${shortCookie?.value}`
       expect(await resolve({ cookie: combined })).toMatchObject({ sessionId })
@@ -575,7 +575,9 @@ describe('真实 Better Auth 登录、二次验证和会话撤销', () => {
       }
       const refreshed = await post('dbsc/refresh', {}, signed)
       expect(refreshed.statusCode).toBe(200)
-      const renewed = refreshed.cookies.find((value) => value.name === '__Host-keylo-console-dbsc')
+      const renewed = refreshed.cookies.find(
+        (value) => value.name === '__Host-likanug-console-dbsc',
+      )
       const fresh = `${cookie}; ${renewed?.name}=${renewed?.value}`
       expect(await resolve({ cookie: fresh })).toMatchObject({ sessionId })
       expect((await post('dbsc/refresh', {}, signed)).statusCode).toBe(403)
@@ -654,7 +656,7 @@ describe('真实 Better Auth 登录、二次验证和会话撤销', () => {
       expect(
         (
           await post('sign-in/email', {
-            email: 'admin@keylo-console.dev',
+            email: 'admin@likanug-console.dev',
             password: admin.password,
           })
         ).statusCode,
@@ -1411,7 +1413,7 @@ describe('真实 Better Auth 登录、二次验证和会话撤销', () => {
       invalidate.mockClear()
       const { totpURI, backupCodes } = enabled.json()
       expect(backupCodes).toEqual(expect.arrayContaining([expect.any(String)]))
-      expect(decodeURIComponent(new URL(totpURI).pathname)).toBe('/KeyloConsole:admin')
+      expect(decodeURIComponent(new URL(totpURI).pathname)).toBe('/LikanugConsole:admin')
       const invalidTotp = await post('two-factor/verify-totp', { code: 'invalid' }, current)
       expect(invalidTotp.statusCode).toBe(401)
       expect(invalidate).not.toHaveBeenCalled()

@@ -8,5 +8,5 @@ export {
   templateSourcePaths,
   validatePlannedSlice,
 } from './generate.ts'
-export { keyloConsoleRegistryPlugin } from './vite-plugin.ts'
+export { likanugConsoleRegistryPlugin } from './vite-plugin.ts'
 export { resolveActiveModules } from './resolve-modules.ts'

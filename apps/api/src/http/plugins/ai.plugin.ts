@@ -85,8 +85,8 @@ import {
   type AiToolExecutionOutput,
   type AiActionableToolError,
   type Permission,
-} from '@keylo-console/contract'
-import { wideEventContext, type WideEventCollector } from '@keylo-console/runtime'
+} from '@likanug-console/contract'
+import { wideEventContext, type WideEventCollector } from '@likanug-console/runtime'
 
 import {
   planPageNavigation,
@@ -1285,7 +1285,7 @@ function streamTurn(
       return providerErrorMessage
     },
     execute: ({ writer }) =>
-      trace.getTracer('keylo-console-http').startActiveSpan('POST /api/ai/chat', async (span) => {
+      trace.getTracer('likanug-console-http').startActiveSpan('POST /api/ai/chat', async (span) => {
         try {
           await executeTurn(writer)
         } finally {

@@ -13,9 +13,9 @@ import type { AppRouterServices } from '#shared/module-manifest'
 import { loadPrincipalFromDb } from '#shared/principal-loader'
 import { CurrentActor, CurrentRequestContext, type RequestContext } from '#shared/request-context'
 import { requiresTwoFactor } from '#shared/two-factor-policy'
-import { DictItemsPdfInputSchema } from '@keylo-console/contract'
-import { CurrentWideEvent } from '@keylo-console/runtime'
-import { createTypstCompiler, TypstError, type TypstCompiler } from '@keylo-console/typst'
+import { DictItemsPdfInputSchema } from '@likanug-console/contract'
+import { CurrentWideEvent } from '@likanug-console/runtime'
+import { createTypstCompiler, TypstError, type TypstCompiler } from '@likanug-console/typst'
 
 import type { ModuleHttpPlugin } from '../app.ts'
 import { toWebHeaders } from '../context.ts'
@@ -135,7 +135,7 @@ export async function printingPlugin(app: FastifyInstance, options: PrintingOpti
           const { context, actor } = yield* authorize()
           if (
             process.env['NODE_ENV'] === 'development' &&
-            ['1', 'true'].includes(process.env['KEYLO_CONSOLE_DEV_LITE'] ?? '')
+            ['1', 'true'].includes(process.env['LIKANUG_CONSOLE_DEV_LITE'] ?? '')
           ) {
             return yield* Effect.fail(new TypstError('UNAVAILABLE'))
           }
