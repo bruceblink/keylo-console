@@ -10,3 +10,10 @@ a3ba3bdc3ac059a67b330343b6fe04f7339be424:apps/api/src/infra/session-store.test.t
 fcfa9b0a555f7f7851cf84ca9e011576b95e8828:apps/api/src/features/imports/service.test.ts:generic-api-key:669
 fcfa9b0a555f7f7851cf84ca9e011576b95e8828:apps/api/src/features/imports/service.test.ts:generic-api-key:710
 fcfa9b0a555f7f7851cf84ca9e011576b95e8828:libs/csv/src/streams.test.ts:generic-api-key:303
+
+# 初始模板提交：仅限固定提交中与上游相同的四个公开合成测试标记/预期拒绝的对象路径。
+# 已核对独立源码及测试目的；不按文件路径、规则或未来提交进行宽泛豁免。
+c785282dbad4baf41e10636b0dbe3f400f099c5b:apps/api/dev/storage-check.mjs:generic-api-key:208
+c785282dbad4baf41e10636b0dbe3f400f099c5b:apps/api/src/features/imports/service.test.ts:generic-api-key:673
+c785282dbad4baf41e10636b0dbe3f400f099c5b:apps/api/src/features/imports/service.test.ts:generic-api-key:717
+c785282dbad4baf41e10636b0dbe3f400f099c5b:libs/csv/src/streams.test.ts:generic-api-key:303
