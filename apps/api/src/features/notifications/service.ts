@@ -1,0 +1,129 @@
+import { Effect } from 'effect'
+import { z } from 'zod'
+
+import { APPROVAL_INBOX_CHANNEL } from '#shared/approval-bindings'
+import { cachedJson, invalidateCacheKeys, unreadSummaryCacheKey } from '#shared/cache'
+import { appError } from '#shared/errors'
+import { CurrentActor } from '#shared/request-context'
+import {
+  buildOffsetPage,
+  UnreadSummaryOutputSchema,
+  type ListInboxNoticesInput,
+  type ListNotificationsInput,
+} from '@keylo-console/contract'
+
+import {
+  buildUnreadSummary,
+  extractNoticeVisibilityContext,
+  toInboxNoticeItem,
+  toUserNotification,
+} from './logic.ts'
+import {
+  getUnreadCountsRepo,
+  getVisibleNoticeContentRepo,
+  listUserNotificationsRepo,
+  listVisibleNoticesRepo,
+  markAllNotificationsReadRepo,
+  markNoticeReadRepo,
+  markNotificationReadRepo,
+} from './repo.ts'
+
+const UNREAD_SUMMARY_CACHE_TTL_SECONDS = 30
+const cachedUnreadSchema = z.object({ audience: z.string(), summary: UnreadSummaryOutputSchema })
+
+export const getUnreadSummary = Effect.fn('notifications.unreadSummary')(function* () {
+  const actor = yield* CurrentActor
+  const ctx = extractNoticeVisibilityContext(actor)
+  // 站内信按用户失效，公告还依赖实时的部门和角色。保留原键，在缓存值中核对受众。
+  const audience = JSON.stringify([ctx.departmentId, ctx.roleIds.toSorted()])
+  const load = getUnreadCountsRepo(ctx).pipe(
+    Effect.map(({ personalUnreadCount, noticeUnreadCount }) =>
+      buildUnreadSummary(personalUnreadCount, noticeUnreadCount),
+    ),
+  )
+  const cached = yield* cachedJson(
+    unreadSummaryCacheKey(actor.id),
+    cachedUnreadSchema.refine((entry) => entry.audience === audience),
+    { ttlSeconds: UNREAD_SUMMARY_CACHE_TTL_SECONDS },
+    load.pipe(Effect.map((summary) => ({ audience, summary }))),
+  )
+  // 同键在途请求可能复用了旧归属的结果，不能直接返回。
+  return cached?.audience === audience ? cached.summary : yield* load
+})
+
+export const listMyNotifications = Effect.fn('notifications.list')(function* (
+  input: ListNotificationsInput,
+) {
+  const actor = yield* CurrentActor
+  const { rows, total } = yield* listUserNotificationsRepo(actor.id, input)
+  return buildOffsetPage({
+    items: rows.map(toUserNotification),
+    total,
+    page: input.page,
+    pageSize: input.pageSize,
+  })
+})
+
+export const markMyNotificationRead = Effect.fn('notifications.markRead')(function* (
+  id: string,
+  channel?: typeof APPROVAL_INBOX_CHANNEL,
+) {
+  const actor = yield* CurrentActor
+  const result = yield* markNotificationReadRepo(actor.id, id, channel)
+  if (!result) {
+    return yield* appError('NOT_FOUND', {
+      resource: channel === APPROVAL_INBOX_CHANNEL ? '审批通知' : '站内信',
+    })
+  }
+  if (channel !== APPROVAL_INBOX_CHANNEL) {
+    yield* invalidateCacheKeys(unreadSummaryCacheKey(actor.id))
+  }
+  return { id: result.id, readAt: result.readAt.toString() }
+})
+
+export const markAllMyNotificationsRead = Effect.fn('notifications.markAllRead')(function* () {
+  const actor = yield* CurrentActor
+  const updatedCount = yield* markAllNotificationsReadRepo(actor.id)
+  if (updatedCount > 0) {
+    yield* invalidateCacheKeys(unreadSummaryCacheKey(actor.id))
+  }
+  return { updatedCount }
+})
+
+export const listMyVisibleNotices = Effect.fn('notifications.listNotices')(function* (
+  input: ListInboxNoticesInput,
+) {
+  const actor = yield* CurrentActor
+  const ctx = extractNoticeVisibilityContext(actor)
+  const { rows, total } = yield* listVisibleNoticesRepo(ctx, input)
+  return buildOffsetPage({
+    items: rows.map(toInboxNoticeItem),
+    total,
+    page: input.page,
+    pageSize: input.pageSize,
+  })
+})
+
+export const getMyVisibleNotice = Effect.fn('notifications.getNotice')(function* (
+  noticeId: string,
+) {
+  const actor = yield* CurrentActor
+  const row = yield* getVisibleNoticeContentRepo(extractNoticeVisibilityContext(actor), noticeId)
+  if (!row) {
+    return yield* appError('NOT_FOUND', { resource: '系统公告' })
+  }
+  return row
+})
+
+export const markMyNoticeRead = Effect.fn('notifications.markNoticeRead')(function* (
+  noticeId: string,
+) {
+  const actor = yield* CurrentActor
+  const ctx = extractNoticeVisibilityContext(actor)
+  const result = yield* markNoticeReadRepo(ctx, noticeId)
+  if (!result) {
+    return yield* appError('NOT_FOUND', { resource: '系统公告' })
+  }
+  yield* invalidateCacheKeys(unreadSummaryCacheKey(actor.id))
+  return { noticeId: result.noticeId, readAt: result.readAt.toString() }
+})

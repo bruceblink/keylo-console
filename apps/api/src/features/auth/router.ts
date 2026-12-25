@@ -1,0 +1,74 @@
+import { implement } from '@orpc/server'
+
+import { handlerGen } from '#shared/orpc'
+import { requireAuthMiddleware, type AppRouterContext } from '#shared/router-context'
+import { adminContract, clientContract } from '@keylo-console/contract'
+
+import {
+  changePassword,
+  getAuthMe,
+  listOwnSessions,
+  presignAvatarUpload,
+  revokeOwnOtherSessions,
+  revokeOwnSession,
+  updateProfile,
+  verifyStepUp,
+} from './service.ts'
+
+const admAuth = implement(adminContract.auth)
+  .$context<AppRouterContext>()
+  .use(requireAuthMiddleware)
+const cliAuth = implement(clientContract.auth)
+  .$context<AppRouterContext>()
+  .use(requireAuthMiddleware)
+
+export const adminRouter = admAuth.router({
+  verifyStepUp: admAuth.verifyStepUp.handler(
+    handlerGen(function* ({ input }) {
+      return yield* verifyStepUp(input)
+    }),
+  ),
+  me: admAuth.me.handler(
+    handlerGen(function* () {
+      return yield* getAuthMe()
+    }),
+  ),
+  presignAvatarUpload: admAuth.presignAvatarUpload.handler(
+    handlerGen(function* ({ input }) {
+      return yield* presignAvatarUpload(input)
+    }),
+  ),
+  updateProfile: admAuth.updateProfile.handler(
+    handlerGen(function* ({ input }) {
+      return yield* updateProfile(input)
+    }),
+  ),
+  changePassword: admAuth.changePassword.handler(
+    handlerGen(function* ({ input }) {
+      return yield* changePassword(input)
+    }),
+  ),
+  listSessions: admAuth.listSessions.handler(
+    handlerGen(function* () {
+      return yield* listOwnSessions()
+    }),
+  ),
+  revokeSession: admAuth.revokeSession.handler(
+    handlerGen(function* ({ input }) {
+      return yield* revokeOwnSession(input.id)
+    }),
+  ),
+  revokeOtherSessions: admAuth.revokeOtherSessions.handler(
+    handlerGen(function* () {
+      return yield* revokeOwnOtherSessions()
+    }),
+  ),
+})
+
+export const clientRouter = cliAuth.router({
+  me: cliAuth.me.handler(
+    handlerGen(function* () {
+      return yield* getAuthMe()
+    }),
+  ),
+})

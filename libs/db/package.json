@@ -1,0 +1,37 @@
+{
+  "name": "@keylo-console/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./columns": "./src/columns.ts",
+    "./comments": "./src/comments.ts",
+    "./migrate": "./src/migrate.ts",
+    "./migration-history": "./src/migration-history.ts",
+    "./seed": "./src/seed.ts"
+  },
+  "scripts": {
+    "db:push": "node --env-file-if-exists=../../.env ./node_modules/drizzle-kit/bin.js push",
+    "db:generate": "drizzle-kit generate",
+    "db:check-migrations": "node ./src/check-migrations.ts",
+    "db:migrate": "node --env-file-if-exists=../../.env ./src/migrate.ts",
+    "db:seed": "node --env-file-if-exists=../../.env ./src/seed.ts",
+    "db:comments:diff": "node --env-file-if-exists=../../.env ../db-comments/src/cli.ts diff --module ./src/comments.ts",
+    "db:comments:check": "node --env-file-if-exists=../../.env ../db-comments/src/cli.ts check --module ./src/comments.ts",
+    "db:comments:apply": "node --env-file-if-exists=../../.env ../db-comments/src/cli.ts apply --module ./src/comments.ts",
+    "db:check-ddl": "squawk check --config ../../.squawk.toml migrations"
+  },
+  "dependencies": {
+    "@keylo-console/contract": "workspace:*",
+    "@keylo-console/db-comments": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "postgres": "catalog:"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
+    "drizzle-kit": "catalog:"
+  }
+}

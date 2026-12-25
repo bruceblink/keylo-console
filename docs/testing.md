@@ -1,0 +1,173 @@
+# 测试命令与约定
+
+## 分层与命令
+
+局部间距、颜色或静态文案微调先复核差异。普通改动优先跑定向测试或文件级 lint，已通过的检查无需为提交重复执行。普通管理台源码可用 `pnpm verify --changed --quick`，保留类型、lint 和原有单测选测，跳过浏览器和端到端测试。指定基线、删除、修改测试文件或混入管理台源码以外的文件时自动恢复常规计划。
+
+跨模块、关键交互、认证、权限、数据写入或影响不明时，预览并执行常规计划。
+
+```bash
+pnpm verify --changed --plan
+pnpm verify --changed
+```
+
+想复现一个问题时，直接指定测试文件。例如 `pnpm test apps/api/src/features/users/logic.test.ts` 只运行用户模块的逻辑测试。文件名写错、没有匹配的用例时，命令会失败。还没有 Git 历史的新工程也可以这样运行。
+
+| 你改了什么            | 先验证什么                                | 适合的工具                                 |
+| --------------------- | ----------------------------------------- | ------------------------------------------ |
+| 契约原语或 `logic.ts` | 边界输入、往返转换和状态变化              | Vitest、`fast-check`                       |
+| 服务或数据库查询      | 事务是否提交、可见范围、错误码和 SQL 次数 | `@effect/vitest`、PGlite、Fastify `inject` |
+| 组件或布局            | 键盘和鼠标操作、不同尺寸下的显示效果      | Vitest Browser Mode、Chromium              |
+| 管理台页面            | 从登录到实际操作，含失败提示和 403 页面   | Playwright                                 |
+| 已有纯函数的测试      | 把判断条件改错后，测试能否发现            | Stryker、`@stryker-mutator/vitest-runner`  |
+
+### 提交前检查
+
+- `pnpm test` 跑根目录 Vitest 配置收集的全部单测。管理台浏览器和端到端测试需要[单独运行](#browser-mode-视觉回归)。
+- `pnpm check` 先检查注册表、类型、lint、格式和未使用代码，再跑根单测。管理台类型检查、类型感知 lint 和 Knip 会等待 Paraglide 的消息文件生成完毕。
+- `pnpm check:ci` 还会运行 `pnpm agent:check`、数据库 DDL 和 Cedar 校验。它不包含浏览器测试、变异测试或真实模型评估。主 CI 另用 PostgreSQL 18 和 Valkey 检查相关集成场景，并在普通 PR 和主分支推送时扫描新增提交。每周、发布、手动触发、扫描配置变更或无法确定提交范围时扫描完整历史。
+
+如果怀疑某一步复用了旧结果，用 `pnpm exec vp run --dry-run --json check:graph` 查看每个任务的缓存状态。比如改了共享契约，`check:types` 和 `check:admin:types` 都应该重新检查。要排除缓存影响，可用 `pnpm exec vp run --no-cache check:graph` 强制重跑。配置了可选测试服务或启用了负载测试时，全量单测会自动禁用结果缓存。
+
+### 修改数据库
+
+CI 运行 `pnpm --filter @keylo-console/db db:check-migrations`，用 Drizzle Kit 的 `generate` 只读预演比对 Schema 与迁移快照，只有 `no_changes` 通过。它不连接目标库，也不能判断手写 SQL 是否已在生产执行。若有差异，运行 `pnpm --filter @keylo-console/db db:generate` 并审查 SQL 和快照，再用 `pnpm --filter @keylo-console/db db:check-ddl` 检查 DDL。
+
+运行 `pnpm test libs/db/src`。每个派生工程都保留 [db.test.ts](../libs/db/src/db.test.ts)，用 PGlite 执行本项目的真实迁移文件，验证表和字段注释、时间精度、重复写入种子数据的结果，以及非特权账号下的租户隔离。涉及多连接或行锁时，还要[使用真实 PostgreSQL](#可选的真实服务)。
+
+安装导入导出后，同一命令还会运行 [transfer-jobs.test.ts](../libs/db/src/transfer-jobs.test.ts)。它检查导入源文件的 ETag 或版本约束、错误报告索引，以及导出表是否已移除旧的范围字段。
+
+## 可选的真实服务
+
+看到 `skipped` 时，先运行 `pnpm verify <文件路径> --json`，看 `unitResults.skippedFiles` 和 `environmentHints`。提示列出测试源码引用的环境变量，跳过的实际原因以测试日志为准。若文件本身不在派生工程里，先用 `pnpm context` 确认对应模块是否安装。
+
+**只使用隔离的临时服务。** 部分用例会写入并提交数据。为每个 PostgreSQL 测试库分别运行一次迁移，然后把相应测试变量指向这个库。下面以通用并发用例为例，假设 `KEYLO_CONSOLE_TEST_POSTGRES_URL` 已在当前终端中指向一个新建的专用测试库，且账号有迁移权限。
+
+```bash
+DATABASE_MIGRATE_URL="${KEYLO_CONSOLE_TEST_POSTGRES_URL:?请先指定独立测试库}" pnpm --filter @keylo-console/db db:migrate
+```
+
+测试变量可设置在进程环境或根目录的 `.env.test.local` 中。上面的命令读取终端变量。若使用单独的迁移账号，请把 `DATABASE_MIGRATE_URL` 设置为该账号连接同一测试库的地址。[变量前缀清单](../scripts/dev/test-env.ts)供 Vitest 加载环境、任务缓存和跳过提示共同使用。
+
+注意 Vitest 还会读取根目录已有的 `.env`。即使当前终端没有导出测试变量，`pnpm test`、`pnpm verify --changed` 和 `pnpm check:ci` 也可能运行真实服务测试。先核对所有测试地址的主机、端口、数据库和 Redis 逻辑库。若旧配置指向日常开发服务，在当前进程显式指定隔离地址。不要为通过测试给日常开发库迁移或清库。
+
+- **事务和缓存**用 `KEYLO_CONSOLE_TEST_POSTGRES_URL` 验证事务、行锁和并发。通用缓存与认证用例分别用 `KEYLO_CONSOLE_TEST_REDIS_URL` 和 `KEYLO_CONSOLE_AUTH_TEST_REDIS_URL` 连接 Valkey。
+
+- **AI 配额与流式请求**用 `KEYLO_CONSOLE_AI_TEST_REDIS_URL` 验证配额脚本。流式 HTTP 测试默认使用 PGlite，配置 `KEYLO_CONSOLE_AI_TEST_DATABASE_URL` 后会往指定的独立空库写入种子数据。其中的审批回滚故障注入要创建函数和触发器，请单独使用该测试库的所有者账号，保持应用账号无 DDL 权限。这组 HTTP 测试和负载测试还需要部门和导出模块。
+- **AI 负载对照**用 `KEYLO_CONSOLE_PILOT_LOAD=1` 启用。它使用本地模拟模型。请在同一台空闲机器上比较各场景的耗时和查询次数。
+
+- **公告提案**使用已迁移的独立空库 `KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL`。运行 `pnpm test apps/api/src/features/external-notices/service.test.ts apps/api/src/features/proposals/notice.test.ts`，通过两条 PostgreSQL 连接检查撤销与确认顺序、并发重试和业务审计。保留已提交的测试记录。浏览器交接用 `pnpm --filter @keylo-console/admin test:e2e e2e/external-notice.spec.ts`，该用例模拟管理端接口。
+
+- **导出提案**的跨请求事务测试使用 `KEYLO_CONSOLE_PROPOSAL_TEST_DATABASE_URL`。它还需要 AI 模块，运行结束后会保留已提交的记录。
+
+- **审批执行器**同时需要 `KEYLO_CONSOLE_TEST_APPROVAL_DATABASE_URL` 和 `KEYLO_CONSOLE_TEST_APPROVAL_HATCHET_TOKEN`。准备独立测试库，并确认本机能连接令牌指向的 Hatchet 实例。
+
+## 生产组合与恢复演练
+
+在可销毁的隔离环境运行下列命令。状态、对象和部署脚本会建立临时 Docker 项目，真实业务验收会执行迁移、创建用户、签发会话和写入文件。请预留磁盘和 inode，切勿指向开发库或线上端点。
+
+- 双后端行为测试需要 `KEYLO_CONSOLE_TEST_POSTGRES_URL`、`KEYLO_CONSOLE_TEST_REDIS_URL` 和 `KEYLO_CONSOLE_AI_TEST_REDIS_URL`。按上文迁移后，执行 `pnpm test apps/api/src/infra/state.integration.test.ts apps/api/src/infra/captcha.layer.test.ts apps/api/src/infra/ai-quota.test.ts`。两个实例分别建连接，检查一次核销、限流、广播和租约。
+- 会话始终使用 PostgreSQL 主库。保留上述通用测试变量，另将 `KEYLO_CONSOLE_AUTH_TEST_POSTGRES_URL` 指向单独迁移的认证测试库，`KEYLO_CONSOLE_AUTH_TEST_REDIS_URL` 指向独立的 Valkey 逻辑库。执行 `pnpm test apps/api/src/infra/session-store.test.ts apps/api/src/infra/auth-rate-limit.test.ts apps/api/src/http/plugins/auth.plugin.test.ts`，验证会话撤销、设备绑定、TOTP 轮换、跨实例限流，以及两种共享状态下登录和续期与撤销的竞争。
+- [会话和 SSE 压测](../apps/api/src/http/plugins/session-load.test.ts)仅手动执行。在 `127.0.0.1` 准备启用 `pg_stat_statements`、已迁移且未运行种子的独立空库 `vl_session_bench`，用 `KEYLO_CONSOLE_TEST_POSTGRES_URL` 指定该库。执行 `KEYLO_CONSOLE_SESSION_BENCH=postgres pnpm test apps/api/src/http/plugins/session-load.test.ts`。改测 `redis` 时还需用 `KEYLO_CONSOLE_AUTH_TEST_REDIS_URL` 指定本机独立的非零空逻辑库。用例创建 400 个合成账号，验证 500 和 2,000 条本地长连接的首轮复核。目标不满足条件时跳过，须核对实际执行结果。
+- 执行 `pnpm state:check --seconds 60 --concurrency 16 --users 200` 注入数据库停机并核对恢复。用 `pnpm state:transfer:check` 验证冻结后的双向切换。运维工具的授权边界见[部署手册](../scripts/deploy/README.md)。
+- [对象存储验证](../scripts/deploy/storage/README.md)涵盖断线、进程中止、低容量、版本、备份恢复、摘要和引用迁移。执行 `pnpm storage:check --full --migration --browser` 和 `pnpm storage:check --disk-only`。
+- 按[开发引擎说明](../scripts/deploy/workflow/README.md)预取对应平台的 Embedded 资源。生产组合需先按部署手册构建镜像，传入 `--api-image`、`--admin-image`，或使用验收默认的 `:ci` 标签。完整模块项目运行下列四组命令。先加 `--plan` 可只校验配置。
+
+```bash
+node scripts/deploy/verify.mjs --state redis --storage external --browser --offline
+node scripts/deploy/verify.mjs --state redis --storage versitygw --split --browser --offline --recovery
+node scripts/deploy/verify.mjs --state postgres --storage external --split --browser --offline
+node scripts/deploy/verify.mjs --state postgres --storage versitygw --browser --offline --recovery
+```
+
+长稳试验请先在目标 Linux 确认空间预算，另开独立测试窗口。在上面任一条命令前添加 `KEYLO_CONSOLE_DEPLOYMENT_SOAK_MINUTES=1440` 或 `4320`，会在同一隔离部署中每分钟最多运行一轮浏览器业务，逐轮记录整条链路的 P50/P95/P99 和最大耗时，出现首个错误即失败退出。每轮使用两个浏览器上下文，会创建测试账号、附件、审批与任务。将状态测试的 `--seconds` 设为 86400 或 259200，存储测试可用 `--hours 24` 或 `--hours 72`，按需要配合 `--prefill 1000000`。单项并发和回环网络的结果无法代替整机业务混合负载。还需在实际网络按业务比例播放登录、审批、文件与定时任务，观察时延分位数、错误率、资源余量、积压、恢复耗时、越权和重复结算。单独记录预期故障和人工复核。
+
+## Browser Mode 视觉回归
+
+首次运行或升级 Playwright 后，先安装匹配的 Chromium。第二条命令在浏览器中测试组件，无需另起开发服务。第三条从登录开始，测试整个页面流程。
+
+```bash
+pnpm --filter @keylo-console/admin test:browser:install
+pnpm --filter @keylo-console/admin test:browser
+PLAYWRIGHT_CHANNEL=chromium pnpm --filter @keylo-console/admin test:e2e
+```
+
+**登录准备失败时先检查 `E2E_BASE_URL`。** 默认情况下，Playwright 在 `http://localhost:4173` 启动管理台，本地已有服务时可复用。`installMockApi` 会模拟后端响应，权限、持久化和异步执行还要靠服务测试验证。设置 `E2E_BASE_URL` 后，Playwright 直接访问指定地址，跳过自动启动和这组模拟响应，部分依赖模拟数据的用例也会跳过。仅想复用本地开发服务器时，保留默认设置。
+
+安装脚本用 `--no-shell` 下载完整浏览器，因此端到端命令指定 `PLAYWRIGHT_CHANNEL=chromium`。若需要默认的 headless shell，可运行 `pnpm --filter @keylo-console/admin exec playwright install chromium`。
+
+组件用例与源码放在同一目录，文件名用 `*.browser.test.{ts,tsx}`。按角色和可访问名称定位元素，等界面稳定后再用 `toMatchScreenshot()` 比对。失败时打开 `apps/admin/.vitest/index.html` 查看报告和 Trace。确认差异符合预期后，才用 `pnpm --filter @keylo-console/admin test:browser --update=all` 更新当前平台的基线。把 `__screenshots__/` 中对应系统的截图随用例一起提交。
+
+## 怎样判断回归测试有效
+
+- **异步任务**先确定故障发生时哪些数据已提交，再重试同一个任务，核对结果和副作用次数。若只用队列替身，注明测到了任务入队还是执行完成。
+- **请求被拒绝**时同时检查确切的 HTTP 状态码、业务错误码和持久化结果。例如登录失败后核对会话数、失败计数和待验证凭证。仅检查 `>= 400` 会把服务器异常也当成通过。
+- **按操作验证数据范围**时，用同一账号分别授予全员读取和本人修改，确认列表、总数、单条详情与批量写入各自符合对应权限。再取消单项覆盖、移除最后一份授权，分别核对恢复默认和空集。涉及多项必要权限时，还要检查交集只剩本人以及缺少归属字段的情况。
+- **权限发生变化**时，先写入数据，再撤权、停用角色、软删部门或收紧脱敏规则。重新读取业务接口和审计记录，确认旧数据也遵守新权限。
+- **第三方接口**保留小范围的真实 SDK 测试。用 `@aws-sdk/client-s3` 对照非空上传的签名参数，验证模型 SDK 在 `onAbort` 后如何结算用量。配置通过校验后还要能让 Fastify `ready()` 成功。表格解析覆盖业务允许的最大行列数及刚超限的情况。
+
+## Property Test（`fast-check`）
+
+把 `*.property.test.ts` 放在被测代码旁边。优先验证能用一句话说明的性质。例如，游标编码再解码应得到原值，状态变更应与 `*_TRANSITIONS` 逐项一致，PATCH 结果不应包含白名单以外的字段。用另一份相同的实现计算期望值，会把同一个错误复制进测试。
+
+v5 使用 `import * as fc from 'fast-check'`。同步和异步判断都用 `fc.property`，测试中要等待 `await fc.assert(...)` 完成。
+
+## 增量变异测试（Stryker）
+
+想知道某个判断条件写反后，现有测试能否发现，可以先预览变异范围，再运行对应命令。
+
+```bash
+pnpm mutation --dry-run
+pnpm mutation
+pnpm mutation --since origin/main
+pnpm mutation --files apps/api/src/features/users/logic.ts
+pnpm mutation:all
+```
+
+`pnpm mutation` 默认只处理相对 HEAD 改过的目标文件。`--since` 指定比较基线，`--files` 限定文件，`mutation:all` 运行全部目标。打开 `reports/mutation.html`，优先检查标为 **Survived** 的变更。若变更确实不影响行为，在对应测试或 `logic.ts` 说明原因，保留全局规则。机器报告与增量记录分别是 `reports/mutation.json` 和 `reports/stryker-incremental.json`。
+
+维护范围时同时更新 `stryker.config.mjs` 和 `scripts/codegen/mutation.ts` 的 `MUTABLE_PATTERNS`。当前包括 `apps/api/src/features/**/logic.ts`、`apps/api/src/shared/scope-plan.ts` 和 `libs/contract/src/core/**/*.ts`。Stryker 10.2 已支持 TypeScript 7，默认读取根目录的 `tsconfig.json`。
+
+## 可选的本地初始化对照
+
+如果多份服务测试都花了很长时间初始化 PGlite，可以用同一组文件比较两次运行。第一条命令记录原始开销，第二条尝试复用迁移后的空库快照。
+
+```bash
+node scripts/dev/pglite-trial.ts --baseline apps/api/src/infra/db.layer.test.ts apps/api/src/infra/session-store.test.ts
+node scripts/dev/pglite-trial.ts apps/api/src/infra/db.layer.test.ts apps/api/src/infra/session-store.test.ts
+```
+
+至少两份文件直接调用标准 PGlite 夹具时才会生成快照。每份测试仍恢复到独立数据库，退出时清理快照。要单独比较管理台消息编译开销，保持其他参数不变，再加 `--lazy-messages`，让 Vite 在第一次解析消息导入时才编译。这个试验不改变常规测试的初始化方式。
+
+## 本地导出 Smoke（已安装导出模块）
+
+先运行 `pnpm build:transfers` 和 `pnpm test:transfers`。API 与 Worker 同步配置 `KEYLO_CONSOLE_TRANSFER_BUDGET`，示例见 `.env.example`。安全预算分别限制输入、输出、解压、临时文件、列、单元格、单条记录及字段字节。可选 `quotas` 按 `imports`、`users`、`dicts`、`params`、`audit_logs`、`login_logs` 设置业务行数。文件任务的槽位成本为 `slotCost`，每个工作流的并发上限为 `maxRuns`。不同工作流的同名分组不共享一个总额度。
+
+真实联调用一次性 PostgreSQL 18、Hatchet Lite 和独立 S3 测试服务。仅连接独立库，在执行迁移后设置 `KEYLO_CONSOLE_TEST_TRANSFER_DATABASE_URL`、`KEYLO_CONSOLE_TEST_TRANSFER_HATCHET_TOKEN` 和 `KEYLO_CONSOLE_TEST_TRANSFER_S3`。对象存储的临时凭据见 [storage-stream.test.ts](../apps/api/src/infra/storage-stream.test.ts)。本机 Hatchet 的 gRPC 连接需绕开代理。脚本使用独立命名空间和存储桶，保留已提交的样本供复核。
+
+```bash
+pnpm test apps/api/src/infra/storage-stream.test.ts apps/api/src/features/exports/transfer.integration.test.ts --maxWorkers=1
+```
+
+默认检查 513 行，并在同一 Node 进程创建两个独立 SDK Worker 和连接池。另可设置 `KEYLO_CONSOLE_TEST_TRANSFER_ROWS=100000` 或 `1000000`。百万行字典样本的 CSV 大于 64 MiB，单独的成功样本使用 128 MiB 输出、768 MiB 展开和 1 GiB 临时文件预算。分别检查预算拒绝、摘要回读、重复调度、模拟已结束调度后的接管和上传后取消。跨主机断网、容器组扩缩容及生产连接池余量仍要在交付环境单独验证。
+
+混合调度测试用同一个导出测试文件，设置 `KEYLO_CONSOLE_TEST_TRANSFER_MIXED=1`，保留默认 513 行和文件权重 4。两个 SDK Worker 在同一个进程，各有 4 槽。并发创建 50 个 CSV、50 个 XLSX 和 20 个执行数据库探测的普通任务，分别记录等待及完成分位数。每 20 ms 获取一次进程 RSS 和两个 PostgreSQL 池的即时占用与等待数量。
+
+独立进程故障测试会巡检整个库。请在一次性 PostgreSQL 实例中创建名为 `xferfault` 的专用库，应用迁移后将 `KEYLO_CONSOLE_TEST_FAULT_DATABASE_URL` 指向它。测试在连接前会核对库名。断连场景要求 `HATCHET_CLIENT_HOST_PORT` 指向本机 Hatchet gRPC 端口，只中断测试进程的本地连接。该用例会强杀或暂停自己启动的进程，使用独立命名空间，检查接管、旧执行恢复、超时、取消、排空、重复发布及对象回收。
+
+导入多进程用例为 `apps/api/src/features/imports/worker-fault.integration.test.ts`。使用相同的隔离服务、专用故障测试库与独立命名空间，核对逐行提交之间强杀接管、中途撤权和检查点。测试只修改本轮创建的合成身份。
+
+用户导入实测另设专用库 `KEYLO_CONSOLE_TEST_IMPORT_DATABASE_URL`。默认 100 行和显式指定的 1,000 行用例会真实创建合成账号及密码凭据，检查报告内容、大小与摘要。10 万和百万行用例只预检并取消。不要指向开发或生产数据库。避免将大样本和 AI 提案事务测试放在同一库。
+
+```bash
+pnpm test apps/api/src/features/exports/worker-fault.integration.test.ts apps/api/src/features/imports/worker-fault.integration.test.ts --maxWorkers=1
+KEYLO_CONSOLE_TEST_IMPORT_ROWS=100 pnpm test apps/api/src/features/imports/transfer.integration.test.ts --maxWorkers=1
+```
+
+要验证从发起任务到下载文件的完整流程，先运行 `pnpm run setup --workflows` 并启动 API 和 Worker。在另一个终端中设置 `SMOKE_ADMIN_PASSWORD`，必要时用 `SMOKE_ADMIN_USERNAME` 更换默认的 `admin` 测试账号，然后运行以下命令。
+
+```bash
+node --env-file=.env scripts/dev/smoke-export.ts
+```
+
+脚本会创建字典导出任务，等待成功后下载 CSV，核对资源 ID、UTF-8 BOM 和表头。看到「字典导出 … 已完成」及行数、字节数，说明这次导出和下载都通过了。

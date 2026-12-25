@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.tsbuildinfo
+*.tsbuildinfo
+
+# Vite+ 生成的 Git hook 分发器
+.vite-hooks/_/
+
+# Local dev & observability logs
+.logs/
+*.log
+
+# 本地工具缓存
+.cache/
+/apps/admin/project.inlang/cache/paraglide-js/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Testing & coverage
+coverage/
+.vitest/
+reports/
+.stryker-tmp/
+
+# Scratch files (keep folder, ignore contents)
+scripts/temp/*
+!scripts/temp/.gitkeep
+
+# Databases & local volumes
+*.db
+*.sqlite
+.pgdata/
+.docker-data/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+libs/typst/offline/
+libs/typst/bin/
+output/pdf/
+
+libs/excelize/bin/
+libs/csv/dist/
+libs/csv/**/target/

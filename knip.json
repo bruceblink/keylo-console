@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["scripts/**", ".agents/skills/**"],
+  "workspaces": {
+    "apps/admin": {
+      "vitest": {
+        "config": ["vitest.browser.config.ts"]
+      }
+    },
+    "apps/api": {
+      "entry": ["src/testing/module-availability.ts"]
+    }
+  }
+}

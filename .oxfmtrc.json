@@ -1,0 +1,40 @@
+{
+  "$schema": "https://unpkg.com/oxfmt@0.83.0/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "jsxSingleQuote": false,
+  "printWidth": 100,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "sortPackageJson": true,
+  "sortTailwindcss": true,
+  "sortImports": {
+    "internalPattern": ["@keylo-console/", "#"],
+    "groups": [
+      "side_effect",
+      "builtin",
+      "external",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      "style",
+      "unknown"
+    ],
+    "newlinesBetween": true,
+    "order": "asc"
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/node_modules/**",
+    "pnpm-lock.yaml",
+    "libs/db/migrations/**",
+    "libs/contract/src/domains.gen.ts",
+    "apps/api/src/composition/routers.gen.ts",
+    "apps/api/src/composition/tasks.gen.ts",
+    "apps/admin/src/routeTree.gen.ts",
+    "apps/docs/**",
+    ".agents/skills/**"
+  ]
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+
+pnpm gen:check --staged
+pnpm exec vp staged
+pnpm check:secrets

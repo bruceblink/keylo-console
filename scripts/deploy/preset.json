@@ -1,0 +1,7 @@
+{
+  "state": "redis",
+  "storage": "external",
+  "offline": false,
+  "split": false,
+  "cluster": false
+}

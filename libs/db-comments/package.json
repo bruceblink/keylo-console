@@ -1,0 +1,21 @@
+{
+  "name": "@keylo-console/db-comments",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "keylo-console-db-comments": "./src/cli.ts"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./cli": "./src/cli.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "catalog:",
+    "postgres": "catalog:"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "catalog:"
+  }
+}

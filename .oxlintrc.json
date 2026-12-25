@@ -1,0 +1,276 @@
+{
+  "$schema": "https://unpkg.com/oxlint@1.98.0/configuration_schema.json",
+  "options": { "typeAware": true },
+  "plugins": ["typescript", "unicorn", "import", "promise", "vitest"],
+  "jsPlugins": ["oxlint-plugin-boundaries", "./scripts/oxlint-verluma-plugin.mjs"],
+  "settings": {
+    "boundaries": {
+      "workspaceScope": "@keylo-console/",
+      "elements": [
+        { "type": "contract", "pattern": "libs/contract/**" },
+        { "type": "runtime", "pattern": "libs/runtime/**" },
+        { "type": "excelize", "pattern": "libs/excelize/**" },
+        { "type": "csv", "pattern": "libs/csv/**" },
+        { "type": "authz", "pattern": "libs/authz/**" },
+        { "type": "db", "pattern": "libs/db/**" },
+        { "type": "db-comments", "pattern": "libs/db-comments/**" },
+        { "type": "registry-plugin", "pattern": "libs/registry-plugin/**" },
+        { "type": "api", "pattern": "apps/api/**" },
+        { "type": "admin", "pattern": "apps/admin/**" }
+      ],
+      "rules": [
+        { "from": "contract", "allow": ["contract"] },
+        { "from": "runtime", "allow": ["runtime"] },
+        { "from": "excelize", "allow": ["excelize"] },
+        { "from": "csv", "allow": ["csv"] },
+        { "from": "authz", "allow": ["authz", "contract"] },
+        { "from": "db", "allow": ["db", "contract", "db-comments"] },
+        { "from": "db-comments", "allow": ["db-comments"] },
+        { "from": "registry-plugin", "allow": ["registry-plugin"] },
+        {
+          "from": "api",
+          "allow": [
+            "api",
+            "contract",
+            "runtime",
+            "authz",
+            "db",
+            "registry-plugin",
+            "excelize",
+            "csv"
+          ]
+        },
+        { "from": "admin", "allow": ["admin", "contract"] }
+      ],
+      "default": "disallow",
+      "ignore": ["**/*.test.ts", "**/*.spec.ts", "scripts/**", "vitest.config.ts"]
+    }
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/.logs/**",
+    "**/coverage/**",
+    "libs/db/migrations/**",
+    "libs/contract/src/domains.gen.ts",
+    "apps/api/src/composition/routers.gen.ts",
+    "apps/api/src/composition/tasks.gen.ts",
+    "apps/admin/src/routeTree.gen.ts",
+    "apps/docs/**",
+    ".agents/skills/**"
+  ],
+  "rules": {
+    "no-console": "warn",
+    "no-await-in-loop": "error",
+    "no-unused-vars": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "curly": ["error", "all"],
+    "object-shorthand": "error",
+    "no-else-return": "error",
+    "no-useless-return": "error",
+    "no-useless-catch": "error",
+    "import/no-duplicates": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        "prefer": "type-imports",
+        "fixStyle": "inline-type-imports"
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unnecessary-condition": "warn",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-ignore": true,
+        "ts-nocheck": true,
+        "ts-expect-error": "allow-with-description"
+      }
+    ],
+    "vitest/no-disabled-tests": "error",
+    "vitest/no-focused-tests": "error",
+    "boundaries/element-types": "error",
+    "keylo-console/module-manifest-file-glob": "error",
+    "keylo-console/require-ignore-reason": "error",
+    "keylo-console/no-fabricated-record": "error",
+    "keylo-console/no-transaction-io": "error",
+    "keylo-console/require-job-transition": "error",
+    "keylo-console/require-drizzle-write-where": "error",
+    "keylo-console/no-unbounded-concurrency": "error",
+    "keylo-console/no-bare-date": "error",
+    "keylo-console/no-temporal-now": "error",
+    "keylo-console/no-hardcoded-timestamp": "error",
+    "keylo-console/no-sync-io": "error",
+    "keylo-console/no-cross-feature-repo": "error",
+    "keylo-console/no-io-in-logic": "error",
+    "keylo-console/no-sql-in-service": "error",
+    "keylo-console/no-side-effects-in-repo": "error",
+    "keylo-console/no-double-assertion": "error",
+    "keylo-console/no-promise-ignore": "error",
+    "keylo-console/no-empty-catch": "error",
+    "keylo-console/no-try-in-effect-gen": "error",
+    "keylo-console/no-string-cause": "error",
+    "keylo-console/no-nested-run-promise": "error",
+    "keylo-console/no-require-auth-in-feature": "error",
+    "keylo-console/require-auth-middleware-on-router": "error",
+    "keylo-console/no-default-focus": "error",
+    "keylo-console/no-broad-error-status-assert": "error",
+    "keylo-console/require-s3-checksum-policy": "error",
+    "keylo-console/require-spreadsheet-limits": "error",
+    "keylo-console/spreadsheet-boundaries": "error",
+    "keylo-console/no-raw-cors-origin": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "fastify",
+            "message": "Only server.ts, http/**, libs/runtime, and *.test.ts may import fastify."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "apps/api/src/server.ts",
+        "apps/api/src/http/**/*.ts",
+        "libs/runtime/**/*.ts",
+        "**/*.test.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["apps/api/src/features/**/*.ts", "apps/api/src/shared/**/*.ts"],
+      "rules": { "typescript/switch-exhaustiveness-check": "error" }
+    },
+    {
+      "files": ["apps/api/src/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "fastify",
+                "message": "Only server.ts, http/**, libs/runtime, and *.test.ts may import fastify."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["#features/*/index", "#features/*/*/index", "**/features/*/index.ts"],
+                "message": "业务切片禁止胶水 index.ts，请直接导入 service / logic / router / tasks。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/api/src/server.ts", "apps/api/src/http/**/*.ts", "apps/api/src/**/*.test.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["#features/*/index", "#features/*/*/index", "**/features/*/index.ts"],
+                "message": "业务切片禁止胶水 index.ts，请直接导入 service / logic / router / tasks。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["libs/contract/src/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["./domains/*", "../domains/*", "**/domains/**"],
+                "message": "禁止手工直接导入契约域文件，请通过 domains.gen.ts 自动聚合入口引用。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/admin/**/*.ts", "apps/admin/**/*.tsx"],
+      "rules": {
+        "keylo-console/no-bare-date": "off",
+        "keylo-console/no-temporal-now": "off",
+        "keylo-console/no-sync-io": "off",
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "fastify",
+                "message": "前端 apps/admin 严禁引入后端服务端依赖 fastify。"
+              },
+              {
+                "name": "effect",
+                "message": "前端 apps/admin 严禁引入后端 Effect 运行时。"
+              },
+              {
+                "name": "drizzle-orm",
+                "message": "前端 apps/admin 严禁直接引入数据库 ORM。"
+              },
+              {
+                "name": "@keylo-console/db",
+                "message": "前端 apps/admin 严禁引入数据库包 @keylo-console/db。"
+              },
+              {
+                "name": "@keylo-console/authz",
+                "message": "前端 apps/admin 严禁引入 WASM 鉴权包 @keylo-console/authz，请使用 @keylo-console/contract/permissions。"
+              },
+              {
+                "name": "@keylo-console/runtime",
+                "message": "前端 apps/admin 严禁引入后端运行时包 @keylo-console/runtime。"
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@keylo-console/db/*", "drizzle-orm/*"],
+                "message": "前端 apps/admin 严禁直接引入数据库 Schema 或 ORM 子路径。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["scripts/**/*.{js,mjs,ts}"],
+      "rules": {
+        "no-console": "off",
+        "keylo-console/no-sync-io": "off",
+        "keylo-console/no-hardcoded-timestamp": "off"
+      }
+    },
+    {
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.spec.ts",
+        "**/e2e/**/*.ts",
+        "**/testing/**/*.ts"
+      ],
+      "rules": {
+        "keylo-console/no-hardcoded-timestamp": "off",
+        "keylo-console/require-spreadsheet-limits": "off"
+      }
+    }
+  ]
+}

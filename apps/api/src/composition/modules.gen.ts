@@ -1,0 +1,107 @@
+// 此文件由 @keylo-console/registry-plugin 自动生成，请勿手动修改。
+
+import { Layer } from 'effect'
+
+import { moduleManifest as aiModule } from '#features/ai/module'
+import { moduleManifest as approvalsModule } from '#features/approvals/module'
+import { moduleManifest as departmentsModule } from '#features/departments/module'
+import { moduleManifest as dictsModule } from '#features/dicts/module'
+import { moduleManifest as exportsModule } from '#features/exports/module'
+import { moduleManifest as externalDictsModule } from '#features/external-dicts/module'
+import { moduleManifest as externalNoticesModule } from '#features/external-notices/module'
+import { moduleManifest as externalModule } from '#features/external/module'
+import { moduleManifest as importsModule } from '#features/imports/module'
+import { moduleManifest as noticesModule } from '#features/notices/module'
+import { moduleManifest as opsModule } from '#features/ops/module'
+import { moduleManifest as printingModule } from '#features/printing/module'
+import { type AppEnv } from '#infra/env'
+import { createModuleRegistry, moduleLayers, moduleTasks } from '#shared/module-manifest'
+
+import { moduleManifest as a2aModule } from '../http/plugins/a2a.module.ts'
+import { moduleManifest as mcpModule } from '../http/plugins/mcp.module.ts'
+
+const installedModuleIds = [
+  'a2a',
+  'ai',
+  'ai-disable',
+  'ai-runs',
+  'approvals',
+  'audit-logs',
+  'auth',
+  'dashboard',
+  'departments',
+  'dict-health',
+  'dicts',
+  'exports',
+  'external',
+  'external-dicts',
+  'external-notices',
+  'imports',
+  'mcp',
+  'notices',
+  'notifications',
+  'ops',
+  'params',
+  'printing',
+  'proposals',
+  'resources',
+  'roles',
+  'users',
+] as const
+
+const activeModules = [
+  aiModule,
+  approvalsModule,
+  departmentsModule,
+  dictsModule,
+  exportsModule,
+  externalModule,
+  externalDictsModule,
+  noticesModule,
+  externalNoticesModule,
+  importsModule,
+  opsModule,
+  printingModule,
+  a2aModule,
+  mcpModule,
+] as const
+export const moduleRegistry = createModuleRegistry(activeModules, installedModuleIds)
+
+export function buildModuleLayers(env: AppEnv) {
+  return Layer.mergeAll(
+    Layer.empty,
+    ...moduleLayers(aiModule, env),
+    ...moduleLayers(approvalsModule, env),
+    ...moduleLayers(departmentsModule, env),
+    ...moduleLayers(dictsModule, env),
+    ...moduleLayers(exportsModule, env),
+    ...moduleLayers(externalModule, env),
+    ...moduleLayers(externalDictsModule, env),
+    ...moduleLayers(noticesModule, env),
+    ...moduleLayers(externalNoticesModule, env),
+    ...moduleLayers(importsModule, env),
+    ...moduleLayers(opsModule, env),
+    ...moduleLayers(printingModule, env),
+    ...moduleLayers(a2aModule, env),
+    ...moduleLayers(mcpModule, env),
+  )
+}
+
+export function createModuleTasks() {
+  return [
+    ...moduleTasks(aiModule),
+    ...moduleTasks(approvalsModule),
+    ...moduleTasks(departmentsModule),
+    ...moduleTasks(dictsModule),
+    ...moduleTasks(exportsModule),
+    ...moduleTasks(externalModule),
+    ...moduleTasks(externalDictsModule),
+    ...moduleTasks(noticesModule),
+    ...moduleTasks(externalNoticesModule),
+    ...moduleTasks(importsModule),
+    ...moduleTasks(opsModule),
+    ...moduleTasks(printingModule),
+    ...moduleTasks(a2aModule),
+    ...moduleTasks(mcpModule),
+  ]
+}

@@ -1,0 +1,72 @@
+import process from 'node:process'
+
+import { Effect, Layer } from 'effect'
+
+import { AiEnvService, parseAiEnv } from '#infra/ai-env'
+import { AiService } from '#infra/ai.layer'
+import { AiCapabilityRegistry, createAiCapabilityRegistry } from '#shared/ai-capabilities'
+import type { ModuleManifest } from '#shared/module-manifest'
+
+import { createFeatureAiCapabilities } from '../../composition/ai-capabilities.gen.ts'
+import { auditArchiveFields, outsideAiRetention } from './repo.ts'
+
+const capabilities = createAiCapabilityRegistry(createFeatureAiCapabilities())
+
+export const moduleManifest: ModuleManifest<AiService | AiEnvService | AiCapabilityRegistry> = {
+  id: 'ai',
+  files: [
+    '.agents/skills/extend-ai-capability/SKILL.md',
+    'apps/api/src/features/ai/**',
+    'apps/api/src/features/ai-runs/**',
+    'apps/api/src/features/ai-disable/**',
+    'apps/api/src/testing/ai-pilot/**',
+    'libs/contract/src/domains/ai/**',
+    'libs/db/src/schema/ai*.ts',
+    'apps/api/src/features/**/ai.ts',
+    'apps/api/src/features/**/ai.{logic,repo,service,test}.ts',
+    'apps/api/src/features/**/!(external)/skills/*/SKILL.md',
+    'apps/admin/src/components/ui/{bubble,input-group,item,message-scroller,message,trace,dropdown-menu-radio}.tsx',
+    'apps/api/src/http/ai-*.ts',
+    'apps/api/src/http/plugins/ai.plugin*.ts',
+    'apps/api/src/shared/ai-*.ts',
+    'apps/api/src/infra/ai*.ts',
+    'apps/admin/src/config/ai.installed.ts',
+    'apps/admin/src/features/ai/**',
+    'apps/admin/src/features/ai-audit/**',
+    'apps/admin/src/components/ai-elements/**',
+    'apps/admin/src/routes/_authenticated/ai-agent.tsx',
+    'apps/admin/src/routes/_authenticated/audit/ai.tsx',
+    'apps/admin/e2e/ai-*.spec.ts',
+    'scripts/ai-eval*',
+  ],
+  guardExempt: ['ai_conversations', 'ai_tool_executions'],
+  contributes: {
+    httpPlugins: [
+      async (app, options) =>
+        (await import('../../http/plugins/ai.plugin.ts')).aiPlugin(app, options),
+    ],
+    layers: [
+      (env) =>
+        Layer.unwrap(
+          Effect.gen(function* () {
+            const aiEnv = yield* Effect.try({
+              try: () => parseAiEnv({ ...process.env, NODE_ENV: env.NODE_ENV }),
+              catch: (cause) => (cause instanceof Error ? cause : new Error(String(cause))),
+            })
+            return Layer.mergeAll(
+              AiService.layer(aiEnv),
+              Layer.succeed(AiEnvService, aiEnv),
+              Layer.succeed(AiCapabilityRegistry, capabilities),
+            )
+          }),
+        ),
+    ],
+    auditRetention: {
+      eligibleForDeletion: Effect.fnUntraced(function* (now) {
+        const days = yield* capabilities.resolveRetentionDays()
+        return outsideAiRetention(now.subtract({ hours: days * 24 }))
+      }),
+      archiveFields: auditArchiveFields,
+    },
+  },
+}

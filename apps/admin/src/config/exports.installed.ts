@@ -1,0 +1,38 @@
+import { orpc, orpcClient } from '@/lib/orpc'
+import { m } from '@/paraglide/messages.js'
+import { Upload } from 'lucide-react'
+
+import type { Permission } from '@keylo-console/contract/permissions'
+
+export const taskCenterPermissions: readonly Permission[] = ['export:read', 'import:read']
+
+export type CenterTabKey = 'exports' | 'imports'
+
+export function resolveTaskCenterTab(
+  requested: CenterTabKey | undefined,
+  canReadImports: boolean,
+  canReadExports: boolean,
+): CenterTabKey {
+  return canReadImports && (requested === 'imports' || !canReadExports) ? 'imports' : 'exports'
+}
+
+export function batchImportAction(onClick: () => void) {
+  return {
+    label: m.users_batch_import(),
+    icon: Upload,
+    permission: 'import:create' as const,
+    onClick,
+  }
+}
+
+export {
+  UserExportButton,
+  UserTransferDialogs,
+} from '@/features/system/exports/user-transfer-dialogs'
+export { subscribeJobEvents } from '@/features/system/exports/sse'
+export const exportListKeys = () => [orpc.exports.list.key()]
+
+export async function downloadExport(id: string) {
+  const result = await orpcClient.exports.presignDownload({ id })
+  window.open(result.downloadUrl, '_blank', 'noopener,noreferrer')
+}

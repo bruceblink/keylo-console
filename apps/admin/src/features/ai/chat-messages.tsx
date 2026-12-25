@@ -1,0 +1,253 @@
+import { Confirmation } from '@/components/ai-elements/confirmation'
+import { Message, MessageText } from '@/components/ai-elements/message'
+import { Reasoning } from '@/components/ai-elements/reasoning'
+import { HiddenHistory, Tool } from '@/components/ai-elements/tool'
+import type { AiToolTarget } from '@/components/ai-elements/tool-result-cards'
+import { m } from '@/paraglide/messages.js'
+import { getToolOrDynamicToolName, isToolUIPart } from 'ai/ui'
+import type { z } from 'zod'
+
+import {
+  AiToolCardSchema,
+  AiToolExecutionOutputSchema,
+  WorkbenchReceiptSchema,
+  type AiMessageSchema,
+  type AiToolCard,
+  type AiToolExecutionOutput,
+} from '@keylo-console/contract'
+
+import {
+  applyExecutionReceipt,
+  type ApprovalCard,
+  type ApprovalTrigger,
+  type ExecutionReceipt,
+} from './approval'
+import type { AiUiMessage } from './chat-transport'
+import { WorkbenchReceiptCard } from './workbench-turn'
+
+type HistoryMessage = z.infer<typeof AiMessageSchema>
+export interface ApprovalControls {
+  readonly receipts: ReadonlyMap<string, ExecutionReceipt>
+  readonly submittingId: string | null
+  readonly disabled: boolean
+  readonly onDecision: (card: ApprovalCard, trigger: ApprovalTrigger) => void
+}
+
+function getLiveToolOutput(part: AiUiMessage['parts'][number]): AiToolExecutionOutput | undefined {
+  if (!isToolUIPart(part) || part.state !== 'output-available') {
+    return undefined
+  }
+  const output = AiToolExecutionOutputSchema.safeParse(part.output)
+  if (output.success) {
+    return output.data
+  }
+  const card = AiToolCardSchema.safeParse(part.output).data
+  return card ? { kind: 'card', card } : undefined
+}
+
+export function getLiveToolCard(part: AiUiMessage['parts'][number]) {
+  const output = getLiveToolOutput(part)
+  return output?.kind === 'card' ? output.card : undefined
+}
+
+// 诊断结果只供当前窗口阅读。只取流中的正文，不缓存工具参数、返回值或推理。
+export function getTurnDiagnosis(message: AiUiMessage) {
+  const cards = message.parts.map(getLiveToolCard).filter((card) => card !== undefined)
+  const diagnoses = cards.filter(
+    (card) =>
+      card.visibility === 'current' &&
+      card.toolName === 'diagnoseMenuAccess' &&
+      card.executionStatus === 'succeeded',
+  )
+  if (!diagnoses.length || message.role !== 'assistant') {
+    return null
+  }
+  // 诊断工具直接给出最后一段结论，略去调用工具前模型的推测。
+  const parts = message.parts.filter((part) => part.type === 'text').slice(-1)
+  return {
+    id: message.id,
+    parts,
+    hiddenCount: diagnoses.length,
+    otherIds: cards.flatMap((card) =>
+      card.visibility === 'current' && !diagnoses.includes(card) ? [card.executionId] : [],
+    ),
+  }
+}
+
+export function withTurnDiagnosis(
+  message: HistoryMessage,
+  diagnosis: ReturnType<typeof getTurnDiagnosis>,
+): HistoryMessage {
+  if (
+    !diagnosis ||
+    message.id !== diagnosis.id ||
+    message.role !== 'assistant' ||
+    message.content.visibility !== 'hidden'
+  ) {
+    return message
+  }
+  // 同轮其他数据仍须通过服务端回放核验，不能用本轮诊断绕过其他工具的隐藏判定。
+  const visible = message.toolCards.filter((card) => card.visibility === 'current')
+  if (
+    message.toolCards.length - visible.length !== diagnosis.hiddenCount ||
+    !diagnosis.otherIds.every((id) => visible.some((card) => card.executionId === id))
+  ) {
+    return message
+  }
+  return {
+    ...message,
+    content: { visibility: 'visible', parts: diagnosis.parts },
+    toolCards: visible,
+  }
+}
+
+export function ReadToolCard({
+  card,
+  openPage,
+  approval,
+}: {
+  readonly card: AiToolCard
+  readonly openPage: (target: AiToolTarget) => void
+  readonly approval: ApprovalControls
+}) {
+  if (card.visibility === 'hidden') {
+    return <HiddenHistory />
+  }
+  if (card.toolName === 'editWorkbench') {
+    const receipt = WorkbenchReceiptSchema.safeParse(card.result).data
+    return receipt && card.executionStatus === 'succeeded' ? (
+      <WorkbenchReceiptCard receipt={receipt} openPage={openPage} />
+    ) : (
+      <p role="status">{m.ai_workbench_failed()}</p>
+    )
+  }
+  if (card.riskTier === 'write') {
+    const current = applyExecutionReceipt(card, approval.receipts.get(card.executionId))
+    return (
+      <Confirmation
+        card={current}
+        disabled={approval.disabled}
+        submitting={approval.submittingId === card.executionId}
+        onDecision={(trigger) => approval.onDecision(current, trigger)}
+      />
+    )
+  }
+  return <Tool name={card.toolName} state={card.executionStatus} card={card} onOpen={openPage} />
+}
+
+export function HistoryChatMessage({
+  message,
+  openPage,
+  approval,
+}: {
+  readonly message: HistoryMessage
+  readonly openPage: (target: AiToolTarget) => void
+  readonly approval: ApprovalControls
+}) {
+  const parts = message.content.visibility === 'visible' ? message.content.parts : []
+  const firstReasoning = parts.findIndex((part) => part.type === 'reasoning')
+  const reasoning = parts.filter((part) => part.type === 'reasoning')
+  return (
+    <Message role={message.role}>
+      {message.content.visibility === 'hidden' ? (
+        <HiddenHistory />
+      ) : (
+        parts.map((part, index) => {
+          if (part.type === 'reasoning') {
+            return index === firstReasoning ? (
+              <Reasoning key={index} text={reasoning.map(({ text }) => text).join('\n\n')} />
+            ) : null
+          }
+          return (
+            <MessageText key={index} markdown={message.role === 'assistant'} text={part.text} />
+          )
+        })
+      )}
+      {message.toolCards.map((card, index) => (
+        <ReadToolCard
+          key={card.visibility === 'current' ? card.executionId : index}
+          card={card}
+          openPage={openPage}
+          approval={approval}
+        />
+      ))}
+    </Message>
+  )
+}
+
+export function LiveChatMessage({
+  message,
+  openPage,
+  approval,
+}: {
+  readonly message: AiUiMessage
+  readonly openPage: (target: AiToolTarget) => void
+  readonly approval: ApprovalControls
+}) {
+  const firstReasoning = message.parts.findIndex((part) => part.type === 'reasoning')
+  const reasoning = message.parts.filter((part) => part.type === 'reasoning')
+  return (
+    <Message role={message.role}>
+      {message.parts.map((part, index) => {
+        if (part.type === 'text') {
+          return (
+            <MessageText
+              key={index}
+              markdown={message.role === 'assistant'}
+              streaming={part.state === 'streaming'}
+              text={part.text}
+            />
+          )
+        }
+        if (part.type === 'reasoning') {
+          return index === firstReasoning ? (
+            <Reasoning
+              key={index}
+              text={reasoning.map(({ text }) => text).join('\n\n')}
+              streaming={reasoning.some(({ state }) => state === 'streaming')}
+            />
+          ) : null
+        }
+        if (!isToolUIPart(part)) {
+          return null
+        }
+        const name = getToolOrDynamicToolName(part)
+        // 编辑工具可以在本轮内多次更新草稿，只有提交回执才代表保存成功。
+        if (name === 'editWorkbench') {
+          return null
+        }
+        const output = getLiveToolOutput(part)
+        if (output?.kind === 'card') {
+          return (
+            <ReadToolCard
+              key={part.toolCallId}
+              card={output.card}
+              openPage={openPage}
+              approval={approval}
+            />
+          )
+        }
+        if (output?.kind === 'recoverable_error') {
+          return <Tool key={part.toolCallId} name={name} state="failed" failure={output.error} />
+        }
+        const state =
+          part.state === 'output-error'
+            ? 'failed'
+            : part.state === 'output-denied'
+              ? 'cancelled'
+              : part.state === 'output-available'
+                ? 'succeeded'
+                : part.state === 'input-streaming'
+                  ? 'pending'
+                  : 'running'
+        const note =
+          part.state === 'output-error'
+            ? part.errorText
+            : name === 'navigateToPage' && state === 'succeeded'
+              ? m.ai_tool_navigated()
+              : undefined
+        return <Tool key={part.toolCallId} name={name} state={state} note={note} />
+      })}
+    </Message>
+  )
+}
