@@ -54,7 +54,7 @@ pnpm verify --changed
 
 想检查整个分支时，用 `pnpm verify --changed --base origin/main --plan` 切换比较起点。还没初始化 Git 的项目可以用 `pnpm verify apps/api/src/features/users/logic.ts` 直接指定文件。多个路径可以一起传，系统会合并各自的检查。例如同时改了用户查询和运行时健康检查，两边的用例都会保留。
 
-随业务源码更新的已知注册表和路由树保留静态检查，按源码选测。`--explain --json` 用 `generatedWithSource` 标记这些产物，显示合并范围。单独改生成物、删除文件或改动共享代码仍可能触发全量单测。本地验证不自动构建临时工程。若计划包含浏览器测试，先[安装 Chromium](testing.md#browser-mode-视觉回归)。需要完整本地检查时运行 `pnpm check:ci`。
+随业务源码更新的已知注册表和路由树保留静态检查，按源码选测。`--explain --json` 用 `generatedWithSource` 标记这些产物，显示合并范围。单独改生成物、删除文件或改动共享代码仍可能触发全量单测。本地验证不自动构建临时工程。若计划包含浏览器测试，先[安装 Chromium](testing.md#browser-mode-行为与布局回归)。需要完整本地检查时运行 `pnpm check:ci`。
 
 ### 想知道为什么选了这些测试
 
