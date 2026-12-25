@@ -156,37 +156,6 @@ jobs:
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 7
-      - name: 对照基线的部门排序截图（仅失败诊断）
-        if: failure() && steps.ui_verify.outcome == 'failure'
-        continue-on-error: true
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          PLAYWRIGHT_CHANNEL: chromium
-        run: |
-          set -euo pipefail
-          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          git worktree add --detach "$RUNNER_TEMP/console-visual-base" "$BASE_SHA"
-          cd "$RUNNER_TEMP/console-visual-base"
-          pnpm install --frozen-lockfile
-          pnpm --dir apps/admin i18n:compile
-          {
-            git rev-parse HEAD
-            node --version
-            pnpm --version
-            pnpm --dir apps/admin exec playwright --version
-            pnpm --dir apps/admin test:browser src/components/admin-components.browser.test.tsx -t '数据表格按成员数排序并呈现排序后的布局'
-          } 2>&1 | tee "$RUNNER_TEMP/console-visual-base.log"
-      - name: 保留基线视觉诊断证据
-        if: failure() && steps.ui_verify.outcome == 'failure'
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        with:
-          name: department-table-base-visual-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/console-visual-base.log
-            ${{ runner.temp }}/console-visual-base/apps/admin/.vitest/attachments/src/components/admin-components.browser.test.tsx/department-table-sorted-*-chromium-linux.png
-          if-no-files-found: warn
-          include-hidden-files: true
-          retention-days: 7
       - name: 验证生产镜像入口与静态资源
         if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         run: |
