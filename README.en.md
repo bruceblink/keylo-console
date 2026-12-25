@@ -1,6 +1,6 @@
 # Likanug Console
 
-[简体中文](README.md) · [Product scope](docs/product-scope.md) · [Development plan](docs/development-plan.md) · [Platform evolution roadmap](docs/platform-evolution.md)
+[简体中文](README.md) · [Product scope](docs/product-scope.md) · [Development plan](docs/development-plan.md) · [Platform evolution roadmap](docs/platform-evolution.md) · [Implementation plan](docs/implementation-plan.md)
 
 Likanug Console is a modern, full-featured and extensible Web administration platform and application engineering foundation, independently evolving from Verluma. Its default product preserves the complete administration experience, contemporary UI, authorization, business modules, AI assistance and engineering safeguards. One source tree supports independently deployable product profiles and a combined management experience.
 
@@ -223,4 +223,4 @@ Only `fetch` needs a network connection. The diff shows edits made upstream, loc
 
 ## License
 
-LikanugConsole code is released under the [MIT License](./LICENSE). See the [third-party notices](./docs/third-party-notices.md) for bundled materials and asset credits.
+Likanug Console as a combined project and its own changes are licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0-only)](./LICENSE). Upstream Verluma and shadcn MIT notices are preserved in [third-party notices](./docs/third-party-notices.md). Network deployments must offer their corresponding source and license. See the [third-party notices](./docs/third-party-notices.md) for bundled materials and asset credits.

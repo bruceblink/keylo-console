@@ -2,8 +2,8 @@
   "name": "likanug-console",
   "version": "0.1.0",
   "private": true,
-  "description": "Modular, self-hosted project ecosystem control plane and independently deployable product administration.",
-  "license": "MIT",
+  "description": "Modern, extensible, self-hosted Web administration platform for independently deployable products.",
+  "license": "AGPL-3.0-only",
   "workspaces": [
     "libs/*",
     "apps/*",

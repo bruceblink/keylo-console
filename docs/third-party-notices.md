@@ -2,6 +2,33 @@
 
 本项目的默认头像、登录背景和 README 横幅由维护者使用 AI 生成。以下声明适用于仓库内随附或改造的第三方源码与素材。通过 npm 安装的运行时依赖（如 React、TanStack、Tiptap）随包附带上游许可，不在此逐条列出。
 
+## Verluma / shadcn MIT
+
+```text
+MIT License
+
+Copyright (c) 2026 zhe-qi
+Copyright (c) 2023 shadcn (Base Nova registry components)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## PDF 打印
 
 API 使用 Typst CLI 0.15.1 和 Noto Sans CJK SC Regular 2.004。随包保留 [Apache-2.0、上游 NOTICE 与 SIL OFL 1.1](../libs/typst/LICENSES.md)。
