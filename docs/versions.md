@@ -14,7 +14,7 @@
 | `typescript`                                           | `7.1.2`                          | 用 Go 编写的原生编译器执行 `tsc --noEmit`，注册表和 lint 使用 `typescript/ast` 及 `typescript/async`、`typescript/sync`            |
 | `vite-plus`                                            | `1.11.1`                         | 用 `vp run`、`vp lint`、`vp fmt` 和 `vp test`。内置 Oxlint `1.98`、Oxfmt `0.83`、tsrs `7.1.0-rc.5`、tsdown `0.23.10` 和 Vite `8.4` |
 | `vitest` / `@vitest/browser-playwright` / `@vitest/ui` | `5.1.2`                          | 根单测和管理台 Browser Mode 分开运行                                                                                               |
-| `playwright` / `@playwright/test`                      | `1.66.1`                         | 浏览器与测试包保持版本匹配，见[测试指南](testing.md#browser-mode-视觉回归)                                                         |
+| `playwright` / `@playwright/test`                      | `1.66.1`                         | 浏览器与测试包保持版本匹配，见[测试指南](testing.md#browser-mode-行为与布局回归)                                                   |
 
 ### 契约、认证和后端服务
 
