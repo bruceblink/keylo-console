@@ -102,8 +102,10 @@ export function UserAuthForm({ className, redirectTo, ...props }: UserAuthFormPr
 
   async function onCredentialsSubmit(data: CredentialsValues) {
     setPhase('captcha')
+    let checkingSecurity = true
     try {
       const captcha = await solveLoginCaptcha()
+      checkingSecurity = false
       setPhase('sign-in')
       const signInResult = await authClient.signIn.username({
         username: data.username,
@@ -134,7 +136,11 @@ export function UserAuthForm({ className, redirectTo, ...props }: UserAuthFormPr
 
       await completeSignIn()
     } catch (error) {
-      applyServerError(error, credentialsForm)
+      if (checkingSecurity) {
+        toast.error(m.login_captcha_failed())
+      } else {
+        applyServerError(error, credentialsForm)
+      }
     } finally {
       setPhase('idle')
     }
@@ -313,9 +319,11 @@ export function UserAuthForm({ className, redirectTo, ...props }: UserAuthFormPr
         name="password"
         render={({ field }) => (
           <FormItem>
-            <div className="flex items-center justify-between">
-              <FormLabel>{m.login_password()}</FormLabel>
-              <span className="text-muted-foreground text-xs">{m.login_forgot_password()}</span>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <FormLabel className="shrink-0">{m.login_password()}</FormLabel>
+              <span className="text-muted-foreground max-w-full text-xs">
+                {m.login_forgot_password()}
+              </span>
             </div>
             <FormControl>
               <PasswordInput

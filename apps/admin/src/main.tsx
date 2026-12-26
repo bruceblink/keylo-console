@@ -56,6 +56,7 @@ const queryClient = new QueryClient({
           return
         }
         handlingUnauthorized = true
+        const hadUser = Boolean(useAuthStore.getState().auth.user)
         useAuthStore.getState().auth.reset()
         useSettingsModalStore.getState().reset()
         useTabsStore.getState().reset()
@@ -63,7 +64,9 @@ const queryClient = new QueryClient({
         queryClient.clear()
         const currentPath = router.history.location.pathname
         if (currentPath !== '/sign-in') {
-          toast.error(m.auth_session_expired())
+          if (hadUser) {
+            toast.error(m.auth_session_expired())
+          }
           const redirect = router.history.location.href
           void router.navigate({ to: '/sign-in', search: { redirect } }).finally(() => {
             handlingUnauthorized = false

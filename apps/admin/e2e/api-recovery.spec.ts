@@ -90,6 +90,7 @@ test('认证接口返回 403 时保留当前地址并显示无权限', async ({ 
 
 test('认证接口返回 401 时跳转登录并保留回跳地址', async ({ page }) => {
   test.skip(Boolean(process.env.E2E_BASE_URL), '仅在本地模拟接口错误')
+  await page.context().clearCookies()
   await installMockApi(page)
   await page.route('**/api/rpc/admin/auth/me', (route) =>
     route.fulfill({ status: 401, body: 'Unauthorized' }),
@@ -100,6 +101,47 @@ test('认证接口返回 401 时跳转登录并保留回跳地址', async ({ pag
   await expect(page).toHaveURL(
     (url) => url.pathname === '/sign-in' && url.searchParams.get('redirect') === path,
   )
+  await expect(page.getByRole('heading', { name: '登录控制台' })).toBeVisible()
+  await expect(page.getByText('登录会话已过期，请重新登录')).toHaveCount(0)
+})
+
+test('已登录用户的认证请求返回 401 时清理会话并提示过期', async ({ page }) => {
+  test.skip(Boolean(process.env.E2E_BASE_URL), '仅在本地模拟接口错误')
+  await installMockApi(page)
+  let expired = false
+  await page.route('**/api/rpc/admin/auth/me', (route) =>
+    expired ? route.fulfill({ status: 401, body: 'Unauthorized' }) : route.fallback(),
+  )
+
+  await page.goto('/system/params')
+  await expect(page.getByRole('row', { name: /sys\.site_name/ })).toBeVisible()
+  expired = true
+  await page.route('**/api/rpc/admin/params/list', (route) =>
+    route.fulfill({ status: 403, body: 'Forbidden' }),
+  )
+  await page.getByPlaceholder('搜索参数键或名称...').fill('session-expired')
+  await expect(page.getByText('登录会话已过期，请重新登录')).toBeVisible()
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === '/sign-in' &&
+      url.searchParams.get('redirect')?.startsWith('/system/params') === true,
+  )
+  await page.goto('/system/params')
+  await expect(page.getByRole('heading', { name: '登录控制台' })).toBeVisible()
+})
+
+test('登录安全验证不可用时显示可重试提示', async ({ page }) => {
+  test.skip(Boolean(process.env.E2E_BASE_URL), '仅在本地模拟接口错误')
+  await installMockApi(page)
+  await page.route('**/api/auth/captcha/challenge*', (route) =>
+    route.fulfill({ status: 503, body: 'Cap.js provider unavailable' }),
+  )
+
+  await page.goto('/sign-in')
+  await page.getByRole('button', { name: /^admin\b/ }).click()
+  await page.getByRole('button', { name: '登录', exact: true }).click()
+  await expect(page.getByText('安全验证未完成，请刷新页面后重试。')).toBeVisible()
+  await expect(page.getByText(/Cap\.js|HTTP 503|provider unavailable/)).toHaveCount(0)
 })
 
 test('认证请求连接失败时显示网络提示并可重试', async ({ page }) => {
