@@ -126,7 +126,7 @@ pnpm context sales/order-note --json
 
 ## 宽事件日志：`pnpm logs`
 
-先用 `pnpm dev status --json` 确认当前工作区会话和端口。需要后台运行时用 `pnpm dev up`，已有会话用 `pnpm dev attach`。在 `pnpm dev` 中按 Enter 进入请求详情，用 Tab 查看经过筛选的 JSON 和 OTel 调用链。同一业务标识可能对应多个请求，核对 `requestId` 后再定位子 Span。
+先用 `pnpm dev status --json` 确认当前工作区会话和端口。`pnpm dev up` 在后台启动产品管理台。已有会话用 `pnpm dev attach` 连接。旧 TypeScript 环境使用 `pnpm dev up all` 或 `pnpm dev up lite`。在连接旧环境的开发终端中按 Enter 进入请求详情，用 Tab 查看经过筛选的 JSON 和 OTel 调用链。同一业务标识可能对应多个请求，核对 `requestId` 后再定位子 Span。
 
 开发环境把一次请求或后台任务的关键信息集中写成一条宽事件，默认保存在 `.logs/dev.ndjson`。用户报错时，从响应里找到 `traceId`，用第一条命令查看该次请求。没有具体请求编号时，可以按告警、状态码、任务名或耗时查找。
 

@@ -1,87 +1,26 @@
-import { once } from 'node:events'
 import { existsSync } from 'node:fs'
-import { Agent } from 'node:http'
-import { Socket } from 'node:net'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { callbackify } from 'node:util'
 
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from 'vite-plus'
+import { defineConfig, loadEnv, type Plugin } from 'vite-plus'
 
-import { resolveDevApi } from '../../scripts/dev/api-endpoint.ts'
+import { keyloApiProxy } from '../../scripts/dev/keylo-proxy.ts'
 import { adminParaglidePlugin } from './project.inlang/paraglide.config.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-function createApiProxy(mode: string) {
-  // 代理只读取 API 监听端口，管理台的 VITE_* 变量仍从应用目录加载。
-  const { APP_PORT = '3000' } = loadEnv(mode, path.resolve(__dirname, '../..'), 'APP_PORT')
-  const configuredOrigin = `http://localhost:${APP_PORT}`
-  const agent = new Agent({ keepAlive: true })
-  // 在已连接的套接字上确认端口归属，再允许代理发送请求头和 Cookie。
-  // 两次检查之间若 API 停机且端口被其他服务接手，新连接会在发送数据前关闭。
-  agent.createConnection = (options, callback) => {
-    if (!callback) {
-      throw new Error('代理连接缺少回调')
-    }
-    const socket = new Socket()
-    let socketError: Error | undefined
-    const captureError = (error: Error) => {
-      socketError = error
-    }
-    socket.on('error', captureError)
-    const connect = async () => {
-      const expected = await resolveDevApi(configuredOrigin)
-      const port = Number(options.port)
-      const host = options.hostname ?? options.host ?? 'localhost'
-      socket.connect(port, host)
-      await once(socket, 'connect')
-      const active = await resolveDevApi(configuredOrigin)
-      const url = new URL(active.origin)
-      if (
-        expected.record !== active.record ||
-        Number(url.port || 80) !== port ||
-        url.hostname.replace(/^\[|\]$/g, '') !== host
-      ) {
-        throw new Error('开发 API 已切换端口')
-      }
-    }
-    callbackify(connect)((failure: Error | null) => {
-      socket.off('error', captureError)
-      const error = failure ?? socketError ?? null
-      if (error) {
-        socket.destroy()
-      }
-      callback(error, socket)
-    })
-    return undefined
-  }
-  return {
-    '/api': {
-      agent,
-      changeOrigin: true,
-      configure(_proxy, options) {
-        options.bypass = async (request, response) => {
-          try {
-            options.target = (await resolveDevApi(configuredOrigin)).origin
-          } catch {
-            response
-              ?.writeHead(503, { 'content-type': 'text/plain; charset=utf-8' })
-              .end('Keylo Console 尚未连接到本地开发服务')
-            return request.url
-          }
-        }
-      },
-    },
-  } satisfies Record<string, ProxyOptions>
-}
-
-export default defineConfig(({ command, mode }) => {
-  const apiProxy = command === 'serve' ? createApiProxy(mode) : undefined
+/** 产品和独立参考环境共用界面编译配置。 */
+export function createAdminConfig(command: 'serve' | 'build', mode: string) {
+  const { KEYLO_API_ORIGIN = 'http://127.0.0.1:2345' } = loadEnv(
+    mode,
+    path.resolve(__dirname, '../..'),
+    'KEYLO_API_ORIGIN',
+  )
+  const apiProxy = command === 'serve' ? keyloApiProxy(KEYLO_API_ORIGIN) : undefined
   // 生产构建按消息拆分以便摇树优化，使用独立目录避免覆盖开发和类型检查的产物。
   const productionMessages =
     command === 'build' ? path.resolve(__dirname, '.paraglide-build') : undefined
@@ -93,6 +32,7 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
+    cacheDir: path.resolve(__dirname, 'node_modules/.vite-keylo-console'),
     plugins: [
       adminParaglidePlugin(productionMessages),
       tanstackRouter({
@@ -106,11 +46,6 @@ export default defineConfig(({ command, mode }) => {
     ],
     resolve: {
       alias: {
-        ...(command === 'serve' &&
-          process.env.LIKANUG_CONSOLE_DEV_LITE === '1' && {
-            '@/config/exports.gen': path.resolve(__dirname, 'src/config/exports.absent.ts'),
-            '@/config/printing.gen': path.resolve(__dirname, 'src/config/printing.absent.ts'),
-          }),
         ...(productionMessages && { '@/paraglide': productionMessages }),
         '@': path.resolve(__dirname, './src'),
       },
@@ -130,7 +65,7 @@ export default defineConfig(({ command, mode }) => {
     build: {
       rolldownOptions: {
         output: {
-          manualChunks(id) {
+          manualChunks(id: string) {
             if (!id.includes('node_modules')) {
               return
             }
@@ -159,11 +94,15 @@ export default defineConfig(({ command, mode }) => {
     },
     server: {
       port: 5173,
+      strictPort: true,
       proxy: apiProxy,
     },
     preview: {
-      port: 4173,
+      port: 5173,
+      strictPort: true,
       proxy: apiProxy,
     },
   }
-})
+}
+
+export default defineConfig(({ command, mode }) => createAdminConfig(command, mode))

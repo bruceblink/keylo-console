@@ -14,7 +14,7 @@ import { Effect } from 'effect'
 import { errorMessage, runScript, tryAsync, trySync } from '../effect-script.ts'
 import { waitForDevApi } from './api-endpoint.ts'
 import { ensureConsole } from './dev-console-binary.ts'
-import { stopDevProcess } from './dev-services.ts'
+import { resolveDevScript, stopDevProcess } from './dev-services.ts'
 import { sessionCommand, startSession } from './dev-session.ts'
 import { acquireHatchetDirectory } from './hatchet-data.ts'
 import { discoverApps, type DevApp } from './workspace.ts'
@@ -93,13 +93,27 @@ function parseLiteArgs(rawArgs: string[]) {
   return { args, reset, target }
 }
 
-const start = Effect.gen(function* () {
-  const [rawTarget = '', ...rawArgs] = process.argv.slice(2)
-  if (['--help', '-h', 'help'].includes(rawTarget) || rawArgs[0] === '--help') {
-    console.log(`用法：pnpm dev [all | lite | 应用目录名] [-- 应用参数]
-  不传目标时，交互终端启动全部应用，非交互环境仅启动 API。
+/** 解析启动目标和转发参数。后台无目标时只启动产品管理台。 */
+export function resolveDevTarget(rawTarget: string, rawArgs: string[]) {
+  if (rawTarget === 'up') {
+    if (rawArgs.length > 1 || (rawArgs.length && !['all', 'lite'].includes(rawArgs[0]!))) {
+      return undefined
+    }
+    return { background: true, target: rawArgs[0] ?? 'admin', args: [] }
+  }
+  const defaultTarget = !rawTarget || rawTarget.startsWith('-')
+  return {
+    background: false,
+    target: defaultTarget ? 'admin' : rawTarget,
+    args: defaultTarget && rawTarget ? [rawTarget, ...rawArgs] : rawArgs,
+  }
+}
+
+function printHelp() {
+  console.log(`用法：pnpm dev [all | lite | 应用目录名] [-- 应用参数]
+  不传目标时启动直连 Keylo 的管理台。all 和 lite 启动原开发环境。
   install                  安装或检查本机开发终端
-  up [lite]                后台启动全部应用
+  up [all|lite]            后台启动产品管理台，或显式启动原联合环境
   attach / down            连接 / 关闭本工作区会话
   status [--json]          查看服务状态
   start|stop|restart 名称  管理指定服务（或 all）
@@ -108,6 +122,41 @@ const start = Effect.gen(function* () {
   errors [--since 5m]      查询历史异常，更多选项见 pnpm logs --help
   ? 帮助  ←→ 服务  r 重启  i 输入  d 留在后台  q 关闭全部
   LIKANUG_CONSOLE_DEV_PLAIN=1 使用普通日志`)
+}
+
+function launchDevApp(
+  vp: string,
+  app: DevApp,
+  env: NodeJS.ProcessEnv,
+  args: string[],
+  together: boolean,
+) {
+  // 用 Node 执行本地入口，避免在 Windows 上经过 .cmd 转发终端输入。
+  return spawn(
+    process.execPath,
+    [
+      vp,
+      'run',
+      '--no-cache',
+      '--fail-if-no-match',
+      '--log=labeled',
+      `--filter=${app.packageName}`,
+      resolveDevScript(app, together),
+      ...args,
+    ],
+    {
+      cwd: workspace,
+      detached: together && process.platform !== 'win32',
+      stdio: 'inherit',
+      env,
+    },
+  )
+}
+
+const start = Effect.gen(function* () {
+  const [rawTarget = '', ...rawArgs] = process.argv.slice(2)
+  if (['--help', '-h', 'help'].includes(rawTarget) || rawArgs[0] === '--help') {
+    printHelp()
     return
   }
   if (rawTarget === 'install') {
@@ -128,22 +177,20 @@ const start = Effect.gen(function* () {
   ) {
     return yield* tryAsync(() => sessionCommand(rawTarget, rawArgs))
   }
-  const background = rawTarget === 'up'
-  if (background && (rawArgs.length > 1 || (rawArgs.length && rawArgs[0] !== 'lite'))) {
-    return yield* Effect.fail(new Error('用法：pnpm dev up [lite]'))
+  const selection = resolveDevTarget(rawTarget, rawArgs)
+  if (!selection) {
+    return yield* Effect.fail(new Error('用法：pnpm dev up [all|lite]'))
   }
+  const { background, target: selected } = selection
   const interactive =
     process.stdin.isTTY && process.stdout.isTTY && (!process.env.CI || process.env.CI === 'false')
-  const selected = background
-    ? (rawArgs.shift() ?? 'all')
-    : rawTarget || (interactive ? 'all' : 'api')
   let targetName = selected
-  let args = rawArgs
+  let args = selection.args
   let liteMode = false
 
   if (selected === 'lite') {
     liteMode = true
-    const lite = parseLiteArgs(rawArgs)
+    const lite = parseLiteArgs(args)
     targetName = lite.target
     args = lite.args
     if (lite.reset) {
@@ -184,12 +231,11 @@ const start = Effect.gen(function* () {
     )
   }
   const baseEnv = liteMode ? { ...process.env, LIKANUG_CONSOLE_DEV_LITE: '1' } : process.env
-  // 用 Node 执行本地入口，避免在 Windows 上经过 .cmd 转发终端输入。
   const taskArgs = args[0] === '--' ? args.slice(1) : args
   if (dashboard || background) {
     return yield* tryAsync(() =>
       startSession(
-        [target, ...apps.filter((app) => app !== target)],
+        together ? [target, ...apps.filter((app) => app !== target)] : [target],
         taskArgs,
         baseEnv,
         background,
@@ -197,26 +243,7 @@ const start = Effect.gen(function* () {
     )
   }
   // 应用之间由启动器并行调度，每个应用内部的前置任务按工作区依赖顺序执行。
-  const run: Launch = (app, env = baseEnv) =>
-    spawn(
-      process.execPath,
-      [
-        vp,
-        'run',
-        '--no-cache',
-        '--fail-if-no-match',
-        '--log=labeled',
-        `--filter=${app.packageName}`,
-        'dev',
-        ...taskArgs,
-      ],
-      {
-        cwd: workspace,
-        detached: together && process.platform !== 'win32',
-        stdio: 'inherit',
-        env,
-      },
-    )
+  const run: Launch = (app, env = baseEnv) => launchDevApp(vp, app, env, taskArgs, together)
 
   if (targetName === 'all') {
     return yield* tryAsync(() =>

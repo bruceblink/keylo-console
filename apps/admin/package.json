@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
+    "dev:reference": "vp dev --config vite.reference.config.ts",
     "build": "pnpm i18n:compile && tsc -b && vp build",
     "preview": "vp preview",
     "i18n:compile": "paraglide-js compile --project ./project.inlang --output-structure locale-modules",
     "typecheck": "pnpm i18n:compile && tsc -b --noEmit",
     "test:browser": "vp test run --config vitest.browser.config.ts",
     "test:browser:install": "playwright install --no-shell chromium",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test -c playwright.keylo.config.ts --project=contract && playwright test",
+    "test:e2e:keylo": "playwright test -c playwright.keylo.config.ts --project=contract",
     "routes:generate": "node scripts/generate-routes.ts"
   },
   "dependencies": {

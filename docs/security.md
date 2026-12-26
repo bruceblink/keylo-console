@@ -1,5 +1,17 @@
 # 安全与迁移不变量
 
+## Keylo 产品入口
+
+产品管理台通过同一来源的 `/api/v1` 访问 Rust 服务。开发代理由 Vite 按原路径转发到 `KEYLO_API_ORIGIN`，默认 `http://127.0.0.1:2345`。该变量只配置开发和预览服务，不发送到浏览器。正式部署使用 HTTPS，并由反向代理在同一来源提供静态资源和 API。
+
+代理须保留浏览器的 `Origin`、`Cookie` 和 `X-CSRF-Token`，并透传 `Set-Cookie`、`X-Request-ID` 等响应头。Keylo 的 `CORS_ALLOWED_ORIGINS` 必须精确包含 Console 访问来源的协议、主机和端口。写请求须带允许的来源和匹配的防伪令牌。浏览器须保存服务设置的安全 Cookie。不要记录安装凭据、密码、Cookie 或防伪令牌。
+
+反向代理须先将所有 `/api/v1` 请求转发给 Keylo，包括错误响应。静态站点不得接管这些请求。其他管理台页面路径在找不到静态文件时回退到 `index.html`，以支持直接打开和刷新页面。
+
+首次安装以 `GET /api/v1/bootstrap` 的状态为准。安装前 `/readyz` 可能返回未就绪。提交结果未知时先重新读取启动状态。安装完成后不得重新开放安装入口。接口约定见 [Keylo API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)。
+
+以下章节描述独立保留的旧 TypeScript 服务及其迁移规则。旧服务使用独立的开发、部署和回归流程。产品入口不访问旧服务。
+
 新增接口时，先确定调用方如何登录，再检查接口权限和记录的可见范围。如果接口会删除用户或修改角色，还要确定是否需要[再次验证身份](#登录两步验证与危险操作复验)。数据库发布前请核对[迁移步骤](#数据库与迁移边界)。
 
 ## HTTP 与认证边界

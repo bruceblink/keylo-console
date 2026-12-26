@@ -10,7 +10,7 @@ Keylo Console 是 [Keylo](https://github.com/bruceblink/Keylo) 的现代化 Reac
 
 现有管理台包含用户、角色、部门、字典、参数、公告、通知、审计、文件、导入导出、审批、运维、工作台和 AI 助手。界面采用 React、TanStack 和 Base UI，支持主题、多语言和键盘操作。
 
-当前管理台可通过 TypeScript 服务在本地运行。统一方案使用 Keylo 的 `/api/v1` API，初始化、会话、组织授权和业务功能按[统一计划](docs/01-keylo-console-plan.md)实现与验收。统一 API 和联合交付尚未完成。生产目标使用 Rust 服务和静态网页。前端构建使用 Node.js 和 pnpm。
+产品入口直接访问 Keylo 的 `/api/v1`，当前开发范围为安装和会话。组织业务功能仍按[统一计划](docs/01-keylo-console-plan.md)实现和验收。上列完整业务功能保留在独立的旧 TypeScript 环境中。联合交付尚未完成。前端构建使用 Node.js 和 pnpm。
 
 ## 快速开始
 
@@ -18,16 +18,21 @@ Keylo Console 是 [Keylo](https://github.com/bruceblink/Keylo) 的现代化 Reac
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm dev:lite
+pnpm dev
 ```
 
-打开 http://localhost:5173。轻量模式使用本机 PGlite、内存状态和演示账号，关闭后台任务、导入导出和打印。完整旧环境需要 Docker，运行 `pnpm run setup --workflows` 后执行 `pnpm dev:all`。这些命令启动现有 TypeScript 服务。
+打开 http://localhost:5173。请先按 [Keylo 部署手册](https://github.com/bruceblink/Keylo/blob/main/docs/operations/DEPLOYMENT.md)启动独立 Rust 服务。开发代理默认连接 `http://127.0.0.1:2345`。可用 `KEYLO_API_ORIGIN` 指定无路径和凭据的 HTTP 或 HTTPS 来源。开发和预览都使用 5173，只能择一运行。端口被占用时启动会失败。首次访问通过 `/api/v1/bootstrap` 判断是否可以安装。首次安装前 `/readyz` 可能仍显示未就绪。
+
+需要后台运行产品管理台时，使用 `pnpm dev up`。用 `pnpm dev status` 查看状态，用 `pnpm dev attach` 连接终端。
+
+旧环境保留 `pnpm dev:lite` 和 `pnpm dev:all`。前者使用本机 PGlite 和内存状态。完整旧环境需要 Docker，并须先运行 `pnpm run setup --workflows`。这两个命令启动旧 TypeScript 服务和参考管理台。`pnpm dev:reference` 只启动参考管理台。当前产品验收复用 5173，不启动旧环境。
 
 ## 开发与部署
 
 - [统一设计与阶段验收](docs/01-keylo-console-plan.md)说明导航、接口接入、权限、数据切换和发布。
 - [开发流程](docs/ai-workflow.md)、[版本基线](docs/versions.md)和[测试指南](docs/testing.md)说明现有工程工具及验证。
-- 前端静态资源用 `pnpm --filter @likanug-console/admin build` 构建。联合交付须记录 Keylo 和 Console 提交、API 版本、迁移版本及静态资源摘要。联合部署包仍需按计划实现和验证。
+- 用 `pnpm build` 构建产品静态资源，输出到 `apps/admin/dist`。正式部署应通过同一 HTTPS 来源提供静态资源和 `/api/v1`，保留请求来源、Cookie 和响应头。详见[安全边界](docs/security.md#keylo-产品入口)。
+- 联合交付须记录 Keylo 和 Console 提交、API 版本、迁移版本及静态资源摘要。联合部署包仍需按计划实现和验证。
 - [旧部署手册](scripts/deploy/README.md)适用于 TypeScript 服务。故障排查可运行 `pnpm run doctor`，设置 `TRACE_ID` 为请求标识后运行 `pnpm logs --trace "$TRACE_ID" --verbose`。
 
 Keylo 接口定义见 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)、[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)。后端实现顺序见[Keylo 计划](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md)。

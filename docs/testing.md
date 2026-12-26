@@ -21,6 +21,12 @@ pnpm verify --changed
 | 管理台页面            | 从登录到实际操作，含失败提示和 403 页面   | Playwright                                 |
 | 已有纯函数的测试      | 把判断条件改错后，测试能否发现            | Stryker、`@stryker-mutator/vitest-runner`  |
 
+### 配对 Keylo OpenAPI 检查
+
+运行 `pnpm test apps/admin/src/keylo/openapi.test.ts`，用本地 Keylo 规格中的操作和示例检查真实客户端。测试核对接口路径、请求内容、写操作的浏览器来源约定、防伪请求头、响应状态和解析结果。测试还模拟会话变更后的防伪令牌轮换。测试不访问网络或数据库。
+
+默认读取同级 `Keylo/docs/design/keylo.openapi.json`。也可在当前终端设置 `KEYLO_OPENAPI_FILE` 指向配对版本的本地文件。同级文件不存在且未设置变量时，测试标记为跳过。显式路径错误或规格格式错误时，测试失败。记录验收结果时须确认用例实际执行。
+
 ### 提交前检查
 
 - `pnpm test` 跑根目录 Vitest 配置收集的全部单测。管理台浏览器和端到端测试需要[单独运行](#browser-mode-行为与布局回归)。
@@ -88,7 +94,39 @@ PR 的前端 Browser Mode / E2E 与后端单测分支独立并行，根单测使
 
 ## Browser Mode 行为与布局回归
 
-首次运行或升级 Playwright 后，先安装匹配的 Chromium。第二条命令在浏览器中测试组件，无需另起开发服务。第三条从登录开始，测试整个页面流程。
+Keylo 接口模拟测试复用 `http://localhost:5173`。没有服务时，Playwright 只会在 5173 启动产品管理台，端口冲突时不会切换端口。模拟测试在独立浏览器上下文中拦截 API 请求。模拟结果不能证明 Rust 服务或数据库行为。
+
+```bash
+pnpm --filter @likanug-console/admin test:e2e:keylo
+```
+
+真实测试只连接已有管理台，默认地址为 `http://localhost:5173`。运行前须准备隔离的 Keylo 服务和数据库。禁止对真实用户库执行。仅在当前终端安全设置 `KEYLO_E2E_REAL=1` 和测试输入。`KEYLO_E2E_BASE_URL` 可指定本机地址。
+
+安装测试需要未初始化的数据库。设置 `KEYLO_E2E_INSTALLATION_CREDENTIAL`、`KEYLO_E2E_ORGANIZATION`、`KEYLO_E2E_USERNAME` 和 `KEYLO_E2E_PASSWORD`。用户名必须以 `keylo-e2e-` 开头，后接 32 位小写十六进制字符。安装凭据必须与隔离 Keylo 服务的配置一致。
+
+安装成功后，在 Keylo 仓库中运行下列忽略测试，准备第二个组织和 TOTP。`TEST_DATABASE_URL` 必须连接同一隔离数据库，库名须以 `keylo02_` 开头，后接 32 位小写十六进制字符。`KEYLO_E2E_USERNAME` 必须与刚安装的账号一致。`KEYLO_E2E_TOTP_SEED` 使用有效的 Base32 测试种子。`MFA_SECRET_KEY` 必须与该 Keylo 服务使用的密钥一致。多组织测试还需要 `KEYLO_E2E_CODE`，其值为该种子生成的当前六位验证码。不要将密钥、密码、验证码或连接信息写入仓库或日志。
+
+先运行安装测试，再运行 Keylo 的准备测试，最后运行多组织测试。
+
+```bash
+pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --project=real --grep 'real installation and session'
+```
+
+在 Keylo 仓库根目录运行
+
+```bash
+cargo test --test real_keylo_console_browser_fixture prepare_keylo_console_browser_fixture -- --ignored --exact
+```
+
+回到 Console 仓库根目录，设置当前验证码后运行
+
+```bash
+pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --project=real --grep 'real multi-organization verification'
+```
+
+真实测试不随默认命令执行。产品代理配置可用 `pnpm test:dev-config` 检查。当前验收使用已有的 5173 产品服务。不要将旧测试的 `E2E_BASE_URL` 指向产品管理台。
+
+首次运行或升级 Playwright 后，先安装匹配的 Chromium。Browser Mode 用于独立的组件测试。完整端到端命令还会运行旧 TypeScript 管理台回归，使用参考配置和 4173。需要当前单一产品服务时，运行上面的 `test:e2e:keylo`。
 
 ```bash
 pnpm --filter @likanug-console/admin test:browser:install
@@ -96,7 +134,7 @@ pnpm --filter @likanug-console/admin test:browser
 PLAYWRIGHT_CHANNEL=chromium pnpm --filter @likanug-console/admin test:e2e
 ```
 
-**登录准备失败时先检查 `E2E_BASE_URL`。** 默认情况下，Playwright 在 `http://localhost:4173` 启动管理台，本地已有服务时可复用。`installMockApi` 会模拟后端响应，权限、持久化和异步执行还要靠服务测试验证。设置 `E2E_BASE_URL` 后，Playwright 直接访问指定地址，跳过自动启动和这组模拟响应，部分依赖模拟数据的用例也会跳过。仅想复用本地开发服务器时，保留默认设置。
+**旧测试登录准备失败时先检查 `E2E_BASE_URL`。** 默认情况下，Playwright 在 `http://localhost:4173` 启动参考管理台。端口被占用时启动失败。`installMockApi` 会模拟后端响应，权限、持久化和异步执行还要靠服务测试验证。设置 `E2E_BASE_URL` 后，原测试直接访问指定的旧管理台，跳过自动启动。部分依赖模拟数据的用例也会跳过。
 
 安装脚本用 `--no-shell` 下载完整浏览器，因此端到端命令指定 `PLAYWRIGHT_CHANNEL=chromium`。若需要默认的 headless shell，可运行 `pnpm --filter @likanug-console/admin exec playwright install chromium`。
 

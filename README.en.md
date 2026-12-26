@@ -10,7 +10,7 @@ Keylo Console is the modern React administration interface for [Keylo](https://g
 
 The existing console includes users, roles, departments, dictionaries, settings, announcements, notifications, audit, files, import and export, approvals, operations, workspaces, and an AI assistant. React, TanStack, and Base UI support themes, localization, and keyboard navigation.
 
-The console currently runs locally with the TypeScript service. The unified design uses Keylo's `/api/v1` API. Initialization, sessions, organization authorization, and business features require implementation and acceptance under the [plan](docs/01-keylo-console-plan.md). The unified API and combined delivery remain in development. The production target uses a Rust service and static web assets. Frontend builds use Node.js and pnpm.
+The product entry uses Keylo's `/api/v1` directly. Current development covers installation and sessions. Organization business features follow the [plan](docs/01-keylo-console-plan.md). The full feature set above remains available in the separate legacy TypeScript environment. Combined delivery is still in development. Frontend builds use Node.js and pnpm.
 
 ## Quick start
 
@@ -18,16 +18,21 @@ Use Node.js 26 and pnpm 12.30.1 from the repository root.
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm dev:lite
+pnpm dev
 ```
 
-Open http://localhost:5173. Lite mode uses local PGlite, in-memory state, and demo accounts. Background jobs, import, export, and printing are disabled. For the full legacy environment, start Docker, run `pnpm run setup --workflows`, then `pnpm dev:all`. These commands start the existing TypeScript service.
+Open http://localhost:5173. First start the separate Rust service using the [Keylo deployment guide](https://github.com/bruceblink/Keylo/blob/main/docs/operations/DEPLOYMENT.md). The development proxy defaults to `http://127.0.0.1:2345`. Set `KEYLO_API_ORIGIN` to an HTTP or HTTPS origin without a path or credentials to change it. Development and preview both use port 5173. Run only one at a time. Startup fails if the port is occupied. The browser uses `/api/v1/bootstrap` to determine installation status. `/readyz` may remain pending before installation.
+
+Use `pnpm dev up` to run the product console in the background. Use `pnpm dev status` to inspect it and `pnpm dev attach` to connect to its terminal.
+
+Use `pnpm dev:lite` for the legacy PGlite and in-memory environment. For the full legacy environment, start Docker, run `pnpm run setup --workflows`, then `pnpm dev:all`. These commands start the TypeScript service and reference console. `pnpm dev:reference` starts only the reference console. Current product acceptance uses the existing service on port 5173.
 
 ## Development and deployment
 
 - The [unified plan](docs/01-keylo-console-plan.md) covers navigation, API integration, authorization, data switching, and release.
 - The [developer workflow](docs/ai-workflow.md), [version baseline](docs/versions.md), and [testing guide](docs/testing.md) describe existing tools and validation.
-- Build static assets with `pnpm --filter @likanug-console/admin build`. Paired delivery records both commits, API version, migration version, and static asset digest. The combined deployment package remains to be implemented and verified.
+- Build product assets with `pnpm build`. Output is in `apps/admin/dist`. Production must serve static assets and `/api/v1` from the same HTTPS origin, preserving request origins, cookies, and response headers. See the [security boundary](docs/security.md#keylo-产品入口).
+- Paired delivery records both commits, API version, migration version, and static asset digest. The combined deployment package remains to be implemented and verified.
 - The [legacy deployment guide](scripts/deploy/README.md) covers the TypeScript service. Use `pnpm run doctor` for diagnostics. Set `TRACE_ID` to the request trace identifier and run `pnpm logs --trace "$TRACE_ID" --verbose`.
 
 See the [Keylo OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json), [API design](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md), [product domains](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md), and [backend implementation plan](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md).
