@@ -1,5 +1,7 @@
 import { useSyncExternalStore, type AnchorHTMLAttributes } from 'react'
 
+import { safeReturn } from './recovery'
+
 function subscribe(listener: () => void) {
   window.addEventListener('popstate', listener)
   return () => window.removeEventListener('popstate', listener)
@@ -47,6 +49,6 @@ export function PageLink({
 }
 
 export function signInPath(path: string) {
-  const target = path === '/setup/account' ? path : '/setup/admin'
+  const target = safeReturn(path)
   return `/sign-in?return=${encodeURIComponent(target)}`
 }

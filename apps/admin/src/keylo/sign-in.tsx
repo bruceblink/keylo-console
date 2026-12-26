@@ -13,7 +13,7 @@ import {
   useFeedback,
   useFieldFocus,
 } from './feedback'
-import { navigate } from './navigation'
+import { navigate, PageLink } from './navigation'
 import { safeReturn } from './recovery'
 import { useKeylo } from './store'
 import { usePageTitle } from './title'
@@ -141,6 +141,9 @@ function useSignIn() {
 
 export function SignInPage() {
   const { pending, feedback, submit, field, backToLogin } = useSignIn()
+  const invitations = useKeylo((state) =>
+    state.bootstrap?.modules.includes('organization-management'),
+  )
   return (
     <div className="grid gap-5">
       <header className="grid gap-2">
@@ -184,6 +187,14 @@ export function SignInPage() {
           )}
         </fieldset>
       </form>
+      {!pending && invitations && (
+        <PageLink
+          href="/accept-invitation"
+          className="text-muted-foreground hover:text-foreground w-fit text-sm underline underline-offset-4 focus-visible:outline-2"
+        >
+          {m.keylo_accept_title()}
+        </PageLink>
+      )}
     </div>
   )
 }

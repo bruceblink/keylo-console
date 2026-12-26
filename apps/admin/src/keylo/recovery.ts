@@ -1,8 +1,22 @@
 import { KeyloError } from './client'
 import { type Bootstrap, type InstallationRequest } from './contracts'
 
-export function safeReturn(value: string | null | undefined): '/setup/admin' | '/setup/account' {
-  return value === '/setup/account' ? value : '/setup/admin'
+const protectedPaths = [
+  '/setup/admin',
+  '/setup/account',
+  '/organization/members',
+  '/organization/roles',
+  '/organization/audit',
+] as const
+
+export type ProtectedPath = (typeof protectedPaths)[number]
+
+export function isProtectedPath(value: string | null | undefined): value is ProtectedPath {
+  return protectedPaths.some((path) => path === value)
+}
+
+export function safeReturn(value: string | null | undefined): ProtectedPath {
+  return isProtectedPath(value) ? value : '/setup/admin'
 }
 
 interface InstallationClient {

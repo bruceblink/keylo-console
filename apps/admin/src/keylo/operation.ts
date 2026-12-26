@@ -5,6 +5,7 @@ export type OperationRecovery =
   | { status: 'completed'; operation: OperationCompleted }
   | { status: 'failed'; operation: OperationFailed }
   | { status: 'processing'; operation_id: string }
+  | { status: 'rate_limited'; operation_id: string; retryAfter?: number }
   | { status: 'unavailable'; operation_id: string; reason: 'not_found' | 'expired' | 'unknown' }
 
 type ReadOperation = (id: string, signal?: AbortSignal) => Promise<OperationReceipt>
@@ -70,6 +71,9 @@ export async function recoverOperation(
       }
       if (error instanceof KeyloError && error.status === 410) {
         return { status: 'unavailable', operation_id: id, reason: 'expired' }
+      }
+      if (error instanceof KeyloError && error.status === 429) {
+        return { status: 'rate_limited', operation_id: id, retryAfter: error.retryAfter }
       }
       if (!uncertain(error)) {
         throw error

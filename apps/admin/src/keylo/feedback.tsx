@@ -55,6 +55,32 @@ export function useFeedback() {
   return { error, busy, seconds, clear, run }
 }
 
+/** 查询限流按服务给出的重试时间倒计时。到期或卸载后停止计时。 */
+export function useRetrySeconds(error: unknown, updatedAt: number): number {
+  const until =
+    error instanceof KeyloError && error.retryAfter && updatedAt > 0
+      ? updatedAt + error.retryAfter * 1000
+      : 0
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    if (!until) {
+      return
+    }
+    let timer: number
+    function tick() {
+      const time = Date.now()
+      setNow(time)
+      if (time < until) {
+        timer = window.setTimeout(tick, Math.min(1000, until - time))
+      }
+    }
+    // 缓存可能在组件挂载前已过期。立即更新时钟并停止计时。
+    timer = window.setTimeout(tick, Math.min(1000, Math.max(0, until - Date.now())))
+    return () => window.clearTimeout(timer)
+  }, [until])
+  return until ? Math.max(0, Math.ceil((until - Math.max(now, updatedAt)) / 1000)) : 0
+}
+
 function errorMessage(error: unknown) {
   if (!(error instanceof KeyloError)) {
     return m.keylo_failure()
@@ -74,6 +100,28 @@ function errorMessage(error: unknown) {
       return m.keylo_timeout()
     case 'invalid_credentials':
       return m.keylo_invalid_credentials()
+    case 'last_admin':
+      return m.keylo_error_last_admin()
+    case 'version_conflict':
+    case 'precondition_failed':
+      return m.keylo_error_version()
+    case 'idempotency_conflict':
+      return m.keylo_error_idempotency()
+    case 'step_up_required':
+      return m.keylo_error_stepup()
+    case 'step_up_cancelled':
+      return m.keylo_error_stepup_cancelled()
+    case 'step_up_expired':
+      return m.keylo_error_stepup_expired()
+    case 'invitation_unavailable':
+      return m.keylo_error_invitation()
+    case 'account_exists':
+      return m.keylo_error_account_exists()
+    case 'operation_unknown':
+    case 'operation_expired':
+      return m.keylo_error_unknown()
+    case 'not_found':
+      return m.keylo_error_not_found()
     case 'unauthenticated':
       return m.keylo_expired()
     default:
@@ -93,7 +141,15 @@ function errorMessage(error: unknown) {
   }
 }
 
-export function ErrorNotice({ error, seconds = 0 }: { error: unknown; seconds?: number }) {
+export function ErrorNotice({
+  error,
+  seconds = 0,
+  message,
+}: {
+  error: unknown
+  seconds?: number
+  message?: string
+}) {
   const [copied, setCopied] = useState(false)
   if (!error) {
     return null
@@ -107,7 +163,7 @@ export function ErrorNotice({ error, seconds = 0 }: { error: unknown; seconds?: 
       role="alert"
       className="border-destructive/40 bg-destructive/5 text-foreground grid gap-2 rounded-lg border p-3 text-sm"
     >
-      <p>{errorMessage(error)}</p>
+      <p>{message ?? errorMessage(error)}</p>
       {seconds > 0 && <p>{m.keylo_wait({ seconds })}</p>}
       {id && (
         <div className="flex flex-wrap items-center gap-2">

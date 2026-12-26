@@ -9,17 +9,14 @@ import {
 } from '@/components/ui/dialog'
 import { m } from '@/paraglide/messages.js'
 import { useState } from 'react'
-import { create } from 'zustand'
 
 import { KeyloError, keyloClient, withStepUp } from './client'
 import { codeProps, ErrorNotice, Field, useFeedback, useFieldFocus } from './feedback'
+import { refreshSession } from './session-actions'
+import { cancelStepUp, type Prompt, usePrompt } from './step-up-state'
+import { useKeylo } from './store'
 
-interface Prompt {
-  id: string
-  resolve: (proof: string) => void
-  reject: () => void
-}
-const usePrompt = create<{ pending?: Prompt }>(() => ({}))
+export { cancelStepUp } from './step-up-state'
 
 /** 调用方应闭包保留原请求正文、版本和幂等键。复验取消时不重发。 */
 export function protectedWrite<T>(write: (proof?: string) => Promise<T>) {
@@ -32,27 +29,10 @@ export function protectedWrite<T>(write: (proof?: string) => Promise<T>) {
           return
         }
         usePrompt.setState({
-          pending: {
-            id,
-            resolve,
-            reject: () =>
-              reject(
-                new KeyloError(0, {
-                  code: 'step_up_cancelled',
-                  message: '',
-                  request_id: '',
-                }),
-              ),
-          },
+          pending: { id, resolve, reject },
         })
       }),
   )
-}
-
-export function cancelStepUp() {
-  const pending = usePrompt.getState().pending
-  usePrompt.setState({ pending: undefined })
-  pending?.reject()
 }
 
 function Verification({ prompt }: { prompt: Prompt }) {
@@ -67,7 +47,34 @@ function Verification({ prompt }: { prompt: Prompt }) {
       return
     }
     void feedback.run(async () => {
-      const proof = await keyloClient.stepUp(prompt.id, code)
+      let proof: string
+      try {
+        proof = await keyloClient.stepUp(prompt.id, code)
+      } catch (error) {
+        if (
+          !(error instanceof KeyloError) ||
+          error.status !== 401 ||
+          error.code !== 'unauthenticated'
+        ) {
+          throw error
+        }
+        if (usePrompt.getState().pending !== prompt) {
+          return
+        }
+        usePrompt.setState({ pending: undefined })
+        // 复验请求可能过期，也可能是会话失效。读取会话后由用户重新确认。
+        try {
+          await refreshSession()
+        } catch (sessionError) {
+          if (!(sessionError instanceof KeyloError) || sessionError.status !== 401) {
+            useKeylo.getState().setOrganizationUncertain(true)
+          }
+        }
+        prompt.reject(
+          new KeyloError(0, { code: 'step_up_expired', message: '', request_id: error.request_id }),
+        )
+        return
+      }
       if (usePrompt.getState().pending !== prompt) {
         return
       }

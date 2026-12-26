@@ -2,6 +2,7 @@ import { expect, it, vi } from 'vitest'
 
 import { KeyloError } from './client'
 import { type Bootstrap } from './contracts'
+import { signInPath } from './navigation'
 import { installAndCheck, safeReturn } from './recovery'
 
 const input = {
@@ -49,7 +50,25 @@ it('入口无法确认时禁止自动重试', async () => {
 
 it('只允许返回已实现的站内页面', () => {
   expect(safeReturn('/setup/account')).toBe('/setup/account')
+  for (const path of [
+    '/setup/admin',
+    '/organization/members',
+    '/organization/roles',
+    '/organization/audit',
+  ] as const) {
+    expect(safeReturn(path)).toBe(path)
+    expect(signInPath(path)).toBe(`/sign-in?return=${encodeURIComponent(path)}`)
+  }
   for (const value of ['//evil.test', '/\\evil.test', '/unknown', '/sign-in', '/setup?next=evil']) {
+    expect(safeReturn(value)).toBe('/setup/admin')
+    expect(signInPath(value)).toBe('/sign-in?return=%2Fsetup%2Fadmin')
+  }
+  for (const value of [
+    '/organization/members?next=evil',
+    '/organization/members#x',
+    '/organization/%6dembers',
+    '/accept-invitation',
+  ]) {
     expect(safeReturn(value)).toBe('/setup/admin')
   }
 })

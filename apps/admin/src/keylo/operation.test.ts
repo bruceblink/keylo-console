@@ -76,11 +76,41 @@ describe('操作结果恢复', () => {
   )
 
   it('处理已过期的回执', async () => {
-    expect(
-      await recoverOperation(id, async () => {
-        throw error(410, 'expired')
-      }),
-    ).toEqual({ status: 'unavailable', operation_id: id, reason: 'expired' })
+    const read = vi.fn<Read>().mockRejectedValue(error(410, 'expired'))
+    expect(await recoverOperation(id, read, { delayMs: 0 })).toEqual({
+      status: 'unavailable',
+      operation_id: id,
+      reason: 'expired',
+    })
+    expect(read).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('操作回执限制', () => {
+  it('回执查询限流时保留原操作 ID 和等待时间，不继续轮询或重写', async () => {
+    const write = vi.fn<Write>().mockRejectedValue(error(503, 'unavailable'))
+    const read = vi
+      .fn<Read>()
+      .mockRejectedValue(
+        new KeyloError(429, { code: 'rate_limited', message: '', request_id: 'r' }, 12),
+      )
+    expect(await executeOperation(id, write, read, { delayMs: 0 })).toEqual({
+      status: 'rate_limited',
+      operation_id: id,
+      retryAfter: 12,
+    })
+    expect(write).toHaveBeenCalledTimes(1)
+    expect(read).toHaveBeenCalledTimes(1)
+  })
+
+  it('回执不可见时保留原操作 ID，不把它视为未执行', async () => {
+    const read = vi.fn<Read>().mockRejectedValue(error(404, 'not_found'))
+    expect(await recoverOperation(id, read, { delayMs: 0 })).toEqual({
+      status: 'unavailable',
+      operation_id: id,
+      reason: 'not_found',
+    })
+    expect(read).toHaveBeenCalledTimes(1)
   })
 
   it('核对回执 ID，限制处理次数并保留失败回执', async () => {

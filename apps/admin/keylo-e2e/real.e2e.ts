@@ -1,3 +1,5 @@
+import './real-org-cases'
+
 import { test, type Browser, type Page } from '@playwright/test'
 
 const memberOrganization = 'Keylo E2E Member Organization'
@@ -96,7 +98,7 @@ async function checkNarrowNavigation(page: Page) {
   if (username.length < 40) {
     throw new Error('窄屏测试需要长合成用户名')
   }
-  await page.getByText(username, { exact: true }).waitFor({ state: 'visible' })
+  await checkUsernameLocations(page, username)
   const fits = () =>
     page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
@@ -107,10 +109,15 @@ async function checkNarrowNavigation(page: Page) {
   await page.getByRole('button', { name: '展开导航', exact: true }).click()
   await page.getByRole('link', { name: '管理概览', exact: true }).click()
   await visible(page, 'heading', '管理概览')
-  await page.getByText(username, { exact: true }).waitFor({ state: 'visible' })
+  await checkUsernameLocations(page, username)
   if (!(await fits())) {
     throw new Error('管理概览页面存在横向溢出')
   }
+}
+
+async function checkUsernameLocations(page: Page, username: string) {
+  await page.locator('main').getByText(username, { exact: true }).waitFor({ state: 'visible' })
+  await page.locator('header').getByText(username, { exact: true }).waitFor({ state: 'visible' })
 }
 
 // 独立上下文不保存登录状态。只允许访问测试站点和统一接口。
@@ -123,7 +130,7 @@ async function withRealPage(
     throw new Error('缺少本机测试站点')
   }
   const origin = new URL(baseURL).origin
-  const context = await browser.newContext({ baseURL, serviceWorkers: 'block' })
+  const context = await browser.newContext({ baseURL, serviceWorkers: 'block', locale: 'zh-CN' })
   context.setDefaultTimeout(60_000)
   context.setDefaultNavigationTimeout(60_000)
   const rejected: boolean[] = []

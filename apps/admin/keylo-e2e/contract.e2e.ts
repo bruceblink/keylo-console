@@ -1,3 +1,6 @@
+import './org-contract-cases'
+import './org-contract-extra-cases'
+
 import { expect, test as base, type Page } from '@playwright/test'
 
 import { ContractServer, failure } from './contract-server'

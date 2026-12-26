@@ -6,6 +6,7 @@ import { page } from 'vitest/browser'
 
 import { KeyloError, keyloClient } from './client'
 import { cancelStepUp, protectedWrite, StepUpDialog } from './step-up'
+import { useKeylo } from './store'
 
 function mountDialog() {
   const host = document.createElement('div')
@@ -79,4 +80,29 @@ test('验证码错误时保留复验窗口且不重试写入', async () => {
   await dialog.getByRole('button', { name: '完成验证' }).click()
   expect(await result).toBe('done')
   expect(write).toHaveBeenCalledTimes(2)
+})
+
+test('复验请求过期后关闭窗口，保留写入且等待用户重新确认', async () => {
+  mountDialog()
+  const session = {
+    user: { id: 'user-one', name: 'Example' },
+    organizations: [{ id: 'org-one', name: 'Example' }],
+    active_organization_id: 'org-one',
+    permissions: ['organization.members.roles.write'],
+    csrf_token: 'test',
+  }
+  useKeylo.getState().setSession(session)
+  onTestFinished(() => useKeylo.getState().setSession(undefined))
+  vi.spyOn(keyloClient, 'session').mockResolvedValue(session)
+  vi.spyOn(keyloClient, 'stepUp').mockRejectedValue(
+    new KeyloError(401, { code: 'unauthenticated', message: '', request_id: 'r3' }),
+  )
+  const write = vi.fn<(proof?: string) => Promise<string>>().mockRejectedValue(required())
+  const result = protectedWrite(write).catch((error: unknown) => error)
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('textbox', { name: '验证码' }).fill('012345')
+  await dialog.getByRole('button', { name: '完成验证' }).click()
+  expect(await result).toMatchObject({ code: 'step_up_expired' })
+  await expect.element(dialog).not.toBeInTheDocument()
+  expect(write).toHaveBeenCalledTimes(1)
 })

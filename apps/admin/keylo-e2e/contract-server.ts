@@ -1,6 +1,6 @@
 import { type Page, type Request, type Route } from '@playwright/test'
 
-type Reply = { status: number; json: unknown; headers?: Record<string, string> }
+export type Reply = { status: number; json: unknown; headers?: Record<string, string> }
 type Handler = (request: Request) => Reply | undefined
 
 const first = { id: 'org-first', name: 'First organization' }
@@ -96,7 +96,7 @@ export class ContractServer {
     }
   }
 
-  private defaultReply(key: string, request: Request): Reply {
+  protected defaultReply(key: string, request: Request): Reply {
     switch (key) {
       case 'GET /api/v1/bootstrap':
         return { status: 200, json: this.bootstrap() }

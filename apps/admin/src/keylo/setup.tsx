@@ -3,6 +3,7 @@ import { m } from '@/paraglide/messages.js'
 import { useForm } from '@tanstack/react-form'
 import { useState, type InputHTMLAttributes } from 'react'
 
+import { validPassword, validUsername, hasControl } from './account-validation'
 import { KeyloError, keyloClient } from './client'
 import { ErrorNotice, Field, usernameProps, useFeedback, useFieldFocus } from './feedback'
 import { navigate } from './navigation'
@@ -11,25 +12,6 @@ import { useKeylo } from './store'
 import { usePageTitle } from './title'
 
 type SetupField = 'installation_credential' | 'organization_name' | 'username' | 'password'
-
-function validPassword(value: string) {
-  const bytes = new TextEncoder().encode(value).length
-  return (
-    bytes >= 8 &&
-    bytes <= 72 &&
-    /[A-Z]/.test(value) &&
-    /[a-z]/.test(value) &&
-    /[0-9]/.test(value) &&
-    /[!@#$%^&*()_+\-=[\]{}|;':",./<>?]/.test(value)
-  )
-}
-
-function hasControl(value: string) {
-  return Array.from(value).some((character) => {
-    const code = character.charCodeAt(0)
-    return code < 32 || (code >= 127 && code <= 159)
-  })
-}
 
 function validateStep(step: number, value: Record<SetupField, string>) {
   const issues: Partial<Record<SetupField, string>> = {}
@@ -48,11 +30,7 @@ function validateStep(step: number, value: Record<SetupField, string>) {
   } else {
     if (!value.username) {
       issues.username = m.keylo_required()
-    } else if (
-      value.username.trim() !== value.username ||
-      hasControl(value.username) ||
-      new TextEncoder().encode(value.username).length > 255
-    ) {
+    } else if (!validUsername(value.username)) {
       issues.username = m.keylo_invalid_input()
     }
     if (!value.password) {
