@@ -1,253 +1,20 @@
-/// <reference types="node" />
+import { describe, expect, it } from 'vitest'
 
-import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import process from 'node:process'
+import {
+  dereference,
+  example,
+  located,
+  operations,
+  request,
+  scenario,
+  spec,
+  specification,
+} from './openapi-pairing'
 
-import { describe, expect, it, vi } from 'vitest'
-
-import { KeyloClient } from './client'
-
-type Reference = { $ref?: string }
-type Schema = Reference & {
-  type?: string
-  required?: string[]
-  properties?: Record<string, Schema>
-  items?: Schema
-  enum?: unknown[]
-  const?: unknown
-}
-type Media = { schema: Schema; example?: unknown }
-type Content = Reference & { content?: Partial<Record<string, Media>> }
-type Parameter = Reference & { name?: string; in?: string; required?: boolean }
-type Operation = {
-  operationId: string
-  parameters?: Parameter[]
-  requestBody?: Content
-  responses: Partial<Record<string, Content>>
-  security?: Record<string, string[]>[]
-}
-type OpenApi = {
-  openapi: string
-  servers: { url: string }[]
-  'x-implemented-operations': string[]
-  paths: Record<string, Record<string, Operation>>
-  components: {
-    schemas: Record<string, Schema>
-    responses: Record<string, Content>
-    parameters: Record<string, Parameter>
-    securitySchemes: Partial<Record<string, Parameter>>
-  }
-}
-type Located = { path: string; method: string; operation: Operation }
-
-const sibling = resolve(import.meta.dirname, '../../../../../Keylo/docs/design/keylo.openapi.json')
-const specified = process.env.KEYLO_OPENAPI_FILE
-const file = specified ?? (existsSync(sibling) ? sibling : undefined)
-// 显式路径必须可读且为有效 JSON。仅在未指定路径且没有同级仓库时跳过。
-const specification = file === undefined ? undefined : readSpecification(file)
-
-function readSpecification(path: string): OpenApi {
-  const value: unknown = JSON.parse(readFileSync(path, 'utf8'))
-  if (
-    !value ||
-    typeof value !== 'object' ||
-    !('openapi' in value) ||
-    !('servers' in value) ||
-    !('paths' in value) ||
-    !('components' in value) ||
-    !('x-implemented-operations' in value)
-  ) {
-    throw new Error('配对文件不是所需的 OpenAPI 文档')
-  }
-  return value as OpenApi
-}
-
-function spec(): OpenApi {
-  if (!specification) {
-    throw new Error('未提供配对 Keylo OpenAPI 文件')
-  }
-  return specification
-}
-
-function dereference<T extends Reference>(value: T): T {
-  if (!value.$ref) {
-    return value
-  }
-  const match = /^#\/components\/([^/]+)\/([^/]+)$/.exec(value.$ref)
-  if (!match) {
-    throw new Error('仅支持本地 OpenAPI 组件引用')
-  }
-  const components: Partial<Record<string, Partial<Record<string, Reference>>>> = spec().components
-  const target = components[match[1]!]?.[match[2]!]
-  if (!target || target.$ref) {
-    throw new Error('OpenAPI 组件引用缺失或指向另一个引用')
-  }
-  return target as T
-}
-
-function operations(): Map<string, Located> {
-  const result = new Map<string, Located>()
-  const implemented = spec()['x-implemented-operations']
-  for (const [path, methods] of Object.entries(spec().paths)) {
-    for (const [method, operation] of Object.entries(methods)) {
-      if (implemented.includes(operation.operationId)) {
-        if (result.has(operation.operationId)) {
-          throw new Error('OpenAPI 已实现操作标识重复')
-        }
-        result.set(operation.operationId, { path, method, operation })
-      }
-    }
-  }
-  return result
-}
-
-function located(id: string): Located {
-  const operation = operations().get(id)
-  if (!operation) {
-    throw new Error(`OpenAPI 缺少已实现操作 ${id}`)
-  }
-  return operation
-}
-
-// 核对示例的结构和引用。完整响应还由真实客户端的 Schema 解析。
-function checkExample(schema: Schema, value: unknown) {
-  const resolved = dereference(schema)
-  if (resolved.enum) {
-    expect(resolved.enum).toContainEqual(value)
-  }
-  if ('const' in resolved) {
-    expect(value).toEqual(resolved.const)
-  }
-  if (resolved.type === 'object') {
-    expect(value).toBeTypeOf('object')
-    expect(value).not.toBeNull()
-    const object = value as Record<string, unknown>
-    for (const key of resolved.required ?? []) {
-      expect(object).toHaveProperty(key)
-    }
-    for (const [key, property] of Object.entries(resolved.properties ?? {})) {
-      if (key in object) {
-        checkExample(property, object[key])
-      }
-    }
-  } else if (resolved.type === 'array') {
-    expect(Array.isArray(value)).toBe(true)
-    if (resolved.items && Array.isArray(value)) {
-      for (const item of value) {
-        checkExample(resolved.items, item)
-      }
-    }
-  } else if (resolved.type === 'integer') {
-    expect(Number.isInteger(value)).toBe(true)
-  } else if (resolved.type) {
-    expect(typeof value).toBe(resolved.type)
-  }
-}
-
-function example(content: Content): unknown {
-  const media = dereference(content).content?.['application/json']
-  if (!media || !('example' in media)) {
-    throw new Error('OpenAPI 缺少 JSON 示例')
-  }
-  checkExample(media.schema, media.example)
-  return media.example
-}
-
-function request<T>(id: string): T {
-  const body = located(id).operation.requestBody
-  if (!body) {
-    throw new Error('OpenAPI 缺少请求体')
-  }
-  return example(body) as T
-}
-
-type Turn = { id: string; status: number }
-
-function scenario(turns: Turn[], rotateCsrf = false) {
-  function responseData(turn: Turn, index: number): unknown {
-    const response = located(turn.id).operation.responses[String(turn.status)]
-    if (!response) {
-      throw new Error('OpenAPI 缺少响应状态')
-    }
-    const data = example(response)
-    // 使用规格示例中的令牌生成不同值，模拟每次会话变更后的轮换。
-    if (rotateCsrf && data && typeof data === 'object' && 'csrf_token' in data) {
-      return { ...data, csrf_token: `${String(data.csrf_token)}-${index}` }
-    }
-    return data
-  }
-  const calls: { url: RequestInfo | URL; init?: RequestInit }[] = []
-  const fetcher = vi.fn<typeof fetch>(async (url, init) => {
-    const turn = turns.at(calls.length)
-    calls.push({ url, init })
-    if (!turn) {
-      throw new Error('收到额外请求')
-    }
-    const response = located(turn.id).operation.responses[String(turn.status)]
-    if (!response) {
-      throw new Error('OpenAPI 缺少响应状态')
-    }
-    if (turn.status === 204) {
-      return new Response(null, { status: 204 })
-    }
-    return Response.json(responseData(turn, calls.length - 1), { status: turn.status })
-  })
-
-  function verifyCalls() {
-    expect(calls).toHaveLength(turns.length)
-    const base = spec().servers[0]?.url
-    expect(base).toBe('/api/v1')
-    let csrf: string | undefined
-    for (const [index, turn] of turns.entries()) {
-      const { path, method, operation } = located(turn.id)
-      const call = calls[index]!
-      const headers = new Headers(call.init?.headers)
-      expect(call.url).toBe(`${base}${path}`)
-      expect(call.init).toMatchObject({
-        method: method.toUpperCase(),
-        credentials: 'same-origin',
-        mode: 'same-origin',
-        redirect: 'error',
-        cache: 'no-store',
-      })
-      expect(headers.get('Accept')).toBe('application/json')
-      if (method !== 'get') {
-        const origin = operation.parameters?.map(dereference).find((p) => p.name === 'Origin')
-        expect(origin).toMatchObject({ in: 'header', required: true })
-        expect(operation.security?.some((entry) => 'csrfToken' in entry)).toBe(true)
-        const header = spec().components.securitySchemes.csrfToken?.name
-        expect(header).toBeTruthy()
-        expect(headers.get(header!)).toBe(csrf)
-      }
-      if (operation.requestBody) {
-        expect(headers.get('Content-Type')).toBe('application/json')
-        const body = call.init?.body
-        if (typeof body !== 'string') {
-          throw new Error('请求体必须是 JSON 字符串')
-        }
-        expect(JSON.parse(body)).toEqual(example(operation.requestBody))
-      } else {
-        expect(call.init?.body).toBeUndefined()
-      }
-      if (
-        ['getBootstrap', 'login', 'verifyLogin', 'getSession', 'selectOrganization'].includes(
-          turn.id,
-        )
-      ) {
-        const value = responseData(turn, index) as { csrf_token?: string }
-        if (value.csrf_token) {
-          csrf = value.csrf_token
-        }
-      }
-    }
-  }
-  return { client: new KeyloClient(fetcher), verifyCalls }
-}
-
-describe.skipIf(!specification)('配对 Keylo OpenAPI', () => {
+describe.skipIf(!specification)('配对 Keylo 会话 OpenAPI', () => {
   it('列出并定位全部已实现操作', () => {
     expect(spec().openapi).toMatch(/^3\./)
+    expect(spec().info.version).toBe('1.0.0')
     const expected = [
       'getBootstrap',
       'install',
@@ -257,7 +24,16 @@ describe.skipIf(!specification)('配对 Keylo OpenAPI', () => {
       'verifyLogin',
       'verifyStepUp',
       'selectOrganization',
+      'inviteMember',
+      'acceptInvitation',
+      'listOrganizationMembers',
+      'listOrganizationRoles',
+      'getMemberRoles',
+      'replaceMemberRoles',
+      'listOrganizationAuditEvents',
+      'getOperation',
     ]
+    expect(spec()['x-implemented-operations']).toHaveLength(expected.length)
     expect(new Set(spec()['x-implemented-operations'])).toEqual(new Set(expected))
     expect(new Set(operations().keys())).toEqual(new Set(expected))
   })
@@ -345,6 +121,248 @@ describe.skipIf(!specification)('配对 Keylo OpenAPI', () => {
     const stepUp = request<{ verification_id: string; code: string }>('verifyStepUp')
     await client.stepUp(stepUp.verification_id, stepUp.code)
     await client.logout()
+    verifyCalls()
+  })
+})
+
+describe.skipIf(!specification)('组织接口约定', () => {
+  it('核对组织操作的权限、来源、请求头和响应版本约定', () => {
+    const permissions = {
+      inviteMember: 'organization.invitations.create',
+      listOrganizationMembers: 'organization.members.read',
+      listOrganizationRoles: 'organization.roles.read',
+      getMemberRoles: 'organization.members.roles.read',
+      replaceMemberRoles: 'organization.members.roles.write',
+      listOrganizationAuditEvents: 'organization.audit.read',
+    }
+    for (const [id, permission] of Object.entries(permissions)) {
+      const { operation } = located(id)
+      expect(operation['x-access-scope']).toBe('organization')
+      expect(operation['x-required-permission']).toBe(permission)
+      expect(operation.security?.some((entry) => 'sessionCookie' in entry)).toBe(true)
+    }
+    expect(located('acceptInvitation').operation['x-access-scope']).toBe('preauth')
+    expect(located('getOperation').operation['x-access-scope']).toBe('operation')
+    for (const id of ['getMemberRoles', 'replaceMemberRoles']) {
+      const response = dereference(located(id).operation.responses['200']!)
+      expect(response.headers?.ETag).toMatchObject({
+        required: true,
+        schema: { type: 'string', pattern: '^"[0-9a-f]{64}"$' },
+      })
+    }
+    for (const id of ['inviteMember', 'replaceMemberRoles']) {
+      const { operation } = located(id)
+      const parameters = operation.parameters?.map(dereference) ?? []
+      expect(parameters.find((p) => p.name === 'Idempotency-Key')).toMatchObject({
+        in: 'header',
+        required: true,
+      })
+      expect(parameters.find((p) => p.name === 'X-Step-Up-Proof')).toMatchObject({
+        in: 'header',
+        required: false,
+      })
+    }
+    expect(
+      located('replaceMemberRoles')
+        .operation.parameters?.map(dereference)
+        .find((p) => p.name === 'If-Match'),
+    ).toMatchObject({ in: 'header', required: true })
+  })
+})
+
+describe.skipIf(!specification)('组织接口配对流程', () => {
+  it('按配对规范读取组织数据、邀请、变更角色并查询回执', async () => {
+    const org = 'org-1'
+    const member = 'principal-1'
+    const operation = example(located('getOperation').operation.responses['200']!) as {
+      operation_id: string
+    }
+    const operationId = operation.operation_id
+    const invitationOperationId = '0195b4e2-0000-7000-8000-000000000002'
+    const proof = example(located('verifyStepUp').operation.responses['200']!) as { proof: string }
+    const invitationProof = `${proof.proof}-invitation`
+    const etag = `"${'a'.repeat(64)}"`
+    const nextEtag = `"${'b'.repeat(64)}"`
+    const page = { page: 2, page_size: 37 }
+    const pageQuery = { page: '2', page_size: '37' }
+    const audit = {
+      ...page,
+      operation_id: operationId,
+      request_id: 'req-1',
+      actor_id: 'user-1',
+      target_id: member,
+      from: '2026-12-26T00:00:00Z',
+      to: '2026-12-27T00:00:00Z',
+    }
+    const { client, verifyCalls } = scenario([
+      { id: 'getBootstrap', status: 200 },
+      {
+        id: 'listOrganizationMembers',
+        status: 200,
+        pathParams: { organization_id: org },
+        query: pageQuery,
+      },
+      {
+        id: 'listOrganizationRoles',
+        status: 200,
+        pathParams: { organization_id: org },
+        query: pageQuery,
+      },
+      {
+        id: 'getMemberRoles',
+        status: 200,
+        pathParams: { organization_id: org, member_id: member },
+        responseHeaders: { ETag: etag },
+      },
+      {
+        id: 'replaceMemberRoles',
+        status: 200,
+        pathParams: { organization_id: org, member_id: member },
+        headers: {
+          'If-Match': etag,
+          'Idempotency-Key': operationId,
+          'X-Step-Up-Proof': proof.proof,
+        },
+        responseHeaders: { ETag: nextEtag },
+      },
+      {
+        id: 'inviteMember',
+        status: 201,
+        pathParams: { organization_id: org },
+        headers: { 'Idempotency-Key': invitationOperationId, 'X-Step-Up-Proof': invitationProof },
+      },
+      { id: 'acceptInvitation', status: 201 },
+      { id: 'getOperation', status: 200, pathParams: { operation_id: operationId } },
+      {
+        id: 'listOrganizationAuditEvents',
+        status: 200,
+        pathParams: { organization_id: org },
+        query: { ...audit, page: '2', page_size: '37' },
+      },
+    ])
+    await client.bootstrap()
+    await expect(client.listOrganizationMembers(org, page)).resolves.toEqual(
+      example(located('listOrganizationMembers').operation.responses['200']!),
+    )
+    await expect(client.listOrganizationRoles(org, page)).resolves.toEqual(
+      example(located('listOrganizationRoles').operation.responses['200']!),
+    )
+    const roles = example(located('getMemberRoles').operation.responses['200']!)
+    await expect(client.getMemberRoles(org, member)).resolves.toEqual({ data: roles, etag })
+    await expect(
+      client.replaceMemberRoles(
+        org,
+        member,
+        request('replaceMemberRoles'),
+        etag,
+        operationId,
+        proof.proof,
+      ),
+    ).resolves.toEqual({
+      data: example(located('replaceMemberRoles').operation.responses['200']!),
+      etag: nextEtag,
+    })
+    await expect(
+      client.inviteMember(org, request('inviteMember'), invitationOperationId, invitationProof),
+    ).resolves.toEqual(example(located('inviteMember').operation.responses['201']!))
+    await expect(client.acceptInvitation(request('acceptInvitation'))).resolves.toEqual(
+      example(located('acceptInvitation').operation.responses['201']!),
+    )
+    await expect(client.getOperation(operationId)).resolves.toEqual(operation)
+    await expect(client.listOrganizationAuditEvents(org, audit)).resolves.toEqual(
+      example(located('listOrganizationAuditEvents').operation.responses['200']!),
+    )
+    verifyCalls()
+  })
+})
+
+describe.skipIf(!specification)('组织接口错误处理', () => {
+  it('保留规格中的二次验证、版本冲突和邀请错误回执', async () => {
+    const org = 'org-1'
+    const member = 'principal-1'
+    const operationId = '0195b4e2-0000-7000-8000-000000000001'
+    const etag = `"${'a'.repeat(64)}"`
+    const { client, verifyCalls } = scenario([
+      { id: 'getBootstrap', status: 200 },
+      {
+        id: 'inviteMember',
+        status: 428,
+        pathParams: { organization_id: org },
+        headers: { 'Idempotency-Key': operationId },
+      },
+      {
+        id: 'replaceMemberRoles',
+        status: 412,
+        pathParams: { organization_id: org, member_id: member },
+        headers: { 'If-Match': etag, 'Idempotency-Key': operationId },
+      },
+      { id: 'acceptInvitation', status: 403 },
+      {
+        id: 'replaceMemberRoles',
+        status: 409,
+        exampleName: 'lastAdmin',
+        pathParams: { organization_id: org, member_id: member },
+        headers: { 'If-Match': etag, 'Idempotency-Key': operationId },
+      },
+    ])
+    await client.bootstrap()
+    await expect(
+      client.inviteMember(org, request('inviteMember'), operationId),
+    ).rejects.toMatchObject({
+      status: 428,
+      ...(example(located('inviteMember').operation.responses['428']!) as object),
+    })
+    await expect(
+      client.replaceMemberRoles(org, member, request('replaceMemberRoles'), etag, operationId),
+    ).rejects.toMatchObject({
+      status: 412,
+      ...(example(located('replaceMemberRoles').operation.responses['412']!) as object),
+    })
+    await expect(client.acceptInvitation(request('acceptInvitation'))).rejects.toMatchObject({
+      status: 403,
+      ...(example(located('acceptInvitation').operation.responses['403']!) as object),
+    })
+    await expect(
+      client.replaceMemberRoles(org, member, request('replaceMemberRoles'), etag, operationId),
+    ).rejects.toMatchObject({
+      status: 409,
+      ...(example(
+        located('replaceMemberRoles').operation.responses['409']!,
+        'lastAdmin',
+      ) as object),
+    })
+    verifyCalls()
+  })
+
+  it('拒绝缺失或弱 ETag，并在写入前拒绝无效版本', async () => {
+    const pathParams = { organization_id: 'org-1', member_id: 'principal-1' }
+    await Promise.all(
+      [undefined, 'W/"weak"', '*'].map(async (etag) => {
+        const { client, verifyCalls } = scenario([
+          {
+            id: 'getMemberRoles',
+            status: 200,
+            pathParams,
+            ...(etag === undefined ? {} : { responseHeaders: { ETag: etag } }),
+          },
+        ])
+        await expect(client.getMemberRoles('org-1', 'principal-1')).rejects.toMatchObject({
+          code: 'invalid_response',
+        })
+        verifyCalls()
+      }),
+    )
+    const { client, verifyCalls } = scenario([{ id: 'getBootstrap', status: 200 }])
+    await client.bootstrap()
+    await expect(
+      client.replaceMemberRoles(
+        'org-1',
+        'principal-1',
+        request('replaceMemberRoles'),
+        'W/"weak"',
+        '0195b4e2-0000-7000-8000-000000000001',
+      ),
+    ).rejects.toMatchObject({ code: 'invalid_etag' })
     verifyCalls()
   })
 })

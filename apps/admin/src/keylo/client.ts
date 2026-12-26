@@ -1,16 +1,29 @@
 import { z } from 'zod'
 
 import {
+  acceptedInvitationSchema,
+  auditPageSchema,
   bootstrapSchema,
   errorSchema,
   installationResultSchema,
+  invitationSchema,
+  memberPageSchema,
+  memberRolesSchema,
+  operationIdSchema,
+  operationSchema,
   pendingSchema,
   proofSchema,
+  rolePageSchema,
   selectedSessionSchema,
   sessionSchema,
   type ApiFailure,
+  type AcceptInvitationRequest,
+  type AuditParams,
   type InstallationRequest,
+  type InvitationRequest,
   type LoginRequest,
+  type PageParams,
+  type ReplaceRolesRequest,
 } from './contracts'
 
 export class KeyloError extends Error {
@@ -36,6 +49,52 @@ function localError(code: string): KeyloError {
   return new KeyloError(0, { code, message: '', request_id: '' })
 }
 
+function segment(value: string): string {
+  if (!value || value === '.' || value === '..' || /[/\\]/.test(value)) {
+    throw localError('invalid_path')
+  }
+  return encodeURIComponent(value)
+}
+
+function organizationPath(id: string) {
+  return `/organizations/${segment(id)}`
+}
+
+function queryString(params: AuditParams) {
+  const query = new URLSearchParams()
+  for (const key of [
+    'page',
+    'page_size',
+    'operation_id',
+    'request_id',
+    'actor_id',
+    'target_id',
+    'from',
+    'to',
+  ] as const) {
+    const value = params[key]
+    if (value !== undefined) {
+      query.set(key, String(value))
+    }
+  }
+  return query.size ? `?${query}` : ''
+}
+
+function strongEtag(headers: Headers) {
+  const etag = headers.get('ETag')
+  if (!etag || !/^"[0-9a-f]{64}"$/.test(etag)) {
+    throw localError('invalid_response')
+  }
+  return etag
+}
+
+function operationKey(id: string) {
+  if (!operationIdSchema.safeParse(id).success) {
+    throw localError('invalid_operation_id')
+  }
+  return id
+}
+
 /** 同源请求只使用内存中的防伪令牌；会话 Cookie 由浏览器管理。 */
 export class KeyloClient {
   private csrf: string | undefined
@@ -53,8 +112,12 @@ export class KeyloClient {
     body?: unknown,
     timeout = 45000,
     statuses: readonly number[] = [200],
-  ): Promise<{ status: number; data: T }> {
+    options: { headers?: Record<string, string>; signal?: AbortSignal } = {},
+  ): Promise<{ status: number; data: T; headers: Headers }> {
     const headers = new Headers({ Accept: 'application/json' })
+    for (const [key, value] of Object.entries(options.headers ?? {})) {
+      headers.set(key, value)
+    }
     if (body !== undefined) {
       headers.set('Content-Type', 'application/json')
     }
@@ -65,6 +128,9 @@ export class KeyloClient {
       headers.set('X-CSRF-Token', this.csrf)
     }
     const controller = new AbortController()
+    const abort = () => controller.abort(options.signal?.reason)
+    options.signal?.throwIfAborted()
+    options.signal?.addEventListener('abort', abort, { once: true })
     const timer = setTimeout(() => controller.abort(), timeout)
     try {
       let response: Response
@@ -80,10 +146,12 @@ export class KeyloClient {
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         })
       } catch {
+        options.signal?.throwIfAborted()
         throw localError(controller.signal.aborted ? 'timeout' : 'network_error')
       }
       if (!response.ok) {
         const payload = errorSchema.safeParse(await response.json().catch(() => null))
+        options.signal?.throwIfAborted()
         const seconds = response.headers.get('Retry-After')
         const retryAfter = seconds && /^\d+$/.test(seconds) ? Number(seconds) : undefined
         const headerId = response.headers.get('x-request-id') ?? ''
@@ -105,12 +173,14 @@ export class KeyloClient {
       const parsed = schema.safeParse(
         response.status === 204 ? undefined : await response.json().catch(() => null),
       )
+      options.signal?.throwIfAborted()
       if (!parsed.success) {
         throw localError('invalid_response')
       }
-      return { status: response.status, data: parsed.data }
+      return { status: response.status, data: parsed.data, headers: response.headers }
     } finally {
       clearTimeout(timer)
+      options.signal?.removeEventListener('abort', abort)
     }
   }
 
@@ -188,6 +258,142 @@ export class KeyloClient {
   async logout() {
     await this.request('/session', z.undefined(), 'DELETE', undefined, 45000, [204])
     this.clear()
+  }
+
+  async listOrganizationMembers(org: string, params: PageParams, signal?: AbortSignal) {
+    const { data } = await this.request(
+      `${organizationPath(org)}/members${queryString(params)}`,
+      memberPageSchema,
+      'GET',
+      undefined,
+      45000,
+      [200],
+      { signal },
+    )
+    return data
+  }
+
+  async listOrganizationRoles(org: string, params: PageParams, signal?: AbortSignal) {
+    const { data } = await this.request(
+      `${organizationPath(org)}/roles${queryString(params)}`,
+      rolePageSchema,
+      'GET',
+      undefined,
+      45000,
+      [200],
+      { signal },
+    )
+    return data
+  }
+
+  async getMemberRoles(org: string, member: string, signal?: AbortSignal) {
+    const { data, headers } = await this.request(
+      `${organizationPath(org)}/members/${segment(member)}/roles`,
+      memberRolesSchema,
+      'GET',
+      undefined,
+      45000,
+      [200],
+      { signal },
+    )
+    if (data.member_id !== member) {
+      throw localError('invalid_response')
+    }
+    return { data, etag: strongEtag(headers) }
+  }
+
+  async replaceMemberRoles(
+    org: string,
+    member: string,
+    input: ReplaceRolesRequest,
+    etag: string,
+    operationId: string,
+    proof?: string,
+  ) {
+    if (!/^"[0-9a-f]{64}"$/.test(etag)) {
+      throw localError('invalid_etag')
+    }
+    const { data, headers } = await this.request(
+      `${organizationPath(org)}/members/${segment(member)}/roles`,
+      memberRolesSchema,
+      'PUT',
+      input,
+      45000,
+      [200],
+      {
+        headers: {
+          'If-Match': etag,
+          'Idempotency-Key': operationKey(operationId),
+          ...(proof ? { 'X-Step-Up-Proof': proof } : {}),
+        },
+      },
+    )
+    if (data.member_id !== member) {
+      throw localError('invalid_response')
+    }
+    return { data, etag: strongEtag(headers) }
+  }
+
+  async inviteMember(org: string, input: InvitationRequest, operationId: string, proof?: string) {
+    const { data } = await this.request(
+      `${organizationPath(org)}/invitations`,
+      invitationSchema,
+      'POST',
+      input,
+      45000,
+      [201],
+      {
+        headers: {
+          'Idempotency-Key': operationKey(operationId),
+          ...(proof ? { 'X-Step-Up-Proof': proof } : {}),
+        },
+      },
+    )
+    return data
+  }
+
+  async acceptInvitation(input: AcceptInvitationRequest) {
+    const { data } = await this.request(
+      '/invitations/accept',
+      acceptedInvitationSchema,
+      'POST',
+      input,
+      45000,
+      [201],
+    )
+    return data
+  }
+
+  async getOperation(operationId: string, signal?: AbortSignal) {
+    const { data } = await this.request(
+      `/operations/${segment(operationKey(operationId))}`,
+      operationSchema,
+      'GET',
+      undefined,
+      45000,
+      [200],
+      { signal },
+    )
+    if (data.operation_id !== operationId) {
+      throw localError('invalid_response')
+    }
+    return data
+  }
+
+  async listOrganizationAuditEvents(org: string, params: AuditParams, signal?: AbortSignal) {
+    const { data } = await this.request(
+      `${organizationPath(org)}/audit-events${queryString(params)}`,
+      auditPageSchema,
+      'GET',
+      undefined,
+      45000,
+      [200],
+      { signal },
+    )
+    if (data.items.some((event) => event.organization_id !== org)) {
+      throw localError('invalid_response')
+    }
+    return data
   }
 }
 
