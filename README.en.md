@@ -10,7 +10,7 @@ Keylo Console is the modern React administration interface for [Keylo](https://g
 
 The legacy reference console includes users, roles, departments, dictionaries, settings, announcements, notifications, audit, files, import and export, approvals, operations, workspaces, and an AI assistant. The product console uses React, TanStack, and Base UI with themes, localization, and keyboard navigation.
 
-The product entry uses Keylo's `/api/v1` directly. Installation, sessions, members and roles, personal permissions, invitations, and audit pages are implemented. Stage 03 passed local integration tests with one Console instance and one Keylo server. See the [plan](docs/01-keylo-console-plan.md) for the versions and scope. The legacy TypeScript environment remains available for explicit reference. Combined delivery is still in development. Frontend builds use Node.js and pnpm.
+The product entry uses Keylo's `/api/v1` directly. Installation, sessions, members and roles, personal permissions, invitations, and audit pages are implemented. Stage 03 passed local integration tests with one Console instance and one Keylo server. Stage 04E adds the workbench, platform and current-organization management for dictionaries, parameters, and announcements, and a reader for published announcements. These features passed local paired acceptance. Actions are shown according to the current permissions. See the [Stage 04E record](docs/01-keylo-console-plan.md#阶段-04e-本机配对验收) for the tested versions, commands, and limits. The legacy TypeScript environment remains available for explicit reference. Combined delivery is still in development. Frontend builds use Node.js and pnpm.
 
 ## Quick start
 
@@ -22,6 +22,19 @@ pnpm dev
 ```
 
 Open http://localhost:5173. First start the separate Rust service using the [Keylo deployment guide](https://github.com/bruceblink/Keylo/blob/main/docs/operations/DEPLOYMENT.md). The development proxy defaults to `http://127.0.0.1:2345`. Set `KEYLO_API_ORIGIN` to an HTTP or HTTPS origin without a path or credentials to change it. Development and preview both use port 5173. Run only one at a time. Startup fails if the port is occupied. The browser uses `/api/v1/bootstrap` to determine installation status. `/readyz` may remain pending before installation.
+
+### Local PostgreSQL connection
+
+Prepare an independent Keylo development environment using the deployment guide. Configure the keys and settings required by PostgreSQL, Redis, migrations, and the service. From the Keylo repository, start the Compose services with
+
+```bash
+docker compose up -d --build keylo
+docker compose ps
+```
+
+Compose starts persistent PostgreSQL and Redis services, runs migrations, and starts the Rust service. Check service health, the migration exit code, and the Keylo listening port. The default host port is 2345. For a first installation, configure `KEYLO_INSTALLATION_CREDENTIAL` or `KEYLO_INSTALLATION_CREDENTIAL_FILE` for the Keylo runtime service and disable `ENABLE_SUPER_ADMIN_BOOTSTRAP`. The base Compose template does not pass the installation credential through. Set it explicitly in a local Compose override using a protected environment or file, and keep credentials out of the repository. Keep `http://localhost:5173` in `CORS_ALLOWED_ORIGINS`, or add the origin you actually use. Check migrations and runtime roles before using an existing database. Do not connect to a production database for local acceptance.
+
+The workbench is at `/setup/admin`. Platform management uses `/platform/dictionaries`, `/platform/parameters`, and `/platform/announcements`. The current organization uses the corresponding `/organization/` routes. Readers can open authorized published announcements at `/announcements`. Switching organizations causes the pages to reload data and permissions for the selected organization.
 
 Use `pnpm dev up` to run the product console in the background. Use `pnpm dev status` to inspect it and `pnpm dev attach` to connect to its terminal.
 

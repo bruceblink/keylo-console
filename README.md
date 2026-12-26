@@ -10,7 +10,7 @@ Keylo Console 是 [Keylo](https://github.com/bruceblink/Keylo) 的现代化 Reac
 
 旧参考管理台包含用户、角色、部门、字典、参数、公告、通知、审计、文件、导入导出、审批、运维、工作台和 AI 助手。产品管理台采用 React、TanStack 和 Base UI，支持主题、多语言和键盘操作。
 
-产品入口直接访问 Keylo 的 `/api/v1`。安装、会话、成员与角色、本人权限、邀请和审计页面已实现。阶段 03 已通过本机单实例配对验收。版本和范围见[统一计划](docs/01-keylo-console-plan.md)。旧 TypeScript 环境仅供显式参考。联合交付尚未完成。前端构建使用 Node.js 和 pnpm。
+产品入口直接访问 Keylo 的 `/api/v1`。安装、会话、成员与角色、本人权限、邀请和审计页面已实现。阶段 03 已通过本机单实例配对验收。阶段 04E 的工作台、平台和当前组织的字典、参数与公告管理，以及已发布公告阅读已完成本机配对验收。页面按当前权限显示操作。版本、命令和验证边界见[统一计划的阶段 04E 记录](docs/01-keylo-console-plan.md#阶段-04e-本机配对验收)。旧 TypeScript 环境仅供显式参考。联合交付尚未完成。前端构建使用 Node.js 和 pnpm。
 
 ## 快速开始
 
@@ -22,6 +22,19 @@ pnpm dev
 ```
 
 打开 http://localhost:5173。请先按 [Keylo 部署手册](https://github.com/bruceblink/Keylo/blob/main/docs/operations/DEPLOYMENT.md)启动独立 Rust 服务。开发代理默认连接 `http://127.0.0.1:2345`。可用 `KEYLO_API_ORIGIN` 指定无路径和凭据的 HTTP 或 HTTPS 来源。开发和预览都使用 5173，只能择一运行。端口被占用时启动会失败。首次访问通过 `/api/v1/bootstrap` 判断是否可以安装。首次安装前 `/readyz` 可能仍显示未就绪。
+
+### 本机 PostgreSQL 接入
+
+在独立的 Keylo 开发环境中，按部署手册准备 PostgreSQL、Redis、迁移和服务所需的密钥与配置。使用 Keylo 仓库的 Compose 模板时，在该仓库目录运行
+
+```bash
+docker compose up -d --build keylo
+docker compose ps
+```
+
+Compose 会启动持久化 PostgreSQL、Redis，执行迁移后启动 Rust 服务。检查 PostgreSQL 和 Redis 健康状态、迁移退出码及 Keylo 监听端口。默认宿主机端口为 2345。首次安装时，为 Keylo 运行服务配置 `KEYLO_INSTALLATION_CREDENTIAL` 或 `KEYLO_INSTALLATION_CREDENTIAL_FILE`，并关闭 `ENABLE_SUPER_ADMIN_BOOTSTRAP`。基础 Compose 模板未传入安装凭据，须在本机 Compose 覆盖配置中显式传递。通过受保护的环境或文件提供凭据，不提交凭据。保留默认允许来源 `http://localhost:5173`，或将实际访问来源加入 `CORS_ALLOWED_ORIGINS`。已有数据库须先核对迁移和运行角色，避免连接生产库。
+
+工作台位于 `/setup/admin`。平台管理入口使用 `/platform/dictionaries`、`/platform/parameters` 和 `/platform/announcements`。当前组织入口使用对应的 `/organization/` 路径。用户可在 `/announcements` 阅读获准的已发布公告。切换组织后，页面重新读取该组织的数据和权限。
 
 需要后台运行产品管理台时，使用 `pnpm dev up`。用 `pnpm dev status` 查看状态，用 `pnpm dev attach` 连接终端。
 

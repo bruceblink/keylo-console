@@ -6,7 +6,7 @@ Keylo 是主品牌。Keylo Console 是面向管理员和成员的 React 管理�
 
 统一接口使用 `/api/v1`。Keylo 的 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json) 是接口定义来源。[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)、[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)和[后端开发计划](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md)定义服务职责与验收。页面设计见[产品与交互设计](02-keylo-console-product-design.md)和[品牌规范](brand-spec.md)。
 
-阶段 02 的产品入口直接访问 Keylo Rust API。前台运行 `pnpm dev` 或后台运行 `pnpm dev up` 时，默认使用 5173。开发代理将同源 `/api/v1` 按原路径转发至 `127.0.0.1:2345`。端口被占用时启动失败。旧 Node 服务仅供显式参考。生产目标由 Rust 服务和静态资源组成，前端构建使用 Node.js 和 pnpm。
+产品入口直接访问 Keylo Rust API。前台运行 `pnpm dev` 或后台运行 `pnpm dev up` 时，默认使用 5173。开发代理将同源 `/api/v1` 按原路径转发至 `127.0.0.1:2345`。端口被占用时启动失败。旧 Node 服务仅供显式参考。生产目标由 Rust 服务和静态资源组成，前端构建使用 Node.js 和 pnpm。
 
 ## 2. 统一接口与用户任务
 
@@ -43,6 +43,45 @@ Keylo 是主品牌。Keylo Console 是面向管理员和成员的 React 管理�
 阶段 03 的本机单实例配对验收已通过。Keylo 提交为 `4007002cd5562cefb1037de3dcd9803461707502`，Console 提交为 `6b379d8ce4e4bf5cf13d26114e7eb6d41cf729c6`。组织客户端、页面和主题分别由 `253209a`、`e806e6c` 和 `b4d4c6a` 实现。Console 直接访问 `/api/v1`。本轮使用本机 Docker PostgreSQL 和回环 Mailpit。检查命令、静态包摘要和真实场景见 [Keylo 阶段 03 记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-03-配对验收记录)。CI、上线和联合包尚未验收。
 
 阶段 03 使用 `POST /organizations/{organization_id}/invitations` 创建邀请。收件人通过 `POST /invitations/accept` 接受邀请后登录。路径以 `/api/v1` 为前缀。验收邀请到期、发送失败和已有账号的反馈，以及加入后的权限范围。
+
+### 阶段 04E 本机配对验收
+
+工作台位于 `/setup/admin`，显示服务返回的欢迎语、数量、已发布公告和允许查看的近期活动。阅读公告使用 `/announcements`。平台和当前组织分别使用 `/platform/`、`/organization/` 下的 `dictionaries`、`parameters`、`announcements` 页面。页面直接调用 `/api/v1` 下的平台接口或组织接口，按范围检查读取、写入和公告发布权限。
+
+字典支持创建、替换、启用、公开和调整字典项顺序。参数支持平台默认值与覆盖设置。组织可在允许时保存自定义值或恢复继承。平台禁用覆盖时，已有组织值保留，当前使用平台默认值。公告支持草稿编辑、发布、撤回、转回草稿和归档，时间使用 UTC，最多保留六位小数秒。
+
+创建时携带 `Idempotency-Key`。替换记录或变更公告状态时，先读取强 ETag，再携带 `If-Match` 和操作 ID。版本冲突时保留草稿，重新读取记录并由用户核对。需要复验时使用原操作 ID 和请求内容。网络错误或服务返回 503 时查询原回执。结果仍未知时显示操作 ID，供用户查询或核查审计。
+
+本机接入使用独立 Keylo Rust 服务和持久化 Docker PostgreSQL。按 [README 本机接入说明](../README.md#本机-postgresql-接入)准备迁移、服务来源和安装凭据。本轮产品管理台通过 5173 访问代理，代理连接 2345。Docker PostgreSQL 17.12 监听 `127.0.0.1:55432`，Mailpit 的 SMTP 和 HTTP 端口为 11026 和 18026。
+
+Console 代码提交为 `e47bd65ece1edb9507952d2bcc2fc5fff3df149d`。Keylo 后端实现为 `992f021`，配对测试提交为 `04024d2450db3abb6068e13edc85c828b2d02bfb`。OpenAPI 版本为 `1.1.0`，共 47 个操作，其中阶段 04 新增 31 个。后端检查见 [Keylo 阶段 04 记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-04-执行顺序)。
+
+Console 的 `pnpm check:static`、`pnpm run agent:check` 和 `pnpm build` 通过。1,952 项单元测试、63 项接口约定端到端测试和 68 项浏览器组件测试通过。静态检查报告 `apps/admin/src/components/admin-components.browser.test.tsx:262` 的一条现存警告。
+
+真实浏览器使用 Playwright 1.66.1 和可见窗口 Chromium 161.0.8219.4。安装与登录用例 1 项通过。最终实现下的平台、组织、成员和多因素验证业务用例共 4 项通过。检查覆盖平台与组织的创建、读取、更新及权限，包含预期的 412 版本冲突、ETag 核对、响应丢失后查询原操作回执，以及真实二次验证、窄屏和中英文页面。
+
+复现时按[测试指南](testing.md#browser-mode-行为与布局回归)准备隔离数据库。真实测试只连接已运行的产品实例。设置 `KEYLO_E2E_REAL=1` 和 `PLAYWRIGHT_CHANNEL=chromium`。安装测试使用 `KEYLO_E2E_INSTALLATION_CREDENTIAL`、`KEYLO_E2E_ORGANIZATION`、`KEYLO_E2E_USERNAME` 和 `KEYLO_E2E_PASSWORD`。在当前进程安全提供这些值。Console 仓库中的检查命令如下
+
+```bash
+pnpm test --maxWorkers=4
+pnpm --filter @likanug-console/admin test:browser
+pnpm --filter @likanug-console/admin test:e2e:keylo
+pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --project=real --grep 'real installation and session' --headed --workers=1 --retries=0 --trace=off
+```
+
+测试指南中的真实测试章节可用于核对公共配置。阶段 04E 使用独立的 `keylo04_` 加 32 位小写十六进制字符的库名。业务准备程序只接受 `127.0.0.1:55432` 上的该隔离库，拒绝 URL 查询参数和片段。无需运行测试指南中的阶段 03 多组织准备程序。安装完成后，在配对 Keylo 仓库中使用同一隔离数据库准备平台、组织、成员和多因素合成账号。安全提供 `TEST_DATABASE_URL`、`MFA_SECRET_KEY`、`KEYLO_E2E_TOTP_SEED` 和各合成账号的用户名与密码。在配对 Keylo 仓库中运行
+
+```bash
+cargo test --test real_keylo_console_business_fixture prepare_keylo_console_business_fixture -- --ignored --exact
+```
+
+返回 Console 仓库，安全提供业务账号和同一 `KEYLO_E2E_TOTP_SEED` 后运行。浏览器测试根据种子自动生成登录和复验所需的验证码。
+
+```bash
+pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --project=real --grep 'real business' --headed --workers=1 --retries=0 --trace=off
+```
+
+具体输入见 `apps/admin/keylo-e2e/real-org-browser.ts` 和 `apps/admin/keylo-e2e/real-business-browser.ts`。不要将凭据、验证码或数据库连接信息写入仓库。人工系统桌面操作和生产环境未执行。本轮未验证完整 Compose 部署、CI、发布或联合交付包，也未进行性能压测。
 
 每阶段先定义用户任务、输入输出、错误和权限，再编写可复现测试。使用合成账号和组织验证权限撤销、跨组织拒绝、重复写入、版本冲突和服务中断。涉及页面时在真实浏览器验证桌面、移动端、键盘和中英文。记录两仓提交、接口摘要、迁移版本、命令、结果和未验证项。
 
