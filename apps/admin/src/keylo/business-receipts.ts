@@ -1,11 +1,11 @@
 import { create } from 'zustand'
 
 import { type BusinessScope } from './business-access'
+import { type BusinessResource } from './business-write'
 import { KeyloError } from './client'
 import { type Session } from './contracts'
 import { useKeylo } from './store'
 
-type Resource = 'dictionaries' | 'parameters' | 'announcements'
 export type PendingReceipt = {
   id: string
   reason: 'unknown' | 'processing' | 'not_found' | 'expired' | 'rate_limited'
@@ -40,12 +40,45 @@ export function receiptOwner(session?: Session) {
   return session.user.id
 }
 
-export function receiptKey(session: Session | undefined, scope: BusinessScope, resource: Resource) {
+export function receiptKey(
+  session: Session | undefined,
+  scope: BusinessScope,
+  resource: BusinessResource,
+) {
   if (!session) {
     return undefined
   }
   const prefix = scope.type === 'platform' ? 'platform' : 'organization'
   const permissions = scope.type === 'platform' ? session.platform_permissions : session.permissions
+  if (scope.type === 'organization') {
+    if (
+      scope.organizationId !== session.active_organization_id ||
+      !session.organizations.some((org) => org.id === scope.organizationId)
+    ) {
+      return undefined
+    }
+    const allowed = (() => {
+      const has = (permission: Session['permissions'][number]) =>
+        session.permissions.includes(permission)
+      switch (resource) {
+        case 'files':
+          return has('organization.files.read') && has('organization.files.write')
+        case 'jobs':
+          return has('organization.dictionaries.export') || has('organization.dictionaries.import')
+        case 'approvals':
+          return has('organization.announcements.read')
+        case 'approval-workflow':
+          return has('organization.approvals.manage')
+        default:
+          return undefined
+      }
+    })()
+    if (allowed !== undefined) {
+      return allowed ? JSON.stringify([scope.type, scope.organizationId, resource]) : undefined
+    }
+  } else if (['files', 'jobs', 'approvals', 'approval-workflow'].includes(resource)) {
+    return undefined
+  }
   if (
     (scope.type === 'organization' &&
       (scope.organizationId !== session.active_organization_id ||

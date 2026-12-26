@@ -33,6 +33,7 @@ import {
   type PlatformParameterUpdate,
 } from './business-contracts'
 import { type AuditParams, type PageParams } from './contracts'
+import { Phase05Client } from './phase05-client'
 
 function requireValue(condition: boolean): asserts condition {
   if (!condition) {
@@ -72,17 +73,7 @@ function checkParameterValue(key: string, value: unknown) {
 }
 
 /** 产品业务接口共享会话传输，资源路径和响应范围按各操作核验。 */
-export abstract class BusinessClient {
-  protected abstract request<T>(
-    path: string,
-    schema: z.ZodType<T>,
-    method?: string,
-    body?: unknown,
-    timeout?: number,
-    statuses?: readonly number[],
-    options?: { headers?: Record<string, string>; signal?: AbortSignal },
-  ): Promise<{ status: number; data: T; headers: Headers }>
-
+export abstract class BusinessClient extends Phase05Client {
   private async read<T>(path: string, schema: z.ZodType<T>, signal?: AbortSignal) {
     return (await this.request(path, schema, 'GET', undefined, 45000, [200], { signal })).data
   }

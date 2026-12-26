@@ -14,7 +14,7 @@ import {
 describe.skipIf(!specification)('配对 Keylo 会话 OpenAPI', () => {
   it('列出并定位全部已实现操作', () => {
     expect(spec().openapi).toMatch(/^3\./)
-    expect(spec().info.version).toBe('1.1.0')
+    expect(spec().info.version).toBe('1.5.0')
     const expected = [
       'getBootstrap',
       'install',
@@ -63,6 +63,26 @@ describe.skipIf(!specification)('配对 Keylo 会话 OpenAPI', () => {
       'createPlatformDictionary',
       'getPlatformDictionary',
       'replacePlatformDictionary',
+      'getAnnouncementApprovalWorkflow',
+      'replaceAnnouncementApprovalDraft',
+      'publishAnnouncementApprovalWorkflow',
+      'deactivateAnnouncementApprovalWorkflow',
+      'listOrganizationApprovals',
+      'submitOrganizationApproval',
+      'getOrganizationApproval',
+      'decideOrganizationApproval',
+      'withdrawOrganizationApproval',
+      'executeOrganizationApproval',
+      'listOrganizationFiles',
+      'createOrganizationFile',
+      'getOrganizationFile',
+      'downloadOrganizationFile',
+      'listOrganizationJobs',
+      'createOrganizationJob',
+      'previewOrganizationDictionaryImport',
+      'getOrganizationJob',
+      'cancelOrganizationJob',
+      'downloadOrganizationJobResult',
     ]
     expect(spec()['x-implemented-operations']).toHaveLength(expected.length)
     expect(new Set(spec()['x-implemented-operations'])).toEqual(new Set(expected))

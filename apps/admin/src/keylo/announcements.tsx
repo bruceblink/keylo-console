@@ -3,6 +3,7 @@ import { Input } from '@/components/ui/input'
 import { m } from '@/paraglide/messages.js'
 import { useState } from 'react'
 
+import { useAnnouncementApproval } from './announcement-approval'
 import {
   announcementExpired,
   announcementTransitions,
@@ -25,7 +26,7 @@ import {
   useBusinessList,
 } from './business-ui'
 import { BusinessWriteNotice, useBusinessWrite } from './business-write'
-import { keyloClient } from './client'
+import { KeyloError, keyloClient } from './client'
 import { ErrorNotice } from './feedback'
 
 const emptyAnnouncement = (): AnnouncementWrite => ({
@@ -121,7 +122,7 @@ function AnnouncementEditor({
   )
 }
 
-function AnnouncementContents({ value }: { value: Announcement }) {
+export function AnnouncementContents({ value }: { value: Announcement }) {
   return (
     <dl className="grid min-w-0 gap-2 wrap-anywhere">
       <dt>{m.business_title()}</dt>
@@ -204,17 +205,10 @@ function canSaveAnnouncement(
   return mode === 'create' || (mode === 'edit' && current?.status === 'draft')
 }
 
-function useAnnouncementsPage(scope: BusinessScope) {
-  const access = useBusinessAccess(scope, 'announcements')
-  const writer = useBusinessWrite(scope, 'announcements')
+function useAnnouncementRecords(scope: BusinessScope) {
   const [id, setId] = useState<string>()
-  const [mode, setMode] = useState<'detail' | 'edit' | 'create' | 'status'>()
-  const [draft, setDraft] = useState<AnnouncementWrite>(emptyAnnouncement)
   const [etag, setEtag] = useState('')
   const [latest, setLatest] = useState<{ data: Announcement; etag: string }>()
-  const [target, setTarget] = useState<AnnouncementStatus>()
-  const [invalid, setInvalid] = useState(false)
-  const [confirm, setConfirm] = useState(false)
   const list = useBusinessList(scope, 'announcements', (page, signal) =>
     scope.type === 'platform'
       ? keyloClient.listPlatformAnnouncements({ page, page_size: 20 }, signal)
@@ -229,6 +223,34 @@ function useAnnouncementsPage(scope: BusinessScope) {
       ? keyloClient.getPlatformAnnouncement(key, signal)
       : keyloClient.getOrganizationAnnouncement(scope.organizationId, key, signal),
   )
+  return { list, detail, id, setId, etag, setEtag, latest, setLatest }
+}
+
+function useAnnouncementsPage(scope: BusinessScope) {
+  const access = useBusinessAccess(scope, 'announcements')
+  const writer = useBusinessWrite(scope, 'announcements')
+  const [mode, setMode] = useState<'detail' | 'edit' | 'create' | 'status'>()
+  const [draft, setDraft] = useState<AnnouncementWrite>(emptyAnnouncement)
+  const [target, setTarget] = useState<AnnouncementStatus>()
+  const [invalid, setInvalid] = useState(false)
+  const [confirm, setConfirm] = useState(false)
+  const { list, detail, id, setId, etag, setEtag, latest, setLatest } =
+    useAnnouncementRecords(scope)
+  const { submitApproval, approvalChanged, checkingApproval, resetApproval } =
+    useAnnouncementApproval({
+      scope,
+      id,
+      etag,
+      detail,
+      access,
+      writer,
+      onSuccess: () => {
+        setMode(undefined)
+        setId(undefined)
+        setConfirm(false)
+      },
+      onVerification: () => setConfirm(false),
+    })
   function close() {
     if (writer.feedback.busy) {
       return
@@ -239,6 +261,7 @@ function useAnnouncementsPage(scope: BusinessScope) {
     setLatest(undefined)
     setConfirm(false)
     setInvalid(false)
+    resetApproval()
     writer.feedback.clear()
   }
   function edit() {
@@ -258,6 +281,7 @@ function useAnnouncementsPage(scope: BusinessScope) {
     setTarget(next)
     setMode('status')
     setConfirm(false)
+    resetApproval()
   }
   function save() {
     if (!canSaveAnnouncement(mode, target, detail.data?.data)) {
@@ -319,6 +343,9 @@ function useAnnouncementsPage(scope: BusinessScope) {
     edit,
     status,
     save,
+    submitApproval,
+    approvalChanged,
+    checkingApproval,
   }
 }
 
@@ -373,35 +400,10 @@ export function AnnouncementsPage({ scope }: { scope: BusinessScope }) {
   )
 }
 
-function AnnouncementDialog({ model }: { model: ReturnType<typeof useAnnouncementsPage> }) {
-  const {
-    writer,
-    mode,
-    draft,
-    setDraft,
-    setEtag,
-    latest,
-    setLatest,
-    target,
-    invalid,
-    setInvalid,
-    confirm,
-    setConfirm,
-    detail,
-    close,
-    edit,
-    status,
-    save,
-    access,
-  } = model
-  const editing = mode === 'edit' || mode === 'create'
+function AnnouncementDetail({ model }: { model: ReturnType<typeof useAnnouncementsPage> }) {
+  const { mode, detail, access, edit, status } = model
   return (
-    <BusinessDialog
-      open={Boolean(mode) && !writer.verifying}
-      onClose={close}
-      title={editing ? m.business_edit() : m.business_announcement()}
-    >
-      <BusinessWriteNotice writer={writer} />
+    <>
       {mode === 'detail' && (
         <>
           {detail.isPending && <p role="status">{m.keylo_loading()}</p>}
@@ -435,6 +437,47 @@ function AnnouncementDialog({ model }: { model: ReturnType<typeof useAnnouncemen
             )}
         </>
       )}
+    </>
+  )
+}
+
+function AnnouncementDialog({ model }: { model: ReturnType<typeof useAnnouncementsPage> }) {
+  const {
+    writer,
+    mode,
+    draft,
+    setDraft,
+    setEtag,
+    latest,
+    setLatest,
+    target,
+    invalid,
+    setInvalid,
+    confirm,
+    setConfirm,
+    detail,
+    close,
+    save,
+    access,
+    submitApproval,
+    approvalChanged,
+    checkingApproval,
+  } = model
+  const editing = mode === 'edit' || mode === 'create'
+  const needsApproval =
+    writer.scope.type === 'organization' &&
+    mode === 'status' &&
+    target === 'published' &&
+    writer.feedback.error instanceof KeyloError &&
+    writer.feedback.error.code === 'approval_required'
+  return (
+    <BusinessDialog
+      open={Boolean(mode) && !writer.verifying}
+      onClose={close}
+      title={editing ? m.business_edit() : m.business_announcement()}
+    >
+      <BusinessWriteNotice writer={writer} />
+      <AnnouncementDetail model={model} />
       {editing && (
         <AnnouncementEditor
           value={draft}
@@ -446,6 +489,24 @@ function AnnouncementDialog({ model }: { model: ReturnType<typeof useAnnouncemen
         />
       )}
       {mode === 'status' && target && <p>{actionLabel(target)}</p>}
+      {needsApproval && access.can('read') && access.can('publish') && (
+        <div className="grid gap-3">
+          <p>{m.keylo_approval_submit_hint()}</p>
+          {approvalChanged && <p role="alert">{m.keylo_approval_changed()}</p>}
+          <Button
+            disabled={
+              writer.feedback.busy ||
+              writer.blocked ||
+              checkingApproval ||
+              detail.isFetching ||
+              approvalChanged
+            }
+            onClick={() => void submitApproval()}
+          >
+            {m.keylo_approval_submit()}
+          </Button>
+        </div>
+      )}
       {invalid && <p role="alert">{m.business_invalid()}</p>}
       {latest && (
         <div className="grid gap-2">
@@ -462,7 +523,8 @@ function AnnouncementDialog({ model }: { model: ReturnType<typeof useAnnouncemen
           </Button>
         </div>
       )}
-      {(editing || mode === 'status') &&
+      {!needsApproval &&
+        (editing || mode === 'status') &&
         (confirm || mode === 'status' ? (
           <Button
             disabled={writer.feedback.busy || writer.blocked || Boolean(latest)}

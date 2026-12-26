@@ -1,7 +1,12 @@
 import './real-org-cases'
 import './real-business-cases'
+import './real-business-approvals'
 
 import { test, type Browser, type Page } from '@playwright/test'
+
+import { registerRealBusinessFilesJobs } from './real-business-files-jobs'
+
+registerRealBusinessFilesJobs()
 
 const memberOrganization = 'Keylo E2E Member Organization'
 const writePermission = '修改成员角色'

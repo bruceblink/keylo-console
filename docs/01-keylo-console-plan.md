@@ -83,6 +83,26 @@ pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --proje
 
 具体输入见 `apps/admin/keylo-e2e/real-org-browser.ts` 和 `apps/admin/keylo-e2e/real-business-browser.ts`。不要将凭据、验证码或数据库连接信息写入仓库。人工系统桌面操作和生产环境未执行。本轮未验证完整 Compose 部署、CI、发布或联合交付包，也未进行性能压测。
 
+### 阶段 05D 文件、任务和审批配对
+
+Keylo 配对提交为 [`eade83f196ac6958aaa34768eba4bbab13a61381`](https://github.com/bruceblink/Keylo/commit/eade83f196ac6958aaa34768eba4bbab13a61381)。OpenAPI 版本为 `1.5.0`，文件 SHA-256 为 `fb318f8ee506463158afc63f6b7a24b92d95502850218105e8607f960f58c42c`。最新迁移版本为 `20261227170000`。Console 本轮候选改动尚未提交，最终提交标识在提交后记录。
+
+Console 通过 `/api/v1` 直接接入组织文件、字典导入导出任务和公告审批。文件页面支持上传和下载。字典页面先预检 CSV，再由用户确认创建导入任务。任务页面显示处理状态、失败原因和结果，并按权限提供取消或下载。审批流程支持保存指定审批人、发布版本和停用。公告需要审批时，申请人确认后提交当前草稿的强 ETag。指定审批人处理待办，申请人执行已批准的发布。写入沿用会话权限、二次验证、操作 ID 和回执查询。
+
+本机测试使用 Docker `postgres:17-alpine` 17.12，监听 `127.0.0.1:55432`。使用独立 `keylo04_` 隔离库、合成账号和受限数据库运行角色。单一 Console 实例通过 5173 连接 2345 的 Keylo 服务。真实浏览器测试只访问本机同源地址。安装和业务测试的凭据及 TOTP 种子仅在当前进程安全提供。
+
+先按上文的安装与业务准备步骤创建隔离环境和合成账号。设置 `KEYLO_E2E_REAL=1`、`PLAYWRIGHT_CHANNEL=chromium` 后，在 Console 仓库运行
+
+```bash
+pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --project=real --grep 'real installation and session' --workers=1 --retries=0 --trace=off
+pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --project=real --grep 'real business approvals' --workers=1 --retries=0 --trace=off
+pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --project=real --grep 'real business files and jobs' --workers=1 --retries=0 --trace=off
+```
+
+安装与会话、审批、文件与任务测试在无界面 Chromium 中各通过 1 项。审批测试覆盖指定成员、流程发布、公告提交、审批人二次验证、申请人执行和已发布公告。文件与任务测试覆盖 CSV 上传、预检、导入、导出、下载及普通成员访问限制。此前文件任务测试的问题已修复，最终无界面复验通过。有界面测试此前未通过，尚无该模式的通过证据。
+
+05D 本机单实例配对浏览器验收通过。CI、生产部署、联合交付包和性能压测均未验证。
+
 每阶段先定义用户任务、输入输出、错误和权限，再编写可复现测试。使用合成账号和组织验证权限撤销、跨组织拒绝、重复写入、版本冲突和服务中断。涉及页面时在真实浏览器验证桌面、移动端、键盘和中英文。记录两仓提交、接口摘要、迁移版本、命令、结果和未验证项。
 
 ## 4. 版本与交付

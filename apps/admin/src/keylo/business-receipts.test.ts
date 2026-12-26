@@ -34,6 +34,40 @@ afterEach(() => {
 })
 
 describe('业务回执的页面范围', () => {
+  it('阶段 05 回执按当前组织和各项写入权限分开保存', () => {
+    const allowed: Session = {
+      ...session,
+      permissions: [
+        'organization.files.read',
+        'organization.files.write',
+        'organization.dictionaries.read',
+        'organization.dictionaries.export',
+        'organization.announcements.read',
+        'organization.announcements.publish',
+        'organization.approvals.manage',
+      ],
+    }
+    for (const resource of ['files', 'jobs', 'approvals', 'approval-workflow'] as const) {
+      expect(receiptKey(allowed, scope, resource)).toBeDefined()
+      expect(receiptKey(allowed, { type: 'platform' }, resource)).toBeUndefined()
+      expect(
+        receiptKey(allowed, { type: 'organization', organizationId: 'org-b' }, resource),
+      ).toBeUndefined()
+      expect(receiptKey({ ...allowed, permissions: [] }, scope, resource)).toBeUndefined()
+    }
+    expect(
+      receiptKey({ ...allowed, permissions: ['organization.dictionaries.import'] }, scope, 'jobs'),
+    ).toBeDefined()
+    expect(
+      receiptKey(
+        { ...allowed, permissions: ['organization.announcements.read'] },
+        scope,
+        'approvals',
+      ),
+    ).toBeDefined()
+    expect(receiptKey(allowed, scope, 'files')).not.toBe(receiptKey(allowed, scope, 'jobs'))
+  })
+
   it('离开页面后仍可按同一范围和资源找到原 ID', () => {
     useKeylo.setState({ session })
     const key = receiptKey(session, scope, 'dictionaries')!

@@ -25,7 +25,14 @@ import {
 import { useOrgAccess } from './org-access'
 import { keyloQueries, useKeylo } from './store'
 
-export type BusinessResource = 'dictionaries' | 'parameters' | 'announcements'
+export type BusinessResource =
+  | 'dictionaries'
+  | 'parameters'
+  | 'announcements'
+  | 'files'
+  | 'jobs'
+  | 'approvals'
+  | 'approval-workflow'
 
 export function businessKey(scope: BusinessScope, resource: BusinessResource) {
   return [
@@ -44,8 +51,13 @@ function refreshBusiness(scope: BusinessScope, resource: BusinessResource) {
         return false
       }
       if (queryKey[1] === 'business') {
+        const related =
+          queryKey[4] === resource ||
+          (resource === 'approvals' && queryKey[4] === 'announcements') ||
+          (resource === 'announcements' && queryKey[4] === 'approvals') ||
+          (resource === 'jobs' && queryKey[4] === 'dictionaries')
         return (
-          queryKey[4] === resource &&
+          related &&
           (scope.type === 'platform' ||
             (queryKey[2] === 'organization' && queryKey[3] === scope.organizationId))
         )

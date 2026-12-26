@@ -210,6 +210,7 @@ type Turn = {
   headers?: Record<string, string>
   responseHeaders?: Record<string, string>
   exampleName?: string
+  attachment?: { filename: string; content: string }
 }
 
 function responseData(turn: Turn, index: number, rotateCsrf: boolean): unknown {
@@ -241,6 +242,20 @@ export function scenario(turns: Turn[], rotateCsrf = false) {
     }
     if (turn.status === 204) {
       return new Response(null, { status: 204 })
+    }
+    if (turn.attachment) {
+      const media = dereference(response).content?.['application/octet-stream']
+      expect(media?.schema.type).toBe('string')
+      return new Response(turn.attachment.content, {
+        status: turn.status,
+        headers: {
+          'Content-Type': 'application/octet-stream',
+          'Content-Disposition':
+            "attachment; filename*=UTF-8''" + encodeURIComponent(turn.attachment.filename),
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      })
     }
     return Response.json(responseData(turn, calls.length - 1, rotateCsrf), {
       status: turn.status,
@@ -305,7 +320,9 @@ function verifyRequest(turn: Turn, call: Call, csrf: string | undefined) {
     redirect: 'error',
     cache: 'no-store',
   })
-  expect(headers.get('Accept')).toBe('application/json')
+  expect(headers.get('Accept')).toBe(
+    turn.attachment ? 'application/octet-stream' : 'application/json',
+  )
   for (const name of ['If-Match', 'Idempotency-Key', 'X-Step-Up-Proof']) {
     expect(headers.get(name)).toBe(turn.headers?.[name] ?? null)
   }

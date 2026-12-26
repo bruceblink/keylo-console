@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { readAttachment } from './attachment'
 import { BusinessClient } from './business-client'
 import {
   KeyloError,
@@ -57,7 +58,51 @@ export class KeyloClient extends BusinessClient {
     statuses: readonly number[] = [200],
     options: { headers?: Record<string, string>; signal?: AbortSignal } = {},
   ): Promise<{ status: number; data: T; headers: Headers }> {
-    const headers = new Headers({ Accept: 'application/json' })
+    return this.send(
+      path,
+      method,
+      body,
+      timeout,
+      statuses,
+      options,
+      'application/json',
+      async (response) => {
+        const parsed = schema.safeParse(
+          response.status === 204 ? undefined : await response.json().catch(() => null),
+        )
+        if (!parsed.success) {
+          throw localError('invalid_response')
+        }
+        return parsed.data
+      },
+    )
+  }
+
+  protected override async download(path: string, signal?: AbortSignal) {
+    const { data } = await this.send(
+      path,
+      'GET',
+      undefined,
+      45000,
+      [200],
+      { signal },
+      'application/octet-stream',
+      readAttachment,
+    )
+    return data
+  }
+
+  private async send<T>(
+    path: string,
+    method: string,
+    body: unknown,
+    timeout: number,
+    statuses: readonly number[],
+    options: { headers?: Record<string, string>; signal?: AbortSignal },
+    accept: string,
+    parse: (response: Response) => Promise<T>,
+  ): Promise<{ status: number; data: T; headers: Headers }> {
+    const headers = new Headers({ Accept: accept })
     for (const [key, value] of Object.entries(options.headers ?? {})) {
       headers.set(key, value)
     }
@@ -113,14 +158,23 @@ export class KeyloClient extends BusinessClient {
       if (!statuses.includes(response.status)) {
         throw localError('invalid_response')
       }
-      const parsed = schema.safeParse(
-        response.status === 204 ? undefined : await response.json().catch(() => null),
-      )
-      options.signal?.throwIfAborted()
-      if (!parsed.success) {
+      try {
+        const data = await parse(response)
+        options.signal?.throwIfAborted()
+        if (controller.signal.aborted) {
+          throw localError('timeout')
+        }
+        return { status: response.status, data, headers: response.headers }
+      } catch (error) {
+        options.signal?.throwIfAborted()
+        if (controller.signal.aborted) {
+          throw localError('timeout')
+        }
+        if (error instanceof KeyloError) {
+          throw error
+        }
         throw localError('invalid_response')
       }
-      return { status: response.status, data: parsed.data, headers: response.headers }
     } finally {
       clearTimeout(timer)
       options.signal?.removeEventListener('abort', abort)

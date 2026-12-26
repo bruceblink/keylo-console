@@ -17,8 +17,11 @@ import {
 } from './business-ui'
 import { BusinessWriteNotice, useBusinessWrite } from './business-write'
 import { keyloClient } from './client'
+import { DictionaryTransferDialog } from './dictionary-transfer'
 import { ErrorNotice } from './feedback'
 import { useOrgAccess } from './org-access'
+import { useKeylo } from './store'
+import { useTransferAccess } from './transfer-ui'
 
 const emptyDictionary = (): Dictionary => ({
   code: '',
@@ -357,7 +360,14 @@ function useDictionariesPage(scope: BusinessScope) {
 }
 
 export function DictionariesPage({ scope }: { scope: BusinessScope }) {
+  const version = useKeylo((state) => state.scopeVersion)
+  const key = scope.type === 'organization' ? scope.organizationId : 'platform'
+  return <ScopedDictionariesPage key={`${key}:${version}`} scope={scope} />
+}
+
+function ScopedDictionariesPage({ scope }: { scope: BusinessScope }) {
   const model = useDictionariesPage(scope)
+  const [transfer, setTransfer] = useState<{ code: string; kind: 'import' | 'export' }>()
   const { access, writer, setCode, setMode, setDraft, setInvalid, setLatest, mode, list } = model
   return (
     <BusinessPage
@@ -403,7 +413,22 @@ export function DictionariesPage({ scope }: { scope: BusinessScope }) {
           </Button>
         )}
       />
-      <DictionaryDialog model={model} scope={scope} />
+      <DictionaryDialog
+        model={model}
+        scope={scope}
+        transfer={(code, kind) => {
+          model.close()
+          setTransfer({ code, kind })
+        }}
+      />
+      {transfer && scope.type === 'organization' && (
+        <DictionaryTransferDialog
+          scope={scope}
+          code={transfer.code}
+          kind={transfer.kind}
+          close={() => setTransfer(undefined)}
+        />
+      )}
     </BusinessPage>
   )
 }
@@ -411,10 +436,13 @@ export function DictionariesPage({ scope }: { scope: BusinessScope }) {
 function DictionaryDialog({
   model,
   scope,
+  transfer,
 }: {
   model: ReturnType<typeof useDictionariesPage>
   scope: BusinessScope
+  transfer: (code: string, kind: 'import' | 'export') => void
 }) {
+  const transferAccess = useTransferAccess(scope)
   const {
     writer,
     mode,
@@ -458,6 +486,22 @@ function DictionaryDialog({
               <DictionaryContents value={detail.data.data} />
               <div className="flex flex-wrap gap-2">
                 {access.can('write') && <Button onClick={edit}>{m.business_edit()}</Button>}
+                {scope.type === 'organization' && transferAccess.exportAllowed && (
+                  <Button
+                    variant="outline"
+                    onClick={() => transfer(detail.data!.data.code, 'export')}
+                  >
+                    {m.keylo_transfer_export()}
+                  </Button>
+                )}
+                {scope.type === 'organization' && transferAccess.importAllowed && (
+                  <Button
+                    variant="outline"
+                    onClick={() => transfer(detail.data!.data.code, 'import')}
+                  >
+                    {m.keylo_transfer_import()}
+                  </Button>
+                )}
                 {(scope.type === 'organization' ||
                   (detail.data.data.enabled && detail.data.data.is_public)) && (
                   <Button variant="outline" onClick={() => setMode('preview')}>

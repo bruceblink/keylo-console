@@ -2,10 +2,14 @@ import { m } from '@/paraglide/messages.js'
 import {
   BookOpen,
   ClipboardList,
+  ClipboardCheck,
+  FileText,
+  ListTodo,
   Megaphone,
   Settings2,
   Shield,
   UsersRound,
+  Workflow,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -46,6 +50,34 @@ export const consoleRoutes = {
     permission: 'organization.dictionaries.read',
     title: m.keylo_dictionaries_page,
     icon: BookOpen,
+    resources: true,
+  },
+  '/organization/files': {
+    scope: 'organization',
+    permission: 'organization.files.read',
+    title: m.keylo_transfer_files,
+    icon: FileText,
+    resources: true,
+  },
+  '/organization/dictionary-jobs': {
+    scope: 'organization',
+    permission: 'organization.dictionaries.export',
+    title: m.keylo_transfer_jobs,
+    icon: ListTodo,
+    resources: true,
+  },
+  '/organization/approvals': {
+    scope: 'organization',
+    permission: 'organization.announcements.read',
+    title: m.keylo_approval_page,
+    icon: ClipboardCheck,
+    resources: true,
+  },
+  '/organization/approval-workflow': {
+    scope: 'organization',
+    permission: 'organization.approvals.manage',
+    title: m.keylo_approval_workflow_page,
+    icon: Workflow,
     resources: true,
   },
   '/organization/parameters': {
@@ -104,6 +136,15 @@ export function getConsoleAccess(
   path: ConsolePath,
 ) {
   const route = consoleRoutes[path]
+  if (path === '/organization/dictionary-jobs') {
+    const exported = getBusinessAccess(bootstrap, session, route)
+    return exported === 'forbidden'
+      ? getBusinessAccess(bootstrap, session, {
+          scope: 'organization',
+          permission: 'organization.dictionaries.import',
+        })
+      : exported
+  }
   if (route.resources) {
     return getBusinessAccess(bootstrap, session, route)
   }

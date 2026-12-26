@@ -25,6 +25,16 @@ const AuditPage = lazy(() => import('./audit').then((module) => ({ default: modu
 const DictionariesPage = lazy(() =>
   import('./dictionaries').then((module) => ({ default: module.DictionariesPage })),
 )
+const FilesPage = lazy(() => import('./files').then((module) => ({ default: module.FilesPage })))
+const DictionaryJobsPage = lazy(() =>
+  import('./dictionary-jobs').then((module) => ({ default: module.DictionaryJobsPage })),
+)
+const ApprovalsPage = lazy(() =>
+  import('./approvals').then((module) => ({ default: module.ApprovalsPage })),
+)
+const ApprovalWorkflowPage = lazy(() =>
+  import('./approval-workflow').then((module) => ({ default: module.ApprovalWorkflowPage })),
+)
 const ParametersPage = lazy(() =>
   import('./parameters').then((module) => ({ default: module.ParametersPage })),
 )
@@ -128,6 +138,18 @@ function ResourceArea({ path, organizationId }: { path: ConsolePath; organizatio
     case '/organization/dictionaries':
     case '/platform/dictionaries':
       page = <DictionariesPage scope={scope} />
+      break
+    case '/organization/files':
+      page = <FilesPage scope={scope} />
+      break
+    case '/organization/dictionary-jobs':
+      page = <DictionaryJobsPage scope={scope} />
+      break
+    case '/organization/approvals':
+      page = <ApprovalsPage scope={scope} />
+      break
+    case '/organization/approval-workflow':
+      page = <ApprovalWorkflowPage scope={scope} />
       break
     case '/organization/parameters':
     case '/platform/parameters':
