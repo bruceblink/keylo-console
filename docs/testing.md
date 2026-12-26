@@ -25,7 +25,7 @@ pnpm verify --changed
 
 运行 `pnpm test apps/admin/src/keylo/openapi.test.ts`，用本地 Keylo 规格中的操作和示例检查真实客户端。测试核对接口路径、请求内容、写操作的浏览器来源约定、防伪请求头、响应状态和解析结果。测试还模拟会话变更后的防伪令牌轮换。测试不访问网络或数据库。
 
-默认读取同级 `Keylo/docs/design/keylo.openapi.json`。也可在当前终端设置 `KEYLO_OPENAPI_FILE` 指向配对版本的本地文件。同级文件不存在且未设置变量时，测试标记为跳过。显式路径错误或规格格式错误时，测试失败。记录验收结果时须确认用例实际执行。
+默认读取同级 `Keylo/docs/design/keylo.openapi.json`。也可在当前终端设置 `KEYLO_OPENAPI_FILE` 指向配对版本的本地文件。同级文件不存在且未设置变量时，测试标记为跳过。 GitHub Actions 在适用单测的两个分片中先下载工作流固定的 Keylo 提交规格，校验 SHA-256 后设置该变量；获取或摘要检查失败时验收失败。变更配对版本时同步更新工作流中的提交和摘要。显式路径错误或规格格式错误时，测试失败。记录验收结果时须确认用例实际执行。
 
 ### 提交前检查
 

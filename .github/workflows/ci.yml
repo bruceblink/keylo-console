@@ -80,6 +80,23 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/dev/ci.mjs "$RUNNER_TEMP/changes" >> "$GITHUB_OUTPUT"
+      - name: 获取并校验固定配对的 Keylo OpenAPI
+        if: steps.plan.outputs.units != 'false'
+        env:
+          KEYLO_COMMIT: eade83f196ac6958aaa34768eba4bbab13a61381
+          KEYLO_OPENAPI_SHA256: fb318f8ee506463158afc63f6b7a24b92d95502850218105e8607f960f58c42c
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/keylo.openapi.json"
+          curl --fail --silent --show-error --location --proto '=https' --retry 2 --max-time 60 \
+            "https://raw.githubusercontent.com/bruceblink/Keylo/$KEYLO_COMMIT/docs/design/keylo.openapi.json" \
+            --output "$file"
+          actual=$(sha256sum "$file")
+          if [[ "${actual%% *}" != "$KEYLO_OPENAPI_SHA256" ]]; then
+            echo "Keylo OpenAPI SHA-256 mismatch" >&2
+            exit 1
+          fi
+          echo "KEYLO_OPENAPI_FILE=$file" >> "$GITHUB_ENV"
       - name: 检查数据库结构变更是否已生成迁移
         if: matrix.shard == 1
         run: pnpm --filter @likanug-console/db db:check-migrations

@@ -85,7 +85,7 @@ pnpm --dir apps/admin exec playwright test -c playwright.keylo.config.ts --proje
 
 ### 阶段 05D 文件、任务和审批配对
 
-Keylo 配对提交为 [`eade83f196ac6958aaa34768eba4bbab13a61381`](https://github.com/bruceblink/Keylo/commit/eade83f196ac6958aaa34768eba4bbab13a61381)。OpenAPI 版本为 `1.5.0`，文件 SHA-256 为 `fb318f8ee506463158afc63f6b7a24b92d95502850218105e8607f960f58c42c`。最新迁移版本为 `20261227170000`。Console 本轮候选改动尚未提交，最终提交标识在提交后记录。
+Keylo 配对提交为 [`eade83f196ac6958aaa34768eba4bbab13a61381`](https://github.com/bruceblink/Keylo/commit/eade83f196ac6958aaa34768eba4bbab13a61381)。OpenAPI 版本为 `1.5.0`，文件 SHA-256 为 `fb318f8ee506463158afc63f6b7a24b92d95502850218105e8607f960f58c42c`。最新迁移版本为 `20261227170000`。Console 配对代码提交为 [`4ef6a4b8325e328defff93b80579800ec8877a39`](https://github.com/bruceblink/keylo-console/commit/4ef6a4b8325e328defff93b80579800ec8877a39)。
 
 Console 通过 `/api/v1` 直接接入组织文件、字典导入导出任务和公告审批。文件页面支持上传和下载。字典页面先预检 CSV，再由用户确认创建导入任务。任务页面显示处理状态、失败原因和结果，并按权限提供取消或下载。审批流程支持保存指定审批人、发布版本和停用。公告需要审批时，申请人确认后提交当前草稿的强 ETag。指定审批人处理待办，申请人执行已批准的发布。写入沿用会话权限、二次验证、操作 ID 和回执查询。
 
