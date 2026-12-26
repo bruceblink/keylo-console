@@ -78,7 +78,7 @@ export async function generateAdminRpcSpec(router: AnyRouter) {
       errorResponseBodySchema: (_errors, _status, defaultSchema) => rpcEnvelope(defaultSchema()),
       base: {
         info: {
-          title: 'LikanugConsole 管理端 RPC',
+          title: '本地开发服务管理端 RPC',
           version: '1.0.0',
           description:
             '管理端接口使用 Better Auth 会话 Cookie。JSON 请求和响应通过 `json` 字段承载业务数据。',

@@ -133,6 +133,6 @@ async function verifyApi(origin: string) {
   })
   const body: unknown = response.ok ? await response.json() : null
   if (!body || typeof body !== 'object' || !('ok' in body) || body.ok !== true) {
-    throw new Error('管理台尚未连接到 LikanugConsole API')
+    throw new Error('Keylo Console 尚未连接到本地开发服务')
   }
 }

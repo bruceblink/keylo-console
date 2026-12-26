@@ -71,7 +71,7 @@ function createApiProxy(mode: string) {
           } catch {
             response
               ?.writeHead(503, { 'content-type': 'text/plain; charset=utf-8' })
-              .end('管理台尚未连接到 LikanugConsole API')
+              .end('Keylo Console 尚未连接到本地开发服务')
             return request.url
           }
         }

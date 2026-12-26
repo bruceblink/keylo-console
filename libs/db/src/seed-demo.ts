@@ -286,7 +286,7 @@ const USER_AGENT_POOL = [
   'Mozilla/5.0 (Linux; Android 15; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
   'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
   // 开放 API / CLI（约 13%）
-  'LikanugConsole-SDK/1.4.2 (Node.js/26.0)',
+  'KeyloConsole-SDK/1.4.2 (Node.js/26.0)',
   'curl/8.9.1',
   // 其他终端（约 7%）
   'UptimeProbe/2.1 (+https://status.likanug-console.dev)',
@@ -706,7 +706,7 @@ async function seedDemoNotices<TRelations extends AnyRelations>(
   }> = [
     {
       id: demoUuid('1007', 1),
-      title: 'LikanugConsole 运维工作台正式上线：支持缓存治理与 Webhook 重放',
+      title: 'Keylo Console 运维工作台正式上线：支持缓存治理与 Webhook 重放',
       content:
         '管理后台现已开放系统运维模块，支持实时查看 Node.js 事件循环与健康探针、按命名空间安全扫描 Redis 缓存以及手工重放失败回调事件。',
       noticeType: 'announcement',
@@ -894,7 +894,7 @@ async function seedDemoNotifications<TRelations extends AnyRelations>(
       idx: 8,
       recipientId: BASE_IDS.userMember,
       category: 'system',
-      title: '欢迎使用 LikanugConsole 管理平台',
+      title: '欢迎使用 Keylo Console',
       content: '您可以从顶部导航快速访问概览看板与系统通知中心。',
       actionUrl: '/',
       read: true,

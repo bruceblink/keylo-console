@@ -65,7 +65,7 @@ export async function docsPlugin(app: FastifyInstance, options: DocsPluginOption
       const spec = await generateOpenApiSpec(
         createSingleScopeOpenApiRouter(scope, options.routers[scope]),
         options.env,
-        { title: `LikanugConsole ${SCOPE_DEFINITIONS[scope].label} API（${scope}）` },
+        { title: `本地开发服务 ${SCOPE_DEFINITIONS[scope].label} API（${scope}）` },
       )
       return reply.code(200).send(spec)
     })
@@ -83,7 +83,7 @@ export async function docsPlugin(app: FastifyInstance, options: DocsPluginOption
         specPath: '/spec.json',
         docsPath: '/doc',
         provider: 'scalar',
-        docsTitle: 'LikanugConsole API 文档',
+        docsTitle: '本地开发服务 API 文档',
         providerConfig: {
           // 显式置空以覆盖 @orpc/openapi 默认注入的内联 content，避免 Scalar 忽略 sources 或重复渲染
           content: undefined,

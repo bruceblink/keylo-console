@@ -702,7 +702,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       const publicParamsRes = await app.inject({ method: 'GET', url: '/api/v1/public/params' })
       expect(publicParamsRes.statusCode).toBe(200)
       expect(publicParamsRes.json()).toEqual({
-        items: [{ key: 'sys.site_name', value: 'LikanugConsole 管理平台', valueType: 'string' }],
+        items: [{ key: 'sys.site_name', value: 'Keylo Console', valueType: 'string' }],
       })
       const publicPage = await app.inject({
         method: 'GET',
@@ -717,7 +717,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
         payload: {},
       })
       expect(startupParamsRes.statusCode).toBe(200)
-      expect(startupParamsRes.json()).toEqual({ json: { siteName: 'LikanugConsole 管理平台' } })
+      expect(startupParamsRes.json()).toEqual({ json: { siteName: 'Keylo Console' } })
 
       const publicDictRes = await app.inject({
         method: 'GET',
@@ -768,7 +768,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
 
       const docRes = await app.inject({ method: 'GET', url: '/doc' })
       expect(docRes.statusCode).toBe(200)
-      expect(docRes.body).toContain('LikanugConsole API 文档')
+      expect(docRes.body).toContain('本地开发服务 API 文档')
 
       // 5. 每个开放作用域独立快照只含自身路径，绝不含 /admin
       await Promise.all(
@@ -1121,7 +1121,7 @@ describe('Fastify 5 插件化 HTTP 壳、oRPC/OpenAPI/Scalar/MCP 与安全边界
       const query = mcpSpans.find((span) => span.name === 'params.listPublic')!
       expect(handler.parentSpanContext?.spanId).toBe(mcpEvent?.otelSpanId)
       expect(query.parentSpanContext?.spanId).toBe(handler.spanContext().spanId)
-      expect(JSON.stringify(parseMcpJsonRpc(mcpCallRes.body))).toContain('LikanugConsole 管理平台')
+      expect(JSON.stringify(parseMcpJsonRpc(mcpCallRes.body))).toContain('Keylo Console')
     } finally {
       await close()
     }

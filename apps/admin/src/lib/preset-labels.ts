@@ -108,5 +108,13 @@ export function displayParamName(param: { key: string; name: string }) {
 }
 
 export function displaySiteName(name: string) {
+  if (
+    name === 'LikanugConsole 管理平台' ||
+    name === 'LikanugConsole Admin Platform' ||
+    name === 'Keylo Console 管理平台' ||
+    name === 'Keylo Console Admin Platform'
+  ) {
+    return m.preset_site_title()
+  }
   return displayPreset(name, m.preset_site_title)
 }

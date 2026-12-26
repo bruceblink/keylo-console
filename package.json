@@ -1,8 +1,8 @@
 {
-  "name": "likanug-console",
+  "name": "keylo-console",
   "version": "0.1.0",
   "private": true,
-  "description": "Modern, extensible, self-hosted Web administration platform for independently deployable products.",
+  "description": "React administration console for Keylo organization, access and operations.",
   "license": "AGPL-3.0-only",
   "workspaces": [
     "libs/*",

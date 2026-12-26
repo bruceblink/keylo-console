@@ -33,6 +33,7 @@ export function AppTitle() {
           render={
             <Link
               to="/"
+              aria-label={siteName}
               preload={false}
               onPointerEnter={() => preloadRouteChunk('/')}
               onFocus={() => preloadRouteChunk('/')}
@@ -41,8 +42,8 @@ export function AppTitle() {
           }
         >
           <Logo className="size-9 group-data-[collapsible=icon]:size-8" />
-          <div className="grid min-w-0 flex-1 text-start text-sm leading-tight">
-            <span className="truncate font-semibold">{siteName}</span>
+          <div className="grid min-w-0 flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden">
+            <span className="truncate font-semibold tracking-tight">{siteName}</span>
             <span className="text-muted-foreground truncate text-xs">{m.app_tagline()}</span>
           </div>
         </SidebarMenuButton>

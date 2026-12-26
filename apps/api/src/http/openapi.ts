@@ -57,7 +57,7 @@ export function generateOpenApiSpec(
     errorStatuses: ORPC_ERROR_STATUS_MAP,
     base: {
       info: {
-        title: overrides?.title ?? 'LikanugConsole 开放 API（v1）',
+        title: overrides?.title ?? '本地开发服务开放 API（v1）',
         version: '1.0.0',
         description:
           overrides?.description ??

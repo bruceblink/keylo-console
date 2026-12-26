@@ -4,6 +4,28 @@ import { installMockApi } from './fixtures/mock-api'
 
 test.use({ storageState: { cookies: [], origins: [] } })
 
+for (const width of [390, 628, 1280]) {
+  test(`登录页在 ${width}px 宽度使用同一品牌图与背景`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 930 })
+    await installMockApi(page, 'admin')
+    await page.goto('/sign-in')
+    const brand = page.locator('.auth-brand')
+    const background = await page.request.get('/images/keylo-access.webp')
+    expect(background.ok()).toBeTruthy()
+    expect(background.headers()['content-type']).toContain('image/webp')
+    await expect(brand).toHaveCSS('background-image', /keylo-access\.webp/)
+    await expect(brand.locator('img')).toHaveAttribute('src', '/images/keylo-mark.png')
+    await expect(brand.getByText('Keylo Console', { exact: true })).toBeVisible()
+    await expect(brand.getByText('组织、权限与业务管理', { exact: true })).toBeVisible()
+    await expect(
+      brand.getByText('Keylo Console', { exact: true }).locator('..').locator('..'),
+    ).toHaveCSS('align-self', width < 768 ? 'center' : /^(?:flex-|flow-)?start$/)
+    if (width < 768) {
+      await expect(brand.locator('[data-slot="glare"]')).toBeHidden()
+    }
+  })
+}
+
 test('移入图片立即扫光，提前移出后继续播完，再次移入可重播', async ({ page }) => {
   await installMockApi(page, 'admin')
   await page.goto('/sign-in')

@@ -1,24 +1,25 @@
-/* 品牌区沿用标志的制图网格，亮暗主题下都保留深色衬底。 */
 .auth-brand {
-  --brand-ink: oklch(from var(--foreground) 0.24 0.045 244);
+  --brand-ink: oklch(from var(--foreground) 0.18 0.045 255);
   --brand-light: oklch(from var(--background) 0.97 0.01 210);
-  --brand-line: color-mix(in oklch, var(--brand-light) 10%, transparent);
-  --glare-color: color-mix(in oklch, var(--brand-light) 23%, transparent);
+  --glare-color: color-mix(in oklch, var(--brand-light) 18%, transparent);
+  --brand-overlay: linear-gradient(
+    100deg,
+    color-mix(in oklch, var(--brand-ink) 96%, transparent) 0%,
+    color-mix(in oklch, var(--brand-ink) 82%, transparent) 43%,
+    transparent 78%
+  );
   color: var(--brand-light);
   background-color: var(--brand-ink);
-  background-image:
-    linear-gradient(to right, var(--brand-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--brand-line) 1px, transparent 1px),
-    radial-gradient(
-      ellipse 72% 44% at 50% 54%,
-      oklch(from var(--brand-ink) 0.43 0.079 218),
-      transparent 88%
-    );
-  background-size:
-    3rem 3rem,
-    3rem 3rem,
-    cover;
-  background-position: center;
+  background-image: var(--brand-overlay), url('/images/keylo-access.webp');
+  background-position:
+    center,
+    center 52%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.auth-brand-tagline {
+  color: color-mix(in oklch, var(--brand-light) 85%, transparent);
 }
 
 .auth-quick-account {
@@ -29,9 +30,23 @@
   );
 }
 
+/* 自定义主题色由主题设置继续控制。 */
+.auth-form-default {
+  --brand-action: oklch(from var(--foreground) 0.54 0.22 258);
+  --primary: var(--brand-action);
+  --primary-foreground: oklch(from var(--background) 0.99 0 0);
+  --ring: var(--primary);
+}
+
 @media (min-width: 48rem) {
   .auth-brand {
-    background-image: url('/images/login-glass.webp');
-    background-size: cover;
+    --brand-overlay: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--brand-ink) 60%, transparent),
+      transparent 36%
+    );
+    background-position:
+      center,
+      center 42%;
   }
 }

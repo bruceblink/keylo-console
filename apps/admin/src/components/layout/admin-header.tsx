@@ -32,6 +32,7 @@ function HeaderBrand() {
   return (
     <Link
       to="/"
+      aria-label={siteName}
       preload={false}
       onPointerEnter={() => preloadRouteChunk('/')}
       onFocus={() => preloadRouteChunk('/')}

@@ -8,7 +8,7 @@ test('API 重启后自动恢复受保护页面并保留原地址', async ({ page
   let restarting = true
   await page.route('**/api/rpc/admin/auth/me', async (route) => {
     if (restarting) {
-      await route.fulfill({ status: 503, body: '管理台尚未连接到 LikanugConsole API' })
+      await route.fulfill({ status: 503, body: 'Keylo Console 尚未连接到本地开发服务' })
       return
     }
     await route.fallback()

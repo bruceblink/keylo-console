@@ -207,7 +207,7 @@ export async function a2aPlugin(app: FastifyInstance, options: A2aPluginOptions)
   )
 
   app.get('/.well-known/agent-card.json', async () => ({
-    name: 'LikanugConsole 数据导出',
+    name: 'Keylo Console 数据导出',
     description: '提交字典 CSV 导出任务，查询状态并获取下载地址。',
     version: '1.0.0',
     supportedInterfaces: [

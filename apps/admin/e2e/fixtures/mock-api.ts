@@ -217,7 +217,7 @@ export async function installMockApi(page: Page, initialRole: MockRole = 'admin'
     id: '0195b4e2-0000-7000-8000-000000000401',
     key: 'sys.site_name',
     name: '平台名称',
-    value: 'LikanugConsole 管理平台',
+    value: 'Keylo Console',
     valueType: 'string',
     description: '系统标题',
     isPublic: true,

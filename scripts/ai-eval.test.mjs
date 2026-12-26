@@ -98,7 +98,7 @@ describe('评估用例集', () => {
 
     const help = run('--help', '--cases', 'missing.json')
     expect(help.status).toBe(0)
-    expect(help.stdout).toContain('LikanugConsole AI 助手真模型手动评估')
+    expect(help.stdout).toContain('Keylo Console AI 助手真模型手动评估')
     expect(help.stdout).toContain('--save-baseline <path>')
     expect(help.stderr).toBe('')
 

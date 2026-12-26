@@ -520,7 +520,7 @@ async function seedParams<TRelations extends AnyRelations>(tx: SeedDb<TRelations
       {
         key: 'sys.site_name',
         name: '平台名称',
-        value: 'LikanugConsole 管理平台',
+        value: 'Keylo Console',
         valueType: 'string',
         description: '前台与管理后台展示的系统标题',
         isPublic: true,

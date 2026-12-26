@@ -8,7 +8,7 @@ test('英文界面翻译接口返回的预置名称，编辑表单保留原值',
   await page.goto('/system/params')
   await page.getByRole('button', { name: '切换语言' }).click()
   await page.getByRole('menuitem', { name: 'English' }).click()
-  await expect(page).toHaveTitle('LikanugConsole Admin Platform')
+  await expect(page).toHaveTitle('Keylo Console')
   const row = page.getByRole('row', { name: /sys\.site_name/ })
   await expect(row.getByRole('cell', { name: 'Platform name', exact: true })).toBeVisible()
   await row.getByRole('button', { name: 'Edit' }).click()
@@ -42,7 +42,7 @@ test.describe('无登录会话', () => {
     const chineseSwitch = page.getByRole('button', { name: '切换语言' })
 
     await expect(html).toHaveAttribute('lang', 'zh-CN')
-    await expect(metaTitle).toHaveAttribute('content', 'LikanugConsole 管理控制台')
+    await expect(metaTitle).toHaveAttribute('content', 'Keylo Console')
     await expect(page.getByRole('heading', { name: '登录控制台' })).toBeVisible()
     const signInUrl = page.url()
 
@@ -55,7 +55,7 @@ test.describe('无登录会话', () => {
     await page.getByRole('menuitem', { name: 'English' }).click()
 
     await expect(html).toHaveAttribute('lang', 'en')
-    await expect(metaTitle).toHaveAttribute('content', 'LikanugConsole Admin Console')
+    await expect(metaTitle).toHaveAttribute('content', 'Keylo Console')
     await expect(page).toHaveURL(signInUrl)
     await expect(page.getByRole('heading', { name: 'Sign in to the console' })).toBeVisible()
 

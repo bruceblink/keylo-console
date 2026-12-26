@@ -2,7 +2,7 @@ import { expect, test, type Request } from '@playwright/test'
 
 import { ADMIN_PROFILE, installMockApi } from './fixtures/mock-api'
 
-test.describe('LikanugConsole 管理后台黄金 Smoke E2E', () => {
+test.describe('Keylo Console 管理后台黄金 Smoke E2E', () => {
   test('启动时读取站名，用户页按需读取字典，保存后刷新消费页面', async ({ page }) => {
     test.skip(Boolean(process.env.E2E_BASE_URL), '仅在本地接口模拟下修改配置')
     await installMockApi(page, 'admin')
@@ -38,7 +38,7 @@ test.describe('LikanugConsole 管理后台黄金 Smoke E2E', () => {
     })
 
     await page.goto('/system/params')
-    await expect(page).toHaveTitle('LikanugConsole 管理平台')
+    await expect(page).toHaveTitle('Keylo Console')
     expect(dictRequests).toBe(0)
     await page
       .getByRole('row', { name: /sys\.site_name/ })
