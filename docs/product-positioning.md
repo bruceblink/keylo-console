@@ -1,5 +1,7 @@
 # Likanug Console：产品定位与长期研发方向
 
+> 历史路线参考。当前开发顺序、接口和交付范围见[统一产品实施计划](01-keylo-console-plan.md)。以下记录保留供核对原方案和历史证据。
+
 版本：v0.8（2026-12-25）
 
 产品正式名称：Likanug Console。仓库原名 keylo-console，待初始修复验收后迁移到 likanug-console。

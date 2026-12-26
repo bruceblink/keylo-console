@@ -1,226 +1,77 @@
-# Likanug Console
+# Keylo Console
 
-[English](README.en.md) · [产品与架构边界](docs/product-scope.md) · [开发计划](docs/development-plan.md) · [平台演进路线](docs/platform-evolution.md) · [产品化实施规格](docs/implementation-plan.md) · [AI 开发指南](docs/ai-workflow.md)
+<img src="docs/assets/brand/keylo-mark.png" alt="Keylo 标志" width="48" height="48">
 
-**Likanug Console** 是基于 Verluma 独立发展的现代化、功能完整、模块化 Web 管理平台及业务应用工程基础。保留现有后台界面、权限、业务模块、AI 助手和工程验证能力，以完整管理体验为默认产品，支持一份源码构建多产品组合管理与单产品独立部署。
+[English](README.en.md) · [统一产品实施计划](docs/01-keylo-console-plan.md) · [产品与交互设计](docs/02-keylo-console-product-design.md) · [品牌规范](docs/brand-spec.md) · [开发约定](AGENTS.md) · [测试指南](docs/testing.md)
 
-项目的目标不是将完整后台重做成身份专用平台，而是持续打磨既有优势、构建可复用业务模块，并探索多产品连接、领域管理和 AI 辅助工程等差异化能力。
+Keylo Console 是 [Keylo](https://github.com/bruceblink/Keylo) 的现代化 React 管理台。Keylo 提供 Rust 业务服务、认证授权、PostgreSQL 数据访问和后台任务。两个仓库分别维护，按版本配对交付。
 
-**发展方向（候选增量，按实际需求和验证决定）**
+## 功能与当前状态
 
-- 强化现有完整管理体验：用户、角色、部门、运营、审批、审计、文件与通知、导入导出、运维和业务流程。
-- 可扩展模块与多产品管理：应用及实例目录、管理 Adapter、健康与研发证据、按需裁剪和独立部署。
-- AI 业务辅助与工程验证：继承受权限限制的助手、审批和审计，验证实际业务任务的收益。
-- 可选统一账号与跨端数据同步：优先利用 Better Auth 和已有同步服务；依据真实需要探索 Web/原生连接，不改变产品独立数据权威。对标 Keylo 或 Logto 不是当前产品主线，也不构成替代承诺。
+现有管理台包含用户、角色、部门、字典、参数、公告、通知、审计、文件、导入导出、审批、运维、工作台和 AI 助手。界面采用 React、TanStack 和 Base UI，支持主题、多语言和键盘操作。
 
-详见 [完整平台演进路线](docs/platform-evolution.md)；[账号与同步连接设计](docs/product-connectivity.md) 和 [身份能力研究](docs/identity-product-roadmap.md) 为独立候选方向。
-
-本项目使用 [Verluma](https://github.com/zhe-qi/verluma) 的官方模板生成器，固定来源提交 [6637debbac8b41b511524a43cfc7e9abe1b9975b](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b)。保留上游 MIT 许可及[第三方声明](docs/third-party-notices.md)。当前为完整模板初始化基线；下列能力继承自模板，不表示 Keylo API 互操作、跨产品统一登录/同步、真实多租户、独立裁剪 profile 或生产部署已经验收。
-
-[上游架构说明](https://zheqi.mom/docs/architecture) · [上游 Verluma 演示（非本项目部署）](https://demo.zheqi.mom) · [快速开始](#快速开始)
-
-## 应用架构
-
-Likanug Console 提供 React 管理台和 Fastify API。既有通用业务模块完整保留，新增 Product Adapter 与其他可选能力后续按真实契约和阶段验收实现。
-
-React 19 · Fastify 5 · Effect 4 · PostgreSQL 18 · oRPC · Drizzle · Cedar · Hatchet
-
-<p align="center">
-  <img src="./docs/assets/verluma-banner.jpg" alt="Verluma 上游模板示意图" />
-</p>
-
-| 契约              | 接入方式                                                           |
-| ----------------- | ------------------------------------------------------------------ |
-| `admin` 管理端    | 自带 React 管理台，通过 oRPC 调用管理接口。                        |
-| `client` 用户端   | 自有网站或移动 App 可接入 oRPC 或使用 Bearer 认证的 REST API。     |
-| `public` 公开接口 | 通过 oRPC 和 REST 提供公开数据，只读 GET 接口还可注册为 MCP 工具。 |
-
-### 管理台与可选模块
-
-| 场景       | 内置能力                                                                                                               |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 账号与授权 | Better Auth 管理登录、会话和通行密钥，用户与角色关联授权。Cedar 判断能执行哪些操作，数据范围限制能查看和修改哪些记录。 |
-| 日常运营   | 概览看板、系统参数、数据字典、公告、个人收件箱和审计日志。                                                             |
-| 文件与通知 | 浏览器直传私有 S3，短期签名下载，SSE 推送通知。                                                                        |
-
-## 业务应用中的 AI 助手
-
-业务模块通过工具和业务 Skills 向助手开放能力。Skill 描述业务处理步骤，服务端根据当前用户的权限和数据范围决定哪些工具可用、哪些记录可见。
-
-以用户管理为例，助手可以按需读取页面筛选条件和选中项。使用普通写工具停用账号时，[用户模块](apps/api/src/features/users/ai.ts)先生成变更预览。用户确认后，服务端复核权限和账号状态，按执行 ID 幂等写入，并关联业务审计记录。
-
-[业务 Skills、工具注册与审计说明](https://zheqi.mom/docs/ai-assistant)
-
-## AI 辅助开发与变更验证
-
-给用户列表增加“双因素认证是否启用”筛选时，最容易漏掉的是分页总数。如果列表限定在当前部门，总数却统计了所有部门，用户即使看不到其他部门的记录，也能推断出范围之外的账号数量。
-
-在现有[用户筛选条件](apps/api/src/shared/users-list-filters.ts)与[用户查询实现](apps/api/src/features/users/repo.ts)中，`usersListWhere(input, scope)` 将筛选条件与数据范围合并。列表查询和单独执行的计数查询复用同一个 `whereClause`。这个设计让两条查询路径遵守同一条业务规则。
-
-安装依赖后，可以用以下命令检查编码助手拿到的上下文，以及仓库为这次变更安排的验证范围。
-
-```bash
-pnpm context users --json
-pnpm verify apps/api/src/features/users/repo.ts --explain --json
-```
-
-| 开发环节     | 仓库提供的工程支持                                                                                                                                                                                                               |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 定位实现     | [context](scripts/dev/context.ts) 关联[页面](apps/admin/src/features/system/users)、[契约](libs/contract/src/domains/users)、权限点、测试和 [Agent Skills](.agents/skills)。本地 TypeScript MCP 支持跨文件引用查询与重命名预览。 |
-| 约束依赖     | 如果助手在 `service.ts` 直接导入 Drizzle，[no-sql-in-service](scripts/oxlint-verluma-plugin.mjs) 会报错。服务层负责业务编排，查询留在 `repo.ts`。                                                                                |
-| 确定回归范围 | [verify](scripts/dev/verify.ts) 为该文件选取用户模块测试，还会在安装部门模块时纳入部门权限、并发修改和查询开销等用例。                                                                                                           |
-| 验收行为     | 运行 `pnpm agent:eval --task filter` 可查看这道评测题的验收条件，涵盖三种筛选状态、分页重置，以及列表与总数的数据范围一致性。                                                                                                    |
-
-`--explain` 只生成计划。实际修改后，运行 `pnpm verify --changed --json` 查看执行结果、失败步骤、跳过项和复跑命令。新增的业务条件仍需相应的测试断言。
-
-## 防止代码腐化的工程约束
-
-LikanugConsole 按业务领域组织代码，在领域内部区分纯业务逻辑、服务编排与数据访问。不同类型的约束由不同工具检查。
-
-- **依赖方向**　除服务层的 SQL 限制外，`no-io-in-logic` 限制纯逻辑层引入 Effect、数据库 Schema 和 Node 内置模块。管理台的[导入规则](.oxlintrc.json)限制前端直接依赖后端运行时与数据库包。
-- **契约一致性**　Zod 定义接口输入与输出，oRPC 调用类型和 OpenAPI 文档共用这份定义。接口变更后，TypeScript 编译器可定位类型不兼容的调用方。
-- **模块装配**　核心通过生成的注册表接入可选模块。`pnpm gen:check` 检查注册表是否同步，模板测试生成临时工程，覆盖模块裁剪后的组合。
-
-## 设计理念与技术选型
-
-LikanugConsole 按**人机协同（AI Coding）时代**的工程成本结构设计，而非沿用纯手写时代的权衡标准：
-
-- **强类型与严格约束是对人和 AI 的双向优势**　后端选择 **Effect v4**（显式表达成功值、预期错误与依赖上下文 `Effect<A, E, R>`，内置结构化并发与中断控制），配合 FCIS 分层、自定义 Oxlint 架构规则、[Agent Skills](.agents/skills) 以及 `context` / `slice` / `verify` 工具链，把隐性规范与新版本 API 用法变成确定的静态与测试反馈。规矩清晰、约束前置，反而能显著降低 AI 和团队长期改动、排障、维护工具链以及按需开启多租户的成本。
-- **基于当前主流稳定基线选型**　**Node.js 26** 为当前 Active LTS 稳定版本；前端采用 shadcn 当前默认底层 **Base UI**（`@base-ui/react`）以及 React 生态公认成熟的 **TanStack 全家桶**（Router / Query / Form / Table），配合 React 19 + React Compiler 与 Tailwind CSS v4。
-- **权限通用性与依赖稳定性**　选用 **AWS Cedar** 是为了提供足够通用、可静态校验的策略模型——模板默认仅预置最小基线与资源共享模板策略，为业务按需扩展 ABAC 或细粒度资源共享留出完整链路，避免后期推翻重做；**Drizzle 1.0 RC** 与 **oRPC v2 beta** 是当前锁定的预发布依赖，需保留回归验收并独立评估稳定版本与接口隔离，所有版本通过 `catalog:` 统一锁定，`0.x` 依赖均隔离在单文件适配层内（详见[版本基线与隔离边界](docs/versions.md)）。
-- **轻量体验，按需启用重模块**　核心应用只需纯 TypeScript 环境，运行 `pnpm dev:lite` 即可免 Docker 启动。轻量启动无需 Go、Rust、Typst 或开发终端；默认单租户避免无谓复杂度，需要多租户时可按内置指南与 Skill 在 AI 辅助下按需开启。更多问答见[技术选型 FAQ](https://zheqi.mom/docs/faq)。
+当前管理台可通过 TypeScript 服务在本地运行。统一方案使用 Keylo 的 `/api/v1` API，初始化、会话、组织授权和业务功能按[统一计划](docs/01-keylo-console-plan.md)实现与验收。统一 API 和联合交付尚未完成。生产目标使用 Rust 服务和静态网页。前端构建使用 Node.js 和 pnpm。
 
 ## 快速开始
 
-准备 Node.js `>=26`（当前 Active LTS）和 pnpm `12.30.1`。在仓库根目录选择一种启动方式。第一次看项目，直接运行轻量模式即可，无需配置 Docker 或 `.env`。要分开运行 API 和 Worker 或验证数据库并发，再使用 Docker。
-
-### 免 Docker 快速体验
+使用 Node.js 26 和 pnpm 12.30.1，在仓库根目录运行
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm dev:lite
 ```
 
-不需要提前配置 `.env`。打开[管理台](http://localhost:5173)，在「快速填入测试账号」下选 `admin`，再点「登录」。看到概览看板后，可以去用户管理页试试筛选。想看看普通用户能看到哪些数据，退出后换 `member` 登录。
+打开 http://localhost:5173。轻量模式使用本机 PGlite、内存状态和演示账号，关闭后台任务、导入导出和打印。完整旧环境需要 Docker，运行 `pnpm run setup --workflows` 后执行 `pnpm dev:all`。这些命令启动现有 TypeScript 服务。
 
-轻量模式用 PGlite 保存数据，用内存做缓存，上传的文件留在本机。首次启动会自动迁移并向空库写入演示数据。重启会保留数据。**只有想清空轻量数据库和上传文件时**才运行 `pnpm dev:lite --reset`，默认目录为 `.cache/dev-lite/`。
+## 开发与部署
 
-轻量模式使用普通日志，跳过开发终端、文件引擎、打印资源和 Hatchet 的安装与下载。可体验登录、管理页面和普通文件上传下载。后台任务、导入导出和 PDF 打印请使用下方完整环境。两种模式的数据互相独立。
+- [统一设计与阶段验收](docs/01-keylo-console-plan.md)说明导航、接口接入、权限、数据切换和发布。
+- [开发流程](docs/ai-workflow.md)、[版本基线](docs/versions.md)和[测试指南](docs/testing.md)说明现有工程工具及验证。
+- 前端静态资源用 `pnpm --filter @likanug-console/admin build` 构建。联合交付须记录 Keylo 和 Console 提交、API 版本、迁移版本及静态资源摘要。联合部署包仍需按计划实现和验证。
+- [旧部署手册](scripts/deploy/README.md)适用于 TypeScript 服务。故障排查可运行 `pnpm run doctor`，设置 `TRACE_ID` 为请求标识后运行 `pnpm logs --trace "$TRACE_ID" --verbose`。
 
-### 完整本地环境（Docker）
-
-先启动 Docker。已有 `.env` 时，确认数据库连接指向可写入演示数据的开发库。
-
-```bash
-pnpm install --frozen-lockfile
-pnpm run setup --workflows
-pnpm dev:all
-```
-
-`setup` 会在缺少 `.env` 时创建它，启动 PostgreSQL 18、Valkey、VersityGW 和 Hatchet Lite，执行迁移并写入演示数据。默认配置下，API 进程也会启动 Worker。打开[管理台](http://localhost:5173)登录，接口文档的实际地址见启动日志中的「API 文档」。
-
-> **可选模块：打印（`printing`）**　完整开发模式自动准备固定版本的 Typst 和中文字体，也可运行 `pnpm build:printing` 预置。进入「系统管理 → 字典管理」，选择字典后点击「预览 PDF」，即可下载或打印完整清单。查看[打印样例](apps/api/src/features/printing/examples/README.md)。打印可以独立于导入导出使用。
-
-> **可选模块：导入导出（`exports` / `imports`）**　完整开发环境配置文件预算后，启动时自动复用本地产物或下载并校验预编译包。下载失败时自动尝试源码构建，此时需要 Go 1.27.5 和 Rust 1.92.0，运行 `rustup target add wasm32-unknown-unknown --toolchain 1.92.0`。也可手动运行 `pnpm build:transfers`。API 与 Worker 使用同一份 `LIKANUG_CONSOLE_TRANSFER_BUDGET`，本地示例在 `.env.example`。未配置预算时不受理新文件任务。上线前须在目标硬件上核实[容量与恢复](docs/testing.md#本地导出-smoke已安装导出模块)。
+Keylo 接口定义见 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)、[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)。后端实现顺序见[Keylo 计划](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md)。
 
 <details>
-<summary>启动排障、数据库体检与存储配置</summary>
+<summary>旧服务部署与排障</summary>
 
-启动失败时先运行 `pnpm run doctor`，查看哪项配置或连接有问题。需要检查数据库时，再运行 `pnpm run doctor --db --json`。它使用 `DATABASE_URL` 的应用账号，在只读事务中运行 9 条 [Splinter](docs/third-party-notices.md#supabase-splinter) 规则，检查主键、索引、行级安全策略、函数搜索路径、升级兼容性和自动清理。
+完整环境启动失败时，先运行 `pnpm run doctor` 检查服务和配置。需要检查数据库时运行 `pnpm run doctor --db --json`。
 
-日志写入标准错误，标准输出为 JSON。`ok` 表示体检是否成功，即使为 `true` 也要看 `findings` 中的建议。`findings: null` 表示诊断未完成。查询出错或超时（10 秒）时，命令会以非零状态退出。
-
-省略 `--workflows` 时开发入口使用 Embedded。使用新开发库并设置 `STATE_PROVIDER=postgres` 后，setup 跳过 Valkey。原有本地 Silo 配置仍然连接旧卷。不要把历史卷挂给 VersityGW。旧 Silo 占用 9000 时，为新网关设置 `VGW_DEV_PORT=19000` 和 `S3_ENDPOINT=http://localhost:19000`。
-
-</details>
-
-### 生产与内网部署
-
-在项目外初始化独立配置目录。生产默认 PostgreSQL 18、Redis / Valkey、外部 S3 和 Hatchet Lite。下面的命令选择 PostgreSQL 共享状态与本机对象存储。
+在独立目录准备旧服务部署配置，并先检查计划
 
 ```bash
 pnpm deployment init ../erp-config --state postgres --storage versitygw
 pnpm deployment plan ../erp-config
 ```
 
-`--state redis|postgres` 和 `--storage external|versitygw` 可独立选择。登录会话和设备绑定统一保存在 PostgreSQL 主库的 `session` 表，认证限流沿用所选共享状态后端。加 `--split` 分开运行 API 和 Worker，`--cluster` 连接已有 Hatchet。内网交付用 `pack`、`load` 和 `init --offline`。按[部署手册](scripts/deploy/README.md)填写域名、证书、密钥与模型配置，准备镜像和快照后再执行安装。存量部署请先在副本演练，切换状态后端需重新登录并对账额度和限流窗口。
-
-<details>
-<summary>开发终端快捷键、后台会话与请求追踪</summary>
-
-### 开发终端
-
-日常开发用 `pnpm dev`。在交互终端中，它并行启动 API 和工作区 `apps/*` 下带 `dev` 脚本的客户端。管理台代理等待本次启动的 API 就绪后再转发请求。非交互环境默认只启动 API，要同时启动客户端用 `pnpm dev:all`。
-
-- 可用 `pnpm dev install` 提前安装当前平台的预编译终端。安装时校验 SHA-256 和协议。离线时设置 `LIKANUG_CONSOLE_DEV_CONSOLE_OFFLINE=1`，将本机二进制及同名 `.sha256` 放入 `dist/dev-console/0.1.0/<平台>-<架构>/`。尚无发布包时，源码仓库可运行 `cargo build --manifest-path tools/dev-console/Cargo.toml --locked --release`。交互式 `pnpm dev` 缺少终端时会自动尝试安装，失败后显示普通日志。
-- 按 `h` 仅看 HTTP，`e` 查看错误和告警。按 `/` 后输入普通文本或组合条件，如 `service:api method:post status:5xx duration:>500`、`path:/exports db:>10`。↑ ↓ 选中记录，Enter 打开详情，Tab 查看概览、请求、响应和调用链。`c` 复制查询命令，End 跟随最新，`?` 查看帮助。
-- ← → 选择服务，`r` 重启、`x` 停止、`s` 启动，`R` 重启全部。选中客户端按 `i` 转发键盘输入，Esc 返回。原生终端快捷键需要 macOS 或 Linux 和 Python 3.9+，其他环境转发标准输入。单个服务失败时保留会话。
-- `d` 转入后台，`pnpm dev attach` 重新连接。也可用 `pnpm dev up` 或 `pnpm dev up lite` 直接启动后台会话。每个工作区一个会话，`q`、Ctrl+C 或 `pnpm dev down` 关闭整个会话，包括其他已连接终端。
-- 用 `pnpm dev status --json` 查看服务，`pnpm dev restart admin` 单独重启管理台。`pnpm dev inspect <requestId>` 和 `pnpm dev trace <traceId>` 查询会话内允许展示的详情。正文只留在内存，最多保留 10 分钟，缓存满时提前淘汰。终端列表显示最近 500 条，历史摘要可用 `pnpm logs --trace <业务或 OTel ID>` 查询。
-- 单独启动某个应用用 `pnpm dev:api`、`pnpm dev:admin` 或 `pnpm dev <应用目录名>`。设置 `LIKANUG_CONSOLE_DEV_PLAIN=1` 可切换为普通文本输出。
+按[部署手册](scripts/deploy/README.md)配置证书、密钥和镜像。存量部署先在数据库副本上演练升级和恢复。联合交付包的切换流程见统一计划。
 
 </details>
 
 ## 维护派生工程
 
-把生成的 `verluma.lock` 和源码一起提交。以后可以按需采纳某一项上游修复，也可以先只看一个文件改了什么。
+项目源自 [Verluma 固定提交](https://github.com/zhe-qi/verluma/commit/6637debbac8b41b511524a43cfc7e9abe1b9975b)。保留 `verluma.lock`，按需检查和采纳上游修复。
 
 ### 选择性采纳上游修复
 
-在派生工程的 Git 根目录运行。第二行的 `rename-upstream-links` 是示例，请换成第一行结果里状态为 `available` 的修复 ID。
-
 ```bash
 pnpm verluma updates --json
-pnpm verluma patch rename-upstream-links --json
+FIX_ID=rename-upstream-links
+pnpm verluma patch "$FIX_ID" --json
 ```
 
-1. `patch` 先生成补丁并预检。查看输出中的 `next`，运行它给出的应用命令。应用前会重新检查工作树并保留已有暂存内容。
-2. 遇到冲突时，对照基线、本地和上游三份内容，保留本地业务改动。完成输出列出的重建或增量步骤。中断后可在同一工作树重跑 `patch`。
-3. 运行 `pnpm verluma patch <修复 ID> --verify`。检查通过后，再用 `pnpm verluma patch <修复 ID> --accept` 复验并写入 `verluma.lock`。重跑 `updates` 查看剩余修复。
-
-<details>
-<summary>旧工程接入与脚本退出码</summary>
-
-旧工程如果没有这些子命令，可在工程根目录用 [v0.1.0 发布版](https://github.com/zhe-qi/verluma/releases/tag/v0.1.0)的工具。以下命令把上游克隆到临时目录，依赖仍装在你的项目里，供后续验证使用。
-
-```bash
-upstream="$(mktemp -d)/verluma"
-git clone --branch v0.1.0 --single-branch https://github.com/zhe-qi/verluma.git "$upstream"
-pnpm install --frozen-lockfile
-node "$upstream/scripts/dev/verluma.ts" updates --upstream "$upstream" --json
-```
-
-脚本接入时读取 JSON 的 `protocolVersion`、`status`、`reason` 以及适用时的 `id` 和 `next`。退出码 `0` 表示命令完成，`2` 表示有冲突或前置条件未满足，`1` 表示命令或发布清单出错。
-
-</details>
+将示例 `FIX_ID` 换成查询结果中可用的修复 ID。按输出的 `next` 应用补丁。解决冲突并完成重建后运行 `pnpm verluma patch "$FIX_ID" --verify`。通过后运行 `pnpm verluma patch "$FIX_ID" --accept` 更新锁文件。
 
 ### 比对单个文件的上游修复
-
-假设模板克隆就在相邻的 `../verluma`，可以在派生工程根目录这样比较一个文件。若只想本次指定模板目录，用 `--upstream <目录>`。
 
 ```bash
 export VERLUMA_UPSTREAM=../verluma
 git -C "$VERLUMA_UPSTREAM" fetch --tags origin
 pnpm verluma diff apps/api/src/shared/scope-sql.ts
-pnpm verluma diff apps/api/src/shared/scope-sql.ts --to origin/main
 ```
 
-只有 `fetch` 需要联网。`diff` 会显示哪些改动只在上游、哪些只在本地、哪些两边都改了。重叠的文本用三方冲突标记展示，工作树、Git 索引和锁文件保持原样。
-
-- **比较起点**来自 `verluma.lock`。它记录所选模块、基线提交、树哈希，以及恰好指向该提交的发布标签（可能为空）。找不到基线时可用 `--base <ref>` 指定已知分叉点。
-- **比较终点**默认取本地模板克隆中版本号最高的稳定标签，例如 `v1.2.3` 或 `1.2.3`。没有标签时用 `--to <ref>` 指定版本。
-- **刚生成就有本地差异**时，先看 `sourceDirty`。生成器会复制受支持的未提交源码。复制进来的改动和生成器本身对文件的改写，都算本地差异。
-
-## 开发与部署
-
-- [架构与开发指南](https://zheqi.mom/docs/architecture) · [技术选型 FAQ](https://zheqi.mom/docs/faq) · [仓库约定](./AGENTS.md) · [测试说明](./docs/testing.md)
-- [生产部署](https://zheqi.mom/docs/deployment) · [数据库与迁移](https://zheqi.mom/docs/database) · [文件、异步任务与通知](https://zheqi.mom/docs/files-and-async)
-- 向主分支提交 PR 前用 `pnpm verify --changed --base origin/main` 验证分支改动。完整本地检查用 `pnpm check:ci`。
-
-[外部助手](https://zheqi.mom/docs/ai-assistant#外部助手与管理端-mcp)默认关闭。启用前用 Better Auth 预登记客户端，按需授予公告、字典或角色成员查询范围，并核对员工本地权限。修改已有公告草稿可生成预填链接或提交提案，保存和发布分别由员工在管理台操作。
-
-[接入 Webhook](https://zheqi.mom/docs/webhooks)时，除了启动 Hatchet，还要配置验签渠道并接入处理事件的业务代码。
+比较起点来自 `verluma.lock`。可用 `--base` 和 `--to` 指定比较版本。工具保留工作树和暂存区内容。
 
 ## 开源协议
 
-Likanug Console 项目整体及自主改动采用 [GNU Affero General Public License v3.0 (AGPL-3.0-only)](./LICENSE)。上游 Verluma 和 shadcn 的 MIT 许可原样保留，见 [第三方声明](./docs/third-party-notices.md)。网络部署使用对应版本源码与许可入口。随附材料及素材来源见[第三方材料与许可](./docs/third-party-notices.md)。
+项目整体及自主改动采用 [AGPL-3.0-only](LICENSE)。上游 Verluma 和 shadcn 的 MIT 声明保留，详见[第三方声明](docs/third-party-notices.md)。网络部署须提供对应版本源码与许可入口。

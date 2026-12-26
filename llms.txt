@@ -1,39 +1,23 @@
-# LikanugConsole
+# Keylo Console
 
-> AI Harness for TypeScript development with source context, project Skills, local TypeScript MCP and change-based verification. The optional business assistant uses explicitly registered tools.
+> React administration interface for Keylo. Keylo owns the Rust business service, authorization, persistence, background jobs, and the unified API. The Console owns the browser interface and client.
 
-TypeScript monorepo for Node 26 (Active LTS), PostgreSQL 18, Effect v4, oRPC, Cedar and a React admin app (Base UI + TanStack). Use pnpm 12.30.1.
+## Product and development
 
-## Design philosophy
+- Read the [unified implementation plan](./docs/01-keylo-console-plan.md), [product and interaction design](./docs/02-keylo-console-product-design.md), [brand guidelines](./docs/brand-spec.md), [repository conventions](./AGENTS.md), and [admin conventions](./apps/admin/AGENTS.md).
+- The [Keylo OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json) defines `/api/v1`. See the [API design](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md), [product domains](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md), and [backend plan](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md).
+- The existing local console runs with the TypeScript service. Unified API integration and paired delivery require implementation and acceptance under the plan. Production targets the Rust service and static assets.
+- Use Node.js 26 and pnpm 12.30.1. Run `pnpm install --frozen-lockfile` and `pnpm dev:lite` from the repository root. Lite mode disables background jobs, import, export, and printing. See [README](./README.md) for the full local environment.
+- See [version constraints](./docs/versions.md), [testing](./docs/testing.md), and [developer workflow](./docs/ai-workflow.md) for current tools and checks.
 
-- Built for AI-assisted engineering economics: Effect v4 typed errors/dependencies, FCIS layering, custom Oxlint architectural rules and the `context` / `slice` / `verify` harness turn implicit conventions into deterministic feedback for both humans and AI, keeping ongoing changes, custom tooling maintenance and optional evolutions (such as RLS multi-tenancy) low-friction.
-- Current mainstream baselines: Node 26 is the current Active LTS release; the admin UI uses Base UI (shadcn's default foundation) and the TanStack suite; Cedar provides general-purpose, statically validated authorization; Drizzle 1.0 RC and oRPC v2 beta are mature, pinned via `catalog:` and regression-tested across the repo.
-- Core runs purely on TypeScript via `pnpm dev:lite` with no Docker or `.env`. Full development prepares optional native engines automatically.
+## Code and verification
 
-## Start here
+- `apps/admin` contains the React interface. Route API calls through the shared client and session handling. Do not write `fetch` calls in pages or components. Presigned uploads use direct storage requests.
+- Run `pnpm verify --changed --plan` to preview checks, then `pnpm verify --changed` to run them. Use `pnpm agent:check` for guidance and tool changes. Existing local service tools are described in the developer workflow.
+- For local diagnostics, run `pnpm run doctor`. Set `TRACE_ID` to the request trace identifier and run `pnpm logs --trace "$TRACE_ID" --verbose` when needed.
+- Record paired Keylo and Console commits, API and migration versions, and static asset digests for delivery. The combined package still requires acceptance.
 
-- Read [AGENTS.md](./AGENTS.md) and [admin conventions](./apps/admin/AGENTS.md) before editing. Use `pnpm context` to list installed domains and `pnpm context users --json` for code, routes, permissions and tests.
-- Check [version constraints](./docs/versions.md) and run `pnpm context --toolchain --json` for local versions and trust exceptions.
-- Run `pnpm install --frozen-lockfile` and `pnpm dev:lite` for the local demo. The demo skips background jobs, imports, exports, printing and console downloads. For Docker with Hatchet Lite use `pnpm run setup --workflows` and `pnpm dev:all`.
-- See the [English README](./README.en.md), [Chinese README](./README.md) and [local Scalar reference](http://localhost:3000/doc). The reference is available outside production.
-- In a Git-tracked derived project keep `verluma.lock`. Run `pnpm verluma updates --json` and follow the selected fix's `next` instructions through verification and acceptance.
+## Source and licenses
 
-## Code map
-
-- `libs/contract/src/domains/<domain>` defines Zod schemas, RPC contracts and permissions. The registry aggregates permissions into `ACTIONS`. `libs/authz` evaluates Cedar policies. Run `pnpm gen` and, after permission changes, `pnpm --filter @likanug-console/authz authz:sync`.
-- `apps/api/src/features/<domain>/module.ts` defines dependencies and contributions. `libs/registry-plugin` generates `apps/api/src/composition/modules.gen.ts`, routes, tasks, database schema exports and admin integration points. Check drift with `pnpm gen:check`.
-- `apps/api` uses Fastify, Better Auth and Hatchet. Keep pure logic in `logic.ts`, orchestration in `service.ts`, database access in `repo.ts` and entry adapters in `router.ts` or `tasks.ts`.
-- `libs/db` uses Drizzle's migrator with a single-connection advisory lock. `libs/db-comments` synchronizes PostgreSQL comments. See [security and migrations](./docs/security.md) for role separation, row visibility and transaction boundaries.
-- `apps/admin` uses TanStack Router, Query, Form and Table with Base UI. Match routes, permissions, prefetch and fallbacks to the installed modules in `apps/admin/src/config/*.gen.ts`.
-- `libs/runtime` provides startup, health checks, wide events and shutdown. Trace requests with `pnpm logs --trace <traceId> --verbose`. See the [domain glossary](./docs/glossary.md).
-
-- [Business approvals](./apps/api/src/features/approvals/README.md) require a running Hatchet worker and an enabled workflow. Approval and business execution have separate states.
-
-- [Assistant tools](./.agents/skills/extend-ai-capability/SKILL.md) live in business slices. Check permissions, current data scope, redaction and confirmation. Preview product evaluation with `pnpm ai:eval --dry-run`.
-
-## Verify changes
-
-- Preview with `pnpm verify --changed --explain --json`, then execute with `pnpm verify --changed --json`. Without Git history use explicit paths, for example `pnpm verify apps/api/src/features/users/logic.ts`.
-- Inspect `unitResults` for failed, skipped and TODO tests. Use `rerun` to retry a failed step. Run `pnpm verify --scripts` for script types.
-- [Testing](./docs/testing.md) covers optional PostgreSQL, Valkey and workflow tests. Run `pnpm check:ci` before delivery. Browser, Playwright and mutation tests run separately.
-- [Developer workflow](./docs/ai-workflow.md) covers scaffolding, query diagnostics and evaluation reports. `pnpm agent:check` validates project guidance and tooling. `pnpm agent:eval --json` lists coding tasks for independent evaluation.
+- Preserve `verluma.lock` and upstream notices. Run `pnpm verluma updates --json` to inspect upstream fixes. Follow the [adoption steps](./README.md#选择性采纳上游修复).
+- See [third-party notices](./docs/third-party-notices.md) and [license](./LICENSE). Network deployments must provide corresponding source and license information.

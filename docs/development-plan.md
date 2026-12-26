@@ -1,5 +1,7 @@
 # Likanug Console 分阶段开发计划
 
+> 历史路线参考。当前开发顺序、接口和交付范围见[统一产品实施计划](01-keylo-console-plan.md)。以下记录保留供核对原方案和历史证据。
+
 版本：v0.8（2026-12-25）。正式产品名称 **Likanug Console**，目标仓库名和包命名空间为 `likanug-console`。原 `keylo-console` 是初始化项目名；名称迁移在初始修复 PR #1 验收后进行，保持同一个 GitHub 仓库及历史，不建立平行新项目。
 
 产品定位见[产品定位与长期研发方向](product-positioning.md)、[身份产品化与竞争路线](identity-product-roadmap.md)和[产品连接设计](product-connectivity.md)。
