@@ -203,13 +203,28 @@ test('real installation and session', async ({ browser, baseURL }) => {
 
 test('real multi-organization verification', async ({ browser, baseURL }) => {
   await withRealPage(browser, baseURL, async (page) => {
+    await step('未登录访问个人账户并核对返回地址', async () => {
+      await page.goto('/setup/account')
+      await page.waitForURL((url) => url.pathname === '/sign-in')
+      const url = new URL(page.url())
+      if (
+        Array.from(url.searchParams.keys()).length !== 1 ||
+        url.searchParams.getAll('return').length !== 1 ||
+        url.searchParams.get('return') !== '/setup/account'
+      ) {
+        throw new Error('登录返回地址不符合预期')
+      }
+    })
     await step('密码登录后进入验证码验证', async () => {
-      await page.goto('/sign-in')
       await signIn(page, 202)
       await page.getByLabel('验证码', { exact: true }).fill(required('KEYLO_E2E_CODE'))
       await requestResult(page, 'POST', '/session/verification', 200, async () => {
         await page.getByRole('button', { name: '验证并登录', exact: true }).click()
       })
+      await page.waitForURL((url) => url.pathname === '/setup/account')
+      await visible(page, 'heading', '个人账户')
+      await page.getByRole('link', { name: '管理概览', exact: true }).click()
+      await page.waitForURL((url) => url.pathname === '/setup/admin')
       await visible(page, 'heading', '管理概览')
       const organization = page.getByLabel('当前组织', { exact: true })
       if (
