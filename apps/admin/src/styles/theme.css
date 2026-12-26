@@ -1,5 +1,6 @@
 /* Linear / Stripe 级 OKLCH 语义色板（Light / Dark 双态校准，三层表面与 1px 细线边框） */
 :root {
+  color-scheme: light dark;
   --radius: 0.5rem;
   --background: oklch(0.988 0.002 250);
   --foreground: oklch(0.165 0.02 260);
@@ -201,9 +202,19 @@
   --sidebar-border: var(--border);
 }
 
-/* 辅助色板按实际背景明暗切换，自定义强调色仍用于控件。 */
-:root[data-color-vision] {
+/* 原生控件和辅助色板按实际背景明暗切换。 */
+:root.light,
+:root.dark[data-light-custom-background] {
   color-scheme: light;
+}
+
+:root.dark:not([data-light-custom-background]),
+:root.light[data-dark-light-background] {
+  color-scheme: dark;
+}
+
+/* 自定义强调色仍用于控件。 */
+:root[data-color-vision] {
   --vision-ink: light-dark(oklch(0.3 0 0), oklch(0.93 0 0));
   --vision-middle: light-dark(oklch(0.46 0 0), oklch(0.73 0 0));
   --vision-muted: light-dark(oklch(0.61 0 0), oklch(0.57 0 0));
@@ -216,11 +227,6 @@
   --warning: var(--vision-middle);
   --destructive: var(--vision-second);
   --destructive-foreground: light-dark(white, black);
-}
-
-:root.dark[data-color-vision]:not([data-light-custom-background]),
-:root.light[data-color-vision][data-dark-light-background] {
-  color-scheme: dark;
 }
 
 :root[data-color-vision='red-green'] {

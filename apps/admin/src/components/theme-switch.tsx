@@ -1,27 +1,37 @@
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTheme } from '@/context/theme-provider'
 import { cn } from '@/lib/utils'
 import { m } from '@/paraglide/messages.js'
 import { Check, Moon, Sun } from 'lucide-react'
 
 export function ThemeSwitch() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
+
+  const toggleTheme = () => {
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    setTheme(nextTheme === systemTheme ? 'system' : nextTheme)
+  }
+
   return (
-    <DropdownMenu modal={false}>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="rounded-full" />}>
-        <Sun className="size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-        <Moon className="absolute size-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-        <span className="sr-only">{m.theme_switch_label()}</span>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <ThemeMenuItems />
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      className="rounded-full"
+      aria-label={nextTheme === 'dark' ? m.theme_switch_to_dark() : m.theme_switch_to_light()}
+      onClick={toggleTheme}
+    >
+      <Sun
+        aria-hidden="true"
+        className="size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
+      />
+      <Moon
+        aria-hidden="true"
+        className="absolute size-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
+      />
+    </Button>
   )
 }
 

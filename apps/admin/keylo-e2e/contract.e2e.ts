@@ -29,6 +29,66 @@ async function fillSetup(page: Page) {
   expect(await page.getByLabel('管理员密码').inputValue()).toBe('TestPassword1!')
 }
 
+for (const system of ['light', 'dark'] as const) {
+  test(`登录页直接切换主题并恢复跟随系统（系统 ${system}）`, async ({ page, api }) => {
+    await page.emulateMedia({ colorScheme: system })
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('theme-test-initialized')) {
+        localStorage.setItem('likanug-console-theme-color-light', '#336699')
+        localStorage.setItem('likanug-console-theme-color-dark', '#99bbdd')
+        sessionStorage.setItem('theme-test-initialized', 'true')
+      }
+    })
+    await page.goto('/sign-in')
+
+    const root = page.locator('html')
+    const input = page.getByLabel('用户名', { exact: true })
+    const opposite = system === 'light' ? 'dark' : 'light'
+    const oppositeLabel = system === 'light' ? '切换到深色模式' : '切换到浅色模式'
+    const returnLabel = system === 'light' ? '切换到浅色模式' : '切换到深色模式'
+    await expect(root).toHaveClass(new RegExp(`\\b${system}\\b`))
+    await expect(input).toHaveCSS('color-scheme', system)
+    const toggle = page.getByRole('button', { name: oppositeLabel })
+    await expect(toggle).toBeVisible()
+    await toggle.press('Enter')
+    await expect(root).toHaveClass(new RegExp(`\\b${opposite}\\b`))
+    await expect(input).toHaveCSS('color-scheme', opposite)
+    await expect(page.getByRole('menu')).toHaveCount(0)
+    await expect
+      .poll(() => root.evaluate((el) => el.style.getPropertyValue('--primary')))
+      .toBe(opposite === 'light' ? '#336699' : '#99bbdd')
+    await page.reload()
+    await expect(root).toHaveClass(new RegExp(`\\b${opposite}\\b`))
+    await page.getByRole('button', { name: returnLabel }).click()
+    await expect(root).toHaveClass(new RegExp(`\\b${system}\\b`))
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('vite-ui-theme')))
+      .toBe('system')
+    await page.emulateMedia({ colorScheme: opposite })
+    await expect(root).toHaveClass(new RegExp(`\\b${opposite}\\b`))
+    await expect
+      .poll(() =>
+        page.evaluate(() => [
+          localStorage.getItem('likanug-console-theme-color-light'),
+          localStorage.getItem('likanug-console-theme-color-dark'),
+        ]),
+      )
+      .toEqual(['#336699', '#99bbdd'])
+    expect(api.unexpected).toEqual([])
+  })
+}
+
+test('登录页主题按钮提供英文目标动作名称', async ({ page, api }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/sign-in')
+  await page.getByRole('button', { name: '切换语言' }).click()
+  await page.getByRole('menuitem', { name: 'English' }).click()
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible()
+  await expect(page.getByRole('menu')).toHaveCount(0)
+  expect(api.unexpected).toEqual([])
+})
+
 test('installation timeout checks bootstrap without replaying the write', async ({ page, api }) => {
   api.installation = 'setup_required'
   api.override('POST', '/installation', () => {

@@ -1813,6 +1813,8 @@
   "theme_dark": "深色模式",
   "theme_light": "浅色模式",
   "theme_switch_label": "切换主题",
+  "theme_switch_to_dark": "切换到深色模式",
+  "theme_switch_to_light": "切换到浅色模式",
   "theme_system": "跟随系统",
   "trace_copied": "已复制 TraceId",
   "trace_copy": "复制 TraceId",

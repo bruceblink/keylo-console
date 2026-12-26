@@ -1813,6 +1813,8 @@
   "theme_dark": "Dark",
   "theme_light": "Light",
   "theme_switch_label": "Switch theme",
+  "theme_switch_to_dark": "Switch to dark mode",
+  "theme_switch_to_light": "Switch to light mode",
   "theme_system": "System",
   "trace_copied": "Trace ID copied",
   "trace_copy": "Copy trace ID",
