@@ -8,9 +8,9 @@ Keylo Console is the modern React administration interface for [Keylo](https://g
 
 ## Features and current status
 
-The existing console includes users, roles, departments, dictionaries, settings, announcements, notifications, audit, files, import and export, approvals, operations, workspaces, and an AI assistant. React, TanStack, and Base UI support themes, localization, and keyboard navigation.
+The legacy reference console includes users, roles, departments, dictionaries, settings, announcements, notifications, audit, files, import and export, approvals, operations, workspaces, and an AI assistant. The product console uses React, TanStack, and Base UI with themes, localization, and keyboard navigation.
 
-The product entry uses Keylo's `/api/v1` directly. Current development covers installation and sessions. Organization business features follow the [plan](docs/01-keylo-console-plan.md). The full feature set above remains available in the separate legacy TypeScript environment. Combined delivery is still in development. Frontend builds use Node.js and pnpm.
+The product entry uses Keylo's `/api/v1` directly. Installation, sessions, members and roles, personal permissions, invitations, and audit pages are implemented. Stage 03 passed local integration tests with one Console instance and one Keylo server. See the [plan](docs/01-keylo-console-plan.md) for the versions and scope. The legacy TypeScript environment remains available for explicit reference. Combined delivery is still in development. Frontend builds use Node.js and pnpm.
 
 ## Quick start
 

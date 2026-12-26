@@ -8,9 +8,9 @@ Keylo Console 是 [Keylo](https://github.com/bruceblink/Keylo) 的现代化 Reac
 
 ## 功能与当前状态
 
-现有管理台包含用户、角色、部门、字典、参数、公告、通知、审计、文件、导入导出、审批、运维、工作台和 AI 助手。界面采用 React、TanStack 和 Base UI，支持主题、多语言和键盘操作。
+旧参考管理台包含用户、角色、部门、字典、参数、公告、通知、审计、文件、导入导出、审批、运维、工作台和 AI 助手。产品管理台采用 React、TanStack 和 Base UI，支持主题、多语言和键盘操作。
 
-产品入口直接访问 Keylo 的 `/api/v1`，当前开发范围为安装和会话。组织业务功能仍按[统一计划](docs/01-keylo-console-plan.md)实现和验收。上列完整业务功能保留在独立的旧 TypeScript 环境中。联合交付尚未完成。前端构建使用 Node.js 和 pnpm。
+产品入口直接访问 Keylo 的 `/api/v1`。安装、会话、成员与角色、本人权限、邀请和审计页面已实现。阶段 03 已通过本机单实例配对验收。版本和范围见[统一计划](docs/01-keylo-console-plan.md)。旧 TypeScript 环境仅供显式参考。联合交付尚未完成。前端构建使用 Node.js 和 pnpm。
 
 ## 快速开始
 

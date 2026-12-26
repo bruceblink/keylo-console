@@ -38,7 +38,9 @@ Keylo 是主品牌。Keylo Console 是面向管理员和成员的 React 管理�
 | 02B Rust 登录与会话        | 通过隔离数据库和 HTTP 测试                                |
 | 02C Console 直连及联合验收 | 模拟测试、真实浏览器与 Rust 和 PostgreSQL 19 联合验证通过 |
 
-配对版本为 Keylo `c1ad9c3` 和 Console `bcd108c`。阶段 03 的成员、角色和审计业务接口仍待实现。CI、线上部署和发布尚未验收。本轮未进行压测。
+阶段 02 配对版本为 Keylo `c1ad9c3` 和 Console `bcd108c`。该记录保留为阶段 02 的历史结果。CI、线上部署和发布尚未验收。本轮未进行压测。
+
+阶段 03 的本机单实例配对验收已通过。Keylo 提交为 `4007002cd5562cefb1037de3dcd9803461707502`，Console 提交为 `6b379d8ce4e4bf5cf13d26114e7eb6d41cf729c6`。组织客户端、页面和主题分别由 `253209a`、`e806e6c` 和 `b4d4c6a` 实现。Console 直接访问 `/api/v1`。本轮使用本机 Docker PostgreSQL 和回环 Mailpit。检查命令、静态包摘要和真实场景见 [Keylo 阶段 03 记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-03-配对验收记录)。CI、上线和联合包尚未验收。
 
 阶段 03 使用 `POST /organizations/{organization_id}/invitations` 创建邀请。收件人通过 `POST /invitations/accept` 接受邀请后登录。路径以 `/api/v1` 为前缀。验收邀请到期、发送失败和已有账号的反馈，以及加入后的权限范围。
 

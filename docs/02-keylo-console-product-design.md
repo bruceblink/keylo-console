@@ -4,7 +4,7 @@
 
 Keylo 是主品牌和业务服务。Keylo Console 是管理员与成员的 React 网页。Keylo 保存数据，执行授权和业务操作。Console 负责导航、表单、状态展示和结果查询。运行模式描述可用模块，当前主体的权限决定可执行的操作。操作回执记录业务写入的状态与结果。
 
-本文件描述产品体验。阶段 02 的入口已直连 Keylo Rust API，并通过本机单实例验收。配对版本和详细证据见 [Keylo 验收记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-02-配对验收记录)。其他页面按[开发计划](01-keylo-console-plan.md)逐阶段实现和验收。接口定义见 Keylo 的 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)、[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)。
+本文件描述产品体验。阶段 02 和 03 已通过本机单实例验收。阶段 03 的成员、角色、本人权限、邀请和审计页面直接访问 Rust API。版本和真实场景见 [Keylo 阶段 03 记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-03-配对验收记录)。详细范围见[开发计划](01-keylo-console-plan.md)。接口定义见 Keylo 的 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)、[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)。
 
 ## 2. 导航与品牌
 
@@ -35,7 +35,9 @@ Keylo 是主品牌和业务服务。Keylo Console 是管理员与成员的 React
 2. 管理员登录使用 `POST /api/v1/session`。读取会话使用 GET，退出使用 DELETE。需要登录验证时调用 `POST /api/v1/session/verification`。验证码错误时允许在请求有效期内重试。验证请求失效时返回登录入口。
 3. 进入管理台后读取主体和当前组织权限。单组织用户默认选择该组织。多组织用户须先选择组织。通过 `PUT /api/v1/session/organization` 切换组织。成功后清空原组织缓存并使用新防伪令牌。失败时保留原组织。
 4. 个人账户显示本人资料和会话。使用 `GET /api/v1/session` 返回的当前组织权限帮助本人检查访问范围。恢复入口按服务提供的流程开放。强制二次验证时仅开放完成验证、必要的账户恢复与退出操作。
-5. 阶段 02 已实现 `POST /api/v1/session/step-up`，用于兑换服务签发的复验请求。阶段 03 的业务写入触发复验仍待实现。服务确认业务尚未执行后，客户端按原请求和幂等键重试一次。
+5. `POST /api/v1/session/step-up` 用于兑换服务签发的复验请求。角色变更和邀请可触发复验。服务确认业务尚未执行后，客户端携带证明并按原请求和幂等键重试一次。复验失败或取消时保留用户输入。
+
+在 `/` 和 `/sign-in` 可先输入登录信息。启动检查完成后才允许提交。其他需要等待的认证页在表单区域居中显示加载提示。管理概览、账户和登录页支持一键切换主题。
 
 `/setup` 承接初始化。未登录时，`/setup/admin` 和 `/setup/account` 转到 `/sign-in`。登录后只允许返回站内安全页面。`/setup/account` 显示本人账户信息。
 

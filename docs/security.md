@@ -4,7 +4,7 @@
 
 产品管理台通过同一来源的 `/api/v1` 访问 Rust 服务。开发代理由 Vite 按原路径转发到 `KEYLO_API_ORIGIN`，默认 `http://127.0.0.1:2345`。该变量只配置开发和预览服务，不发送到浏览器。正式部署使用 HTTPS，并由反向代理在同一来源提供静态资源和 API。
 
-代理须保留浏览器的 `Origin`、`Cookie` 和 `X-CSRF-Token`，并透传 `Set-Cookie`、`X-Request-ID` 等响应头。Keylo 的 `CORS_ALLOWED_ORIGINS` 必须精确包含 Console 访问来源的协议、主机和端口。写请求须带允许的来源和匹配的防伪令牌。浏览器须保存服务设置的安全 Cookie。不要记录安装凭据、密码、Cookie 或防伪令牌。
+代理须保留浏览器的 `Origin`、`Cookie` 和 `X-CSRF-Token`。写请求还须保留 `If-Match`、`Idempotency-Key` 和 `X-Step-Up-Proof`。代理须透传 `Set-Cookie`、`X-Request-ID` 和 `ETag` 响应头。Keylo 的 `CORS_ALLOWED_ORIGINS` 必须精确包含 Console 访问来源的协议、主机和端口。写请求须带允许的来源和匹配的防伪令牌。浏览器须保存服务设置的安全 Cookie。不要记录安装凭据、密码、Cookie 或防伪令牌。
 
 反向代理须先将所有 `/api/v1` 请求转发给 Keylo，包括错误响应。静态站点不得接管这些请求。其他管理台页面路径在找不到静态文件时回退到 `index.html`，以支持直接打开和刷新页面。
 
