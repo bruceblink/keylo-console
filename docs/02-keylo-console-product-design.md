@@ -6,7 +6,6 @@ Keylo 是主品牌和业务服务。Keylo Console 是管理员与成员的 React
 
 本文件描述产品体验。阶段 02 和 03 已通过本机单实例验收。阶段 03 的成员、角色、本人权限、邀请和审计页面直接访问 Rust API。版本和真实场景见 [Keylo 阶段 03 记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-03-配对验收记录)。详细范围见[开发计划](01-keylo-console-plan.md)。接口定义见 Keylo 的 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)、[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)。
 
-
 以 Verluma 成熟管理台为产品参考的功能矩阵、布局对齐和后续验收见[产品对齐与实施计划](03-verluma-product-parity.md)。
 
 ## 2. 导航与品牌
