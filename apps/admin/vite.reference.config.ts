@@ -82,6 +82,11 @@ export default defineConfig(({ command, mode, isPreview }) => {
   return {
     ...config,
     cacheDir: path.resolve(__dirname, 'node_modules/.vite-keylo-reference'),
+    // 参考入口在 transformIndexHtml 中替换，依赖扫描须使用实际入口和路由。
+    optimizeDeps: {
+      ...config.optimizeDeps,
+      entries: ['src/main.tsx', 'src/document-locale.ts', 'src/routes/**/*.tsx'],
+    },
     plugins: [
       ...config.plugins,
       {
