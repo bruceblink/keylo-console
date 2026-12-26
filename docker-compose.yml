@@ -52,7 +52,7 @@ services:
     entrypoint: [sh, -ec]
     command:
       - |
-        if [ ! -e /store/.likanug-console-volume ]; then sh /volume.sh provision; fi
+        if [ ! -e /store/.verluma-volume ]; then sh /volume.sh provision; fi
 
   storage-prepare:
     image: *gateway
