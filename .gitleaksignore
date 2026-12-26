@@ -17,3 +17,8 @@ c785282dbad4baf41e10636b0dbe3f400f099c5b:apps/api/dev/storage-check.mjs:generic-
 c785282dbad4baf41e10636b0dbe3f400f099c5b:apps/api/src/features/imports/service.test.ts:generic-api-key:673
 c785282dbad4baf41e10636b0dbe3f400f099c5b:apps/api/src/features/imports/service.test.ts:generic-api-key:717
 c785282dbad4baf41e10636b0dbe3f400f099c5b:libs/csv/src/streams.test.ts:generic-api-key:303
+
+# 10f44a8 的两个命中是公开 Keylo 提交 SHA 和对应 OpenAPI 文件 SHA-256。
+# 仅忽略已核验的历史提交中的两个确切指纹，不忽略新提交或其他路径。
+10f44a8a613e4346ba6e86879734e65b7e1c4486:.github/workflows/ci.yml:generic-api-key:86
+10f44a8a613e4346ba6e86879734e65b7e1c4486:.github/workflows/ci.yml:generic-api-key:87
