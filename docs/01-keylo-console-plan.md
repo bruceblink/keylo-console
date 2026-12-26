@@ -6,7 +6,7 @@ Keylo 是主品牌。Keylo Console 是面向管理员和成员的 React 管理�
 
 统一接口使用 `/api/v1`。Keylo 的 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json) 是接口定义来源。[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)、[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)和[后端开发计划](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md)定义服务职责与验收。页面设计见[产品与交互设计](02-keylo-console-product-design.md)和[品牌规范](brand-spec.md)。
 
-现有 Console 服务和 Keylo Web 可用于当前本地运行。统一 API、浏览器会话和联合交付按本计划逐步实现与验收。旧服务代码暂时保留。各阶段以实际提交和测试结果记录完成状态。生产目标由 Rust 服务和静态资源组成，前端构建使用 Node.js 和 pnpm。
+阶段 02 的产品入口直接访问 Keylo Rust API。前台运行 `pnpm dev` 或后台运行 `pnpm dev up` 时，默认使用 5173。开发代理将同源 `/api/v1` 按原路径转发至 `127.0.0.1:2345`。端口被占用时启动失败。旧 Node 服务仅供显式参考。生产目标由 Rust 服务和静态资源组成，前端构建使用 Node.js 和 pnpm。
 
 ## 2. 统一接口与用户任务
 
@@ -29,6 +29,16 @@ Keylo 是主品牌。Keylo Console 是面向管理员和成员的 React 管理�
 | 05   | 文件任务审批       | 文件授权、导入导出、任务领取、取消、审批和失败恢复通过验收       |
 | 06   | 信任和扩展         | 身份源、证书、通知、AI 和扩展功能按模块与权限验收                |
 | 07   | 联合交付验收       | 四种模式、独立后端包、联合包、升级及恢复通过实际运行验证         |
+
+阶段 02 的本机单实例范围已通过。配对版本和详细证据见 [Keylo 阶段 02 配对验收记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-02-配对验收记录)。
+
+| 阶段                       | 本机结果                                                  |
+| -------------------------- | --------------------------------------------------------- |
+| 02A Rust 启动检查与安装    | 通过隔离数据库和 HTTP 测试                                |
+| 02B Rust 登录与会话        | 通过隔离数据库和 HTTP 测试                                |
+| 02C Console 直连及联合验收 | 模拟测试、真实浏览器与 Rust 和 PostgreSQL 19 联合验证通过 |
+
+配对版本为 Keylo `c1ad9c3` 和 Console `bcd108c`。阶段 03 的成员、角色和审计业务接口仍待实现。CI、线上部署和发布尚未验收。本轮未进行压测。
 
 阶段 03 使用 `POST /organizations/{organization_id}/invitations` 创建邀请。收件人通过 `POST /invitations/accept` 接受邀请后登录。路径以 `/api/v1` 为前缀。验收邀请到期、发送失败和已有账号的反馈，以及加入后的权限范围。
 

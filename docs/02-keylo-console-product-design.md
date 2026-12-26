@@ -4,7 +4,7 @@
 
 Keylo 是主品牌和业务服务。Keylo Console 是管理员与成员的 React 网页。Keylo 保存数据，执行授权和业务操作。Console 负责导航、表单、状态展示和结果查询。运行模式描述可用模块，当前主体的权限决定可执行的操作。操作回执记录业务写入的状态与结果。
 
-本文件描述目标体验。当前本地管理台使用已有服务。统一页面和接口按[开发计划](01-keylo-console-plan.md)逐阶段实现和验收。接口定义见 Keylo 的 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)、[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)。
+本文件描述产品体验。阶段 02 的入口已直连 Keylo Rust API，并通过本机单实例验收。配对版本和详细证据见 [Keylo 验收记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-02-配对验收记录)。其他页面按[开发计划](01-keylo-console-plan.md)逐阶段实现和验收。接口定义见 Keylo 的 [OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json)、[API 设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md)和[产品域设计](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md)。
 
 ## 2. 导航与品牌
 
@@ -32,12 +32,14 @@ Keylo 是主品牌和业务服务。Keylo Console 是管理员与成员的 React
 ## 3. 首次访问与会话
 
 1. 首次访问调用 `GET /api/v1/bootstrap`。未初始化时进入设置页，展示必要检查、输入和失败原因。部署者使用一次性安装凭据，通过 `POST /api/v1/installation` 建立首个组织和管理员。成功后重新读取状态，确认就绪后进入登录页。请求超时时先重新读取启动状态，避免重复提交。状态仍不可确认时显示恢复说明，保留已输入的非敏感信息。安装凭据和密码不写入浏览器持久存储。
-2. 管理员登录使用 `POST /api/v1/session`。读取会话使用 GET，退出使用 DELETE。需要登录验证时调用 `POST /api/v1/session/verification`。
-3. 进入管理台后读取主体和当前组织权限。通过 `PUT /api/v1/session/organization` 切换组织。成功后清空原组织缓存、选中项和未提交表单，再读取新组织数据。失败时保留原组织。
+2. 管理员登录使用 `POST /api/v1/session`。读取会话使用 GET，退出使用 DELETE。需要登录验证时调用 `POST /api/v1/session/verification`。验证码错误时允许在请求有效期内重试。验证请求失效时返回登录入口。
+3. 进入管理台后读取主体和当前组织权限。单组织用户默认选择该组织。多组织用户须先选择组织。通过 `PUT /api/v1/session/organization` 切换组织。成功后清空原组织缓存并使用新防伪令牌。失败时保留原组织。
 4. 个人账户显示本人资料和会话。使用 `GET /api/v1/session` 返回的当前组织权限帮助本人检查访问范围。恢复入口按服务提供的流程开放。强制二次验证时仅开放完成验证、必要的账户恢复与退出操作。
-5. 敏感操作收到复验要求时，用户通过 `POST /api/v1/session/step-up` 完成验证。服务确认业务尚未执行后，客户端携带短时证明和原幂等键重试一次。
+5. 阶段 02 已实现 `POST /api/v1/session/step-up`，用于兑换服务签发的复验请求。阶段 03 的业务写入触发复验仍待实现。服务确认业务尚未执行后，客户端按原请求和幂等键重试一次。
 
-`/setup` 承接初始化。`/setup/admin` 承接管理入口，未登录时进入登录页。`/setup/account` 承接本人账户操作。统一导航需提供对应入口，并在浏览器验收直接访问、登录后返回和组织切换。登录页只说明用户需要执行的安全验证动作，不展示验证服务名称。演示账号入口仅在开发环境显示。
+`/setup` 承接初始化。未登录时，`/setup/admin` 和 `/setup/account` 转到 `/sign-in`。登录后只允许返回站内安全页面。`/setup/account` 显示本人账户信息。
+
+真实 Rust 联调验证了未登录访问个人账户后，页面转到登录页并保留站内返回地址。密码通过后，页面要求输入验证码。TOTP 验证成功后，页面才返回个人账户。随后进入管理概览，完成组织切换和退出。退出后访问受保护页面会转到登录页。外部返回地址的拒绝由拦截 API 的模拟浏览器测试验证。登录页说明用户需要执行的安全验证动作，不展示验证服务名称。产品入口不提供演示账号登录。
 
 ## 4. 授权与审计任务
 
@@ -58,8 +60,8 @@ Keylo 是主品牌和业务服务。Keylo Console 是管理员与成员的 React
 | 加载             | 保留页面标题和布局，显示加载占位                                                                             |
 | 空结果           | 区分无记录和筛选无结果，提供清除筛选或获准的创建入口                                                         |
 | 模块禁用         | 说明原因，禁用写入                                                                                           |
-| 401              | 清除会话缓存，引导登录；首次匿名访问不提示会话过期                                                           |
-| 403              | 清除对应数据缓存，刷新权限并显示拒绝说明                                                                     |
+| 401              | 按 `code` 处理。验证码错误 `invalid_credentials` 时允许重试。会话或验证请求失效 `unauthenticated` 时引导登录 |
+| 403              | 安装时清除凭据并重新读取入口。组织选择失败时保留原组织。其他操作显示拒绝说明                                 |
 | 字段错误         | 按 `issues` 定位字段，保留输入                                                                               |
 | 412 版本冲突     | 展示最新数据，保留草稿供用户核对，确认后使用新的 ETag 提交                                                   |
 | 428 前置条件缺失 | 按 `code` 区分缺少版本和需要再次验证。缺少版本时重新读取；验证成功后使用原操作 ID 重试。取消或过期时保留草稿 |
@@ -71,7 +73,9 @@ Keylo 是主品牌和业务服务。Keylo Console 是管理员与成员的 React
 
 客户端生成 `Idempotency-Key` 作为操作 ID。超时后通过 `GET /api/v1/operations/{operation_id}` 查询。服务按本人、组织和当前权限核验。已完成时展示结果，处理中有界查询。过期或无法确认时交由有权限的操作员核查。每次 HTTP 请求的 `request_id` 用于追踪。
 
-列表使用 `page`、`page_size`、`items` 和 `pagination`。详情、编辑和列表使用服务返回的持久 ID。筛选变化重置页码。列表与总数使用相同权限范围。错误按 `code` 处理，展示 `message`，允许复制 `request_id`。字段名使用 `snake_case`。
+列表使用 `page`、`page_size`、`items` 和 `pagination`。详情、编辑和列表使用服务返回的持久 ID。筛选变化重置页码。列表与总数使用相同权限范围。字段名使用 `snake_case`。
+
+阶段 02 按 `code` 显示本地化错误文案。用户可以复制 `request_id`。页面不展示原始技术诊断。
 
 ## 6. 视觉和可访问性
 
