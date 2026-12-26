@@ -52,7 +52,7 @@ Keylo 是主品牌。Keylo Console 是面向管理员和成员的 React 管理�
 
 创建时携带 `Idempotency-Key`。替换记录或变更公告状态时，先读取强 ETag，再携带 `If-Match` 和操作 ID。版本冲突时保留草稿，重新读取记录并由用户核对。需要复验时使用原操作 ID 和请求内容。网络错误或服务返回 503 时查询原回执。结果仍未知时显示操作 ID，供用户查询或核查审计。
 
-本机接入使用独立 Keylo Rust 服务和持久化 Docker PostgreSQL。按 [README 本机接入说明](../README.md#本机-postgresql-接入)准备迁移、服务来源和安装凭据。本轮产品管理台通过 5173 访问代理，代理连接 2345。Docker PostgreSQL 17.12 监听 `127.0.0.1:55432`，Mailpit 的 SMTP 和 HTTP 端口为 11026 和 18026。
+本机接入使用独立 Keylo Rust 服务和持久化 Docker PostgreSQL。按 [本机接入说明](local-development.md#本机-postgresql-接入)准备迁移、服务来源和安装凭据。本轮产品管理台通过 5173 访问代理，代理连接 2345。Docker PostgreSQL 17.12 监听 `127.0.0.1:55432`，Mailpit 的 SMTP 和 HTTP 端口为 11026 和 18026。
 
 Console 代码提交为 `e47bd65ece1edb9507952d2bcc2fc5fff3df149d`。Keylo 后端实现为 `992f021`，配对测试提交为 `04024d2450db3abb6068e13edc85c828b2d02bfb`。OpenAPI 版本为 `1.1.0`，共 47 个操作，其中阶段 04 新增 31 个。后端检查见 [Keylo 阶段 04 记录](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md#阶段-04-执行顺序)。
 

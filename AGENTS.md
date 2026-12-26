@@ -24,7 +24,7 @@
   列表用 `resolveDataScope(actor, action)` 和 `toScopeSql`，单行用 `assertDataScopeAccess(actor, action, target)`。多项必要权限取交集，转授权逐项检查，管理态包含未软删的停用角色。
 - 核心通过生成的注册表使用可选模块。增删模块须同步管理台入口，检查未安装场景。
   运行 `pnpm run gen` 更新注册表，`pnpm run gen:check` 校验。权限在各域 `libs/contract/src/domains/<domain>/permissions.ts` 维护，变更后运行 `pnpm run gen` 与 `pnpm --filter @likanug-console/authz authz:sync`；管理台路由和文案变更分别用 `pnpm --filter @likanug-console/admin routes:generate` 和 `pnpm --filter @likanug-console/admin i18n:compile`。
-- 派生工程（根目录含 `verluma.lock`）用 `pnpm run verluma updates --json` 查看[上游修复和采纳步骤](README.md#选择性采纳上游修复)。
+- 派生工程（根目录含 `verluma.lock`）用 `pnpm run verluma updates --json` 查看[上游修复和采纳步骤](docs/template-origin.md#选择性采纳上游修复)。
 
 ## 验证
 
