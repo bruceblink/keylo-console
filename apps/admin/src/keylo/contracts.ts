@@ -2,6 +2,32 @@ import { z } from 'zod'
 
 const text = z.string().min(1)
 const organization = z.object({ id: text, name: text })
+const platformPermissionSchema = z.enum([
+  'platform.announcements.publish',
+  'platform.announcements.read',
+  'platform.announcements.write',
+  'platform.audit.read',
+  'platform.dictionaries.read',
+  'platform.dictionaries.write',
+  'platform.parameters.read',
+  'platform.parameters.write',
+])
+export type PlatformPermission = z.infer<typeof platformPermissionSchema>
+const organizationPermissionSchema = z.enum([
+  'organization.announcements.publish',
+  'organization.announcements.read',
+  'organization.announcements.write',
+  'organization.audit.read',
+  'organization.dictionaries.read',
+  'organization.dictionaries.write',
+  'organization.invitations.create',
+  'organization.members.read',
+  'organization.members.roles.read',
+  'organization.members.roles.write',
+  'organization.parameters.read',
+  'organization.parameters.write',
+  'organization.roles.read',
+])
 export const bootstrapSchema = z.strictObject({
   installation: z.enum(['ready', 'setup_required', 'unavailable']),
   mode: z.enum(['standalone-admin', 'standalone-iam', 'saas-platform', 'standalone-pki']),
@@ -15,7 +41,8 @@ export const sessionSchema = z.object({
   user: organization,
   organizations: z.array(organization),
   active_organization_id: text.optional(),
-  permissions: z.array(z.string()),
+  permissions: z.array(organizationPermissionSchema),
+  platform_permissions: z.array(platformPermissionSchema),
   csrf_token: text,
 })
 export const selectedSessionSchema = sessionSchema.required({ active_organization_id: true })
@@ -45,14 +72,6 @@ export type InstallationRequest = {
   administrator: LoginRequest
 }
 
-export const organizationPermissionSchema = z.enum([
-  'organization.audit.read',
-  'organization.invitations.create',
-  'organization.members.read',
-  'organization.members.roles.read',
-  'organization.members.roles.write',
-  'organization.roles.read',
-])
 const uniqueIds = z.array(text).refine((ids) => new Set(ids).size === ids.length)
 const timestamp = z.iso.datetime({ offset: true })
 export const operationIdSchema = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/)
@@ -62,13 +81,13 @@ export const paginationSchema = z.strictObject({
   total: z.number().int().min(0),
   total_pages: z.number().int().min(0),
 })
-export const memberSchema = z.strictObject({
+const memberSchema = z.strictObject({
   id: text,
   user_id: text,
   name: text,
   status: z.enum(['active', 'disabled']),
 })
-export const roleSchema = z.strictObject({
+const roleSchema = z.strictObject({
   id: text,
   name: text,
   permissions: z
@@ -119,7 +138,7 @@ export const acceptedInvitationSchema = z.strictObject({
   member_id: text,
   user_id: text,
 })
-export const auditEventSchema = z.strictObject({
+const auditEventSchema = z.strictObject({
   id: z.string(),
   organization_id: z.string(),
   actor_id: z.string(),
@@ -156,10 +175,8 @@ export type OrganizationPermission = z.infer<typeof organizationPermissionSchema
 export type Member = z.infer<typeof memberSchema>
 export type Role = z.infer<typeof roleSchema>
 export type MemberPage = z.infer<typeof memberPageSchema>
-export type RolePage = z.infer<typeof rolePageSchema>
 export type MemberRoles = z.infer<typeof memberRolesSchema>
 export type Invitation = z.infer<typeof invitationSchema>
-export type AcceptedInvitation = z.infer<typeof acceptedInvitationSchema>
 export type InvitationRequest = { recipient: string }
 export type AcceptInvitationRequest = {
   invitation_credential: string
@@ -168,7 +185,6 @@ export type AcceptInvitationRequest = {
 }
 export type ReplaceRolesRequest = { role_ids: string[] }
 export type AuditEvent = z.infer<typeof auditEventSchema>
-export type AuditPage = z.infer<typeof auditPageSchema>
 export type OperationReceipt = z.infer<typeof operationSchema>
 export type OperationCompleted = Extract<OperationReceipt, { status: 'completed' }>
 export type OperationFailed = Extract<OperationReceipt, { status: 'failed' }>
@@ -181,3 +197,17 @@ export type AuditParams = PageParams & {
   from?: string
   to?: string
 }
+
+const pageParamsSchema = z.strictObject({
+  page: z.number().int().min(1).max(1_000_000).optional(),
+  page_size: z.number().int().min(1).max(100).optional(),
+})
+const utcQueryTime = z.iso.datetime({ offset: true }).regex(/(?:Z|\+00:00)$/)
+export const auditParamsSchema = pageParamsSchema.extend({
+  operation_id: operationIdSchema.optional(),
+  request_id: text.optional(),
+  actor_id: text.optional(),
+  target_id: text.optional(),
+  from: utcQueryTime.optional(),
+  to: utcQueryTime.optional(),
+})

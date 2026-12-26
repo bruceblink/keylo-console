@@ -15,7 +15,8 @@ const session = {
   user: { id: 'u1', name: 'Admin' },
   organizations: [{ id: 'o1', name: 'Org' }],
   active_organization_id: 'o1',
-  permissions: ['organization.read'],
+  permissions: ['organization.members.read'],
+  platform_permissions: [],
   csrf_token: 'session-token',
 }
 const response = (value: unknown, status = 200, headers?: HeadersInit) =>

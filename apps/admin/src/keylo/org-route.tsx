@@ -11,7 +11,7 @@ import { refreshSession } from './session-actions'
 import { useKeylo } from './store'
 import { usePageTitle } from './title'
 
-function AccessNotice({
+export function AccessNotice({
   title,
   message,
   canRefresh,

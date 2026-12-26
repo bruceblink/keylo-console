@@ -17,6 +17,7 @@ const session: Session = {
   organizations: [{ id: 'org-one', name: 'Example organization' }],
   active_organization_id: 'org-one',
   permissions: ['organization.members.read'],
+  platform_permissions: [],
   csrf_token: 'test',
 }
 

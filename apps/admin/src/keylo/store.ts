@@ -45,7 +45,9 @@ function sameScope(previous: Session | undefined, next: Session | undefined) {
     previous.organizations.some((org) => org.id === previous.active_organization_id) ===
       next.organizations.some((org) => org.id === next.active_organization_id) &&
     JSON.stringify([...previous.permissions].sort()) ===
-      JSON.stringify([...next.permissions].sort())
+      JSON.stringify([...next.permissions].sort()) &&
+    JSON.stringify([...previous.platform_permissions].sort()) ===
+      JSON.stringify([...next.platform_permissions].sort())
   )
 }
 

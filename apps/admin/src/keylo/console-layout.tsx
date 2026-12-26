@@ -5,46 +5,19 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { m } from '@/paraglide/messages.js'
 import {
-  ClipboardList,
+  Megaphone,
   LayoutDashboard,
   Menu,
-  Shield,
   UserRound,
   UsersRound,
   type LucideIcon,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 
-import { type OrganizationPermission } from './contracts'
+import { resourcesEnabled } from './business-access'
+import { consoleRoutes, getConsoleAccess, type ConsolePath } from './console-routes'
 import { PageLink, useLocation } from './navigation'
-import { getOrganizationAccess } from './org-access-policy'
 import { useKeylo } from './store'
-
-const organizationLinks: {
-  path: string
-  label: () => string
-  permission: OrganizationPermission
-  icon: LucideIcon
-}[] = [
-  {
-    path: '/organization/members',
-    label: m.keylo_members_page,
-    permission: 'organization.members.read',
-    icon: UsersRound,
-  },
-  {
-    path: '/organization/roles',
-    label: m.keylo_roles_page,
-    permission: 'organization.roles.read',
-    icon: Shield,
-  },
-  {
-    path: '/organization/audit',
-    label: m.keylo_audit_page,
-    permission: 'organization.audit.read',
-    icon: ClipboardList,
-  },
-]
 
 function NavigationLink({
   path,
@@ -82,14 +55,16 @@ function ConsoleNavigation({ siteName }: { siteName: string }) {
   const current = useLocation().split('?')[0]
   const [expanded, setExpanded] = useState(false)
   const close = () => setExpanded(false)
-  const links = organizationLinks.filter(
-    (link) =>
+  const links = (Object.keys(consoleRoutes) as ConsolePath[]).filter(
+    (path) =>
       !transitioning &&
       !logoutUncertain &&
       !organizationUncertain &&
-      !deniedPaths.includes(link.path) &&
-      getOrganizationAccess(bootstrap, session, link.permission) === 'allowed',
+      !deniedPaths.includes(path) &&
+      getConsoleAccess(bootstrap, session, path) === 'allowed',
   )
+  const organizationLinks = links.filter((path) => consoleRoutes[path].scope === 'organization')
+  const platformLinks = links.filter((path) => consoleRoutes[path].scope === 'platform')
   return (
     <aside className="border-sidebar-border bg-sidebar text-sidebar-foreground border-b md:min-h-svh md:border-e md:border-b-0">
       <div className="border-sidebar-border flex min-h-16 items-center gap-3 border-b px-4">
@@ -126,19 +101,49 @@ function ConsoleNavigation({ siteName }: { siteName: string }) {
             label={m.keylo_admin()}
             close={close}
           />
+          {resourcesEnabled(bootstrap) &&
+            !transitioning &&
+            !logoutUncertain &&
+            !organizationUncertain &&
+            !deniedPaths.includes('/announcements') && (
+              <NavigationLink
+                path="/announcements"
+                current={current}
+                icon={Megaphone}
+                label={m.keylo_published_page()}
+                close={close}
+              />
+            )}
         </div>
-        {links.length > 0 && (
+        {organizationLinks.length > 0 && (
           <div className="grid gap-1">
             <p className="text-sidebar-foreground/60 px-3 pb-1 text-xs font-medium">
               {m.keylo_nav_organization()}
             </p>
-            {links.map((link) => (
+            {organizationLinks.map((path) => (
               <NavigationLink
-                key={link.path}
-                path={link.path}
+                key={path}
+                path={path}
                 current={current}
-                icon={link.icon}
-                label={link.label()}
+                icon={consoleRoutes[path].icon}
+                label={consoleRoutes[path].title()}
+                close={close}
+              />
+            ))}
+          </div>
+        )}
+        {platformLinks.length > 0 && (
+          <div className="grid gap-1">
+            <p className="text-sidebar-foreground/60 px-3 pb-1 text-xs font-medium">
+              {m.keylo_nav_platform()}
+            </p>
+            {platformLinks.map((path) => (
+              <NavigationLink
+                key={path}
+                path={path}
+                current={current}
+                icon={consoleRoutes[path].icon}
+                label={consoleRoutes[path].title()}
                 close={close}
               />
             ))}
@@ -159,7 +164,7 @@ function ConsoleNavigation({ siteName }: { siteName: string }) {
 }
 
 export function ConsoleLayout({ children }: { children: ReactNode }) {
-  const { bootstrap, session, logoutUncertain, organizationUncertain } = useKeylo()
+  const { bootstrap, session, transitioning, logoutUncertain, organizationUncertain } = useKeylo()
   const siteName =
     !bootstrap || bootstrap.site_name === 'Keylo' ? 'Keylo Console' : bootstrap.site_name
   const active = session?.organizations.find((org) => org.id === session.active_organization_id)
@@ -170,7 +175,13 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
         <header className="border-border bg-background flex min-h-16 flex-wrap items-center justify-between gap-2 border-b px-4 py-2 sm:px-6">
           <div className="text-muted-foreground flex min-w-0 items-center gap-2 text-sm">
             <UsersRound aria-hidden="true" className="size-4 shrink-0" />
-            <span className="min-w-0 wrap-anywhere">{active?.name ?? m.keylo_choose_org()}</span>
+            <span className="min-w-0 wrap-anywhere">
+              {transitioning
+                ? m.keylo_session_transition()
+                : logoutUncertain || organizationUncertain
+                  ? m.keylo_session_unknown()
+                  : (active?.name ?? m.keylo_choose_org())}
+            </span>
           </div>
           <div className="flex min-w-0 items-center gap-1">
             <ThemeSwitch />

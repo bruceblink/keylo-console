@@ -34,6 +34,7 @@ export class ContractServer {
       organizations: [first, second],
       active_organization_id: this.selected,
       permissions: this.selected === first.id ? [permission] : [],
+      platform_permissions: [],
       csrf_token: 'session-csrf',
     }
   }

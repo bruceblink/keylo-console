@@ -5,7 +5,10 @@ import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 
 import { AcceptInvitationPage } from './accept-invitation'
 import { AccountArea } from './account'
+import { currentBusinessScope } from './business-access'
+import { BusinessRoute } from './business-route'
 import { ConsoleLayout } from './console-layout'
+import { consoleRoutes, isConsolePath, type ConsolePath } from './console-routes'
 import { ErrorNotice } from './feedback'
 import { navigate, PageLink, signInPath, useLocation } from './navigation'
 import { OrganizationRoute } from './org-route'
@@ -19,6 +22,20 @@ const MembersPage = lazy(() =>
 )
 const RolesPage = lazy(() => import('./roles').then((module) => ({ default: module.RolesPage })))
 const AuditPage = lazy(() => import('./audit').then((module) => ({ default: module.AuditPage })))
+const DictionariesPage = lazy(() =>
+  import('./dictionaries').then((module) => ({ default: module.DictionariesPage })),
+)
+const ParametersPage = lazy(() =>
+  import('./parameters').then((module) => ({ default: module.ParametersPage })),
+)
+const AnnouncementsPage = lazy(() =>
+  import('./announcements').then((module) => ({ default: module.AnnouncementsPage })),
+)
+const PublishedAnnouncementsPage = lazy(() =>
+  import('./published-announcements').then((module) => ({
+    default: module.PublishedAnnouncementsPage,
+  })),
+)
 
 function AuthLoading({ siteName }: { siteName: string }) {
   return (
@@ -29,6 +46,27 @@ function AuthLoading({ siteName }: { siteName: string }) {
       >
         {m.keylo_loading()}
       </p>
+    </AuthFrame>
+  )
+}
+
+function AuthFailure({
+  siteName,
+  error,
+  unavailable,
+  retry,
+}: {
+  siteName: string
+  error: unknown
+  unavailable: boolean
+  retry: () => void
+}) {
+  return (
+    <AuthFrame siteName={siteName}>
+      <div className="grid gap-4">
+        {unavailable ? <p role="alert">{m.keylo_unavailable()}</p> : <ErrorNotice error={error} />}
+        <Button onClick={retry}>{m.keylo_retry()}</Button>
+      </div>
     </AuthFrame>
   )
 }
@@ -76,6 +114,40 @@ function OrganizationArea({
           <Page organizationId={organizationId} />
         </Suspense>
       </OrganizationRoute>
+    </ConsoleLayout>
+  )
+}
+
+function ResourceArea({ path, organizationId }: { path: ConsolePath; organizationId?: string }) {
+  const scope =
+    consoleRoutes[path].scope === 'organization' && organizationId
+      ? { type: 'organization' as const, organizationId }
+      : { type: 'platform' as const }
+  let page
+  switch (path) {
+    case '/organization/dictionaries':
+    case '/platform/dictionaries':
+      page = <DictionariesPage scope={scope} />
+      break
+    case '/organization/parameters':
+    case '/platform/parameters':
+      page = <ParametersPage scope={scope} />
+      break
+    case '/organization/announcements':
+    case '/platform/announcements':
+      page = <AnnouncementsPage scope={scope} />
+      break
+    case '/platform/audit':
+      page = <AuditPage />
+      break
+    default:
+      return null
+  }
+  return (
+    <ConsoleLayout>
+      <BusinessRoute key={path} path={path}>
+        <Suspense fallback={<p role="status">{m.keylo_loading()}</p>}>{page}</Suspense>
+      </BusinessRoute>
     </ConsoleLayout>
   )
 }
@@ -164,24 +236,14 @@ export function KeyloApp() {
   if (phase === 'idle' || phase === 'loading' || destination) {
     return <AuthLoading siteName={siteName} />
   }
-  if (phase === 'error') {
+  if (phase === 'error' || bootstrap?.installation === 'unavailable') {
     return (
-      <AuthFrame siteName={siteName}>
-        <div className="grid gap-4">
-          <ErrorNotice error={error} />
-          <Button onClick={() => void reload()}>{m.keylo_retry()}</Button>
-        </div>
-      </AuthFrame>
-    )
-  }
-  if (bootstrap?.installation === 'unavailable') {
-    return (
-      <AuthFrame siteName={siteName}>
-        <div className="grid gap-4">
-          <p role="alert">{m.keylo_unavailable()}</p>
-          <Button onClick={() => void reload()}>{m.keylo_retry()}</Button>
-        </div>
-      </AuthFrame>
+      <AuthFailure
+        siteName={siteName}
+        error={error}
+        unavailable={phase !== 'error'}
+        retry={() => void reload()}
+      />
     )
   }
   if (path === '/setup') {
@@ -209,6 +271,24 @@ export function KeyloApp() {
   }
   if (session && isOrganizationPath(path)) {
     return <OrganizationArea path={path} organizationId={session.active_organization_id ?? ''} />
+  }
+  if (session && isConsolePath(path)) {
+    const scope = currentBusinessScope(session)
+    return (
+      <ResourceArea
+        path={path}
+        organizationId={scope.type === 'organization' ? scope.organizationId : undefined}
+      />
+    )
+  }
+  if (session && path === '/announcements') {
+    return (
+      <ConsoleLayout>
+        <Suspense fallback={<p role="status">{m.keylo_loading()}</p>}>
+          <PublishedAnnouncementsPage />
+        </Suspense>
+      </ConsoleLayout>
+    )
   }
   if (session && (path === '/setup/admin' || path === '/setup/account')) {
     return <AccountArea key={path} account={path === '/setup/account'} />

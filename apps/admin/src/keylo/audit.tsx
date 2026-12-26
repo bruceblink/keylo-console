@@ -27,13 +27,16 @@ import {
   initialAuditOperation,
   type AuditDraft,
 } from './audit-logic'
+import { type PlatformAuditEvent } from './business-contracts'
+import { readBusinessScope } from './business-read'
 import { keyloClient } from './client'
 import { type AuditEvent, type AuditParams } from './contracts'
 import { ErrorNotice, useRetrySeconds } from './feedback'
-import { organizationKey, readOrganization } from './member-queries'
+import { organizationKey } from './member-queries'
 import { navigate } from './navigation'
 import { useOrgAccess } from './org-access'
 import { PageHeader, Pagination, roleLabel } from './org-ui'
+import { useKeylo } from './store'
 import { usePageTitle } from './title'
 
 function auditTime(value: string) {
@@ -143,8 +146,8 @@ function RoleList({ roles }: { roles: string[] }) {
   )
 }
 
-function AuditDetails({ event }: { event: AuditEvent }) {
-  const change = event.role_change
+function AuditDetails({ event }: { event: AuditEvent | PlatformAuditEvent }) {
+  const change = 'role_change' in event ? event.role_change : undefined
   const details = [
     [m.keylo_audit_action(), event.action],
     [m.keylo_audit_actor_label(), event.actor_id],
@@ -202,7 +205,7 @@ function AuditDetails({ event }: { event: AuditEvent }) {
   )
 }
 
-function AuditTable({ events }: { events: AuditEvent[] }) {
+function AuditTable({ events }: { events: (AuditEvent | PlatformAuditEvent)[] }) {
   return (
     <div className="min-w-0 overflow-hidden rounded-xl border">
       <Table>
@@ -255,9 +258,11 @@ function AuditTable({ events }: { events: AuditEvent[] }) {
   )
 }
 
-export function AuditPage({ organizationId }: { organizationId: string }) {
-  usePageTitle(m.keylo_audit_page())
-  const { can, handleError } = useOrgAccess()
+export function AuditPage({ organizationId }: { organizationId?: string }) {
+  const title = organizationId ? m.keylo_audit_page() : m.keylo_platform_audit_page()
+  usePageTitle(title)
+  const { can } = useOrgAccess()
+  const { scopeVersion } = useKeylo()
   const [draft, setDraft] = useState<AuditDraft>(() => ({
     ...emptyAuditDraft,
     operation: initialAuditOperation(window.location.search),
@@ -269,18 +274,27 @@ export function AuditPage({ organizationId }: { organizationId: string }) {
   const [invalid, setInvalid] = useState<keyof AuditDraft>()
   const [page, setPage] = useState(1)
   const query = useQuery({
-    queryKey: [...organizationKey(organizationId), 'audit-events', params, page],
+    queryKey: [
+      ...(organizationId ? organizationKey(organizationId) : ['keylo', 'platform']),
+      'audit-events',
+      scopeVersion,
+      params,
+      page,
+    ],
     queryFn: ({ signal }) =>
-      readOrganization(
+      readBusinessScope(
         () =>
-          keyloClient.listOrganizationAuditEvents(
-            organizationId,
-            { ...params, page, page_size: 20 },
-            signal,
-          ),
-        handleError,
+          organizationId
+            ? keyloClient.listOrganizationAuditEvents(
+                organizationId,
+                { ...params, page, page_size: 20 },
+                signal,
+              )
+            : keyloClient.listPlatformAuditEvents({ ...params, page, page_size: 20 }, signal),
+        scopeVersion,
+        organizationId ? '/organization/audit' : '/platform/audit',
       ),
-    enabled: can('organization.audit.read'),
+    enabled: !organizationId || can('organization.audit.read'),
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     retryOnMount: false,
@@ -298,7 +312,7 @@ export function AuditPage({ organizationId }: { organizationId: string }) {
     }
     setInvalid(undefined)
     if (window.location.search) {
-      navigate('/organization/audit', true)
+      navigate(organizationId ? '/organization/audit' : '/platform/audit', true)
     }
     if (page === 1 && JSON.stringify(params) === JSON.stringify(result.params)) {
       void query.refetch()
@@ -316,12 +330,12 @@ export function AuditPage({ organizationId }: { organizationId: string }) {
     setParams({})
     setPage(1)
     if (window.location.search) {
-      navigate('/organization/audit', true)
+      navigate(organizationId ? '/organization/audit' : '/platform/audit', true)
     }
   }
   return (
     <div className="grid min-w-0 gap-6">
-      <PageHeader title={m.keylo_audit_page()} description={m.keylo_audit_description()} />
+      <PageHeader title={title} description={m.keylo_audit_description()} />
       <AuditFilters
         draft={draft}
         setDraft={(next) => {
@@ -346,7 +360,8 @@ export function AuditPage({ organizationId }: { organizationId: string }) {
           </Button>
         </div>
       )}
-      {query.data &&
+      {!query.isError &&
+        query.data &&
         (query.data.items.length ? (
           <>
             <AuditTable events={query.data.items} />

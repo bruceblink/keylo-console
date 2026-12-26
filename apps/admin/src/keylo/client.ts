@@ -1,5 +1,17 @@
 import { z } from 'zod'
 
+import { BusinessClient } from './business-client'
+import {
+  KeyloError,
+  localError,
+  operationKey,
+  organizationPath,
+  queryString,
+  segment,
+  strongEtag,
+} from './business-client-support'
+export { KeyloError } from './business-client-support'
+
 import {
   acceptedInvitationSchema,
   auditPageSchema,
@@ -9,14 +21,12 @@ import {
   invitationSchema,
   memberPageSchema,
   memberRolesSchema,
-  operationIdSchema,
   operationSchema,
   pendingSchema,
   proofSchema,
   rolePageSchema,
   selectedSessionSchema,
   sessionSchema,
-  type ApiFailure,
   type AcceptInvitationRequest,
   type AuditParams,
   type InstallationRequest,
@@ -26,86 +36,19 @@ import {
   type ReplaceRolesRequest,
 } from './contracts'
 
-export class KeyloError extends Error {
-  readonly code: string
-  readonly request_id: string
-  readonly issues: ApiFailure['issues']
-  readonly verification_id: string | undefined
-
-  constructor(
-    readonly status: number,
-    failure: ApiFailure,
-    readonly retryAfter?: number,
-  ) {
-    super(failure.message)
-    this.code = failure.code
-    this.request_id = failure.request_id
-    this.issues = failure.issues
-    this.verification_id = failure.verification_id
-  }
-}
-
-function localError(code: string): KeyloError {
-  return new KeyloError(0, { code, message: '', request_id: '' })
-}
-
-function segment(value: string): string {
-  if (!value || value === '.' || value === '..' || /[/\\]/.test(value)) {
-    throw localError('invalid_path')
-  }
-  return encodeURIComponent(value)
-}
-
-function organizationPath(id: string) {
-  return `/organizations/${segment(id)}`
-}
-
-function queryString(params: AuditParams) {
-  const query = new URLSearchParams()
-  for (const key of [
-    'page',
-    'page_size',
-    'operation_id',
-    'request_id',
-    'actor_id',
-    'target_id',
-    'from',
-    'to',
-  ] as const) {
-    const value = params[key]
-    if (value !== undefined) {
-      query.set(key, String(value))
-    }
-  }
-  return query.size ? `?${query}` : ''
-}
-
-function strongEtag(headers: Headers) {
-  const etag = headers.get('ETag')
-  if (!etag || !/^"[0-9a-f]{64}"$/.test(etag)) {
-    throw localError('invalid_response')
-  }
-  return etag
-}
-
-function operationKey(id: string) {
-  if (!operationIdSchema.safeParse(id).success) {
-    throw localError('invalid_operation_id')
-  }
-  return id
-}
-
 /** 同源请求只使用内存中的防伪令牌；会话 Cookie 由浏览器管理。 */
-export class KeyloClient {
+export class KeyloClient extends BusinessClient {
   private csrf: string | undefined
 
-  constructor(private readonly fetcher: typeof fetch = (...args) => fetch(...args)) {}
+  constructor(private readonly fetcher: typeof fetch = (...args) => fetch(...args)) {
+    super()
+  }
 
   clear() {
     this.csrf = undefined
   }
 
-  private async request<T>(
+  protected override async request<T>(
     path: string,
     schema: z.ZodType<T>,
     method = 'GET',
@@ -190,6 +133,10 @@ export class KeyloClient {
     return data
   }
 
+  getBootstrap() {
+    return this.bootstrap()
+  }
+
   async install(input: InstallationRequest) {
     const { data } = await this.request(
       '/installation',
@@ -239,6 +186,10 @@ export class KeyloClient {
     return data
   }
 
+  getSession() {
+    return this.session()
+  }
+
   async selectOrganization(organization_id: string) {
     const { data } = await this.request('/session/organization', selectedSessionSchema, 'PUT', {
       organization_id,
@@ -253,6 +204,10 @@ export class KeyloClient {
       code,
     })
     return data.proof
+  }
+
+  verifyStepUp(verification_id: string, code: string) {
+    return this.stepUp(verification_id, code)
   }
 
   async logout() {

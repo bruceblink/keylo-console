@@ -3,12 +3,57 @@ import { m } from '@/paraglide/messages.js'
 import { useState } from 'react'
 
 import { ConsoleLayout } from './console-layout'
-import { type Session } from './contracts'
+import { type PlatformPermission, type Session } from './contracts'
 import { ErrorNotice, useFeedback, useFieldFocus } from './feedback'
 import { PageHeader, permissionLabel } from './org-ui'
 import { logoutSession, refreshSession, selectOrganization } from './session-actions'
 import { useKeylo } from './store'
 import { usePageTitle } from './title'
+import { WorkbenchPanel } from './workbench'
+
+function platformPermissionLabel(permission: PlatformPermission) {
+  const labels: Record<PlatformPermission, () => string> = {
+    'platform.announcements.read': m.keylo_perm_announcements_read,
+    'platform.announcements.write': m.keylo_perm_announcements_write,
+    'platform.announcements.publish': m.keylo_perm_announcements_publish,
+    'platform.audit.read': m.keylo_perm_platform_audit_read,
+    'platform.dictionaries.read': m.keylo_perm_dictionaries_read,
+    'platform.dictionaries.write': m.keylo_perm_dictionaries_write,
+    'platform.parameters.read': m.keylo_perm_parameters_read,
+    'platform.parameters.write': m.keylo_perm_parameters_write,
+  }
+  return labels[permission]()
+}
+
+export function AccountPermissions({ session, locked }: { session: Session; locked: boolean }) {
+  const active = session.organizations.some((org) => org.id === session.active_organization_id)
+  return (
+    <>
+      <section className="bg-card text-card-foreground grid gap-3 rounded-xl border p-5">
+        <h2 className="font-semibold">{m.keylo_permissions()}</h2>
+        {!locked && active && session.permissions.length ? (
+          <ul className="grid list-disc gap-1 ps-5 text-sm">
+            {session.permissions.map((permission) => (
+              <li key={permission}>{permissionLabel(permission)}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-muted-foreground text-sm">{m.keylo_no_permissions()}</p>
+        )}
+      </section>
+      {!locked && session.platform_permissions.length > 0 && (
+        <section className="bg-card text-card-foreground grid gap-3 rounded-xl border p-5">
+          <h2 className="font-semibold">{m.keylo_platform_permissions()}</h2>
+          <ul className="grid list-disc gap-1 ps-5 text-sm">
+            {session.platform_permissions.map((permission) => (
+              <li key={permission}>{platformPermissionLabel(permission)}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  )
+}
 
 function AccountOrganization({
   session,
@@ -80,7 +125,6 @@ function AccountContent({ account }: { account: boolean }) {
   if (!session) {
     return null
   }
-  const active = session.organizations.find((org) => org.id === session.active_organization_id)
   const locked = transitioning || logoutUncertain || organizationUncertain
 
   function switchOrg() {
@@ -124,25 +168,19 @@ function AccountContent({ account }: { account: boolean }) {
           {notice}
         </p>
       )}
-      <AccountOrganization
-        session={session}
-        selected={selected}
-        setSelected={setSelected}
-        disabled={feedback.busy || locked || Boolean(feedback.seconds)}
-        submit={switchOrg}
-      />
-      <section className="bg-card text-card-foreground grid gap-3 rounded-xl border p-5">
-        <h2 className="font-semibold">{m.keylo_permissions()}</h2>
-        {active && session.permissions.length ? (
-          <ul className="grid list-disc gap-1 ps-5 text-sm">
-            {session.permissions.map((permission) => (
-              <li key={permission}>{permissionLabel(permission)}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-muted-foreground text-sm">{m.keylo_no_permissions()}</p>
-        )}
-      </section>
+      {!account && <WorkbenchPanel />}
+      {transitioning ? (
+        <p role="status">{m.keylo_session_transition()}</p>
+      ) : (
+        <AccountOrganization
+          session={session}
+          selected={selected}
+          setSelected={setSelected}
+          disabled={feedback.busy || locked || Boolean(feedback.seconds)}
+          submit={switchOrg}
+        />
+      )}
+      <AccountPermissions session={session} locked={locked} />
       <div className="flex flex-wrap gap-2">
         <Button
           variant="outline"

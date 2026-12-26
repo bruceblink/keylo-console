@@ -18,6 +18,7 @@ const session: Session = {
   ],
   active_organization_id: 'org-one',
   permissions: ['organization.members.read'],
+  platform_permissions: [],
   csrf_token: 'test',
 }
 

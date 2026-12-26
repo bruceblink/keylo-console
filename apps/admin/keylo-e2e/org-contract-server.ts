@@ -11,7 +11,7 @@ export const orgPermissions = [
   'organization.roles.read',
 ]
 export const orgPath = '/organizations/org-first'
-export const memberPath = `${orgPath}/members/member-one/roles`
+const memberPath = `${orgPath}/members/member-one/roles`
 export const etag = `"${'a'.repeat(64)}"`
 export const nextEtag = `"${'b'.repeat(64)}"`
 export const memberRole = {
@@ -32,13 +32,6 @@ const members = [
   { id: 'member-one', user_id: 'user-member', name: 'Example member', status: 'active' },
   { id: 'member-two', user_id: 'user-protected', name: 'Protected member', status: 'active' },
 ]
-
-export function pageOf<T>(items: T[]) {
-  return {
-    items,
-    pagination: { page: 1, page_size: 20, total: items.length, total_pages: items.length ? 1 : 0 },
-  }
-}
 
 function paginate<T>(items: T[], url: URL) {
   const page = Number(url.searchParams.get('page') ?? 1)
@@ -83,6 +76,7 @@ export class OrgContractServer extends ContractServer {
     return {
       ...session,
       permissions: this.selected === 'org-first' ? this.permissions : [],
+      platform_permissions: [],
       csrf_token: `csrf-${this.selected}`,
     }
   }

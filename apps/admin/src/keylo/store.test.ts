@@ -8,6 +8,7 @@ const session: Session = {
   organizations: [{ id: 'org-one', name: 'Organization' }],
   active_organization_id: 'org-one',
   permissions: ['organization.members.read', 'organization.roles.read'],
+  platform_permissions: ['platform.dictionaries.read'],
   csrf_token: 'test',
 }
 
@@ -23,6 +24,15 @@ it('权限顺序变化不清除当前组织缓存，权限撤销会清除', () =
   expect(keyloQueries.getQueryData(['org-one', 'members'])).toBe('cached')
   useKeylo.getState().setSession({ ...session, permissions: [] })
   expect(keyloQueries.getQueryData(['org-one', 'members'])).toBeUndefined()
+})
+
+it('平台权限撤销清除缓存并更新范围版本', () => {
+  useKeylo.getState().setSession(session)
+  keyloQueries.setQueryData(['platform', 'dictionaries'], 'cached')
+  const version = useKeylo.getState().scopeVersion
+  useKeylo.getState().setSession({ ...session, platform_permissions: [] })
+  expect(keyloQueries.getQueryData(['platform', 'dictionaries'])).toBeUndefined()
+  expect(useKeylo.getState().scopeVersion).toBeGreaterThan(version)
 })
 
 it('会话切换开始时立即清理缓存并使旧请求失效', () => {

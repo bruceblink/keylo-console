@@ -14,7 +14,7 @@ import {
 describe.skipIf(!specification)('配对 Keylo 会话 OpenAPI', () => {
   it('列出并定位全部已实现操作', () => {
     expect(spec().openapi).toMatch(/^3\./)
-    expect(spec().info.version).toBe('1.0.0')
+    expect(spec().info.version).toBe('1.1.0')
     const expected = [
       'getBootstrap',
       'install',
@@ -32,12 +32,45 @@ describe.skipIf(!specification)('配对 Keylo 会话 OpenAPI', () => {
       'replaceMemberRoles',
       'listOrganizationAuditEvents',
       'getOperation',
+      'listOrganizationDictionaries',
+      'createOrganizationDictionary',
+      'getOrganizationDictionary',
+      'replaceOrganizationDictionary',
+      'getPublicDictionary',
+      'getPublishedOrganizationDictionary',
+      'getWorkbench',
+      'getOrganizationWorkbench',
+      'listPlatformAnnouncements',
+      'createPlatformAnnouncement',
+      'getPlatformAnnouncement',
+      'replacePlatformAnnouncement',
+      'setPlatformAnnouncementStatus',
+      'listOrganizationAnnouncements',
+      'createOrganizationAnnouncement',
+      'getOrganizationAnnouncement',
+      'replaceOrganizationAnnouncement',
+      'setOrganizationAnnouncementStatus',
+      'listPublishedAnnouncements',
+      'listPublishedOrganizationAnnouncements',
+      'listPlatformParameters',
+      'getPlatformParameter',
+      'replacePlatformParameter',
+      'listOrganizationParameters',
+      'getOrganizationParameter',
+      'replaceOrganizationParameter',
+      'listPlatformAuditEvents',
+      'listPlatformDictionaries',
+      'createPlatformDictionary',
+      'getPlatformDictionary',
+      'replacePlatformDictionary',
     ]
     expect(spec()['x-implemented-operations']).toHaveLength(expected.length)
     expect(new Set(spec()['x-implemented-operations'])).toEqual(new Set(expected))
     expect(new Set(operations().keys())).toEqual(new Set(expected))
   })
+})
 
+describe.skipIf(!specification)('配对 Keylo 会话流程', () => {
   it('按规格安装、登录、选择组织、复验并退出', async () => {
     const { client, verifyCalls } = scenario([
       { id: 'getBootstrap', status: 200 },

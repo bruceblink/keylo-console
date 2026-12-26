@@ -88,7 +88,8 @@ test('复验请求过期后关闭窗口，保留写入且等待用户重新确�
     user: { id: 'user-one', name: 'Example' },
     organizations: [{ id: 'org-one', name: 'Example' }],
     active_organization_id: 'org-one',
-    permissions: ['organization.members.roles.write'],
+    permissions: ['organization.members.roles.write' as const],
+    platform_permissions: [],
     csrf_token: 'test',
   }
   useKeylo.getState().setSession(session)
