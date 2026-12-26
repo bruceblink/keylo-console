@@ -1,5 +1,6 @@
 import './org-contract-cases'
 import './org-contract-extra-cases'
+import './shell-contract-cases'
 import './login-loading-cases'
 
 import { expect, test as base, type Page } from '@playwright/test'

@@ -17,7 +17,10 @@ import { getBusinessAccess, type BusinessAccessRule } from './business-access'
 import { type Bootstrap, type Session } from './contracts'
 import { getOrganizationAccess } from './org-access-policy'
 
+export type ConsoleGroup = 'organization' | 'system' | 'approvals' | 'security' | 'platform'
+
 type ConsoleRoute = BusinessAccessRule & {
+  group: ConsoleGroup
   title: () => string
   icon: LucideIcon
   resources: boolean
@@ -25,6 +28,7 @@ type ConsoleRoute = BusinessAccessRule & {
 
 export const consoleRoutes = {
   '/organization/members': {
+    group: 'organization',
     scope: 'organization',
     permission: 'organization.members.read',
     title: m.keylo_members_page,
@@ -32,6 +36,7 @@ export const consoleRoutes = {
     resources: false,
   },
   '/organization/roles': {
+    group: 'organization',
     scope: 'organization',
     permission: 'organization.roles.read',
     title: m.keylo_roles_page,
@@ -39,6 +44,7 @@ export const consoleRoutes = {
     resources: false,
   },
   '/organization/audit': {
+    group: 'security',
     scope: 'organization',
     permission: 'organization.audit.read',
     title: m.keylo_audit_page,
@@ -46,6 +52,7 @@ export const consoleRoutes = {
     resources: false,
   },
   '/organization/dictionaries': {
+    group: 'system',
     scope: 'organization',
     permission: 'organization.dictionaries.read',
     title: m.keylo_dictionaries_page,
@@ -53,6 +60,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/organization/files': {
+    group: 'system',
     scope: 'organization',
     permission: 'organization.files.read',
     title: m.keylo_transfer_files,
@@ -60,6 +68,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/organization/dictionary-jobs': {
+    group: 'system',
     scope: 'organization',
     permission: 'organization.dictionaries.export',
     title: m.keylo_transfer_jobs,
@@ -67,6 +76,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/organization/approvals': {
+    group: 'approvals',
     scope: 'organization',
     permission: 'organization.announcements.read',
     title: m.keylo_approval_page,
@@ -74,6 +84,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/organization/approval-workflow': {
+    group: 'approvals',
     scope: 'organization',
     permission: 'organization.approvals.manage',
     title: m.keylo_approval_workflow_page,
@@ -81,6 +92,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/organization/parameters': {
+    group: 'system',
     scope: 'organization',
     permission: 'organization.parameters.read',
     title: m.keylo_parameters_page,
@@ -88,6 +100,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/organization/announcements': {
+    group: 'system',
     scope: 'organization',
     permission: 'organization.announcements.read',
     title: m.keylo_announcements_page,
@@ -95,6 +108,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/platform/dictionaries': {
+    group: 'platform',
     scope: 'platform',
     permission: 'platform.dictionaries.read',
     title: m.keylo_dictionaries_page,
@@ -102,6 +116,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/platform/parameters': {
+    group: 'platform',
     scope: 'platform',
     permission: 'platform.parameters.read',
     title: m.keylo_parameters_page,
@@ -109,6 +124,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/platform/announcements': {
+    group: 'platform',
     scope: 'platform',
     permission: 'platform.announcements.read',
     title: m.keylo_announcements_page,
@@ -116,6 +132,7 @@ export const consoleRoutes = {
     resources: true,
   },
   '/platform/audit': {
+    group: 'platform',
     scope: 'platform',
     permission: 'platform.audit.read',
     title: m.keylo_platform_audit_page,
