@@ -20,7 +20,7 @@ let sourceName = 'verluma'
 let targetName: string | undefined
 let invalidArgs = false
 for (let i = 0; i < args.length; i++) {
-  const arg = args[i]
+  const arg = args[i] ?? ''
   if (arg === '--dry-run') {
     continue
   }
