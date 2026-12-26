@@ -6,8 +6,8 @@
 
 - Read the [unified implementation plan](./docs/01-keylo-console-plan.md), [product and interaction design](./docs/02-keylo-console-product-design.md), [brand guidelines](./docs/brand-spec.md), [repository conventions](./AGENTS.md), and [admin conventions](./apps/admin/AGENTS.md).
 - The [Keylo OpenAPI](https://github.com/bruceblink/Keylo/blob/main/docs/design/keylo.openapi.json) defines `/api/v1`. See the [API design](https://github.com/bruceblink/Keylo/blob/main/docs/design/01-keylo-console-api.md), [product domains](https://github.com/bruceblink/Keylo/blob/main/docs/design/02-keylo-product-domains.md), and [backend plan](https://github.com/bruceblink/Keylo/blob/main/docs/plans/08-keylo-console-integration.md).
-- The existing local console runs with the TypeScript service. Unified API integration and paired delivery require implementation and acceptance under the plan. Production targets the Rust service and static assets.
-- Use Node.js 26 and pnpm 12.30.1. Run `pnpm install --frozen-lockfile` and `pnpm dev:lite` from the repository root. Lite mode disables background jobs, import, export, and printing. See [README](./README.md) for the full local environment.
+- The product console uses the Keylo Rust service directly. The TypeScript service is retained for reference only. Production targets the Rust service and static assets.
+- Use Node.js 26 and pnpm 12.30.1. Run `pnpm install --frozen-lockfile` and `pnpm dev` from the repository root after starting Keylo. See the [local development guide](./docs/local-development.md) for prerequisites and reference commands.
 - See [version constraints](./docs/versions.md), [testing](./docs/testing.md), and [developer workflow](./docs/ai-workflow.md) for current tools and checks.
 
 ## Code and verification
@@ -19,5 +19,5 @@
 
 ## Source and licenses
 
-- Preserve `verluma.lock` and upstream notices. Run `pnpm verluma updates --json` to inspect upstream fixes. Follow the [adoption steps](./README.md#选择性采纳上游修复).
+- Preserve `verluma.lock` and upstream notices. Run `pnpm verluma updates --json` to inspect upstream fixes. Follow the [adoption steps](./docs/template-origin.md#选择性采纳上游修复).
 - See [third-party notices](./docs/third-party-notices.md) and [license](./LICENSE). Network deployments must provide corresponding source and license information.
