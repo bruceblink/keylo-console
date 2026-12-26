@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button'
 import { m } from '@/paraglide/messages.js'
 import { useState } from 'react'
 
-import { ConsoleLayout } from './console-layout'
 import { type PlatformPermission, type Session } from './contracts'
 import { ErrorNotice, useFeedback, useFieldFocus } from './feedback'
 import { PageHeader, permissionLabel } from './org-ui'
@@ -202,9 +201,5 @@ function AccountContent({ account }: { account: boolean }) {
 }
 
 export function AccountArea({ account }: { account: boolean }) {
-  return (
-    <ConsoleLayout>
-      <AccountContent account={account} />
-    </ConsoleLayout>
-  )
+  return <AccountContent account={account} />
 }

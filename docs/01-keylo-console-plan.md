@@ -8,6 +8,9 @@ Keylo 是主品牌。Keylo Console 是面向管理员和成员的 React 管理�
 
 产品入口直接访问 Keylo Rust API。前台运行 `pnpm dev` 或后台运行 `pnpm dev up` 时，默认使用 5173。开发代理将同源 `/api/v1` 按原路径转发至 `127.0.0.1:2345`。端口被占用时启动失败。旧 Node 服务仅供显式参考。生产目标由 Rust 服务和静态资源组成，前端构建使用 Node.js 和 pnpm。
 
+
+产品化视觉、交互和功能对齐以 Verluma 演示站为基线，分切片实施见[产品对齐与实施计划](03-verluma-product-parity.md)。保持 Keylo 唯一业务后端及已通过的配对验收边界。
+
 ## 2. 统一接口与用户任务
 
 首次访问通过 `GET /bootstrap` 获取初始化状态、运行模式、模块、登录方式和 API 版本。未初始化时，部署者使用一次性安装凭据，通过 `POST /installation` 建立首个组织和管理员。请求超时后重新读取启动状态，核对是否已完成，再决定恢复方式。浏览器使用 `GET /session` 读取当前会话，`POST /session` 登录，`DELETE /session` 退出。登录验证和敏感操作复验分别使用 `POST /session/verification` 与 `POST /session/step-up`。选择组织使用 `PUT /session/organization`。以上路径均以 `/api/v1` 为前缀。

@@ -112,19 +112,17 @@ function OrganizationArea({
 }) {
   const { permission, title, Page } = organizationPages[path]
   return (
-    <ConsoleLayout>
-      <OrganizationRoute permission={permission} title={title()}>
-        <Suspense
-          fallback={
-            <p role="status" className="text-center">
-              {m.keylo_loading()}
-            </p>
-          }
-        >
-          <Page organizationId={organizationId} />
-        </Suspense>
-      </OrganizationRoute>
-    </ConsoleLayout>
+    <OrganizationRoute permission={permission} title={title()}>
+      <Suspense
+        fallback={
+          <p role="status" className="text-center">
+            {m.keylo_loading()}
+          </p>
+        }
+      >
+        <Page organizationId={organizationId} />
+      </Suspense>
+    </OrganizationRoute>
   )
 }
 
@@ -166,11 +164,9 @@ function ResourceArea({ path, organizationId }: { path: ConsolePath; organizatio
       return null
   }
   return (
-    <ConsoleLayout>
-      <BusinessRoute key={path} path={path}>
-        <Suspense fallback={<p role="status">{m.keylo_loading()}</p>}>{page}</Suspense>
-      </BusinessRoute>
-    </ConsoleLayout>
+    <BusinessRoute key={path} path={path}>
+      <Suspense fallback={<p role="status">{m.keylo_loading()}</p>}>{page}</Suspense>
+    </BusinessRoute>
   )
 }
 
@@ -291,29 +287,32 @@ export function KeyloApp() {
       </AuthFrame>
     )
   }
-  if (session && isOrganizationPath(path)) {
-    return <OrganizationArea path={path} organizationId={session.active_organization_id ?? ''} />
-  }
-  if (session && isConsolePath(path)) {
+  if (session && isProtectedPath(path)) {
     const scope = currentBusinessScope(session)
+    // 仅外壳跨页面保留；业务页面仍按路径卸载，原授权与数据范围组件不变。
     return (
-      <ResourceArea
-        path={path}
-        organizationId={scope.type === 'organization' ? scope.organizationId : undefined}
-      />
-    )
-  }
-  if (session && path === '/announcements') {
-    return (
-      <ConsoleLayout>
-        <Suspense fallback={<p role="status">{m.keylo_loading()}</p>}>
-          <PublishedAnnouncementsPage />
-        </Suspense>
+      <ConsoleLayout key={session.user.id}>
+        {isOrganizationPath(path) ? (
+          <OrganizationArea
+            key={path}
+            path={path}
+            organizationId={session.active_organization_id ?? ''}
+          />
+        ) : isConsolePath(path) ? (
+          <ResourceArea
+            key={path}
+            path={path}
+            organizationId={scope.type === 'organization' ? scope.organizationId : undefined}
+          />
+        ) : path === '/announcements' ? (
+          <Suspense fallback={<p role="status">{m.keylo_loading()}</p>}>
+            <PublishedAnnouncementsPage />
+          </Suspense>
+        ) : (
+          <AccountArea key={path} account={path === '/setup/account'} />
+        )}
       </ConsoleLayout>
     )
-  }
-  if (session && (path === '/setup/admin' || path === '/setup/account')) {
-    return <AccountArea key={path} account={path === '/setup/account'} />
   }
   return <AuthLoading siteName={siteName} />
 }
