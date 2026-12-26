@@ -11,7 +11,7 @@ interface Prompt {
 export const usePrompt = create<{ pending?: Prompt }>(() => ({}))
 export type { Prompt }
 
-export function stepUpCancelled() {
+function stepUpCancelled() {
   return new KeyloError(0, { code: 'step_up_cancelled', message: '', request_id: '' })
 }
 

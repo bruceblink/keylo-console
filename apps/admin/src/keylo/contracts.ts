@@ -45,7 +45,7 @@ export type InstallationRequest = {
   administrator: LoginRequest
 }
 
-export const organizationPermissionSchema = z.enum([
+const organizationPermissionSchema = z.enum([
   'organization.audit.read',
   'organization.invitations.create',
   'organization.members.read',
@@ -56,19 +56,19 @@ export const organizationPermissionSchema = z.enum([
 const uniqueIds = z.array(text).refine((ids) => new Set(ids).size === ids.length)
 const timestamp = z.iso.datetime({ offset: true })
 export const operationIdSchema = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/)
-export const paginationSchema = z.strictObject({
+const paginationSchema = z.strictObject({
   page: z.number().int().min(1),
   page_size: z.number().int().min(1).max(100),
   total: z.number().int().min(0),
   total_pages: z.number().int().min(0),
 })
-export const memberSchema = z.strictObject({
+const memberSchema = z.strictObject({
   id: text,
   user_id: text,
   name: text,
   status: z.enum(['active', 'disabled']),
 })
-export const roleSchema = z.strictObject({
+const roleSchema = z.strictObject({
   id: text,
   name: text,
   permissions: z
@@ -119,7 +119,7 @@ export const acceptedInvitationSchema = z.strictObject({
   member_id: text,
   user_id: text,
 })
-export const auditEventSchema = z.strictObject({
+const auditEventSchema = z.strictObject({
   id: z.string(),
   organization_id: z.string(),
   actor_id: z.string(),
@@ -156,10 +156,8 @@ export type OrganizationPermission = z.infer<typeof organizationPermissionSchema
 export type Member = z.infer<typeof memberSchema>
 export type Role = z.infer<typeof roleSchema>
 export type MemberPage = z.infer<typeof memberPageSchema>
-export type RolePage = z.infer<typeof rolePageSchema>
 export type MemberRoles = z.infer<typeof memberRolesSchema>
 export type Invitation = z.infer<typeof invitationSchema>
-export type AcceptedInvitation = z.infer<typeof acceptedInvitationSchema>
 export type InvitationRequest = { recipient: string }
 export type AcceptInvitationRequest = {
   invitation_credential: string
@@ -168,7 +166,6 @@ export type AcceptInvitationRequest = {
 }
 export type ReplaceRolesRequest = { role_ids: string[] }
 export type AuditEvent = z.infer<typeof auditEventSchema>
-export type AuditPage = z.infer<typeof auditPageSchema>
 export type OperationReceipt = z.infer<typeof operationSchema>
 export type OperationCompleted = Extract<OperationReceipt, { status: 'completed' }>
 export type OperationFailed = Extract<OperationReceipt, { status: 'failed' }>
