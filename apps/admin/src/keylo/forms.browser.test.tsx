@@ -34,7 +34,7 @@ test('初始化必填提示在离开空字段后保留，输入有效值后清�
 })
 
 test('登录必填提示在离开空字段后保留', async () => {
-  render(<SignInPage />)
+  render(<SignInPage available retry={() => undefined} />)
   await page.getByRole('button', { name: '登录' }).click()
   const username = page.getByRole('textbox', { name: '用户名' })
   const password = page.getByLabelText('密码')
@@ -47,7 +47,7 @@ test('登录必填提示在离开空字段后保留', async () => {
 })
 
 test('登录密码可显示和隐藏，并保留输入值', async () => {
-  render(<SignInPage />)
+  render(<SignInPage available retry={() => undefined} />)
   const password = page.getByLabelText('密码')
   await password.fill('Example9!')
   await expect.element(password).toHaveAttribute('type', 'password')

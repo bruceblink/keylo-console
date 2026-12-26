@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { m } from '@/paraglide/messages.js'
 import { useForm } from '@tanstack/react-form'
+import { LoaderCircle } from 'lucide-react'
 import { useState, type InputHTMLAttributes } from 'react'
 
 import { KeyloError, keyloClient } from './client'
@@ -12,6 +13,7 @@ import {
   usernameProps,
   useFeedback,
   useFieldFocus,
+  useRetrySeconds,
 } from './feedback'
 import { navigate, PageLink } from './navigation'
 import { safeReturn } from './recovery'
@@ -20,7 +22,27 @@ import { usePageTitle } from './title'
 
 type LoginField = 'username' | 'password' | 'code'
 
-function useSignIn() {
+function loginIssues(
+  value: { username: string; password: string; code: string },
+  verifying: boolean,
+) {
+  const issues: Partial<Record<LoginField, string>> = {}
+  if (verifying) {
+    if (!/^[0-9]{6}$/.test(value.code)) {
+      issues.code = m.keylo_bad_code()
+    }
+  } else {
+    if (!value.username) {
+      issues.username = m.keylo_required()
+    }
+    if (!value.password) {
+      issues.password = m.keylo_required()
+    }
+  }
+  return issues
+}
+
+function useSignIn(available: boolean) {
   const setSession = useKeylo((state) => state.setSession)
   const setBootstrap = useKeylo((state) => state.setBootstrap)
   const feedback = useFeedback()
@@ -81,20 +103,11 @@ function useSignIn() {
     }))
   }
   function submit() {
-    const value = form.state.values
-    const issues: Partial<Record<LoginField, string>> = {}
-    if (pending) {
-      if (!/^[0-9]{6}$/.test(value.code)) {
-        issues.code = m.keylo_bad_code()
-      }
-    } else {
-      if (!value.username) {
-        issues.username = m.keylo_required()
-      }
-      if (!value.password) {
-        issues.password = m.keylo_required()
-      }
+    if (!available) {
+      return
     }
+    const value = form.state.values
+    const issues = loginIssues(value, Boolean(pending))
     const names = Object.keys(issues) as LoginField[]
     for (const name of names) {
       setIssue(name, issues[name])
@@ -139,10 +152,38 @@ function useSignIn() {
   return { pending, feedback, submit, field, backToLogin }
 }
 
-export function SignInPage() {
-  const { pending, feedback, submit, field, backToLogin } = useSignIn()
-  const invitations = useKeylo((state) =>
-    state.bootstrap?.modules.includes('organization-management'),
+function EntryError({ error, retry }: { error: unknown; retry: () => void }) {
+  const [failedAt] = useState(Date.now)
+  const seconds = useRetrySeconds(error, failedAt)
+  return (
+    <div className="grid gap-3">
+      <ErrorNotice error={error} seconds={seconds} />
+      <Button type="button" variant="outline" disabled={Boolean(seconds)} onClick={retry}>
+        {m.keylo_retry()}
+      </Button>
+    </div>
+  )
+}
+
+export function SignInPage({
+  available,
+  checking = false,
+  error,
+  unavailable,
+  retry,
+}: {
+  available: boolean
+  checking?: boolean
+  error?: unknown
+  unavailable?: boolean
+  retry: () => void
+}) {
+  const { pending, feedback, submit, field, backToLogin } = useSignIn(available)
+  const invitations = useKeylo(
+    (state) =>
+      state.phase === 'ready' &&
+      state.bootstrap?.installation === 'ready' &&
+      state.bootstrap.modules.includes('organization-management'),
   )
   return (
     <div className="grid gap-5">
@@ -154,6 +195,15 @@ export function SignInPage() {
           {pending ? m.keylo_verify_hint() : m.keylo_login_intro()}
         </p>
       </header>
+      {Boolean(error) && <EntryError error={error} retry={retry} />}
+      {unavailable && (
+        <div className="grid gap-3">
+          <p role="alert">{m.keylo_unavailable()}</p>
+          <Button type="button" variant="outline" onClick={retry}>
+            {m.keylo_retry()}
+          </Button>
+        </div>
+      )}
       <ErrorNotice error={feedback.error} seconds={feedback.seconds} />
       <form
         method="post"
@@ -177,7 +227,13 @@ export function SignInPage() {
               })}
             </>
           )}
-          <Button type="submit" className="h-11">
+          <Button
+            type="submit"
+            className="h-11"
+            disabled={!available}
+            aria-busy={checking || undefined}
+          >
+            {checking && <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />}
             {feedback.busy ? m.keylo_working() : pending ? m.keylo_verify_login() : m.keylo_login()}
           </Button>
           {pending && (
@@ -187,7 +243,8 @@ export function SignInPage() {
           )}
         </fieldset>
       </form>
-      {!pending && invitations && (
+      {!pending && checking && <div aria-hidden="true" className="min-h-5" />}
+      {!pending && available && invitations && (
         <PageLink
           href="/accept-invitation"
           className="text-muted-foreground hover:text-foreground w-fit text-sm underline underline-offset-4 focus-visible:outline-2"

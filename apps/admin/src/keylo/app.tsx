@@ -1,21 +1,37 @@
 import { Button } from '@/components/ui/button'
 import { AuthFrame } from '@/features/auth/auth-frame'
 import { m } from '@/paraglide/messages.js'
-import { useEffect, useLayoutEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 
 import { AcceptInvitationPage } from './accept-invitation'
 import { AccountArea } from './account'
-import { AuditPage } from './audit'
 import { ConsoleLayout } from './console-layout'
 import { ErrorNotice } from './feedback'
-import { MembersPage } from './members'
 import { navigate, PageLink, signInPath, useLocation } from './navigation'
 import { OrganizationRoute } from './org-route'
 import { isProtectedPath, safeReturn } from './recovery'
-import { RolesPage } from './roles'
 import { SetupPage } from './setup'
 import { SignInPage } from './sign-in'
 import { useKeylo } from './store'
+
+const MembersPage = lazy(() =>
+  import('./members').then((module) => ({ default: module.MembersPage })),
+)
+const RolesPage = lazy(() => import('./roles').then((module) => ({ default: module.RolesPage })))
+const AuditPage = lazy(() => import('./audit').then((module) => ({ default: module.AuditPage })))
+
+function AuthLoading({ siteName }: { siteName: string }) {
+  return (
+    <AuthFrame siteName={siteName}>
+      <p
+        role="status"
+        className="pointer-events-none absolute inset-0 grid place-items-center text-center"
+      >
+        {m.keylo_loading()}
+      </p>
+    </AuthFrame>
+  )
+}
 
 const organizationPages = {
   '/organization/members': {
@@ -50,31 +66,42 @@ function OrganizationArea({
   return (
     <ConsoleLayout>
       <OrganizationRoute permission={permission} title={title()}>
-        <Page organizationId={organizationId} />
+        <Suspense
+          fallback={
+            <p role="status" className="text-center">
+              {m.keylo_loading()}
+            </p>
+          }
+        >
+          <Page organizationId={organizationId} />
+        </Suspense>
       </OrganizationRoute>
     </ConsoleLayout>
   )
 }
 
-export function KeyloApp() {
-  const location = useLocation()
-  const path = location.split('?')[0]
-  const { phase, bootstrap, session, error, initialize, reload } = useKeylo()
-  const siteName =
-    !bootstrap || bootstrap.site_name === 'Keylo' ? 'Keylo Console' : bootstrap.site_name
+function getDestination(
+  path: string,
+  location: string,
+  {
+    phase,
+    bootstrap,
+    session,
+  }: Pick<ReturnType<typeof useKeylo.getState>, 'phase' | 'bootstrap' | 'session'>,
+) {
   let destination: string | undefined
-  if (phase === 'ready' && bootstrap) {
+  if (path === '/') {
+    destination = '/sign-in'
+  } else if (phase === 'ready' && bootstrap) {
     if (bootstrap.installation === 'setup_required' && path !== '/setup') {
       destination = '/setup'
     } else if (bootstrap.installation === 'ready') {
-      if (path === '/') {
-        destination = session ? '/setup/admin' : '/sign-in'
-      } else if (path === '/setup') {
+      if (path === '/setup') {
         destination = session ? '/setup/admin' : '/sign-in'
       } else if (isProtectedPath(path) && !session) {
         destination = signInPath(path)
       } else if (path === '/sign-in' && session) {
-        destination = safeReturn(new URLSearchParams(window.location.search).get('return'))
+        destination = safeReturn(new URLSearchParams(location.split('?')[1]).get('return'))
       } else if (path === '/accept-invitation' && session) {
         destination = '/setup/admin'
       } else if (!isProtectedPath(path) && !['/sign-in', '/accept-invitation'].includes(path)) {
@@ -82,6 +109,17 @@ export function KeyloApp() {
       }
     }
   }
+  return destination
+}
+
+export function KeyloApp() {
+  const location = useLocation()
+  const path = location.split('?')[0]
+  const loginEntry = path === '/' || path === '/sign-in'
+  const { phase, bootstrap, session, error, initialize, reload } = useKeylo()
+  const siteName =
+    !bootstrap || bootstrap.site_name === 'Keylo' ? 'Keylo Console' : bootstrap.site_name
+  const destination = getDestination(path, location, { phase, bootstrap, session })
   useEffect(() => {
     void initialize()
   }, [initialize])
@@ -91,6 +129,9 @@ export function KeyloApp() {
     }
   }, [destination])
   useLayoutEffect(() => {
+    if (loginEntry) {
+      return
+    }
     const heading = document.querySelector('main h1')
     if (phase !== 'ready' || destination) {
       document.title = siteName
@@ -99,14 +140,29 @@ export function KeyloApp() {
       heading.tabIndex = -1
       heading.focus({ preventScroll: true })
     }
-  }, [location, phase, siteName, destination])
+  }, [location, phase, siteName, destination, loginEntry])
 
-  if (phase === 'idle' || phase === 'loading' || destination) {
+  if (loginEntry && (!destination || path === '/')) {
     return (
       <AuthFrame siteName={siteName}>
-        <p role="status">{m.keylo_loading()}</p>
+        <SignInPage
+          available={
+            path === '/sign-in' &&
+            phase === 'ready' &&
+            bootstrap?.installation === 'ready' &&
+            !session
+          }
+          checking={phase === 'idle' || phase === 'loading'}
+          error={phase === 'error' ? error : undefined}
+          unavailable={phase === 'ready' && bootstrap?.installation === 'unavailable'}
+          retry={() => void reload()}
+        />
       </AuthFrame>
     )
+  }
+
+  if (phase === 'idle' || phase === 'loading' || destination) {
+    return <AuthLoading siteName={siteName} />
   }
   if (phase === 'error') {
     return (
@@ -157,9 +213,5 @@ export function KeyloApp() {
   if (session && (path === '/setup/admin' || path === '/setup/account')) {
     return <AccountArea key={path} account={path === '/setup/account'} />
   }
-  return (
-    <AuthFrame siteName={siteName}>
-      <SignInPage />
-    </AuthFrame>
-  )
+  return <AuthLoading siteName={siteName} />
 }
